@@ -17668,6 +17668,322 @@ export const patientNotes: PatientNote[] = [
   ],
   "updated": "2026-11-29",
   "publishedAt": "2026-11-29T09:00:00+09:00"
+},
+{
+  "slug": "implant-crown-screw-or-cement-retention",
+  "title": "임플란트 치아를 나사로 고정할까요, 접착제로 붙일까요?",
+  "region": "홍성",
+  "areaPath": "/area/hongseong",
+  "topic": "임플란트 보철의 나사·시멘트 유지 방식",
+  "concern": "잘못 고르면 나중에 수리할 때 다시 큰 치료를 받을까 걱정돼요",
+  "description": "새 임플란트 크라운을 만들 때 나사 유지와 시멘트 유지의 차이, 분리·수리 가능성과 잔여 시멘트 관리, 구멍 위치·잇몸·청소 조건을 함께 비교합니다.",
+  "situation": "홍성에서 임플란트 보철을 상담하며 나사로 연결하는 방법과 시멘트로 붙이는 방법이 있다는 설명을 들었습니다. 나사는 풀릴까 걱정되고, 붙이면 나중에 고칠 때 치아를 깨야 할까 불안해 어느 쪽이 오래갈지 모르겠습니다.",
+  "answer": "두 방식은 뼈에 심은 몸체 위의 보철을 유지하는 방법입니다. 분리해 점검하기 쉬운지, 나사 구멍이 어디로 나오는지, 접착 후 남은 시멘트를 관리할 수 있는지 등을 함께 봅니다. 나사 유지 방식의 관리상 이점이 있지만 모든 위치에서 같은 선택을 할 수는 없고, 방식 하나로 수명이나 합병증을 보장하지 않습니다.",
+  "checks": [
+    "지금 비교하는 것이 몸체 식립이 아니라 위에 연결할 크라운의 유지 방식인지 확인합니다.",
+    "나사 구멍 위치와 맞물림, 보철 가장자리의 깊이와 청소 가능성을 설명받습니다.",
+    "수리할 때 보철을 어떻게 분리하며, 최종 장착 뒤 어떤 점검이 필요한지 묻습니다."
+  ],
+  "choices": [
+    {
+      "condition": "나사 접근 위치와 보철 설계가 적절하다면",
+      "option": "분리·조정·수리를 고려해 나사 유지 방식을 검토합니다.",
+      "limit": "나사 풀림이나 보철 재료의 깨짐 등 기술적 문제가 전혀 없어지는 것은 아닙니다."
+    },
+    {
+      "condition": "나사 구멍이 외관이나 보철 형태에 불리하게 놓인다면",
+      "option": "시멘트 유지 등 가능한 설계를 비교하고 접착 경계와 남은 재료 관리 방법을 확인합니다.",
+      "limit": "겉으로 구멍이 없다는 장점만 보고 잇몸 아래 관리와 추후 분리의 어려움을 빼놓지 않습니다."
+    },
+    {
+      "condition": "이미 잘 쓰는 보철의 방식이 걱정된다면",
+      "option": "현재 상태와 점검 필요성을 확인한 뒤 변경할 이유가 있는지 상담합니다.",
+      "limit": "인터넷에서 다른 방식이 좋다고 봤다는 이유만으로 멀쩡한 보철을 예방적으로 바꾸지 않습니다."
+    }
+  ],
+  "unknown": "사진이나 제품 이름만으로 본인에게 적합한 고정 방식을 정할 수 없습니다. 심은 방향과 주변 공간, 잇몸과 보철 설계에 따라 가능한 선택이 달라지고, 총비용과 수리 범위도 개인 계획을 확인해야 합니다.",
+  "prepare": [
+    "수술·보철 치료 기록과 알고 있는 임플란트 제품 정보",
+    "보이는 구멍이나 색, 수리 때의 부담 등 가장 걱정되는 항목",
+    "홍성에서 점검하러 올 수 있는 일정과 보철 장착 이후 관리 질문"
+  ],
+  "localHeading": "홍성에서 보철을 결정한다면 수리와 점검 경로도 함께 물어보세요",
+  "localAdvice": "홍성에서 임플란트 보철의 나사·시멘트 유지 방식을 상담할 때는 처음 만드는 과정뿐 아니라 이후 점검과 수리 방법까지 비교해 주세요. 서울비디치과의 실제 진료 장소는 천안 불당동입니다. 이전에 심은 임플란트라면 보유 기록을 먼저 전달하고, 첫 방문에 확인할 범위와 부품 준비 여부를 문의하세요.",
+  "related": [
+    {
+      "title": "임플란트 치료 과정과 선택 기준",
+      "href": "/guide/implant"
+    },
+    {
+      "title": "임플란트 치료 전 확인할 고민",
+      "href": "/guide/regret/implant"
+    },
+    {
+      "title": "이미 나사가 반복해서 풀리는 경우",
+      "href": "/concerns/repeated-implant-screw-loosening"
+    },
+    {
+      "title": "임플란트 보철 모서리가 깨졌다면",
+      "href": "/concerns/implant-crown-chipped-without-loosening"
+    }
+  ],
+  "sources": [
+    {
+      "title": "국제임플란트학회 ITI — 나사·시멘트 유지 보철의 선택 기준, 2013 합의",
+      "href": "https://academy.iti.org/academy/consensus-database/consensus-statement/-/consensus/clinical-performance-of-screw-versus-cement-retained-implant-supported-fixed-reconstructions/1306"
+    },
+    {
+      "title": "미국치주학회 AAP — 2024 합의의 임상 적용, 2025 보철 유지·점검 도표",
+      "href": "https://www.perio.org/wp-content/uploads/2025/11/AAP_FlowCharts_1030.pdf"
+    },
+    {
+      "title": "국제임플란트학회 ITI — 임플란트 주변 건강을 위한 보철 설계, 2026-11-24",
+      "href": "https://blog.iti.org/clinical-insights/restorative-considerations-for-maintaining-peri-implant-health/"
+    },
+    {
+      "title": "Leeds NHS — 고정식 임플란트 크라운·브리지와 장기 관리",
+      "href": "https://www.leedsth.nhs.uk/patients/resources/dental-implants/"
+    }
+  ],
+  "updated": "2026-11-30",
+  "publishedAt": "2026-11-30T09:00:00+09:00"
+},
+{
+  "slug": "buried-implant-second-stage-uncovering",
+  "title": "임플란트를 심었는데 잇몸을 다시 열어야 한대요. 수술이 덜 끝난 건가요?",
+  "region": "예산",
+  "areaPath": "/area/yesan",
+  "topic": "임플란트 2단계 노출 수술",
+  "concern": "아문 잇몸을 다시 건드리면 처음부터 회복해야 할까 두려워요",
+  "description": "잇몸 아래 덮어 둔 임플란트를 노출하는 계획된 2단계 처치가 재식립과 어떻게 다른지, 치유 확인과 치유용 부품·보철 연결, 추가 방문을 준비할 질문을 정리합니다.",
+  "situation": "예산에서 임플란트를 심고 잇몸이 아물기를 기다렸습니다. 이제 치아만 끼우면 되는 줄 알았는데 잇몸을 다시 열어야 한다고 하니, 심은 것이 잘 붙지 않았거나 처음 수술이 덜 끝난 것은 아닌지 걱정됩니다.",
+  "answer": "잇몸으로 덮어 두고 치유하는 2단계 계획에서는 나중에 위쪽을 노출해 치유용 부품을 연결하는 처치가 예정될 수 있습니다. 그 자체가 몸체를 빼고 다시 심는 수술이나 실패를 뜻하지는 않습니다. 다만 현재 치유 상태와 실제로 하려는 처치, 이후 보철 일정을 확인해야 하며 모든 재수술을 정상 과정으로 단정하지 않습니다.",
+  "checks": [
+    "이번 처치가 계획된 노출인지, 발견된 문제를 해결하는 다른 수술인지 확인합니다.",
+    "처음 식립 때 잇몸으로 덮은 이유와 지금까지의 치유 평가를 설명받습니다.",
+    "노출 뒤 연결할 부품, 임시 치아 사용과 최종 보철까지 남은 단계를 나누어 묻습니다."
+  ],
+  "choices": [
+    {
+      "condition": "처음부터 덮어 치유한 뒤 노출하기로 계획했다면",
+      "option": "현재 상태를 확인하고 치유용 부품을 연결하는 다음 단계를 상담합니다.",
+      "limit": "잇몸을 여는 날 곧바로 최종 치아까지 완성된다고 보장할 수 없습니다."
+    },
+    {
+      "condition": "상태를 더 확인하거나 치유를 기다릴 필요가 있다면",
+      "option": "무엇을 지켜볼지와 다음 평가 시점, 그동안의 임시 관리를 정합니다.",
+      "limit": "안 아프다는 느낌이나 달력상 경과 기간만으로 보철 연결 준비가 끝났다고 판단하지 않습니다."
+    },
+    {
+      "condition": "염증 등 새로운 문제 때문에 수술을 권유받았다면",
+      "option": "계획된 2단계와 구분해 확인된 소견, 필요한 처치와 대안을 설명받습니다.",
+      "limit": "다시 연다는 표현만으로 실패라고 단정하지도, 모든 상황이 단순 노출이라고 안심하지도 않습니다."
+    }
+  ],
+  "unknown": "잇몸 표면이나 통증 유무만으로 뼈 안의 치유 상태를 알 수 없습니다. 노출 범위와 이후 회복, 보철 제작 시점은 검사와 개인별 계획에 따라 달라지므로 정확한 기간이나 방문 횟수는 진료팀에 확인해야 합니다.",
+  "prepare": [
+    "임플란트를 심은 날짜와 치료계획서, 뼈이식 등 함께 받은 처치 내용",
+    "치유 중 불편의 변화와 임시 보철 사용 여부, 현재 복용약 정보",
+    "추가 방문이 어려운 날짜와 최종 치아가 필요한 생활 일정"
+  ],
+  "localHeading": "예산에서 두 번째 처치를 준비한다면 그다음 보철 일정도 확인하세요",
+  "localAdvice": "예산에서 임플란트 2단계 노출 수술을 준비할 때는 그날 하는 처치와 이후 점검·보철 제작 방문을 나누어 문의하세요. 서울비디치과의 실제 진료 장소는 천안 불당동입니다. 다른 곳에서 심은 임플란트라면 기존 기록과 계획을 전달하고, 처음 방문에 판단할 범위와 필요한 자료를 미리 확인해 주세요.",
+  "related": [
+    {
+      "title": "임플란트 치료 과정과 선택 기준",
+      "href": "/guide/implant"
+    },
+    {
+      "title": "임플란트 치료 전후 확인할 고민",
+      "href": "/guide/regret/implant"
+    },
+    {
+      "title": "치유용 작은 부품이 빠진 상황이라면",
+      "href": "/concerns/implant-healing-abutment-fell-out"
+    },
+    {
+      "title": "임시 틀니가 수술 부위를 누른다면",
+      "href": "/concerns/temporary-denture-pressing-implant-surgery-site"
+    }
+  ],
+  "sources": [
+    {
+      "title": "유럽치주학회연맹 EFP — 1단계·2단계 임플란트와 치유용 부품 연결",
+      "href": "https://www.efp.org/for-patients/dental-implants/dental-implants-explained/"
+    },
+    {
+      "title": "Leeds NHS — 잇몸 아래 임플란트의 노출과 보철 준비 단계",
+      "href": "https://www.leedsth.nhs.uk/patients/resources/dental-implants/"
+    },
+    {
+      "title": "Cambridge University Hospitals NHS — 두 단계 수술과 보철 단계의 구분",
+      "href": "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/"
+    },
+    {
+      "title": "Guy’s and St Thomas’ NHS — 매몰된 임플란트의 후속 처치와 보철 방문",
+      "href": "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/having-dental-implant"
+    },
+    {
+      "title": "Guy’s and St Thomas’ NHS — 수술 뒤 개별 관리와 후속 점검",
+      "href": "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/after-having-dental-implant"
+    }
+  ],
+  "updated": "2026-11-30",
+  "publishedAt": "2026-11-30T09:00:00+09:00"
+},
+{
+  "slug": "child-facemask-underbite-future-surgery-worry",
+  "title": "아이 얼굴에 거는 교정장치를 쓰면, 나중에 턱 수술은 안 해도 될까요?",
+  "region": "당진",
+  "areaPath": "/area/dangjin",
+  "topic": "아이 페이스마스크 교정과 향후 턱 수술의 불확실성",
+  "concern": "아이가 장치를 힘들어할까 걱정되는데, 지금 해도 나중에 수술할 수 있다는 말이 막막합니다",
+  "description": "위턱을 앞으로 당기는 페이스마스크를 권유받았을 때, 지금의 교정 목표와 남은 성장의 불확실성을 나누어 이해하고 아이의 생활·착용 부담과 후속 평가 계획을 상담하는 방법을 살펴봅니다.",
+  "situation": "당진에서 아이 교정 상담을 받고 얼굴 바깥에 거는 페이스마스크를 권유받았습니다. 아이는 사진을 보자마자 싫다고 하고, 보호자는 지금 고생하면 나중에 턱 수술을 피할 수 있는지부터 묻게 됩니다. 그런데 성장에 따라 수술이 필요할 수도 있다는 말을 들으니 아이를 설득할 이유마저 흔들립니다.",
+  "answer": "페이스마스크는 적절한 성장기 아이에서 위턱과 위쪽 치아를 앞으로 유도하는 교정장치입니다. 현재의 물림과 턱 관계를 개선하려는 목표가 있지만, 이후 성장과 최종 치료까지 모두 보장하는 장치는 아닙니다. 왜 우리 아이에게 제안했는지, 이번 단계에서 무엇을 확인할지, 착용을 어려워하면 어떻게 도울지와 성장 후 다시 판단할 문제를 함께 설명받으세요.",
+  "checks": [
+    "위턱의 위치, 아래턱의 성장, 치아의 기울기 중 어떤 문제를 이번 장치로 다루려는지 확인합니다.",
+    "아이에게 정해진 착용 방법과 시간, 불편할 때 연락할 기준을 실제 장치를 보며 배웁니다.",
+    "이번 단계의 종료 기준과 이후 성장 관찰, 추가 교정이나 수술을 다시 논의할 조건을 묻습니다."
+  ],
+  "choices": [
+    {
+      "condition": "위턱을 앞으로 유도할 필요가 있고 현재 성장 단계에 적절하다고 판단한 경우",
+      "option": "페이스마스크로 기대하는 변화를 정하고 아이가 실천할 수 있는 착용 계획을 함께 세웁니다.",
+      "limit": "이번 단계의 개선이 성장 종료 뒤 수술을 피한다는 확약은 아닙니다."
+    },
+    {
+      "condition": "장치의 모양이나 피부 압박 때문에 아이가 착용을 힘들어하는 경우",
+      "option": "어떤 시간과 상황에서 어려운지 알려 착용 설명과 장치 상태를 다시 확인합니다.",
+      "limit": "보호자가 힘이나 고무줄을 바꾸거나 무리하게 오래 쓰게 하는 방법으로 해결하지 않습니다."
+    },
+    {
+      "condition": "현재 장치의 이득과 부담이 명확하지 않거나 다른 계획을 제안받은 경우",
+      "option": "관찰이나 다른 치료와 비교해 지금의 목표, 기다릴 때의 한계, 재평가 시점을 질문합니다.",
+      "limit": "모든 앞니 반대물림에 같은 장치와 같은 시기가 적합한 것은 아닙니다."
+    }
+  ],
+  "unknown": "사진이나 나이만으로 페이스마스크의 적합성, 필요한 착용 기간, 성장이 끝난 뒤 수술 여부를 정할 수 없습니다. 얼굴과 물림의 검사 기록, 성장 양상, 치료 반응을 함께 봐야 하며 이 글은 개별 장치의 착용 지시를 대신하지 않습니다.",
+  "prepare": [
+    "기존 교정 상담 내용과 촬영 자료, 장치 이름과 안내받은 사용법",
+    "아이의 학교·돌봄·수면 일정과 장치에서 가장 부담스러워하는 점",
+    "지금 기대하는 변화와 나중 수술 가능성에 대해 가족이 각각 궁금한 질문"
+  ],
+  "localHeading": "당진에서 오가는 치료라면 착용 점검과 성장 관찰을 나누어 준비하세요",
+  "localAdvice": "당진에서 아이 페이스마스크 교정과 향후 턱 수술의 불확실성을 상담한다면, 아이가 장치 사용을 어떻게 받아들이는지와 통원 가능한 일정을 함께 알려 주세요. 서울비디치과의 실제 진료 장소는 천안 불당동입니다. 방문할 때 장치와 안내문을 가져갈 필요, 문제가 생겼을 때 먼저 연락할 방법, 성장 관찰의 다음 시점을 확인하면 이동 부담 속에서도 계획을 이어가는 데 도움이 됩니다.",
+  "related": [
+    {
+      "title": "교정 치료를 결정하기 전 살펴볼 점",
+      "href": "/guide/orthodontics"
+    },
+    {
+      "title": "아이 앞니가 거꾸로 물릴 때 처음 확인할 내용",
+      "href": "/concerns/child-front-crossbite-wait-for-permanent-teeth"
+    },
+    {
+      "title": "소아치과 진료와 치료 준비",
+      "href": "/guide/inside-out/pediatric"
+    }
+  ],
+  "sources": [
+    {
+      "title": "미국소아치과학회 AAPD · 성장기 물림 관리와 III급 부정교합, 2024 개정",
+      "href": "https://www.aapd.org/globalassets/media/policies_guidelines/bp_developdentition25.pdf"
+    },
+    {
+      "title": "영국교정학회 BOS · 페이스마스크의 사용과 안전 안내",
+      "href": "https://bos.org.uk/wp-content/uploads/2022/03/British-Orthodontic-Society-ProtractionHeadgearMarch2019.pdf"
+    },
+    {
+      "title": "미국 Nationwide Children’s Hospital · 헤드기어와 페이스마스크 설명",
+      "href": "https://www.nationwidechildrens.org/family-resources-education/700childrens/2025/12/what-are-headgear-and-facemasks-in-orthodontics"
+    }
+  ],
+  "updated": "2026-11-30",
+  "publishedAt": "2026-11-30T09:00:00+09:00"
+},
+{
+  "slug": "oral-papilloma-hpv-cancer-partner-worry",
+  "title": "입안 혹이 유두종이라는데, HPV 때문이면 암이나 전염을 걱정해야 하나요?",
+  "region": "서산",
+  "areaPath": "/area/seosan",
+  "topic": "구강 유두종 진단 뒤 HPV와 암·전파에 대한 불안",
+  "concern": "양성이라는 말을 들었는데 HPV를 검색하고 나니 암 걱정과 가까운 사람에 대한 미안함이 커졌습니다",
+  "description": "입안 유두종이라는 설명을 들은 뒤 조직검사 결과와 실제 HPV 검사를 구분하고, 양성 병변·HPV 관련 암·전파에 대한 걱정을 확인 가능한 질문으로 나누는 방법을 살펴봅니다.",
+  "situation": "서산에서 지내며 입안의 작은 혹을 진찰받고 유두종이라는 설명을 들었습니다. 크게 걱정할 상태가 아니라고 했지만 HPV와 관련될 수 있다는 검색 결과를 본 뒤부터 잠이 오지 않습니다. 암이 되는 것은 아닌지, 가까운 사람에게 옮겼을지, 이 이야기를 꺼냈다가 서로 의심하게 될지 걱정이 이어집니다.",
+  "answer": "구강 유두종은 양성 병변을 가리키는 이름이지만, 눈으로 보고 추정한 단계인지 조직검사로 확인한 결과인지 먼저 구분해야 합니다. 유두종이라는 이름만으로 HPV 감염 여부나 유형, 감염 시점과 상대방을 확정할 수 없습니다. 받은 검사 결과와 앞으로의 관리 계획을 확인하고, HPV 관련 구인두암의 정보가 내 병변의 진단처럼 섞이지 않도록 설명을 요청하세요.",
+  "checks": [
+    "진료에서 들은 이름이 임상적인 추정인지, 떼어 낸 조직의 검사 결과인지 확인합니다.",
+    "실제로 HPV 검사를 했는지, 했다면 어느 부위에서 무엇을 확인한 검사인지 구분합니다.",
+    "치료 뒤 확인할 부위와 시점, 새 변화가 생겼을 때 연락할 기준을 정합니다."
+  ],
+  "choices": [
+    {
+      "condition": "아직 겉모습을 보고 유두종이 의심된다는 설명만 들은 경우",
+      "option": "진단을 확인하는 데 필요한 진찰과 조직검사 또는 전문 진료의 이유를 상담합니다.",
+      "limit": "사진이나 인터넷의 비슷한 모양만으로 양성 병변이나 특정 바이러스를 확진하지 않습니다."
+    },
+    {
+      "condition": "조직검사에서 양성 유두종으로 확인된 경우",
+      "option": "결과지의 정확한 진단명과 치료 부위의 회복, 이후 관찰 계획을 설명받습니다.",
+      "limit": "양성이라는 조직 결과와 HPV 검사에서 양성이라는 표현은 서로 다른 뜻입니다."
+    },
+    {
+      "condition": "전파나 관계 문제 때문에 불안이 계속되는 경우",
+      "option": "무엇이 확인됐고 무엇은 알 수 없는지 정리해 의료진과 개별적으로 상담합니다.",
+      "limit": "병변을 발견한 날짜만으로 감염 시점이나 감염원을 특정하거나 서로 책임을 묻지 않습니다."
+    }
+  ],
+  "unknown": "이 글로 입안 혹의 정체나 HPV 여부, 유형, 타인에게 전파될 가능성을 판정할 수 없습니다. 병변의 이름 하나로 개인의 암 위험이나 관계의 경위를 계산할 수 없고, 추가 검사와 진료 범위는 실제 결과와 증상에 따라 달라집니다.",
+  "prepare": [
+    "병변을 처음 발견한 시점과 변화, 제거 또는 조직검사를 받은 날짜와 결과지",
+    "실제로 시행한 검사의 이름과 부위, 안내받은 재진 일정",
+    "암·전파·관계 중 가장 걱정되는 질문과 다른 사람 없이 상담하고 싶은 내용"
+  ],
+  "localHeading": "서산에서 상담하러 온다면 결과 확인과 다음 방문을 함께 준비하세요",
+  "localAdvice": "서산에서 구강 유두종 진단 뒤 HPV와 암·전파에 대한 불안을 상담한다면, 진단명만 기억해 오기보다 기존 결과지와 검사한 부위를 함께 준비해 주세요. 서울비디치과의 실제 진료 장소는 천안 불당동입니다. 결과 설명만 필요한지 직접 부위 확인이 필요한지 먼저 문의하고, 조직검사나 다른 전문 진료가 필요하면 그 이유와 방문 순서를 확인해 이동 부담을 줄일 계획을 세우세요.",
+  "related": [
+    {
+      "title": "입안 점막과 구강내과 증상을 상담할 때",
+      "href": "/guide/inside-out/oral-medicine"
+    },
+    {
+      "title": "입안 조직검사를 권유받아 암이 걱정될 때",
+      "href": "/concerns/oral-biopsy-recommended-cancer-fear"
+    },
+    {
+      "title": "하얀 입안 병변의 조직검사와 추적 관찰",
+      "href": "/concerns/oral-leukoplakia-biopsy-follow-up-worry"
+    }
+  ],
+  "sources": [
+    {
+      "title": "미국 국립암연구소 NCI · 구강 유두종의 정의",
+      "href": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/oral-papilloma"
+    },
+    {
+      "title": "유럽구강내과학회 EAOM · HPV 관련 구강병변의 진단과 치료",
+      "href": "https://eaom.eu/education/eaom-handbook/hpv-infection-and-related-oral-diseases/"
+    },
+    {
+      "title": "미국 국립암연구소 NCI · HPV의 유형과 관련 암의 구분",
+      "href": "https://www.cancer.gov/about-cancer/causes-prevention/risk/infectious-agents/hpv-and-cancer"
+    },
+    {
+      "title": "미국 CDC · HPV 감염 상담과 감염원 해석의 한계",
+      "href": "https://www.cdc.gov/std/treatment-guidelines/hpv.htm"
+    },
+    {
+      "title": "미국치과의사협회 ADA · 구강병변의 진찰·조직검사와 보조검사, 2026 지침",
+      "href": "https://www.ada.org/about/press-releases/dental-examinations-crucial-in-early-oral-cancer-detection"
+    },
+    {
+      "title": "미국 국립암연구소 NCI · HPV 예방접종의 목적과 한계",
+      "href": "https://www.cancer.gov/about-cancer/causes-prevention/risk/infectious-agents/hpv-vaccine-fact-sheet"
+    }
+  ],
+  "updated": "2026-11-30",
+  "publishedAt": "2026-11-30T09:00:00+09:00"
 }
 ]
 
