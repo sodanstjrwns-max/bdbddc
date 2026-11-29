@@ -98,8 +98,11 @@ function injectTrackingFile(full, stats) {
   html = html.replace(/((?:src=["'])(?:\.\.\/)*\/?js\/(?:main|analytics)\.js)(?:\?[^"']*)?/g, '$1?v=20261111');
   html = html.replace(/((?:src=["'])\/static\/bd-smart-cta\.js)(?:\?[^"']*)?/g, '$1?v=20261110c');
   html = html.replace(/((?:src=["'])\/static\/chatbot\.js)(?:\?[^"']*)?/g, '$1?v=20260923-consent');
-  html = html.replace(/((?:src=["'])\/static\/bd-conversions\.js)(?:\?[^"']*)?/g, '$1?v=20261111b');
+  html = html.replace(/((?:src=["'])\/static\/bd-conversions\.js)(?:\?[^"']*)?/g, '$1?v=20261127a');
   html = gaContext.applyContext(html); // 페이지 유형·진료 분야 꼬리표 (scripts/ga-context.cjs)
+  // gtag/js 직접 로더 제거(2026-11-22): GTM 보다 먼저 도착하면 그 페이지의 page_view 가 나가지 않았다.
+  // 원본 HTML·생성 스크립트에 남아 있어도 dist 에서는 항상 지운다. 로더는 GTM 의 Google 태그가 불러온다.
+  html = html.replace(/[ \t]*(?:<!-- Google 태그 로더 \(GA4\) -->\s*)?<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-[A-Z0-9]+"><\/script>[ \t]*\r?\n?/g, '');
   if (html !== beforeVersions) fs.writeFileSync(full, html);
   stats.scanned++;
 
@@ -152,6 +155,30 @@ for (const e of fs.readdirSync('dist', { withFileTypes: true })) {
 injectTracking('dist', trkStats, false);
 console.log('[tracking-inject]', JSON.stringify(trkStats));
 
+// 주입 제외 폴더(auth 등)에도 원본에 gtag/js 직접 로더가 남아 있다. 같은 순서 문제가 있으므로 지우고,
+// dist 어디에도 직접 로더가 없는지 확인한다(2026-11-22, GTM 보다 먼저 도착하면 page_view 누락).
+(function stripDirectGtagLoader(dir) {
+  const LOADER_RE = /[ \t]*(?:<!-- Google 태그 로더 \(GA4\) -->\s*)?<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-[A-Z0-9]+"><\/script>[ \t]*\r?\n?/g;
+  const left = [], oldBiz = [];
+  (function walk(d) {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const full = path.join(d, e.name);
+      if (e.isDirectory()) { walk(full); continue; }
+      if (!/\.html$/i.test(e.name)) continue;
+      const html = fs.readFileSync(full, 'utf8');
+      // 옛·가짜 사업자 정보가 다시 들어오면 빌드 실패(2026-11-23~24).
+      // 올바른 값: 228-11-02956 / 불당34길 14, 1~5층 / 우편번호 31156(우체국 기준, 불당동 1841).
+      if (/312-29-72180|만남로|메디캠프|비디메디컬|"postalCode"\s*:\s*"(?!31156")\d+"/.test(html)) oldBiz.push(full);
+      if (!html.includes('gtag/js?id=')) continue;
+      const next = html.replace(LOADER_RE, '');
+      if (next !== html) fs.writeFileSync(full, next);
+      if (next.includes('gtag/js?id=')) left.push(full);
+    }
+  })(dir);
+  if (left.length) throw new Error('gtag/js 직접 로더가 남은 페이지: ' + left.slice(0, 5).join(', '));
+  if (oldBiz.length) throw new Error('옛 사업자 정보(312-29-72180·만남로·틀린 우편번호)가 남은 페이지: ' + oldBiz.slice(0, 5).join(', '));
+})('dist');
+
 // _routes.json 패치
 // include /* : 모든 요청이 Worker 경유 (seoulbddc.com → bdbddc.com 리디렉트 필요)
 // 정적 자산은 exclude로 Worker 오버헤드 없이 직접 서빙
@@ -164,7 +191,7 @@ const routes = {
     '/sitemap-intl.xml',
     '/favicon.ico','/apple-touch-icon.png',
     '/robots.txt','/6f74445f7ec14eccb522a4d3f253128c.txt','/bdbddc2026indexnow.txt',
-    '/llms.txt','/llms-full.txt','/sw.js','/report/*','/videos/*',
+    '/llms.txt','/llms-full.txt','/sw.js','/videos/*', // '/report/*' 는 2026-11-12 제외 목록에서 뺌 — 내부 보고서라 워커의 관리자 인증을 거쳐야 한다
     '/laminate/frames/frame_0*',
     '/implant/frames/frame_0*',
     '/invisalign/frames/frame_0*',
