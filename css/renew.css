@@ -1,0 +1,263 @@
+/* 서울비디치과 리뉴얼 — 전 페이지 공통 테마 층 (2026-11)
+   기존 site-v5.css 뒤에 얹는다. 마크업·메뉴 구성은 그대로 두고 색·글자·부품의 결만 바꾼다.
+   로고 골드(#C8A97E) + 에스프레소 먹(#17110C) · 숫자 Bodoni Moda · 라벨 DM Mono */
+/* RN-WAIT-1125: 첫 화면 사진을 끼워 넣는 페이지는 끼운 뒤에 본문을 보인다(화면 밀림 방지). 표식은 post-build 가 붙이고 renew.js 가 뗀다 */
+html.rn-wait main{visibility:hidden}
+:root{
+  --rn-ink:#17110C;--rn-ink-2:#44392F;--rn-g:#C8A97E;--rn-g-2:#E3C898;--rn-g-l:#F6ECDB;--rn-g-d:#8A6630;--rn-night:#100C08;
+  --rn-line:#EAE1D3;--rn-line-2:#D9CDBA;--rn-cream:#FAF6EF;
+  --rn-serif:'Bodoni Moda','Didot','Times New Roman',serif;--rn-mono:'DM Mono',ui-monospace,Menlo,monospace;
+  --rn-ease:cubic-bezier(.16,1,.3,1);
+  --brand-dark:#17110C;--gray-900:#17110C;--gray-800:#2A211A;--gray-700:#44392F;--gray-600:#5E5247;--gray-500:#7A6D60;--gray-400:#A39686;--gray-300:#D9CDBA;--gray-200:#EAE1D3;--gray-100:#F3ECE0;--gray-50:#FAF6EF;
+  --radius-xl:22px;--radius-2xl:26px;
+  --shadow-card:0 1px 0 rgba(23,17,12,.04);--shadow-card-hover:0 30px 70px -36px rgba(23,17,12,.45);
+  --glass-border:rgba(200,169,126,.4);
+}
+::selection{background:var(--rn-g);color:var(--rn-ink)}
+body{word-break:keep-all;color:var(--rn-ink)}
+h1,h2,h3{letter-spacing:-.04em;text-wrap:balance}
+
+/* 진행선 */
+.rn-progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:3000;pointer-events:none}
+.rn-progress i{display:block;height:100%;background:var(--rn-g);transform-origin:0 50%;transform:scaleX(0)}
+
+/* ── 헤더 ── */
+.site-header{background:rgba(255,255,255,.9);border-bottom:1px solid transparent}
+.site-header.scrolled,.site-header.is-scrolled{border-bottom-color:var(--rn-line)}
+/* 로고: 병원 공식 로고(간판과 같은 글씨+별, tofudesign 원본 '서울비디치과_로고.ai' 에서 벡터 추출 2026-11-25). 2026-11-29 대표 확정안: 글씨+별+영문 줄(SEOUL BD DENTAL CLINIC BEST DEDICATION) 전체형. 밝은 바탕은 홈페이지 갈색 #6B4226 글씨·별 #eba76a, 어두운 바탕(바닥글)은 크림 글씨 — 갈색 간판형.
+   로고 자체가 병원 이름(영문 줄 포함)이라 옆의 글자는 화면에서만 숨긴다(읽기 도구용으로는 남김). 2026-11-29 대표 「모든 로고를 바꿔줘」로 외국어 쪽도 같은 전체 로고. */
+.site-logo .logo-icon,.footer-logo .logo-icon,.mobile-nav-header .logo-icon{font-size:0;width:148px;height:51px;border-radius:0;background:url(/images/renew/logo-bd-full.svg?v=3) left center/contain no-repeat;display:inline-block;flex:none}
+.footer-logo .logo-icon{width:186px;height:64px;background-image:url(/images/renew/logo-bd-full-light.svg?v=3)}
+@media(max-width:899px){.site-logo .logo-icon,.mobile-nav-header .logo-icon{width:122px;height:42px}}
+.site-logo .logo-text,.footer-logo .logo-text,.mobile-nav-header .logo-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.site-logo .logo-text{font-weight:800;letter-spacing:-.04em;font-size:1.08rem}
+.main-nav>ul>li>a{font-weight:600;letter-spacing:-.02em;position:relative}
+.main-nav>ul>li>a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:3px;background:var(--rn-g);transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s var(--rn-ease)}
+.main-nav>ul>li:hover>a::after{transform:none;transform-origin:0 50%}
+.mega-dropdown{border:1px solid var(--rn-line);border-radius:22px;box-shadow:0 40px 90px -40px rgba(23,17,12,.5)}
+.mega-dropdown .section-heading{font-family:var(--rn-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rn-g-d);font-weight:500}
+.mega-dropdown a:hover{color:var(--rn-ink);background:var(--rn-g-l)}
+.btn-reserve,.header-cta .btn-reserve{background:var(--rn-ink)!important;color:#fff!important;border-radius:999px;transition:background .4s,color .4s}
+.btn-reserve:hover{background:var(--rn-g)!important;color:var(--rn-ink)!important}
+.clinic-status{background:var(--gray-100);border-radius:999px}
+
+/* ── 버튼 ── */
+.btn{font-weight:700;letter-spacing:-.01em;position:relative;overflow:hidden;isolation:isolate;transition:color .45s var(--rn-ease),border-color .45s var(--rn-ease),transform .5s var(--rn-ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--rn-g);transform:translateY(101%);transition:transform .55s var(--rn-ease)}
+.btn:hover::before{transform:none}
+.btn-primary{background:var(--rn-ink);color:#fff;box-shadow:none}
+.btn-primary:hover{color:var(--rn-ink);background:var(--rn-ink);transform:none;box-shadow:none}
+.btn-outline,.btn-secondary{border:1.5px solid var(--rn-ink);color:var(--rn-ink);background:transparent}
+.btn-outline::before,.btn-secondary::before{background:var(--rn-ink)}
+.btn-outline:hover,.btn-secondary:hover{color:#fff;border-color:var(--rn-ink);background:transparent}
+
+/* ── 구역 머리 ── */
+.section-badge{font-family:var(--rn-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--brand);background:none;padding:0;gap:12px}
+.section-badge::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--rn-g);box-shadow:0 0 0 5px var(--rn-g-l);flex:none}
+.section-badge i{display:none}
+.section-title{font-weight:800;letter-spacing:-.045em;line-height:1.12}
+.section-subtitle{color:var(--rn-ink-2)}
+/* 그라데이션 글씨 → 골드 형광펜 (낱말 분할 연출과 부딪히지 않게 단색으로) */
+.text-gradient{background:linear-gradient(transparent 60%,var(--rn-g) 60%,var(--rn-g) 94%,transparent 94%);-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:inherit;padding:0 .06em;border-radius:.08em}
+.breadcrumb{font-family:var(--rn-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+.breadcrumb a:hover{color:var(--rn-g-d)}
+
+/* ── 카드 · 목록 ── */
+.card,.type-card,.diff-card,.tg-card,.related-video-card,.legend-video-card,.bdv-card{border-color:var(--rn-line);transition:transform .7s var(--rn-ease),box-shadow .7s var(--rn-ease),border-color .4s}
+.card:hover,.type-card:hover,.diff-card:hover,.tg-card:hover{border-color:var(--rn-g);box-shadow:var(--shadow-card-hover);transform:translateY(-6px)}
+.diff-num,.tg-step-number,.fac-mag-stat-num,.video-stat-number,.stat-number,.hero-stat-number,.fixture-spec-value{font-family:var(--rn-serif);font-weight:500;font-optical-sizing:none;font-variation-settings:"opsz" 12;letter-spacing:-.02em}
+.tg-kicker,.ed-mag__tag,.fixture-spec-label{font-family:var(--rn-mono);letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.badge{background:var(--rn-g-l);color:var(--rn-g-d);border-radius:999px}
+.faq-item{border:0;border-bottom:1px solid var(--rn-line-2);border-radius:0;background:none;box-shadow:none}
+.faq-question{font-weight:700;letter-spacing:-.03em}
+.faq-toggle-icon{border-radius:50%;background:var(--gray-100);transition:background .4s,transform .5s var(--rn-ease)}
+.faq-item.active .faq-toggle-icon,.faq-item.open .faq-toggle-icon{background:var(--rn-g)}
+table th{font-weight:800;letter-spacing:-.02em}
+a.enc-inline-link{border-bottom:1.5px solid var(--rn-g);color:inherit}
+
+/* ── 마지막 예약 구역 · 푸터 ── */
+.cta-section{background:var(--rn-g);color:var(--rn-ink)}
+.cta-section .section-title,.cta-section h2,.cta-section p{color:var(--rn-ink)}
+.cta-section .btn-primary{background:var(--rn-ink);color:#fff}
+.cta-section .btn-primary::before{background:#fff}
+.cta-section .btn-outline{border-color:var(--rn-ink);color:var(--rn-ink)}
+.footer{background:var(--rn-night);color:#B5A896}
+.footer h3,.footer h4,.footer strong{font-family:var(--rn-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rn-g);font-weight:500}
+.footer a:hover{color:var(--rn-g-2)}
+.footer .logo-text{color:#F5EFE4;font-weight:800;letter-spacing:-.04em}
+
+/* ── 떠 있는 버튼 · 모바일 하단 ── */
+.floating-cta a,.floating-cta button{box-shadow:0 14px 34px -14px rgba(16,12,8,.5)}
+.mobile-bottom-cta{border-top:1px solid var(--rn-line)}
+.mobile-nav{background:#fff}
+.mobile-nav-submenu-toggle{font-weight:700;letter-spacing:-.03em}
+
+/* ── 등장: 구역 제목이 아래에서 올라온다 ── */
+html.rn .section-title,html.rn .section-heading-reveal{clip-path:inset(0 0 100% 0);transform:translateY(24px);transition:clip-path 1.1s var(--rn-ease),transform 1.1s var(--rn-ease)}
+html.rn .section-title.rn-in{clip-path:inset(-10% -4% -18% -4%);transform:none}
+@media(prefers-reduced-motion:reduce){html.rn .section-title{clip-path:none;transform:none}}
+
+/* ════════ 공통 부품을 메인 수준으로 (안내·의료진·구형 지역·백과 허브·사례 허브 등 `.hero` 계열) ════════ */
+/* ── 첫 화면: 흰 바탕에 큰 제목, 아래에서 올라오는 줄 ── */
+main>.hero,main .hero:first-child,body>.hero{min-height:min(100svh,920px);background:#fff;padding:calc(72px + 6vh) 0 clamp(72px,10vh,130px);align-items:center}
+.hero .hero-glow,.hero .hero-bg-pattern{display:none}
+.hero .hero-content{width:100%}
+.hero .hero-text{max-width:1100px}
+.hero .hero-brand-name{font-family:var(--rn-mono);font-size:.74rem;letter-spacing:.14em;font-weight:500;color:var(--brand);display:flex;align-items:center;gap:12px;margin-bottom:clamp(18px,2.4vw,34px)}
+.hero .hero-brand-name::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--rn-g);box-shadow:0 0 0 5px var(--rn-g-l);flex:none}
+.hero .hero-headline{font-size:clamp(2.4rem,7vw,6.6rem);font-weight:800;letter-spacing:-.055em;line-height:1.06;word-break:keep-all;text-wrap:balance;margin-bottom:clamp(20px,2.6vw,40px)}
+.hero .hero-headline em,.hero .hero-headline .text-gradient{background:linear-gradient(transparent 62%,var(--rn-g) 62%,var(--rn-g) 94%,transparent 94%);-webkit-text-fill-color:currentColor;color:inherit;padding:0 .06em}
+.hero .hero-sub{font-size:clamp(1.05rem,1.5vw,1.35rem);color:var(--rn-ink-2);max-width:34em;word-break:keep-all}
+.hero .hero-trust-row{gap:10px;margin-bottom:clamp(22px,3vw,40px)}
+.hero .hero-trust-item{border:1px solid var(--rn-line-2);border-radius:999px;padding:8px 14px;font-size:.86rem;font-weight:600;background:#fff}
+.hero .hero-trust-item i{color:var(--rn-g-d)}
+.hero .hero-trust-divider{display:none}
+.hero .hero-cta-group{gap:12px}
+.hero .hero-cta-group .btn,.btn.btn-lg{min-height:58px;padding:0 28px;border-radius:999px}
+.hero .hero-scroll-hint{color:var(--rn-ink-2)}
+html.rn .hero .hero-headline{clip-path:inset(0 0 100% 0);transform:translateY(40px);transition:clip-path 1.2s var(--rn-ease) .1s,transform 1.2s var(--rn-ease) .1s}
+html.rn .hero .hero-headline.rn-in{clip-path:inset(-10% -4% -20% -4%);transform:none}
+
+/* ── 구역 머리: 왼쪽 정렬의 큰 제목 ── */
+.section-header{text-align:left;max-width:1100px;margin-left:0;margin-bottom:clamp(36px,5vw,80px)}
+.section-header .section-title{font-size:clamp(2rem,5vw,4.4rem);letter-spacing:-.05em;line-height:1.1}
+.section-header .section-subtitle{margin:0;max-width:34em;font-size:clamp(1.02rem,1.3vw,1.25rem)}
+.section{padding:clamp(80px,11vw,170px) 0}
+
+/* ── 카드: 테두리 카드 + 숫자는 세리프 ── */
+.why-grid{gap:clamp(12px,1.6vw,22px)}
+.why-card,.treatment-card{border:1px solid var(--rn-line);border-radius:26px;padding:clamp(22px,2.6vw,36px);box-shadow:none;transition:transform .7s var(--rn-ease),box-shadow .7s var(--rn-ease),border-color .4s}
+.why-card:hover,.treatment-card:hover{transform:translateY(-6px);border-color:var(--rn-g);box-shadow:var(--shadow-card-hover)}
+.why-card h3,.treatment-card h3{font-weight:800;letter-spacing:-.04em;font-size:clamp(1.15rem,1.7vw,1.5rem)}
+.why-card-icon,.treatment-card-icon{background:var(--rn-g-l);color:var(--rn-g-d);border-radius:16px}
+.why-card-stat .num,.stat-num,.hero-stats .num{font-family:var(--rn-serif);font-weight:500;font-optical-sizing:none;font-variation-settings:"opsz" 12;font-size:clamp(2.2rem,4vw,3.6rem);letter-spacing:-.02em;color:var(--rn-ink)}
+.why-hero-card{background:var(--rn-night);border-radius:28px;padding:clamp(28px,4vw,64px)}
+.why-hero-card h3{font-weight:800;letter-spacing:-.045em;font-size:clamp(1.5rem,3.2vw,2.8rem);line-height:1.2}
+.why-hero-badge{background:var(--rn-g);color:var(--rn-ink);border-radius:999px}
+.features-banner{background:var(--rn-ink);color:var(--rn-g-2);font-weight:800;letter-spacing:-.03em}
+
+/* ── 마지막 예약: 골드 면 전체 ── */
+.cta-section{padding:clamp(80px,11vw,170px) 0}
+.cta-box{background:none;color:var(--rn-ink);text-align:left;padding:0;border-radius:0;max-width:1100px}
+.cta-box h2{font-size:clamp(2.2rem,6vw,5.4rem);font-weight:800;letter-spacing:-.055em;line-height:1.08;color:var(--rn-ink);word-break:keep-all}
+.cta-box .cta-badge{font-family:var(--rn-mono);font-size:.74rem;letter-spacing:.14em;background:none;padding:0;color:var(--rn-ink);margin-bottom:clamp(16px,2vw,28px)}
+.cta-box .cta-desc{color:#3B2E20;font-size:clamp(1.02rem,1.3vw,1.25rem);margin:clamp(14px,2vw,24px) 0}
+.cta-box .cta-buttons{justify-content:flex-start;gap:12px}
+.cta-box .btn-naver,.cta-box .btn-kakao{min-height:58px;padding:0 28px;border-radius:999px;background:var(--rn-ink);color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:10px;transition:background .4s,color .4s}
+.cta-box .btn-kakao{background:transparent;color:var(--rn-ink);border:1.5px solid var(--rn-ink)}
+.cta-box .btn-naver:hover,.cta-box .btn-kakao:hover{background:#fff;color:var(--rn-ink)}
+.cta-box .cta-phone{margin-top:clamp(22px,3vw,40px);color:var(--rn-ink);font-size:1rem}
+.cta-box .cta-phone a{display:block;font-family:var(--rn-serif);font-weight:500;font-optical-sizing:none;font-variation-settings:"opsz" 12;font-size:clamp(2.8rem,10vw,9rem);line-height:1;letter-spacing:-.03em;color:var(--rn-ink);white-space:nowrap;margin-top:8px}
+.cta-box .cta-response-note{color:#3B2E20!important}
+
+/* ── 카드·줄 등장 ── */
+html.rn .rn-rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--rn-ease),transform 1.1s var(--rn-ease);transition-delay:var(--d,0s)}
+html.rn .rn-rv.rn-in{opacity:1;transform:none}
+@media(max-width:899px){main>.hero,main .hero:first-child{min-height:0;padding-top:calc(72px + 40px)}.hero .hero-cta-group .btn{min-height:52px;padding:0 20px}}
+@media(prefers-reduced-motion:reduce){html.rn .hero .hero-headline,html.rn .rn-rv{clip-path:none;transform:none;opacity:1}}
+
+/* 유형 층이 맡는 일반 구역 제목(h2)도 아래에서 올라온다 (rn-h2 표식은 renew.js 가 붙인다) */
+html.rn main section h2.rn-watch{clip-path:inset(0 0 100% 0);transform:translateY(24px);transition:clip-path 1.1s var(--rn-ease),transform 1.1s var(--rn-ease)}
+html.rn main section h2.rn-watch.rn-in{clip-path:inset(-10% -4% -18% -4%);transform:none}
+@media(prefers-reduced-motion:reduce){html.rn main section h2.rn-watch{clip-path:none;transform:none}}
+/* rn-h2 */
+
+/* ── 전 페이지에 끼워지는 상담 상자(bd-smart-cta.js): 골드 면 + 알약 버튼 ── */
+.bd-scta{max-width:1100px}
+.bd-scta .bd-scta__card{background:var(--rn-g)!important;color:var(--rn-ink)!important;border:0!important;border-radius:28px!important;box-shadow:none!important;padding:clamp(28px,4vw,56px)!important;text-align:left!important}
+.bd-scta .bd-scta__title{font-size:clamp(1.5rem,3.2vw,2.8rem)!important;font-weight:800!important;letter-spacing:-.045em!important;line-height:1.2!important;color:var(--rn-ink)!important;word-break:keep-all}
+.bd-scta .bd-scta__sub,.bd-scta .bd-scta__geo{color:#3B2E20!important;word-break:keep-all}
+.bd-scta .bd-scta__btns{justify-content:flex-start!important;gap:12px!important;flex-wrap:wrap}
+.bd-scta .bd-scta__btns a{min-height:54px;padding:0 24px!important;border-radius:999px!important;background:var(--rn-ink)!important;color:#fff!important;border:1.5px solid var(--rn-ink)!important;font-weight:700!important;display:inline-flex;align-items:center;gap:8px;transition:background .4s,color .4s}
+.bd-scta .bd-scta__btns a+a{background:transparent!important;color:var(--rn-ink)!important}
+.bd-scta .bd-scta__btns a:hover{background:#fff!important;color:var(--rn-ink)!important}
+
+/* 일본어·중국어·태국어는 낱말 사이에 띄어쓰기가 없어 keep-all 을 쓰면 줄이 안 끊긴다 → 기본 줄바꿈으로 되돌린다 */
+html:is([lang^="ja"],[lang^="zh"],[lang^="th"]) :is(body,main,main *){word-break:normal!important;overflow-wrap:anywhere}
+
+/* ── 영어 홈 모바일: 긴 영문 때문에 생기던 가로 넘침(머리글·고민 목록) ── */
+@media(max-width:768px){
+html[lang="en"] .concern-item{flex-wrap:wrap;max-width:100%}
+html[lang="en"] .concern-item .solution{white-space:normal;flex:1 1 100%}
+html[lang="en"] .header-brand{min-width:0;flex:1 1 auto}
+html[lang="en"] .header-actions{flex:0 0 auto}
+html[lang="en"] .header-actions .header-phone{display:none}
+html[lang="en"] .header-actions .btn-reserve{padding-inline:12px;font-size:.78rem;white-space:nowrap}
+}
+@media(max-width:768px){html[lang="en"] main a.btn.btn-lg{white-space:normal!important;max-width:100%;text-align:left}}
+
+/* ── RN-DRP-1122: 첫 화면 큰 사진 틀(장식) — 의료진·사례·칼럼 목록 공용 ── */
+.rn-drp{position:relative;border-radius:24px;overflow:hidden;background:#EFE7DA;aspect-ratio:4/3.4;isolation:isolate}
+.rn-drp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.3s ease,transform 7s linear}
+.rn-drp img.on{opacity:1;transform:scale(1)}
+.rn-drp.is-portrait{background:linear-gradient(180deg,#F4EEE3,#E7DCCB);aspect-ratio:4/4.4}
+.rn-drp.is-portrait img{object-position:50% 12%;opacity:1;transform:none}
+.rn-drp-tag{position:absolute;z-index:1;left:18px;bottom:18px;font-family:var(--rn-mono);font-size:.64rem;letter-spacing:.14em;color:#17110C;background:#C8A97E;border-radius:999px;padding:8px 13px}
+.rn-drp-seal{position:absolute;z-index:1;right:18px;top:18px;min-width:72px;height:72px;padding:0 10px;border-radius:999px;background:#17110C;color:#C8A97E;display:grid;place-items:center;font-family:'Bodoni Moda',serif;font-style:normal;font-size:1.45rem;font-weight:500;box-shadow:0 0 0 6px rgba(255,255,255,.9)}
+main>.hero:has(.rn-drp) .hero-content{display:grid;gap:28px}
+.rn-hid,html body #galleryGrid>.rn-hid,html body .col-list-grid>.rn-hid{display:none!important}
+.rn-more{display:flex;align-items:center;justify-content:center;gap:10px;margin:clamp(26px,4vw,52px) auto 0;min-height:60px;padding:0 34px;border-radius:999px;border:1.5px solid #17110C;background:#17110C;color:#fff;font-weight:700;font-size:1.02rem;font-family:inherit;cursor:pointer;transition:background .35s,color .35s}
+.rn-more:hover{background:#C8A97E;border-color:#C8A97E;color:#17110C}
+.rn-more[hidden]{display:none}
+@media(min-width:900px){
+  main>.hero:has(.rn-drp){min-height:0;padding:calc(72px + 4vh) 0 clamp(56px,8vh,110px)}
+  main>.hero:has(.rn-drp) .hero-content{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,84px);align-items:center}
+  main>.hero:has(.rn-drp) .hero-headline{font-size:clamp(2.6rem,5.6vw,5.6rem)}
+  main>.hero:has(.rn-drp) .hero-scroll-hint{display:none}
+  .rn-drp,.rn-drp.is-portrait{aspect-ratio:auto;min-height:min(74svh,760px);border-radius:28px}
+}
+
+/* ── RN-FLAT-1122: 가운데 정렬 한 덩어리 첫 화면(병원 안내)을 사진 있는 2단으로 ── */
+main>.hero .hero-content.rn-flat{display:grid;gap:22px;text-align:left!important;max-width:1280px!important}
+main>.hero .hero-content.rn-flat h1{font-size:clamp(2.3rem,5.4vw,5.2rem)!important;font-weight:800;letter-spacing:-.055em;line-height:1.08;margin:0!important}
+main>.hero .hero-content.rn-flat .section-subtitle{font-size:clamp(1.05rem,1.5vw,1.3rem);max-width:30em;margin:0}
+main>.hero .hero-content.rn-flat .section-badge{justify-self:start}
+@media(min-width:900px){
+  main>.hero .hero-content.rn-flat{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);column-gap:clamp(28px,5vw,84px);align-content:center;grid-auto-rows:min-content}
+  main>.hero .hero-content.rn-flat>:not(.rn-drp){grid-column:1}
+  main>.hero .hero-content.rn-flat>.rn-drp{grid-column:2;grid-row:1/span 4;min-height:min(60svh,600px)}
+}
+
+/* ── RN-AG-1122: 지역·가이드 첫 화면을 메인급으로 — 큰 사진 틀(장식), 원고·링크·순서 불변 ── */
+main.asan-guide .ag-hero>figure.ai-hero-media.rn-agbig{position:relative;padding:0;border-radius:24px;overflow:hidden;min-height:clamp(320px,88vw,460px);isolation:isolate;align-self:stretch;margin:0}
+main.asan-guide .ag-hero>figure.ai-hero-media.rn-agbig>img,.rn-agrot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;aspect-ratio:auto}
+main.asan-guide .ag-hero>figure.ai-hero-media.rn-agbig>figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:84px clamp(18px,2vw,28px) clamp(18px,2vw,26px);background:linear-gradient(180deg,rgba(16,12,8,0),rgba(16,12,8,.9) 62%);color:#D9CEBD}
+.rn-agrot{position:absolute;inset:0;z-index:1}
+.rn-agrot img{opacity:0;transform:scale(1.06);transition:opacity 1.3s ease,transform 7s linear}
+.rn-agrot img.on{opacity:1;transform:scale(1)}
+.rn-gtx{min-width:0}
+main>.hero-section .hero-content:has(>.rn-drp),header.guide-hero .container:has(>.rn-drp),header.guide-hub-hero .container:has(>.rn-drp),.ag-hero.rn-agx{display:grid;gap:28px}
+header.guide-hub-hero{background:#17110C!important;text-align:left!important;padding:calc(72px + 5vh) 0 clamp(48px,7vh,96px)!important;word-break:keep-all}
+header.guide-hub-hero .container{max-width:var(--container-max,1240px);margin:0 auto;padding:0 24px}
+header.guide-hub-hero h1{font-size:clamp(2.3rem,6vw,5.2rem)!important;font-weight:800!important;letter-spacing:-.055em!important;line-height:1.1;margin:0 0 clamp(18px,2.4vw,32px)!important;text-wrap:balance}
+header.guide-hub-hero p{margin:0!important;max-width:34em!important;font-size:1.04rem!important;line-height:1.85!important;color:#B9AB98!important}
+header.guide-hub-hero .rn-drp{background:#2A2119}
+.rn-strip{position:relative;border-radius:24px;overflow:hidden;background:#EFE7DA;aspect-ratio:4/3;margin-top:clamp(28px,4vw,56px)}
+.rn-strip img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;will-change:transform}
+.rn-strip .rn-drp-tag{z-index:1}
+@media(min-width:900px){
+  main.asan-guide .ag-shell>.ag-hero:has(>figure.ai-hero-media.rn-agbig){grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+  main.asan-guide .ag-hero>figure.ai-hero-media.rn-agbig{min-height:min(70svh,700px);border-radius:28px}
+  .ag-hero.rn-agx{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;gap:clamp(28px,5vw,84px)!important;align-items:center}
+  main>.hero-section .hero-content:has(>.rn-drp),header.guide-hero .container:has(>.rn-drp),header.guide-hub-hero .container:has(>.rn-drp){grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,84px);align-items:center}
+  header.guide-hero .container:has(>.rn-drp)>.breadcrumb{grid-column:1/-1;margin-bottom:0!important}
+  header.guide-hero .container:has(>.rn-drp) h1{font-size:clamp(2.1rem,3.9vw,4rem)!important}
+  main>.hero-section .hero-content:has(>.rn-drp) h1{font-size:clamp(2.4rem,5.2vw,5.2rem)}
+  main>.hero-section .hero-content>.rn-drp,header.guide-hero .container>.rn-drp,header.guide-hub-hero .container>.rn-drp,.ag-hero.rn-agx>.rn-drp{min-height:min(66svh,680px)}
+  .rn-strip{aspect-ratio:21/8;border-radius:28px}
+}
+
+/* ── RN-FL-1122: 진료과 소개·FAQ 하위·외국어 첫 화면 — 큰 사진 틀(장식), 원고·링크·순서 불변 ── */
+.treatment-page-hero>.container:has(>.rn-drp),.faq-sub-hero>.container:has(>.rn-drp){display:grid;gap:28px}
+html:not([lang^="ko"]) main>.hero:has(.rn-drp) .hero-headline{overflow-wrap:break-word}
+@media(min-width:900px){
+  .treatment-page-hero>.container:has(>.rn-drp),.faq-sub-hero>.container:has(>.rn-drp){grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,84px);align-items:center}
+  .treatment-page-hero>.container:has(>.rn-drp)>.breadcrumb,.faq-sub-hero>.container:has(>.rn-drp)>.breadcrumb{grid-column:1/-1;margin-bottom:0!important}
+  .faq-sub-hero>.container:has(>.rn-drp)>.faq-hero-stats{grid-column:1/-1;margin-top:0!important}
+  .treatment-page-hero>.container:has(>.rn-drp) h1,.faq-sub-hero>.container:has(>.rn-drp) h1{font-size:clamp(2.2rem,4.3vw,4.5rem)!important}
+  .treatment-page-hero>.container>.rn-drp,.faq-sub-hero>.container>.rn-drp{min-height:min(64svh,660px)}
+  html:not([lang^="ko"]) main>.hero:has(.rn-drp) .hero-headline{font-size:clamp(2.2rem,4.2vw,4.3rem)}
+  html:not([lang^="ko"]) :is(.treatment-page-hero,.faq-sub-hero)>.container:has(>.rn-drp) h1,html:not([lang^="ko"]) header.guide-hero .container:has(>.rn-drp) h1{font-size:clamp(2rem,3.5vw,3.6rem)!important}
+}
+html:not([lang^="ko"]) header.site-header .clinic-status .status-time{display:none}
+@media(max-width:899px){html:not([lang^="ko"]) header.site-header .clinic-status{display:none}}

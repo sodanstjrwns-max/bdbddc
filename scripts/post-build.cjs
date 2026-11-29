@@ -239,3 +239,75 @@ console.log(
   `complete ${trkStats.complete} / noHead ${trkStats.noHead} / ` +
   `blocks ${JSON.stringify(trkStats.blocks)}`
 );
+
+
+// ============================================================
+// ★ 리뉴얼 테마 층 주입 (2026-11)
+// dist 의 모든 HTML <head> 끝에 공통 테마(css/renew.css, js/renew.js)와 서체를 넣는다.
+// 원본은 수정하지 않는다. 지문(BD-RENEW)으로 중복 주입을 막는다.
+// ============================================================
+{
+  const crypto = require('crypto');
+  const h = (f) => crypto.createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 8);
+  const RENEW = '<!-- BD-RENEW -->'
+    + '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+    + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=DM+Mono:wght@400;500&display=swap" media="print" onload="this.media=\'all\'">'
+    + '<link rel="stylesheet" href="/css/renew.css?v=' + h('css/renew.css') + '">'
+    + '<script defer fetchpriority="high" src="/js/renew.js?v=' + h('js/renew.js') + '"></script>';
+  // RN-PRELOAD-1125: 쪽마다 renew.js 가 끼우는 첫 화면 사진을 미리 받게 한다(목록은 scripts/renew-hero-manifest.mjs 가 만든다. 없으면 건너뜀)
+  const HERO = fs.existsSync('scripts/renew-hero-preload.json') ? JSON.parse(fs.readFileSync('scripts/renew-hero-preload.json', 'utf8')) : {};
+  const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  // RN-BAKE-1125: 같은 목록으로 사진 틀 자체를 HTML 에 넣는다(scripts/renew-hero-bake.cjs). 성공한 쪽은 본문을 가릴 필요가 없다.
+  const { bake } = require('./renew-hero-bake.cjs');
+  let baked = 0, bakeFail = [];
+  let n = 0, skipped = 0;
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) { if (!/^(admin|report|tables|assets|node_modules)$/.test(e.name)) walk(full); continue; }
+      if (!/\.html$/i.test(e.name)) continue;
+      let html = fs.readFileSync(full, 'utf8');
+      if (html.indexOf('<!-- BD-RENEW -->') !== -1 || html.indexOf('site-v5.css') === -1) { skipped++; continue; }
+      const i = html.search(/<\/head>/i);
+      if (i === -1) { skipped++; continue; }
+      // 진료 페이지(tg 틀)에는 유형 전용 층을 더한다
+      // 대표 진료 5쪽은 main 에 tg 클래스가 없고 구역만 tg 틀을 쓴다 -> 표식 클래스를 붙여 같은 층을 적용한다
+      if (!/<main[^>]*class="tg[ "]/.test(html) && html.indexOf('class="tg-hero"') !== -1) html = html.replace(/<main\b(?![^>]*\bclass=)/, '<main class="rn-tgm"');
+      // 자체 틀(class 가 이미 있는 main) 안에 tg 구역을 품은 페이지(재수술)도 같은 층을 쓴다
+      if (!/<main[^>]*class="(?:tg[ "]|rn-tgm)/.test(html) && html.indexOf('class="tg-hero"') !== -1) html = html.replace(/<main\b([^>]*?)\bclass="/, '<main$1class="rn-tgm ');
+      const TG = /<main[^>]*class="(?:tg[ "]|rn-tgm)/.test(html) ? '<link rel="stylesheet" href="/css/renew-tg.css?v=' + h('css/renew-tg.css') + '"><script defer src="/js/renew-tg.js?v=' + h('js/renew-tg.js') + '"></script>' : '';
+      // 유형 전용 층: 첫 구역의 틀 표식으로 고른다 (css/renew-<유형>.css)
+      const RENEW_TYPES = [
+        ['ag', /class="ag-hero/], ['areaold', /class="(?:hero-section|ao-hero)/], ['qa', /class="quick-answer/], ['io', /class="io-hero/],
+        ['guide', /class="guide-section|class="hub-cat/], ['faq', /class="faq-sub-hero/], ['jj', /class="jj-hero/],
+        ['dr', /class="(?:profile-header|doctors-grid)"/], ['dept', /<section class="treatment-page-hero"/], ['misc', /class="(?:page-hero|mission-hero|cr-hero|play-hero|cb-hero|ir-hero)|implant-revision\.css/],
+      ];
+      let TYPE = '';
+      for (const [t, re] of RENEW_TYPES) if (re.test(html) && fs.existsSync('css/renew-' + t + '.css')) TYPE += '<link rel="stylesheet" href="/css/renew-' + t + '.css?v=' + h('css/renew-' + t + '.css') + '">';
+      // 서버가 내용을 채우는 허브(백과·사례·공지·비용)는 정적 껍데기라 여기서 서버용 층을 함께 연결한다
+      const SSR_SHELLS = /^dist\/(?:encyclopedia\/index|cases\/index|notice\/index|pricing)\.html$/;
+      if (SSR_SHELLS.test(full.split(path.sep).join('/'))) TYPE += '<link rel="stylesheet" href="/css/renew-ssr.css?v=' + h('css/renew-ssr.css') + '">';
+      // RN-WAIT-1125: renew.js 가 첫 화면에 사진을 끼워 넣는 유형은, 끼우기 전까지 본문을 가려 화면 밀림(CLS)을 없앤다. 스크립트가 꺼져 있으면 표식이 안 붙고, 3초 뒤에는 무조건 보인다.
+      // 지역(신형): 진료공간·수술팀 사진 카드는 빌드 때 큰 틀 표식을 붙여 둔다(renew.js 가 나중에 붙이면 밀림이 생기고 본문을 가려야 해서)
+      html = html.replace(/<figure class="ai-hero-media">(\s*<img\b[^>]*\bsrc="\/images\/(?:ortho-gallery|implant-gallery)\/)/, '<figure class="ai-hero-media rn-agbig">$1');
+      const hp = HERO[path.relative('dist', full).split(path.sep).join('/')];
+      let BAKED = false;
+      if (hp && hp.html) { const b2 = bake(html, hp); if (b2) { html = b2; BAKED = true; baked++; } else bakeFail.push(path.relative('dist', full)); }
+      const DR = BAKED && hp.dr ? "<script>document.documentElement.classList.add('rn-dr')</script>" : '';
+      const WAIT = !BAKED && (/class="(?:treatment-page-hero|faq-sub-hero|guide-hero|guide-hub-hero|hero-section|io-hero|profile-header|doctors-grid|col-hero)[ "]|<section class="hero"|id="galleryGrid"/.test(html) || (/class="ag-hero/.test(html) && !/<figure class="ai-hero-media/.test(html))) && !/^dist\/(?:en\/|jp\/)?index\.html$/.test(full.split(path.sep).join('/'))
+        ? "<script>document.documentElement.classList.add('rn-wait');setTimeout(function(){document.documentElement.classList.remove('rn-wait')},3000)</script>" : '';
+      // 서체: 굵기마다 750KB 통파일 대신 쓰는 글자 조각만 받는 판(같은 Pretendard, 같은 이름)
+      const PRE = hp && hp.src ? '<link rel="preload" as="image" fetchpriority="high" href="' + esc(hp.src) + '"' + (hp.srcset ? ' imagesrcset="' + esc(hp.srcset) + '" imagesizes="' + esc(hp.sizes || '100vw') + '"' : '') + '>' : '';
+      let out = html.slice(0, i) + RENEW + PRE + TG + TYPE + DR + WAIT + '\n' + html.slice(i);
+      out = out.split('/dist/web/static/pretendard.min.css').join('/dist/web/static/pretendard-dynamic-subset.min.css');
+      // 서체 스타일은 첫 표시를 막지 않게 뒤에서 붙인다(글자는 기본 서체로 먼저 보이고 곧 바뀐다 — 원래도 swap 이라 동작은 같다)
+      out = out.replace(/<link\b(?![^>]*onload)[^>]*pretendard-dynamic-subset\.min\.css[^>]*>/g, '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" media="print" onload="this.media=\'all\'">');
+      fs.writeFileSync(full, out);
+      n++;
+    }
+  };
+  walk('dist');
+  fs.writeFileSync(path.join('dist', '_renew-head.txt'), RENEW);
+  console.log('[renew] hero photo baked into ' + baked + ' html files, fallback to script: ' + bakeFail.length + (bakeFail.length ? ' (' + bakeFail.slice(0, 12).join(', ') + ')' : ''));
+  console.log('[renew] theme layer injected into ' + n + ' html files (' + skipped + ' skipped)');
+}

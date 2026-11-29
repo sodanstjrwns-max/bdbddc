@@ -1918,6 +1918,65 @@ a{color:#6B4226}
 .iv2-nav__tel{display:flex;align-items:center;gap:6px;background:#6B4226;color:#fff;padding:9px 15px;border-radius:99px;font-size:.83rem;font-weight:700;text-decoration:none;flex-shrink:0}
 @media(max-width:860px){.iv2-nav__inner{height:auto;padding:10px 16px;flex-wrap:wrap}.iv2-nav__links{margin-left:0;order:3;width:100%;gap:12px;padding-top:4px}.iv2-nav__tel{margin-left:auto}}
 @media(max-width:640px){.ed-hero h1{font-size:1.62rem}.ed-hero{padding:32px 0 28px}.ed-body h3{font-size:1.14rem}.ed-cards{grid-template-columns:1fr}}
+
+/* BD-RENEW ed — 2026-11 리뉴얼 결: 흰색·크림·골드·검정, 큰 제목, 알약 버튼 */
+body{color:#17110C;background:#fff}
+a{color:#17110C}
+.ed-wrap,.ed-hero .ed-wrap,.ed-foot .ed-wrap{max-width:1080px}
+.ed-hero{background:#FAF6EF;color:#17110C;padding:clamp(56px,9vw,120px) 0 clamp(40px,6vw,72px);border-bottom:1px solid rgba(23,17,12,.1)}
+.ed-crumb{opacity:1;color:#7A6A58;font-family:'DM Mono',ui-monospace,monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:22px}
+.ed-crumb a{color:#7A6A58}
+.ed-badge{background:transparent;border:1px solid rgba(23,17,12,.25);color:#8C6A3A;font-family:'DM Mono',ui-monospace,monospace;font-weight:500;letter-spacing:.1em;padding:7px 14px;margin-bottom:22px}
+.ed-hero h1{font-size:clamp(2.3rem,6.4vw,5rem);line-height:1.04;font-weight:800;letter-spacing:-.045em;margin:0 0 18px;max-width:16ch}
+.ed-hero .ed-ko{color:#8C6A3A;font-size:1rem}
+.ed-hero .ed-ko a{color:#17110C!important;text-decoration:underline;text-underline-offset:3px}
+.ed-hero .ed-aka{opacity:1;color:#5B4C3D;font-size:.95rem;max-width:56ch}
+.ed-main{padding:clamp(36px,5vw,64px) 0 10px}
+.ed-intro{background:#FAF6EF;border-left:0;border-radius:24px;padding:clamp(22px,3vw,36px);margin:0 0 clamp(36px,5vw,64px)}
+.ed-intro p{font-size:1.02rem;color:#3B2E20}
+.ed-tldr{background:#FAF6EF;border:0;border-left:0;border-radius:24px;padding:clamp(22px,3vw,34px)}
+.ed-tldr b{color:#8C6A3A;font-family:'DM Mono',ui-monospace,monospace;font-weight:500;letter-spacing:.12em}
+.ed-tldr p{font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.6;font-weight:600;letter-spacing:-.01em}
+.ed-body h3{font-size:clamp(1.3rem,2.4vw,1.9rem);font-weight:800;color:#17110C;letter-spacing:-.035em;margin:48px 0 14px;padding:18px 0 0;border-bottom:0;border-top:1px solid rgba(23,17,12,.14)}
+.ed-body strong{color:#17110C}
+.ed-body table{border-top:1px solid #17110C}
+.ed-body th,.ed-body td{padding:12px 14px;border-bottom:1px solid rgba(23,17,12,.12);text-align:left}
+.ed-cat{margin:0 0 clamp(40px,6vw,72px);padding-top:22px;border-top:1px solid rgba(23,17,12,.14)}
+.ed-cat h2{font-size:clamp(1.5rem,3vw,2.4rem);font-weight:800;color:#17110C;letter-spacing:-.04em;margin:0 0 8px}
+.ed-cat .cnt{background:transparent;border:1px solid rgba(23,17,12,.2);color:#8C6A3A;font-family:'DM Mono',ui-monospace,monospace;font-weight:500}
+.ed-cat__sub{color:#5B4C3D;margin:0 0 20px}
+.ed-cards{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.ed-card{border:1px solid rgba(23,17,12,.12);border-radius:22px;padding:24px 22px 22px;transition:background .4s,border-color .4s,transform .4s}
+.ed-card:hover{border-color:#C8A97E;background:#FAF6EF;box-shadow:none;transform:translateY(-3px)}
+.ed-card h3{color:#17110C;font-weight:800;font-size:1.12rem;letter-spacing:-.03em}
+.ed-card .ko{color:#8C6A3A}
+.ed-card p{color:#5B4C3D}
+.ed-faq h2,.ed-rel h2{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:800;color:#17110C;letter-spacing:-.04em}
+.ed-faq details{border:0;border-top:1px solid rgba(23,17,12,.14);border-radius:0;margin:0;background:transparent}
+.ed-faq details:last-of-type{border-bottom:1px solid rgba(23,17,12,.14)}
+.ed-faq summary{padding:20px 2px;font-size:1.05rem;font-weight:700;color:#17110C}
+.ed-faq summary::after{color:#8C6A3A;font-weight:400;font-size:1.5rem}
+.ed-faq details[open] summary{background:transparent;border-bottom:0}
+.ed-faq .a{padding:0 2px 22px;color:#3B2E20;font-size:1rem}
+.ed-pill{background:transparent;border:1px solid rgba(23,17,12,.25);color:#17110C;padding:10px 18px;transition:background .35s,color .35s,border-color .35s}
+.ed-pill:hover{background:#17110C;border-color:#17110C;color:#fff}
+.ed-cta{background:#C8A97E;color:#17110C;border-radius:28px;padding:clamp(30px,5vw,60px);text-align:left;margin:clamp(48px,7vw,90px) 0 24px}
+.ed-cta h2{color:#17110C;font-size:clamp(1.6rem,3.6vw,2.9rem);font-weight:800;letter-spacing:-.045em;line-height:1.12;margin:0 0 12px}
+.ed-cta p{color:#3B2E20;opacity:1;font-size:1rem;max-width:52ch}
+.ed-btns{justify-content:flex-start}
+.ed-btn{padding:16px 26px;font-weight:700;transition:background .4s,color .4s}
+.ed-btn--gold{background:#17110C;color:#fff;border:1.5px solid #17110C}
+.ed-btn--gold:hover{background:#fff;color:#17110C}
+.ed-btn--ghost{background:transparent;color:#17110C;border:1.5px solid #17110C}
+.ed-btn--ghost:hover{background:#17110C;color:#fff}
+.ed-foot{background:#100C08;color:#B9AB98;margin-top:clamp(50px,7vw,90px);padding:48px 0 56px}
+.ed-foot a{color:#C8A97E}
+.iv2-nav{border-bottom:1px solid rgba(23,17,12,.1);background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.iv2-nav__logo{color:#17110C;font-weight:800;letter-spacing:-.02em}
+.iv2-nav__links a{color:#3B2E20}
+.iv2-nav__links a:hover,.iv2-nav__links a.active{color:#8C6A3A}
+.iv2-nav__tel{background:#17110C;padding:10px 18px}
+@media(max-width:640px){.ed-hero h1{font-size:clamp(2.1rem,10vw,2.8rem)}.ed-hero{padding:44px 0 34px}.ed-body h3{font-size:1.3rem}.ed-cards{grid-template-columns:1fr}}
 `
 
 /** 공통 <head> */
@@ -1961,6 +2020,7 @@ ${hreflangs(o.canonical, o.koHref)}
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <style>${CSS}</style>
 ${o.ld}
 </head>

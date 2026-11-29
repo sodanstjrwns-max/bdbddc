@@ -1,0 +1,44 @@
+/* 서울비디치과 리뉴얼 — 의료진 목록·개인 페이지 (2026-11-22). 원고·링크는 그대로, 첫 화면에 큰 사진을 세운다. */
+.rn-drp{position:relative;border-radius:24px;overflow:hidden;background:#EFE7DA;aspect-ratio:4/4.4;isolation:isolate}
+.rn-drp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.3s ease,transform 7s linear}
+.rn-drp img.on{opacity:1;transform:scale(1)}
+.rn-drp.is-portrait{background:linear-gradient(180deg,#F4EEE3,#E7DCCB)}
+.rn-drp.is-portrait img{object-fit:cover;object-position:50% 12%;opacity:1;transform:none}
+.rn-drp-tag{position:absolute;z-index:1;left:18px;bottom:18px;font-family:var(--rn-mono);font-size:.64rem;letter-spacing:.14em;color:#17110C;background:var(--rn-g,#C8A97E);border-radius:999px;padding:8px 13px}
+.rn-drp-seal{position:absolute;z-index:1;right:18px;top:18px;width:72px;aspect-ratio:1;border-radius:50%;background:#17110C;color:#C8A97E;display:grid;place-items:center;font-family:'Bodoni Moda',serif;font-style:normal;font-size:1.45rem;font-weight:500;box-shadow:0 0 0 6px rgba(255,255,255,.9)}
+main>.hero:has(.rn-drp) .hero-content{display:grid;gap:28px}
+@media(min-width:900px){
+  main>.hero:has(.rn-drp){min-height:0;padding:calc(72px + 4vh) 0 clamp(56px,8vh,110px)}
+  main>.hero:has(.rn-drp) .hero-content{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,84px);align-items:center}
+  main>.hero:has(.rn-drp) .hero-headline{font-size:clamp(2.6rem,5.6vw,5.6rem)}
+  main>.hero:has(.rn-drp) .hero-scroll-hint{display:none}
+  .rn-drp{aspect-ratio:auto;min-height:min(74svh,760px);border-radius:28px}
+  .rn-drp.is-portrait{min-height:min(76svh,780px)}
+}
+/* 개인 페이지: 프로필 띠를 밤색으로, 인용문을 크게 (사진은 첫 화면으로 올라갔다) */
+html.rn-dr .profile-header{background:#100C08!important;color:#F5EFE4;padding:clamp(56px,8vw,120px) 0}
+html.rn-dr .profile-header .container{display:block;max-width:1180px}
+html.rn-dr .profile-header .profile-photo-frame{display:none}
+html.rn-dr .profile-header .profile-photo-wrapper{margin:0 0 22px;display:block;width:auto}
+html.rn-dr .profile-header .profile-badges{justify-content:flex-start;gap:8px}
+html.rn-dr .profile-header .badge{background:transparent!important;color:#E6D2B0!important;border:1px solid rgba(200,169,126,.45)!important;border-radius:999px;font-family:var(--rn-mono);font-size:.7rem;letter-spacing:.08em;padding:7px 13px}
+html.rn-dr .profile-header .profile-role{color:#C8A97E!important;background:transparent!important;padding:0;font-family:var(--rn-mono);font-size:.74rem;letter-spacing:.12em}
+html.rn-dr .profile-header .profile-name{color:#F5EFE4!important;font-size:clamp(2rem,4.4vw,3.8rem);font-weight:800;letter-spacing:-.05em;margin:10px 0 8px}
+html.rn-dr .profile-header .profile-name .title-suffix{color:#B9AB98!important;font-size:.42em;font-weight:600;letter-spacing:-.02em}
+html.rn-dr .profile-header .profile-specialty{color:#C8A97E!important;font-size:1.02rem}
+html.rn-dr .profile-header .profile-quote{background:transparent!important;border:0!important;border-top:1px solid rgba(200,169,126,.5)!important;border-radius:0!important;margin:clamp(24px,3vw,44px) 0;padding:clamp(22px,3vw,40px) 0 0!important;color:#F5EFE4!important;font-style:normal!important;font-weight:700;font-size:clamp(1.25rem,2.5vw,2.3rem);line-height:1.5;letter-spacing:-.035em;max-width:30em;word-break:keep-all}
+html.rn-dr .profile-header .profile-quote::before{display:none}
+html.rn-dr .profile-header .btn-consult{background:#C8A97E!important;color:#17110C!important;border-radius:999px!important;box-shadow:none!important;padding:16px 26px!important}
+html.rn-dr .profile-header .btn-call{background:transparent!important;color:#F5EFE4!important;border:1.5px solid rgba(245,239,228,.5)!important;border-radius:999px!important;padding:16px 26px!important}
+html.rn-dr .profile-header .profile-sns a{background:rgba(255,255,255,.06)!important;color:#E6D2B0!important;border:1px solid rgba(200,169,126,.3)!important;border-radius:999px!important}
+/* 예전 갈색 그라데이션 띠 → 밤색 */
+html.rn-dr .footer-cta{background:#100C08!important}
+html.rn-dr .footer-cta .btn,html.rn-dr .footer-cta a{border-radius:999px!important}
+html.rn-dr .story-section .story-card,html.rn-dr .story-section>.container>div{border-radius:26px}
+html.rn-dr .gallery-section img{border-radius:22px}
+/* 목록: 의료진 카드 */
+.doctors-grid .doctor-card-v2{border-radius:24px;overflow:hidden;border:1px solid rgba(23,17,12,.1);transition:transform .6s cubic-bezier(.22,1,.36,1),border-color .4s}
+.doctors-grid .doctor-card-v2:hover{transform:translateY(-6px);border-color:#C8A97E;box-shadow:none}
+.doctors-grid .doctor-card-photo img{transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.doctors-grid .doctor-card-v2:hover .doctor-card-photo img{transform:scale(1.05)}
+.doctors-grid .doctor-card-body h3{font-size:1.45rem;font-weight:800;letter-spacing:-.04em}

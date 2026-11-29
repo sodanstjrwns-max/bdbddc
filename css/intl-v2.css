@@ -12,7 +12,7 @@ img{max-width:100%;display:block}
 .iv2-nav{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(107,66,38,.08)}
 .iv2-nav__inner{max-width:1040px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
 .iv2-nav__logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text);font-weight:900;font-size:1rem;white-space:nowrap}
-.iv2-nav__logo .tooth{font-size:1.15rem}
+.iv2-nav__logo .tooth{font-size:0;display:inline-block;width:20px;height:22px;background:url(/images/renew/logo-bd-star.svg) center/contain no-repeat}
 .iv2-nav__links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .iv2-nav__links::-webkit-scrollbar{display:none}
 .iv2-nav__links a{padding:7px 12px;border-radius:20px;font-size:.82rem;font-weight:600;color:var(--text-light);text-decoration:none;white-space:nowrap;transition:all .2s}

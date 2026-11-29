@@ -123,6 +123,39 @@ app.use('*', async (c, next) => {
   await next()
 })
 
+// PAGES-DEV-NOINDEX (2026-11): *.pages.dev 주소(미리보기·기본 주소)로 온 응답은 전부 검색 제외.
+// Cloudflare 가 미리보기에 자동으로 붙이는 noindex 는 정적 파일에만 걸리고 서버 생성 응답에는 안 걸린다.
+app.use('*', async (c, next) => {
+  await next()
+  if (!new URL(c.req.url).hostname.endsWith('.pages.dev')) return
+  const headers = new Headers(c.res.headers)
+  headers.set('X-Robots-Tag', 'noindex, nofollow')
+  c.res = new Response(c.res.body, { status: c.res.status, headers })
+})
+
+// ============================================
+// 리뉴얼 테마 층 (2026-11): 서버에서 만든 HTML 응답에 공통 테마를 끼운다.
+// 정적 파일은 빌드 때(scripts/post-build.cjs) 이미 들어 있으므로 지문(BD-RENEW)이 있으면 건너뛴다.
+// ============================================
+const RENEW_HEAD = '<!-- BD-RENEW --><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=DM+Mono:wght@400;500&display=swap" media="print" onload="this.media=\'all\'"><link rel="stylesheet" href="/css/renew.css?v=20261125b"><script defer fetchpriority="high" src="/js/renew.js?v=20261125b"></script><link rel="stylesheet" href="/css/renew-ssr.css?v=20261112a">'
+app.use('*', async (c, next) => {
+  await next()
+  const ct = c.res.headers.get('content-type') || ''
+  if (c.res.status !== 200 || ct.indexOf('text/html') === -1) return
+  const p = new URL(c.req.url).pathname
+  if (p.startsWith('/admin') || p.startsWith('/widgets/') || p.startsWith('/api/')) return
+  const html = await c.res.text()
+  const headers = new Headers(c.res.headers)
+  headers.delete('content-length')
+  if (html.indexOf('<!-- BD-RENEW -->') !== -1 || html.indexOf('site-v5.css') === -1) { c.res = new Response(html, { status: 200, headers }); return }
+  const i = html.search(/<\/head>/i)
+  // RN-WAIT-1125: 첫 화면에 사진을 끼워 넣는 유형은 끼우기 전까지 본문을 가린다(화면 밀림 방지, scripts/post-build.cjs 와 같은 규칙). 서체는 쓰는 글자 조각만 받는 판으로.
+  const WAIT = /class="(?:treatment-page-hero|faq-sub-hero|guide-hero|guide-hub-hero|hero-section|io-hero|profile-header|doctors-grid|col-hero)[ "]|class="ag-hero|<section class="hero"|id="galleryGrid"/.test(html)
+    ? "<script>document.documentElement.classList.add('rn-wait');setTimeout(function(){document.documentElement.classList.remove('rn-wait')},3000)</script>" : ''
+  const out = (i === -1 ? html : html.slice(0, i) + RENEW_HEAD + WAIT + html.slice(i)).split('/dist/web/static/pretendard.min.css').join('/dist/web/static/pretendard-dynamic-subset.min.css').replace(/<link\b(?![^>]*onload)[^>]*pretendard-dynamic-subset\.min\.css[^>]*>/g, '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" media="print" onload="this.media=\'all\'">')
+  c.res = new Response(out, { status: 200, headers })
+})
+
 // ============================================
 // 보안 헤더 미들웨어 (API 응답에도 적용)
 // ============================================
@@ -237,8 +270,7 @@ body{font-family:'Pretendard',-apple-system,sans-serif;background:#f5f0eb;min-he
 <body>
 <div class="login-card">
 <div class="logo">
-<span class="logo-icon">🦷</span>
-<div class="logo-text">서울비디치과</div>
+<img src="/images/renew/logo-bd-full.svg?v=3" alt="서울비디치과" width="190" height="65" style="display:block;width:190px;height:auto;margin:0 auto 10px">
 <div class="logo-sub">관리자 전용</div>
 </div>
 ${error ? `<div class="error-msg"><i class="fas fa-exclamation-circle"></i> ${error}</div>` : ''}
@@ -686,7 +718,7 @@ app.post('/api/auth/forgot-password', async (c) => {
   const origin = new URL(c.req.url).origin
   const resetUrl = `${origin}/auth/reset-password?token=${rawToken}`
   const emailHtml = `<div style="max-width:480px;margin:0 auto;font-family:'Apple SD Gothic Neo',sans-serif;border:1px solid #eee;border-radius:12px;overflow:hidden;">
-  <div style="background:#6B4226;color:#fff;padding:20px 24px;font-size:18px;font-weight:700;">🦷 서울비디치과</div>
+  <div style="background:#6B4226;color:#fff;padding:14px 24px;font-size:18px;font-weight:700;"><img src="${origin}/images/renew/logo-email.png" alt="서울비디치과" width="200" height="75" style="display:block;border:0;width:200px;height:auto;color:#fff;font-size:18px;font-weight:700;"></div>
   <div style="padding:24px;">
     <p style="font-size:15px;color:#333;">안녕하세요, <strong>${member.name}</strong>님.</p>
     <p style="font-size:14px;color:#555;line-height:1.7;">비밀번호 재설정 요청을 받았습니다.<br>아래 버튼을 눌러 새 비밀번호를 설정해주세요. <strong>링크는 1시간 동안만 유효</strong>합니다.</p>
@@ -1389,8 +1421,7 @@ app.post('/api/reservation', async (c) => {
         const emailHtml = `
 <div style="font-family:'Apple SD Gothic Neo',Pretendard,-apple-system,sans-serif;max-width:440px;margin:0 auto;background:#ffffff;">
   <div style="background:#6B4226;padding:20px 24px;text-align:center;">
-    <div style="font-size:24px;margin-bottom:6px;">🦷</div>
-    <div style="color:#fff;font-size:16px;font-weight:700;letter-spacing:1px;">서울비디치과</div>
+    <img src="${new URL(c.req.url).origin}/images/renew/logo-email.png" alt="서울비디치과" width="200" height="75" style="display:block;border:0;width:200px;height:auto;margin:0 auto;color:#fff;font-size:16px;font-weight:700;">
     <div style="color:rgba(255,255,255,0.7);font-size:11px;margin-top:2px;">새 예약/문의 알림</div>
   </div>
   <div style="padding:24px;background:#fff;">
@@ -3575,7 +3606,29 @@ form:has(input[placeholder="Email"]) { display: none !important; }
 /* 배너 영역 높이 조절 */
 .BANNER { min-height: 300px !important; }
 .BANNER .w-full.max-w-6xl { padding-top: 2rem !important; padding-bottom: 2rem !important; }
-</style>`
+
+/* BD-RENEW blog — 2026-11 리뉴얼 결 (인블로그 마크업 위에 얹는 얇은 층) */
+html body, html body *:not(i):not([class*="fa-"]):not(code):not(pre) { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif !important; }
+html body { color: #17110C !important; background: #fff !important; word-break: keep-all; }
+form:has(input[type="email"]), form:has(input[placeholder*="email" i]) { display: none !important; }
+body > div nav.sticky, nav.sticky { background: rgba(255,255,255,.92) !important; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(23,17,12,.1); }
+nav.sticky a, nav.sticky span { font-weight: 700 !important; letter-spacing: -.02em; }
+nav.sticky a[class*="bg-"], nav.sticky button[class*="bg-black"] { background: #17110C !important; color: #fff !important; border-radius: 999px !important; padding-inline: 18px !important; }
+main h1 { font-weight: 800 !important; letter-spacing: -.045em !important; line-height: 1.12 !important; color: #17110C !important; }
+main h1.text-3xl { font-size: clamp(2.4rem, 6.4vw, 5rem) !important; line-height: 1.04 !important; }
+main h2, main h3 { font-weight: 800 !important; letter-spacing: -.035em !important; color: #17110C !important; }
+main img { border-radius: 22px !important; }
+main a:hover h2 { color: #8C6A3A !important; }
+main p { color: #3B2E20; }
+main time, main [class*="text-zinc-500"], main [class*="text-gray-500"] { font-family: 'DM Mono', ui-monospace, monospace !important; letter-spacing: .06em; text-transform: uppercase; font-size: .72rem !important; color: #8C6A3A !important; }
+main blockquote { border-left: 0 !important; background: #FAF6EF !important; border-radius: 20px !important; padding: 22px 24px !important; }
+main table { border-top: 1px solid #17110C !important; }
+main th, main td { border-color: rgba(23,17,12,.12) !important; }
+main hr { border-color: rgba(23,17,12,.14) !important; }
+.bd-blog-back { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px clamp(16px,4vw,40px); background: #17110C; color: #F3EADB; font-size: .82rem; font-weight: 600; letter-spacing: -.01em; }
+.bd-blog-back a { color: #F3EADB !important; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.bd-blog-back a.r { background: #C8A97E; color: #17110C !important; border-radius: 999px; padding: 7px 14px; font-weight: 700; }
+</style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">`
   // 5) AEO 메타 태그 + 스키마 주입 (블로그 SEO/AEO 보강)
   const blogAEOMeta = `
   <meta name="ai-summary" content="서울비디치과의 치과 치료·관리 정보 — 임플란트, 인비절라인, 글로우네이트, 소아치과와 구강건강을 위한 일반 정보를 안내합니다.">
@@ -3621,6 +3674,9 @@ form:has(input[placeholder="Email"]) { display: none !important; }
     : TRACKING_HEAD
 
   html = html.replace('</head>', blogTracking + blogAEOMeta + blogSchema + inblogCustomCSS + '</head>')
+  // 리뉴얼(2026-11): 블로그에서 병원 사이트로 돌아가는 띠 (인블로그 화면에는 사이트 메뉴가 없다)
+  // 인블로그는 화면을 다시 그리면서 body 안에 끼운 요소를 지우므로, 그린 뒤에 붙이고 지워지면 다시 붙인다.
+  html = html.replace('</head>', `<script>(function(){function put(){if(document.querySelector('.bd-blog-back')||!document.body)return;var d=document.createElement('div');d.className='bd-blog-back';d.innerHTML='<a href="/">\u2190 서울비디치과 홈</a><a class="r" href="/reservation">상담 예약</a>';document.body.insertBefore(d,document.body.firstChild)}addEventListener('load',function(){setTimeout(put,600);setTimeout(put,2500)})})()</script></head>`)
 
   // 언어 변경 버튼 (사이트 공통)
   if (!html.includes('lang-switcher.js')) {

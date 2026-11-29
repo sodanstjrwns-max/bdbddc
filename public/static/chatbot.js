@@ -121,6 +121,7 @@
       '.bd-booking-form h5{margin:0 0 7px;font-size:.78rem;font-weight:700;color:#6B4226;display:flex;align-items:center;gap:4px;}' +
       '.bd-booking-row{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:5px;}' +
       '.bd-booking-row.full{grid-template-columns:1fr;}' +
+      '/* bd-fit-1122: 예약 폼이 말풍선 밖으로 넘치지 않게 */.bd-msg:has(.bd-booking-form){max-width:100%;width:100%;}.bd-msg:has(.bd-booking-form) .bd-msg-bubble{flex:1 1 auto;min-width:0;max-width:100%;box-sizing:border-box;}.bd-booking-form{box-sizing:border-box;max-width:100%;padding:14px;border-radius:14px;}.bd-booking-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:8px;}.bd-booking-row.full{grid-template-columns:minmax(0,1fr);}.bd-booking-field{min-width:0;gap:3px;}.bd-booking-field label{font-size:.68rem;}.bd-booking-field input,.bd-booking-field select{width:100%;min-width:0;max-width:100%;height:38px;padding:6px 10px;font-size:.84rem;border-radius:9px;}.bd-booking-form label{overflow-wrap:anywhere;}.bd-booking-submit{padding:12px;border-radius:999px;font-size:.88rem;}' +
       '.bd-booking-field{display:flex;flex-direction:column;gap:1px;}' +
       '.bd-booking-field label{font-size:.6rem;font-weight:600;color:#8B5E3C;letter-spacing:.2px;}' +
       '.bd-booking-field input,.bd-booking-field select{padding:5px 7px;border:1px solid rgba(200,169,126,0.25);border-radius:6px;font-size:.76rem;font-family:inherit;background:#fff;color:#2c2419;outline:none;transition:border-color .2s;-webkit-appearance:none;height:30px;box-sizing:border-box;}' +

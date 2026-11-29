@@ -1,0 +1,140 @@
+/* 서울비디치과 리뉴얼 — 유형 전용 층: qa (2026-11). renew.css 뒤에 얹는다.
+   비교·후회 백서 틀(첫 구역이 .quick-answer). 공통 문서 틀은 renew-guide.css 가 맡고,
+   여기서는 "한 문장 답"과 비교 전용 부품만 다룬다. A 쪽 = 먹, B 쪽 = 골드로 구분한다. */
+:root{
+  --gx-ink:#17110C;--gx-ink2:#44392F;--gx-mut:#5E5247;--gx-dim:#7A6D60;
+  --gx-g:#C8A97E;--gx-g2:#E3C898;--gx-gl:#F6ECDB;--gx-gd:#8A6630;--gx-night:#100C08;
+  --gx-line:#EAE1D3;--gx-line2:#D9CDBA;--gx-cream:#FAF6EF;
+  --gx-serif:var(--rn-serif,'Bodoni Moda','Didot',Georgia,'Times New Roman',serif);
+  --gx-mono:var(--rn-mono,'DM Mono',ui-monospace,Menlo,monospace);
+  --gx-ez:cubic-bezier(.16,1,.3,1);
+}
+
+/* ── 첫 화면: "A vs B" 제목은 더 크게 ── */
+header.guide-hero:has(+ main .quick-answer){padding-bottom:clamp(24px,3vw,40px)}
+header.guide-hero:has(+ main .quick-answer) .breadcrumb{margin-bottom:clamp(28px,4.4vw,64px)!important}
+header.guide-hero:has(.kw-b) h1{font-size:clamp(2.4rem,6.6vw,6rem);line-height:1.06}
+
+/* ── 한 문장 답: 이 페이지의 얼굴 (어두운 면 + 골드 글자) ── */
+main.guide-body>.quick-answer{background:var(--gx-night);color:#F5EFE4;border:0;border-radius:28px;padding:clamp(26px,4.4vw,64px);margin:0;scroll-margin-top:24px}
+main.guide-body>.quick-answer h2{display:flex;align-items:center;gap:12px;font-family:var(--gx-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;line-height:1.6;color:#B5A896;margin:0 0 clamp(16px,2vw,28px)}
+main.guide-body>.quick-answer h2 i{display:none}
+main.guide-body>.quick-answer h2::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gx-g);box-shadow:0 0 0 5px rgba(200,169,126,.18);flex:none}
+main.guide-body>.quick-answer p{font-size:clamp(1.18rem,2.15vw,1.95rem);font-weight:800;letter-spacing:-.045em;line-height:1.48;color:var(--gx-g2);max-width:34em;margin:0;word-break:keep-all}
+main.guide-body>.quick-answer p+p{margin-top:.8em}
+main.guide-body>.quick-answer p :is(strong,b){color:#fff}
+main.guide-body>.quick-answer a{color:#fff;border-bottom:2px solid var(--gx-g);text-decoration:none}
+
+/* ── 한눈 비교표: B 열에 골드 바탕 ── */
+main.guide-body table.vs-table thead th:is(.col-a,.col-b){font-family:inherit;font-size:clamp(1rem,1.3vw,1.18rem);font-weight:800;letter-spacing:-.035em;text-transform:none;color:var(--gx-ink);width:41%}
+main.guide-body table.vs-table thead th.col-b{color:var(--gx-gd)}
+main.guide-body table.vs-table thead th:is(.col-a,.col-b)::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gx-ink);margin-right:10px;vertical-align:.08em}
+main.guide-body table.vs-table thead th.col-b::before{background:var(--gx-g)}
+main.guide-body table.vs-table thead th.col-label{width:18%}
+main.guide-body table.vs-table :is(th.col-b,td.cell-b){background:rgba(246,236,219,.55)}
+main.guide-body table.vs-table td.cell-a{color:var(--gx-ink)}
+main.guide-body table.vs-table tbody th{font-size:.92rem}
+main.guide-body table.vs-table tbody tr:hover :is(th,td){background:var(--gx-cream)}
+main.guide-body table.vs-table tbody tr:hover td.cell-b{background:var(--gx-gl)}
+
+/* ── 심층 해부: 강점 | 한계 ── */
+main.guide-body .deep-dive{background:none;border:0;border-radius:0;padding:0;margin:0}
+main.guide-body .deep-dive>p{margin-bottom:clamp(20px,3vw,36px)!important}
+main.guide-body .deep-dive h3{display:block;font-size:clamp(1.12rem,1.6vw,1.36rem);font-weight:800;letter-spacing:-.035em;color:var(--gx-ink);border-top:2px solid var(--gx-ink);padding:16px 0 0;margin:clamp(24px,3vw,36px) 0 4px}
+main.guide-body .deep-dive h3 i{display:none}
+main.guide-body .deep-dive ul{list-style:none;margin:0!important;padding:0;max-width:none}
+main.guide-body .deep-dive li{position:relative;padding:14px 0 14px 34px;margin:0;border-bottom:1px solid var(--gx-line);line-height:1.8;font-size:1rem;color:var(--gx-ink2)}
+main.guide-body .deep-dive li:last-child{border-bottom:1px solid var(--gx-line)}
+main.guide-body .deep-dive ul:is(.pros,.cons) li::before{position:absolute;left:4px;top:13px;font-family:var(--gx-mono);font-weight:500;font-size:1.15rem;line-height:1.5}
+main.guide-body .deep-dive ul.pros li::before{content:"+";color:var(--gx-gd)}
+main.guide-body .deep-dive ul.cons li::before{content:"−";color:var(--gx-dim)}
+main.guide-body .deep-dive ul.cons+*,main.guide-body .deep-dive ul.pros+h3{margin-top:clamp(24px,3vw,36px)}
+@media(min-width:900px){
+  main.guide-body .deep-dive:has(>ul.pros):has(>ul.cons){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,3.4vw,56px);align-items:start}
+  main.guide-body .deep-dive:has(>ul.pros):has(>ul.cons)>*{grid-column:1/-1}
+  main.guide-body .deep-dive:has(>ul.pros):has(>ul.cons)>h3:nth-of-type(1){grid-column:1;grid-row:2;margin-top:0}
+  main.guide-body .deep-dive:has(>ul.pros):has(>ul.cons)>ul.pros{grid-column:1;grid-row:3}
+  main.guide-body .deep-dive:has(>ul.pros):has(>ul.cons)>h3:nth-of-type(2){grid-column:2;grid-row:2;margin-top:0;border-top-color:#A39686}
+  main.guide-body .deep-dive:has(>ul.pros):has(>ul.cons)>ul.cons{grid-column:2;grid-row:3}
+}
+
+/* ── 과정 비교: 두 기둥 ── */
+main.guide-body .timeline-wrap{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(12px,1.6vw,22px);margin:clamp(20px,3vw,36px) 0}
+main.guide-body .timeline-col{background:#fff;border:1px solid var(--gx-line)!important;border-radius:26px;padding:clamp(22px,2.6vw,36px);transition:border-color .4s}
+main.guide-body .timeline-col.tl-b{background:var(--gx-cream)}
+main.guide-body .timeline-col:hover{border-color:var(--gx-g)!important}
+main.guide-body .timeline-col h3{font-size:clamp(1.12rem,1.6vw,1.36rem);font-weight:800;letter-spacing:-.035em;margin:0 0 clamp(18px,2vw,26px);padding:0 0 14px;border-bottom:1px solid var(--gx-line2)}
+main.guide-body .timeline-col ol{max-width:none}
+main.guide-body .timeline-col ol li{padding:0 0 20px 50px}
+main.guide-body .timeline-col ol li::before{width:32px;height:32px;font-family:var(--gx-serif);font-weight:500;font-optical-sizing:none;font-variation-settings:"opsz" 12;font-size:1rem}
+main.guide-body .timeline-col.tl-a ol li::before{background:var(--gx-ink);color:#fff}
+main.guide-body .timeline-col.tl-b ol li::before{background:var(--gx-g);color:var(--gx-ink)}
+main.guide-body .timeline-col ol li::after{left:15px;top:36px;width:1px;background:var(--gx-line2)}
+main.guide-body .timeline-col ol li strong{font-size:1.02rem;font-weight:800;letter-spacing:-.03em;color:var(--gx-ink)}
+main.guide-body .timeline-col ol li span{font-size:.92rem;color:var(--gx-mut);line-height:1.7}
+
+/* ── 이런 분은 ── */
+main.guide-body .choose-box{border-radius:26px;padding:clamp(10px,1.4vw,18px) clamp(22px,2.8vw,40px);margin:0}
+main.guide-body .choose-box.for-a{background:#fff;border:1.5px solid var(--gx-ink)}
+main.guide-body .choose-box.for-b{background:var(--gx-gl);border:1.5px solid var(--gx-g)}
+main.guide-body .choose-box ul{max-width:none;margin:0;padding:0}
+main.guide-body .choose-box li{padding:16px 0 16px 40px;margin:0;border-bottom:1px solid var(--gx-line2);font-size:clamp(1.02rem,1.4vw,1.2rem);font-weight:700;letter-spacing:-.03em;line-height:1.6;color:var(--gx-ink)}
+main.guide-body .choose-box.for-b li{border-bottom-color:rgba(138,102,48,.25)}
+main.guide-body .choose-box li:last-child{border-bottom:0}
+main.guide-body .choose-box li::before{left:4px!important;top:15px!important;font-weight:800}
+main.guide-body .choose-box.for-a li::before{color:var(--gx-ink)}
+main.guide-body .choose-box.for-b li::before{color:var(--gx-gd)}
+
+/* ── 갈림길 시나리오 ── */
+main.guide-body .scenario-card{background:#fff;border:1px solid var(--gx-line);border-radius:26px;padding:clamp(22px,2.6vw,36px);margin:0 0 clamp(12px,1.4vw,18px);transition:transform .7s var(--gx-ez),box-shadow .7s var(--gx-ez),border-color .4s}
+main.guide-body .scenario-card:hover{transform:translateY(-6px);border-color:var(--gx-g);box-shadow:0 30px 70px -36px rgba(23,17,12,.45)}
+main.guide-body .scenario-card h3{display:block;font-size:clamp(1.12rem,1.6vw,1.36rem);font-weight:800;letter-spacing:-.035em;line-height:1.4;margin:0 0 clamp(14px,1.8vw,22px);padding:0 0 14px;border-bottom:1px solid var(--gx-line)}
+main.guide-body .scenario-card h3 i{display:none}
+main.guide-body .scenario-card .sc-row{gap:14px;margin:0 0 10px;font-size:1rem;align-items:flex-start}
+main.guide-body .scenario-card .sc-row:last-child{margin-bottom:0}
+main.guide-body .scenario-card .sc-row p{margin:0;font-size:1rem;line-height:1.8;color:var(--gx-ink2)}
+main.guide-body .scenario-card .sc-tag{font-family:var(--gx-mono);font-size:.68rem;font-weight:500;letter-spacing:.1em;border-radius:999px;padding:4px 11px;margin-top:4px;line-height:1.5;white-space:nowrap;border:1px solid transparent}
+main.guide-body .scenario-card .sc-tag.t-sit{background:none;border-color:#A39686;color:var(--gx-mut)}
+main.guide-body .scenario-card .sc-tag.t-dec{background:var(--gx-ink);border-color:var(--gx-ink);color:#fff}
+main.guide-body .scenario-card .sc-tag.t-why{background:var(--gx-g);border-color:var(--gx-g);color:var(--gx-ink)}
+
+/* ── 오해 바로잡기 ── */
+main.guide-body .myth-item{display:block;background:none;border:0;border-top:1px solid var(--gx-line2);border-radius:0;padding:clamp(20px,2.6vw,34px) 0;margin:0}
+main.guide-body .guide-section p+.myth-item{border-top:2px solid var(--gx-ink);margin-top:clamp(20px,3vw,36px)}
+main.guide-body .myth-item .m-icon{display:none}
+main.guide-body .myth-item .m-myth{font-size:clamp(1.12rem,1.8vw,1.5rem);font-weight:800;letter-spacing:-.04em;line-height:1.45;color:var(--gx-dim);margin:0 0 12px;text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:var(--gx-g)}
+main.guide-body .myth-item .m-truth{font-size:1.02rem;line-height:1.9;color:var(--gx-ink2);max-width:46em}
+main.guide-body .myth-item .m-truth strong{color:var(--gx-ink);background:linear-gradient(transparent 62%,var(--gx-gl) 62%)}
+main.guide-body .myth-item .m-truth strong:first-child{background:none;color:var(--gx-gd);font-weight:800}
+
+/* ── 체크포인트: 번호 줄 ── */
+main.guide-body ul.check-list{list-style:none;counter-reset:gxck;margin:clamp(20px,3vw,36px) 0!important;padding:0;max-width:none;border-top:2px solid var(--gx-ink)}
+main.guide-body ul.check-list li{counter-increment:gxck;position:relative;background:none;border-radius:0;border-bottom:1px solid var(--gx-line2);padding:clamp(16px,2vw,24px) 4px clamp(16px,2vw,24px) clamp(52px,6vw,84px);margin:0;font-size:1.02rem;line-height:1.8;color:var(--gx-ink2);transition:background .4s}
+main.guide-body ul.check-list li:hover{background:var(--gx-cream)}
+main.guide-body ul.check-list li::before{content:counter(gxck,decimal-leading-zero);position:absolute;left:4px;top:clamp(12px,1.6vw,18px);font-family:var(--gx-serif);font-weight:500;font-optical-sizing:none;font-variation-settings:"opsz" 12;font-size:clamp(1.3rem,2vw,1.8rem);line-height:1.3;color:var(--gx-gd)}
+
+/* ── 이런 분께는 권하지 않습니다 ── */
+main.guide-body .notfor-box{background:#fff;border:1.5px solid var(--gx-ink);border-radius:26px;padding:clamp(22px,2.8vw,40px);margin:clamp(20px,3vw,36px) 0}
+main.guide-body .notfor-box ul{max-width:none;margin:0 0 0 20px}
+main.guide-body .notfor-box li{color:var(--gx-ink2);line-height:1.8;margin-bottom:10px}
+main.guide-body .notfor-box li:last-child{margin-bottom:0}
+
+/* ── 후회 백서로 건너가기 ── */
+main.guide-body .regret-cross{gap:clamp(12px,1.4vw,20px);margin:clamp(16px,2vw,24px) 0 0}
+main.guide-body .regret-cross a{background:#fff;border:1px solid var(--gx-line);border-left:1px solid var(--gx-line);border-radius:22px;padding:clamp(20px,2.2vw,28px);transition:transform .7s var(--gx-ez),box-shadow .7s var(--gx-ez),border-color .4s}
+main.guide-body .regret-cross a:hover{transform:translateY(-6px);border-color:var(--gx-g);box-shadow:0 30px 70px -36px rgba(23,17,12,.45)}
+main.guide-body .regret-cross strong{color:var(--gx-ink);font-size:1.08rem;font-weight:800;letter-spacing:-.035em;margin-bottom:6px}
+main.guide-body .regret-cross strong i{color:var(--gx-gd);margin-right:6px}
+main.guide-body .regret-cross span{color:var(--gx-mut);font-size:.92rem}
+main.guide-body #regret-links{padding-bottom:0!important}
+main.guide-body #regret-links h2{font-size:clamp(1.3rem,2.2vw,1.9rem)!important}
+main.guide-body #regret-links h2 i{display:none}
+
+@media(max-width:700px){
+  main.guide-body>.quick-answer{border-radius:22px}
+  main.guide-body table.vs-table thead th:is(.col-a,.col-b)::before{display:block;margin:0 0 6px}
+  main.guide-body table.vs-table thead th.col-label{width:22%}
+  main.guide-body table.vs-table thead th:is(.col-a,.col-b){width:39%}
+  main.guide-body .scenario-card .sc-row{flex-direction:column;gap:6px}
+  main.guide-body .scenario-card .sc-tag{margin-top:0}
+}

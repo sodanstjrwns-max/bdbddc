@@ -1,0 +1,392 @@
+/* 서울비디치과 리뉴얼 — 유형 전용 층: areaold (2026-11). renew.css 뒤에 얹는다. */
+/* 구형 지역×진료 조합 틀(.hero-section 으로 시작) 21쪽 + /area/asan-orthodontics(.ao-hero) 1쪽.
+   원고·마크업은 그대로. 색은 흰색·크림·골드·에스프레소만 쓴다(인라인 색은 !important 로 덮는다). */
+main{--ax-ez:cubic-bezier(.16,1,.3,1);--ax-muted:#5E5247;--ax-num:'Bodoni Moda','Pretendard','Pretendard Variable',sans-serif}
+main:has(>.hero-section){overflow:clip;word-break:keep-all;background:#fff}
+
+/* ── 첫 화면: 흰 바탕, 큰 제목, 숫자 줄 ── */
+main>.hero-section{position:relative;min-height:min(100svh,920px);display:flex;align-items:center;background:#fff;padding:calc(72px + 6vh) 0 clamp(56px,8vh,110px)}
+main>.hero-section .hero-bg{display:none}
+main>.hero-section .hero-content{width:100%;max-width:var(--container-max,1240px);margin:0 auto;padding:0 24px}
+main>.hero-section .hero-badge{display:flex;align-items:center;gap:12px;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;border-radius:0;font-family:var(--rn-mono);font-size:.74rem;letter-spacing:.14em;font-weight:500;color:#6B4226;margin:0 0 clamp(18px,2.4vw,34px)}
+main>.hero-section .hero-badge::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--rn-g);box-shadow:0 0 0 5px var(--rn-g-l);flex:none}
+main>.hero-section .hero-badge i{display:none}
+main>.hero-section h1{font-size:clamp(2.4rem,7vw,6.4rem);font-weight:800;letter-spacing:-.055em;line-height:1.08;color:var(--rn-ink);word-break:keep-all;text-wrap:balance;margin:0 0 clamp(20px,2.6vw,40px)}
+main>.hero-section h1 .text-gradient{background:linear-gradient(transparent 66%,var(--rn-g) 66%,var(--rn-g) 93%,transparent 93%);-webkit-text-fill-color:currentColor;color:inherit;padding:0 .06em}
+main>.hero-section .hero-sub{font-size:clamp(1.05rem,1.5vw,1.35rem);line-height:1.7;color:var(--rn-ink-2);max-width:34em;margin:0}
+main>.hero-section .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;max-width:760px;margin:clamp(28px,4vw,56px) 0 0;border-top:2px solid var(--rn-ink)}
+main>.hero-section .hero-stat{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:clamp(14px,1.8vw,24px) clamp(10px,1.6vw,24px) clamp(14px,1.8vw,24px) 0;border-bottom:1px solid var(--rn-line-2)}
+main>.hero-section .hero-stat+.hero-stat{padding-left:clamp(10px,1.6vw,24px);border-left:1px solid var(--rn-line-2)}
+main>.hero-section .stat-num{font-family:var(--rn-serif);font-weight:500;font-optical-sizing:none;font-variation-settings:"opsz" 12;font-size:clamp(2.6rem,5.4vw,5rem);line-height:1;letter-spacing:-.02em;color:var(--rn-ink)}
+main>.hero-section .stat-label{font-family:var(--rn-mono);font-size:.74rem;letter-spacing:.1em;font-weight:500;color:var(--rn-g-d);margin:0}
+main>.hero-section .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(24px,3.4vw,44px)}
+main>.hero-section .hero-cta .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 28px;border-radius:999px;font-size:1rem;font-weight:700}
+main>.hero-section .hero-cta .btn:hover{transform:none!important;box-shadow:none!important}
+main>.hero-section .hero-cta .btn-outline{font-family:var(--ax-num);font-weight:600;font-size:1.15rem;letter-spacing:0}
+html.rn main>.hero-section h1{animation:none}
+
+/* ── 소개: 한 페이지에 한 번 있는 어두운 면 ── */
+main>.intro-section{background:var(--rn-night);padding:clamp(80px,11vw,170px) 0}
+main>.intro-section .intro-text{font-size:clamp(1.3rem,2.9vw,2.6rem);font-weight:800;letter-spacing:-.045em;line-height:1.36;color:var(--rn-g-2);max-width:26em;margin:0;word-break:keep-all;text-wrap:pretty}
+main>.intro-section .intro-text::before{content:"INTRO";display:flex;align-items:center;gap:12px;font-family:var(--rn-mono);font-size:.74rem;letter-spacing:.14em;font-weight:500;line-height:1.5;color:#B5A896;margin:0 0 clamp(18px,2.4vw,34px);background:radial-gradient(circle at 4.5px 50%,var(--rn-g) 4.5px,transparent 5px) no-repeat;padding-left:21px}
+
+/* ── 구역 머리 ── */
+main>section .section-header{display:block;text-align:left;max-width:1100px;margin:0 0 clamp(36px,5vw,80px)}
+main>section .section-header .section-title{font-size:clamp(1.9rem,4.4vw,4rem);font-weight:800;letter-spacing:-.05em;line-height:1.12;color:var(--rn-ink);margin:0}
+main>section .section-badge{display:flex;width:fit-content;margin-bottom:clamp(16px,2vw,28px);box-shadow:none!important;transform:none!important}
+main>section .section-header .section-subtitle{margin:clamp(14px,1.8vw,24px) 0 0;max-width:36em;color:var(--ax-muted)}
+
+/* ── 특장점: 큰 세리프 숫자 카드 ── */
+main>.features-section{background:#fff}
+main .features-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+main .feature-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--rn-line);border-radius:26px;background:#fff;padding:clamp(22px,2.6vw,36px);min-height:clamp(240px,24vw,340px);transition:transform .7s var(--ax-ez),box-shadow .7s var(--ax-ez),border-color .4s}
+main .feature-card:hover{transform:translateY(-6px)!important;border-color:var(--rn-g);box-shadow:0 30px 70px -36px rgba(23,17,12,.45)}
+main .feature-card .feature-icon{position:absolute;top:clamp(18px,2.2vw,30px);right:clamp(18px,2.2vw,30px);width:44px;height:44px;border-radius:50%;background:var(--rn-g-l);color:var(--rn-g-d);display:grid;place-items:center;font-size:1rem}
+main .feature-card .feature-num{font-family:var(--rn-serif);font-weight:500;font-optical-sizing:none;font-variation-settings:"opsz" 12;font-size:clamp(3rem,5.4vw,5rem);line-height:1;letter-spacing:-.03em;color:var(--rn-ink);padding-right:52px}
+main .feature-card .feature-unit{font-family:var(--rn-mono);font-size:.74rem;letter-spacing:.12em;font-weight:500;color:var(--rn-g-d);margin:10px 0 auto;padding-bottom:clamp(22px,3vw,44px)}
+main .feature-card h3{font-size:clamp(1.15rem,1.7vw,1.5rem);font-weight:800;letter-spacing:-.04em;line-height:1.3;color:var(--rn-ink);margin:0 0 8px}
+main .feature-card p{font-size:.98rem;line-height:1.75;color:var(--ax-muted);margin:0}
+
+/* ── 오시는 길: 크림 면의 줄 목록 ── */
+main>.directions-section{background:var(--rn-cream)}
+main .direction-cards{display:block;border-top:2px solid var(--rn-ink)}
+main .direction-card{position:relative;display:grid;grid-template-columns:auto minmax(0,.34fr) minmax(0,1fr);gap:6px clamp(14px,2.4vw,40px);align-items:start;padding:clamp(20px,2.6vw,36px) clamp(4px,1vw,14px);border-bottom:1px solid var(--rn-line-2);overflow:hidden;isolation:isolate}
+main .direction-card::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--rn-g-l);transform:scaleX(0);transform-origin:0 50%;transition:transform .8s var(--ax-ez)}
+main .direction-card:hover::after{transform:none}
+main .direction-card .direction-icon{grid-row:span 3;width:52px;height:52px;border-radius:50%;background:var(--rn-ink);color:var(--rn-g-2);display:grid;place-items:center;font-size:1.1rem}
+main .direction-card h3{grid-row:span 3;font-size:clamp(1.25rem,2.2vw,2rem);font-weight:800;letter-spacing:-.045em;line-height:1.2;color:var(--rn-ink);margin:.24em 0 0;align-self:start}
+main .direction-card p{grid-column:3;font-size:clamp(1rem,1.2vw,1.12rem);line-height:1.75;color:var(--rn-ink-2);margin:0;align-self:start}
+main .direction-card h3+p{margin-top:.72em}
+main .direction-card p.direction-note{font-family:var(--rn-mono);font-size:.76rem;letter-spacing:.04em;color:var(--rn-g-d)}
+main .direction-landmark{font-family:var(--rn-mono);font-size:.78rem;letter-spacing:.06em;line-height:1.7;color:#6B4226;margin:clamp(18px,2.4vw,30px) 0 0}
+main .direction-landmark i{color:var(--rn-g-d);margin-right:6px}
+
+/* ── 흐르는 띠 ── */
+main>.feature-banner{background:#fff;border-top:1px solid var(--rn-line-2);border-bottom:1px solid var(--rn-line-2);padding:clamp(18px,2.2vw,30px) 0;overflow:hidden}
+main>.feature-banner .banner-scroll{display:flex;gap:clamp(28px,4vw,64px);width:max-content;white-space:nowrap;animation:ax-ticker 40s linear infinite}
+main>.feature-banner .banner-scroll span{flex:none;font-size:clamp(1.15rem,2.2vw,1.9rem);font-weight:800;letter-spacing:-.04em;color:var(--rn-ink)}
+main>.feature-banner .banner-scroll span:nth-child(even){color:var(--rn-g-d)}
+main>.feature-banner:hover .banner-scroll{animation-play-state:paused}
+@keyframes ax-ticker{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){main>.feature-banner .banner-scroll{animation:none;flex-wrap:wrap;width:auto;white-space:normal;padding:0 24px;gap:10px 28px}}
+
+/* ── 방문 계획: 제목 왼쪽, 글 오른쪽 ── */
+main>.why-section{background:#fff}
+main>.why-section[aria-label$="방문 계획 가이드"]{padding-top:clamp(80px,11vw,170px)!important}
+main>.why-section>.container>.why-hero-card{max-width:none!important;margin:0!important;background:none;color:var(--rn-ink);border-radius:0;padding:0;border-top:2px solid var(--rn-ink);padding-top:clamp(24px,3vw,44px);display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+main>.why-section>.container>.why-hero-card h3{font-size:clamp(1.8rem,3.3vw,3.1rem)!important;font-weight:800;letter-spacing:-.05em;line-height:1.16;color:var(--rn-ink);margin:0 0 clamp(18px,2.4vw,30px)!important;text-wrap:balance}
+main>.why-section>.container>.why-hero-card p{opacity:1;font-size:clamp(1.02rem,1.2vw,1.14rem);line-height:1.9;color:var(--ax-muted);max-width:44em;margin:0 0 1.2em}
+main>.why-section>.container>.why-hero-card ul{list-style:none;padding:0;margin:clamp(10px,1.6vw,20px) 0 clamp(20px,2.6vw,34px);border-top:1px solid var(--rn-line-2);counter-reset:axv}
+main>.why-section>.container>.why-hero-card li{position:relative;padding:clamp(16px,2vw,24px) 4px clamp(16px,2vw,24px) clamp(52px,5vw,76px);border-bottom:1px solid var(--rn-line-2);font-size:1rem;line-height:1.85;color:var(--ax-muted)}
+main>.why-section>.container>.why-hero-card li::before{counter-increment:axv;content:counter(axv,decimal-leading-zero);position:absolute;left:4px;top:clamp(14px,1.8vw,22px);font-family:var(--rn-serif);font-weight:500;font-optical-sizing:none;font-variation-settings:"opsz" 12;font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.1;color:var(--rn-g-d)}
+main>.why-section>.container>.why-hero-card li strong{display:block;font-size:clamp(1.08rem,1.5vw,1.3rem);font-weight:800;letter-spacing:-.035em;line-height:1.4;color:var(--rn-ink)}
+@media(min-width:1000px){
+  main>.why-section>.container>.why-hero-card{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);column-gap:clamp(24px,5vw,96px)}
+  main>.why-section>.container>.why-hero-card h3{grid-column:1;grid-row:1/span 6;position:sticky;top:150px;align-self:start}
+  main>.why-section>.container>.why-hero-card>:not(h3){grid-column:2}
+}
+
+/* ── 자주 묻는 질문 ── */
+main>.faq-section{max-width:none;margin:0;padding:clamp(80px,11vw,170px) 0;background:var(--rn-cream)}
+main>.faq-section h2{text-align:left;margin:0}
+main>.faq-section .faq-list{max-width:none;margin:0;display:block;border-top:2px solid var(--rn-ink)}
+main>.faq-section .faq-item{background:none;border:0;border-bottom:1px solid var(--rn-line-2);border-radius:0;margin:0;box-shadow:none;transform:none!important;transition:none}
+main>.faq-section .faq-item:hover,main>.faq-section .faq-item.active{border-color:var(--rn-line-2);box-shadow:none}
+main>.faq-section .faq-question{gap:16px;padding:clamp(18px,2.2vw,28px) 4px;font-size:clamp(1.06rem,1.5vw,1.35rem);font-weight:800;letter-spacing:-.035em;line-height:1.45;color:var(--rn-ink);background:none}
+main>.faq-section .faq-question:hover{background:none;color:var(--rn-g-d)}
+main>.faq-section .faq-question::before{content:"Q";width:auto;height:auto;min-width:1.3em;background:none;border-radius:0;box-shadow:none!important;transform:none!important;font-family:var(--rn-serif);font-weight:500;font-size:1.25em;color:var(--rn-g-d);justify-content:flex-start}
+main>.faq-section .faq-item.active .faq-question{color:var(--rn-ink)}
+main>.faq-section .faq-item.active .faq-question::before{background:none;color:var(--rn-g-d)}
+main>.faq-section .faq-question>i{flex:none;width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid var(--rn-line-2);display:grid;place-items:center;font-size:.8rem;color:var(--rn-ink);transition:transform .5s var(--ax-ez),background .4s}
+main>.faq-section .faq-item.active .faq-question>i{transform:rotate(180deg);background:var(--rn-g);border-color:var(--rn-g)}
+main>.faq-section .faq-item.active .faq-answer{padding:0 4px 26px calc(1.3em * 1.25 + 20px)}
+main>.faq-section .faq-answer p{font-size:1.02rem;line-height:1.9;color:var(--ax-muted);max-width:46em;padding:0}
+main>.faq-section .faq-answer p::before{display:none}
+@media(min-width:1000px){
+  main>.faq-section>.container{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);column-gap:clamp(24px,5vw,96px);align-items:start}
+  main>.faq-section .section-header{position:sticky;top:150px;margin:0}
+  main>.faq-section .section-header .section-title{font-size:clamp(1.8rem,3.3vw,3.1rem)}
+}
+
+/* ── 외부 안내 링크 구역: 밝게 ── */
+main>.reviews-section{background:#fff;color:var(--rn-ink);padding:clamp(80px,11vw,170px) 0 clamp(40px,5vw,72px)}
+main>.reviews-section .reviews-header{text-align:left;margin:0}
+main>.reviews-section .reviews-header .section-badge{background:none;color:var(--brand)}
+main>.reviews-section .reviews-header h2{font-size:clamp(1.9rem,4.4vw,4rem);font-weight:800;letter-spacing:-.05em;line-height:1.12;color:var(--rn-ink);margin:0 0 clamp(14px,1.8vw,24px)}
+main>.reviews-section .reviews-header .highlight{color:inherit;background:linear-gradient(transparent 62%,var(--rn-g) 62%,var(--rn-g) 94%,transparent 94%);padding:0 .06em}
+main>.reviews-section .reviews-header p{color:var(--ax-muted);font-size:clamp(1.02rem,1.3vw,1.2rem)}
+main .reviews-external-links{justify-content:flex-start!important;gap:12px!important;margin:clamp(22px,3vw,40px) 0 0!important}
+main .reviews-external-links a{min-height:58px;padding:0 28px!important;border:1.5px solid var(--rn-ink)!important;border-radius:999px!important;background:transparent!important;color:var(--rn-ink)!important;box-shadow:none!important;font-size:1rem!important;transition:background .4s,color .4s!important}
+main .reviews-external-links a:first-child{background:var(--rn-ink)!important;color:#fff!important}
+main .reviews-external-links a:hover{background:var(--rn-g)!important;border-color:var(--rn-g)!important;color:var(--rn-ink)!important}
+
+/* ── 관련 진료: 알약 링크 ── */
+main>.why-section[aria-label="관련 진료"]{padding-top:clamp(40px,5vw,72px)!important}
+main>.why-section[aria-label="관련 진료"] .section-header{margin-bottom:clamp(22px,3vw,40px)}
+main>.why-section[aria-label="관련 진료"] .section-header .section-title{font-size:clamp(1.5rem,2.6vw,2.3rem)}
+main>.why-section[aria-label="관련 진료"] .container>div.reveal:not(.section-header){text-align:left!important;display:flex;flex-wrap:wrap;gap:10px}
+main>.why-section[aria-label="관련 진료"] .btn{margin:0!important;min-height:52px;padding:0 22px;border-radius:999px;display:inline-flex;align-items:center;font-size:.98rem}
+
+/* ── 왜 이 지역에서: 크림 면 ── */
+main>.why-bd-section{background:var(--rn-cream)!important}
+main>.why-bd-section>.container>div:not(.section-header){max-width:none!important;margin:0!important}
+main>.why-bd-section .why-hero-card{background:#fff;color:var(--rn-ink);border:1px solid var(--rn-line)!important;border-radius:26px;padding:clamp(24px,3vw,44px)!important;margin-bottom:clamp(12px,1.6vw,22px)!important}
+main>.why-bd-section .why-hero-card h3{font-size:clamp(1.25rem,2vw,1.8rem)!important;font-weight:800;letter-spacing:-.04em;line-height:1.3;color:var(--rn-ink);margin-bottom:14px!important}
+main>.why-bd-section .why-hero-card h3 i{color:var(--rn-g-d)!important}
+main>.why-bd-section .why-hero-card p{opacity:1!important;color:var(--ax-muted)!important;font-size:1.02rem!important;line-height:1.85!important;max-width:54em}
+main>.why-bd-section .container>div>div.reveal{gap:clamp(12px,1.6vw,22px)!important;margin-bottom:clamp(12px,1.6vw,22px)!important}
+main>.why-bd-section div.reveal>.why-hero-card{text-align:left!important;margin:0!important;transition:transform .7s var(--ax-ez),box-shadow .7s var(--ax-ez),border-color .4s}
+main>.why-bd-section div.reveal>.why-hero-card:hover{transform:translateY(-6px);border-color:var(--rn-g)!important;box-shadow:0 30px 70px -36px rgba(23,17,12,.45)}
+main>.why-bd-section div.reveal>.why-hero-card>div:nth-child(1){font-family:var(--ax-num);font-weight:500!important;font-optical-sizing:none;font-variation-settings:"opsz" 12;font-size:clamp(2.6rem,4.6vw,4.2rem)!important;line-height:1;letter-spacing:-.03em;color:var(--rn-ink)!important;margin-bottom:clamp(18px,2.4vw,34px)}
+main>.why-bd-section div.reveal>.why-hero-card>div:nth-child(2){font-size:1.05rem!important;font-weight:800;letter-spacing:-.03em;color:var(--rn-ink)!important}
+main>.why-bd-section div.reveal>.why-hero-card>div:nth-child(3){font-family:var(--rn-mono);font-size:.74rem!important;letter-spacing:.08em;color:var(--rn-g-d)!important;margin-top:8px!important}
+main>.why-bd-section .container>div>.why-hero-card:last-child{background:var(--rn-ink)!important;border-color:var(--rn-ink)!important;margin-bottom:0!important}
+main>.why-bd-section .container>div>.why-hero-card:last-child h3{color:var(--rn-g-2)!important}
+main>.why-bd-section .container>div>.why-hero-card:last-child h3 i{color:var(--rn-g)!important}
+main>.why-bd-section .container>div>.why-hero-card:last-child p{color:#D8CDBD!important}
+
+/* ── 관련 페이지 바로가기 ── */
+main>section[aria-label="관련 페이지 안내"]{padding:clamp(64px,8vw,120px) 0 0!important;background:#fff}
+main>section[aria-label="관련 페이지 안내"] .container>div{background:none!important;border-radius:0!important;padding:0!important;text-align:left!important;border-top:2px solid var(--rn-ink)}
+main>section[aria-label="관련 페이지 안내"] h3{font-size:clamp(1.5rem,2.6vw,2.3rem)!important;font-weight:800!important;letter-spacing:-.045em;color:var(--rn-ink)!important;margin:clamp(22px,3vw,40px) 0 8px!important}
+main>section[aria-label="관련 페이지 안내"] h3 i{display:none}
+main>section[aria-label="관련 페이지 안내"] p{color:var(--ax-muted)!important;font-size:1rem!important;margin-bottom:clamp(18px,2.4vw,30px)!important}
+main>section[aria-label="관련 페이지 안내"] .container>div>div{justify-content:flex-start!important;gap:8px!important;border-top-color:var(--rn-line-2)!important}
+main>section[aria-label="관련 페이지 안내"] a{display:inline-flex!important;align-items:center;gap:8px;min-height:44px;padding:0 18px!important;border:1px solid var(--rn-line-2)!important;border-radius:999px!important;background:#fff!important;color:var(--rn-ink)!important;font-size:.92rem!important;font-weight:700!important;transition:background .35s,border-color .35s,color .35s!important}
+main>section[aria-label="관련 페이지 안내"] a:hover{background:var(--rn-g-l)!important;border-color:var(--rn-g)!important}
+main>section[aria-label="관련 페이지 안내"] a[href="/"]{background:var(--rn-ink)!important;border-color:var(--rn-ink)!important;color:#fff!important}
+main>section[aria-label="관련 페이지 안내"] a[href="/"]:hover{background:var(--rn-g)!important;border-color:var(--rn-g)!important;color:var(--rn-ink)!important}
+main>section[aria-label="관련 페이지 안내"] a i{color:var(--rn-g-d)}
+main>section[aria-label="관련 페이지 안내"] a[href="/"] i{color:inherit}
+
+/* ── 치아미백 안내: 흰 면, 값은 세리프 숫자 ── */
+main>#whitening-promo{background:#fff!important}
+main>#whitening-promo .section-badge{background:none!important;color:var(--brand)!important}
+main>#whitening-promo .treatment-grid{max-width:none!important;margin:0!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+main>#whitening-promo .treatment-card{text-align:left!important;border:1px solid var(--rn-line);border-radius:26px;padding:clamp(24px,3vw,44px);background:#fff}
+main>#whitening-promo .treatment-card-icon{background:var(--rn-g-l);color:var(--rn-g-d);border-radius:50%}
+main>#whitening-promo .treatment-card h3{font-size:clamp(1.2rem,1.8vw,1.6rem);font-weight:800;letter-spacing:-.04em}
+main>#whitening-promo .treatment-card p{color:var(--ax-muted)}
+main>#whitening-promo .treatment-card p[style]{font-family:var(--ax-num);font-weight:500!important;font-optical-sizing:none;font-variation-settings:"opsz" 12;font-size:clamp(2.6rem,4.6vw,4.2rem)!important;line-height:1.05;letter-spacing:-.03em;color:var(--rn-ink)!important;margin:clamp(14px,2vw,24px) 0!important}
+main>#whitening-promo .treatment-card p[style] span{font-family:var(--rn-mono);font-size:.74rem!important;letter-spacing:.06em;color:var(--rn-g-d)!important}
+main>#whitening-promo .container>div[style*="text-align:center"]{text-align:left!important}
+main>#whitening-promo a.btn-naver{min-height:58px;padding:0 28px;border-radius:999px;background:var(--rn-ink);color:#fff;font-weight:700;transition:background .4s,color .4s!important}
+main>#whitening-promo a.btn-naver:hover{background:var(--rn-g);color:var(--rn-ink);transform:none}
+
+/* ── 마지막 예약(골드 면)은 공통 테마가 맡는다. 폭만 맞춘다 ── */
+main>.cta-section .cta-box{margin:0}
+
+/* ── 원장 컬럼 · 가이드 역링크 ── */
+main>.col-deeplinks{max-width:var(--container-max,1240px);margin:0 auto;padding:clamp(64px,8vw,120px) 24px clamp(40px,5vw,72px)}
+main>.col-deeplinks h2{font-size:clamp(1.6rem,3vw,2.6rem);font-weight:800;letter-spacing:-.05em;line-height:1.15;color:var(--rn-ink);margin:0 0 10px}
+main>.col-deeplinks .cdl-sub{color:var(--ax-muted);font-size:1rem;margin:0 0 clamp(20px,2.6vw,32px)}
+main>.col-deeplinks ul{gap:clamp(12px,1.4vw,20px)}
+main>.col-deeplinks li a{border:1px solid var(--rn-line);border-radius:22px;background:#fff;padding:clamp(18px,2vw,26px);transition:transform .7s var(--ax-ez),box-shadow .7s var(--ax-ez),border-color .4s}
+main>.col-deeplinks li a:hover{transform:translateY(-6px);border-color:var(--rn-g);box-shadow:0 30px 70px -36px rgba(23,17,12,.45)}
+main>.col-deeplinks .cdl-t{color:var(--rn-ink);font-weight:800;font-size:1.05rem;letter-spacing:-.03em;line-height:1.45}
+main>.col-deeplinks .cdl-d{font-family:var(--rn-mono);font-size:.7rem;letter-spacing:.1em;color:var(--rn-g-d);margin-top:8px}
+main>.col-deeplinks .cdl-all a{color:var(--rn-ink);font-weight:700;border-bottom:2px solid var(--rn-g);text-decoration:none}
+main>.col-deeplinks .cdl-all a:hover{text-decoration:none;background:var(--rn-g-l)}
+main>section[id$="-hub-backlink"]{max-width:var(--container-max,1240px)!important;margin:0 auto clamp(64px,8vw,120px)!important;padding:0 24px!important}
+main>section[id$="-hub-backlink"]>a{background:var(--rn-cream)!important;border:1px solid var(--rn-line)!important;border-radius:24px!important;padding:clamp(20px,2.4vw,32px)!important;color:var(--rn-ink)!important;transition:border-color .4s,transform .7s var(--ax-ez)!important}
+main>section[id$="-hub-backlink"]>a:hover{border-color:var(--rn-g)!important;transform:translateY(-4px)}
+main>section[id$="-hub-backlink"]>a strong{color:var(--rn-ink)!important;font-size:1.15rem!important;font-weight:800;letter-spacing:-.03em}
+main>section[id$="-hub-backlink"]>a span span{color:var(--ax-muted)!important}
+
+@media(max-width:999px){
+  main .features-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  main .direction-card{grid-template-columns:auto minmax(0,1fr)}
+  main .direction-card .direction-icon{grid-row:1;width:44px;height:44px;font-size:1rem}
+  main .direction-card h3{grid-row:1;grid-column:2;align-self:center;margin:0}
+  main .direction-card h3+p{margin-top:.3em}
+  main .direction-card p{grid-column:1/-1}
+}
+@media(max-width:899px){
+  main>.hero-section{min-height:0;padding-top:calc(72px + 36px)}
+  main>.hero-section .hero-cta .btn{min-height:52px;padding:0 20px;font-size:.95rem}
+  main .reviews-external-links a{min-height:52px;padding:0 20px!important;font-size:.95rem!important}
+}
+@media(max-width:600px){
+  main>.hero-section .hero-content,main>.col-deeplinks,main>section[id$="-hub-backlink"]{padding-left:16px!important;padding-right:16px!important}
+  main>.hero-section h1{font-size:clamp(2.2rem,10.4vw,2.9rem)}
+  main>.hero-section .hero-stat{flex-direction:column;gap:6px;padding-right:6px}
+  main>.hero-section .hero-stat+.hero-stat{padding-left:10px}
+  main>.hero-section .stat-num{font-size:clamp(2.2rem,11vw,2.8rem)}
+  main>.hero-section .stat-label{font-size:.68rem;letter-spacing:.04em}
+  main>.hero-section .hero-cta .btn{flex:1 1 auto}
+  main .features-grid{grid-template-columns:minmax(0,1fr)}
+  main .feature-card{min-height:0}
+  main>#whitening-promo .treatment-grid{grid-template-columns:minmax(0,1fr)}
+  main>.why-bd-section .container>div>div.reveal{grid-template-columns:minmax(0,1fr)!important}
+  main>.faq-section .faq-item.active .faq-question{color:var(--rn-ink)}
+main>.faq-section .faq-item.active .faq-question::before{background:none;color:var(--rn-g-d)}
+main>.faq-section .faq-question>i{width:32px;height:32px}
+}
+
+/* ════════ /area/asan-orthodontics (.ao-* 구성) ════════ */
+main.asan-orthodontics{--ao-ink:#17110C;--ao-gold:#C8A97E;--ao-paper:#fff;--ao-muted:#5E5247;--ao-line:#EAE1D3;--ao-pad:clamp(20px,4.4vw,72px);background:#fff;color:var(--rn-ink);overflow:clip;word-break:keep-all}
+main.asan-orthodontics .ao-wrap{max-width:1320px;padding:0 var(--ao-pad)}
+main.asan-orthodontics :is(h1,h2,h3){color:var(--rn-ink);word-break:keep-all;text-wrap:balance}
+main.asan-orthodontics :is(.ao-kicker,.ao-hero .ao-kicker,.ao-dark .ao-kicker){font-family:var(--rn-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;line-height:1.5;color:#6B4226;display:flex;align-items:center;gap:12px;margin:0 0 clamp(16px,2vw,28px)}
+main.asan-orthodontics .ao-kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--rn-g);box-shadow:0 0 0 5px var(--rn-g-l);flex:none}
+
+/* 첫 화면 */
+main.asan-orthodontics .ao-hero{background:#fff;color:var(--rn-ink);padding:clamp(20px,3vw,36px) 0 clamp(56px,8vh,110px)}
+main.asan-orthodontics .ao-breadcrumb{font-family:var(--rn-mono);font-size:.72rem;letter-spacing:.08em;color:#7A6D60;margin-bottom:clamp(28px,5vh,64px)}
+main.asan-orthodontics .ao-breadcrumb a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rn-line-2)}
+main.asan-orthodontics .ao-hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:clamp(28px,5vw,88px);align-items:center}
+main.asan-orthodontics .ao-hero h1{font-size:clamp(2.2rem,5.2vw,5rem);font-weight:800;letter-spacing:-.055em;line-height:1.1;margin:0 0 clamp(20px,2.6vw,38px)}
+main.asan-orthodontics .ao-hero h1 span{color:inherit;background:linear-gradient(transparent 66%,var(--rn-g) 66%,var(--rn-g) 93%,transparent 93%);padding:0 .06em}
+main.asan-orthodontics .ao-lead{font-size:clamp(1.02rem,1.25vw,1.18rem);line-height:1.85;color:var(--ao-muted);max-width:36em}
+main.asan-orthodontics .ao-place{border-left:0;border-top:1px solid var(--rn-line-2);padding:16px 0 0;font-family:var(--rn-mono);font-size:.76rem;letter-spacing:.04em;line-height:1.7;color:#6B4226;max-width:36em}
+main.asan-orthodontics .ao-place a{color:inherit}
+main.asan-orthodontics .ao-actions{gap:12px;margin-top:clamp(22px,3vw,40px)}
+main.asan-orthodontics .ao-button{min-height:58px;padding:0 28px;border-radius:999px;border:1.5px solid var(--rn-ink);background:var(--rn-ink);color:#fff;font-weight:700;position:relative;overflow:hidden;isolation:isolate;transition:color .45s var(--ax-ez)}
+main.asan-orthodontics .ao-button::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--rn-g);transform:translateY(101%);transition:transform .55s var(--ax-ez)}
+main.asan-orthodontics .ao-button:hover{color:var(--rn-ink)}
+main.asan-orthodontics .ao-button:hover::before{transform:none}
+main.asan-orthodontics .ao-button.ao-secondary{background:transparent;color:var(--rn-ink);border-color:var(--rn-ink)}
+main.asan-orthodontics .ao-button.ao-secondary::before{background:var(--rn-ink)}
+main.asan-orthodontics .ao-button.ao-secondary:hover{color:#fff}
+main.asan-orthodontics .ao-hero-note{background:var(--rn-night);border:0;border-radius:28px;box-shadow:0 50px 100px -50px rgba(16,12,8,.6);color:#F5EFE4;padding:clamp(12px,1.4vw,18px)!important}
+main.asan-orthodontics .ao-hero-visual figure img{border-radius:18px}
+main.asan-orthodontics .ao-hero-visual figcaption{background:none;padding:12px 8px 0;font-family:var(--rn-mono);font-size:.68rem;letter-spacing:.06em;color:#8E8273}
+main.asan-orthodontics .ao-hero-note-body{padding:clamp(16px,1.8vw,24px) 10px 10px}
+main.asan-orthodontics .ao-hero-note h2{color:#F5EFE4;font-size:clamp(1.25rem,1.9vw,1.7rem);font-weight:800;letter-spacing:-.04em;line-height:1.3}
+main.asan-orthodontics .ao-hero-note li{border-top-color:rgba(245,239,228,.16);color:#B5A896;grid-template-columns:34px 1fr}
+main.asan-orthodontics .ao-hero-note li::before{font-family:var(--rn-serif);font-weight:500;font-size:1.1rem;color:var(--rn-g)}
+main.asan-orthodontics .ao-hero-note strong{color:#F5EFE4}
+
+/* 목차 */
+main.asan-orthodontics .ao-nav{position:sticky;top:72px;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--rn-line);border-bottom:1px solid var(--rn-line)}
+main.asan-orthodontics .ao-nav .ao-wrap{flex-wrap:nowrap;gap:clamp(18px,2vw,30px);overflow-x:auto;scrollbar-width:none;counter-reset:aonav;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent)}
+main.asan-orthodontics .ao-nav .ao-wrap::-webkit-scrollbar{display:none}
+main.asan-orthodontics .ao-nav a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:0;border-bottom:2px solid transparent;font-size:.92rem;font-weight:700;letter-spacing:-.02em;color:var(--rn-ink-2);white-space:nowrap}
+main.asan-orthodontics .ao-nav a::before{counter-increment:aonav;content:counter(aonav,decimal-leading-zero);font-family:var(--rn-serif);font-weight:500;color:var(--rn-g-d)}
+main.asan-orthodontics .ao-nav a:last-child{padding-right:72px}
+main.asan-orthodontics .ao-nav a:hover{background:none;color:var(--rn-ink);border-color:var(--rn-g)}
+
+/* 구역 */
+main.asan-orthodontics .ao-section{padding:clamp(72px,10vw,150px) 0;background:var(--rn-cream);scroll-margin-top:140px}
+main.asan-orthodontics .ao-section+.ao-section{border-top:0}
+main.asan-orthodontics .ao-section.ao-white{background:#fff}
+main.asan-orthodontics .ao-heading{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(16px,4vw,72px);margin-bottom:clamp(28px,4vw,56px)}
+main.asan-orthodontics .ao-section h2{font-size:clamp(1.9rem,4.2vw,3.8rem);font-weight:800;letter-spacing:-.05em;line-height:1.12;margin:0}
+main.asan-orthodontics .ao-heading p:last-child,main.asan-orthodontics .ao-section p{color:var(--ao-muted)}
+main.asan-orthodontics .ao-heading p:last-child{font-size:clamp(1rem,1.15vw,1.1rem);line-height:1.85;max-width:38em}
+main.asan-orthodontics .ao-grid{gap:clamp(12px,1.6vw,22px)}
+main.asan-orthodontics .ao-card{border:1px solid var(--rn-line);border-radius:26px;background:#fff;padding:clamp(22px,2.6vw,36px);transition:transform .7s var(--ax-ez),box-shadow .7s var(--ax-ez),border-color .4s}
+main.asan-orthodontics .ao-card:hover{transform:translateY(-6px);border-color:var(--rn-g);box-shadow:0 30px 70px -36px rgba(23,17,12,.45)}
+main.asan-orthodontics :is(.ao-card .ao-label,.ao-doctor-info .ao-label,.ao-film-meta,.ao-step-num,.ao-card-prompt span){font-family:var(--rn-mono);font-size:.72rem;letter-spacing:.12em;font-weight:500;color:var(--rn-g-d)}
+main.asan-orthodontics .ao-section h3{font-size:clamp(1.15rem,1.7vw,1.5rem);font-weight:800;letter-spacing:-.04em;line-height:1.35}
+main.asan-orthodontics :is(.ao-card ul,.ao-list,.ao-film ul){color:var(--ao-muted)}
+main.asan-orthodontics :is(.ao-callout,.ao-team-note){border:0;border-top:2px solid var(--rn-ink);border-radius:0;background:none;padding:22px 0 0;margin-top:clamp(28px,3.4vw,48px);color:var(--ao-muted)}
+main.asan-orthodontics .ao-callout strong{color:var(--rn-ink);font-weight:800}
+main.asan-orthodontics .ao-card-prompt{background:var(--rn-cream);border:0;border-radius:16px}
+main.asan-orthodontics .ao-card-prompt p{color:var(--rn-ink-2)!important}
+main.asan-orthodontics :is(.ao-text-link,.ao-source-link,.ao-reference-list a){color:var(--rn-ink);text-decoration:none;border-bottom:2px solid var(--rn-g);font-weight:700}
+main.asan-orthodontics :is(.ao-source-link,.ao-reference-list a){border-bottom-width:1px;font-weight:500;color:var(--rn-ink-2)}
+main.asan-orthodontics .ao-text-link:hover{background:var(--rn-g-l)}
+
+/* 의료진 · 영상 */
+main.asan-orthodontics .ao-team-grid{gap:clamp(12px,1.6vw,22px)}
+main.asan-orthodontics :is(.ao-doctor,.ao-film){border:1px solid var(--rn-line);border-radius:26px;background:#fff;overflow:hidden;transition:transform .7s var(--ax-ez),box-shadow .7s var(--ax-ez),border-color .4s}
+main.asan-orthodontics .ao-doctor:hover{transform:translateY(-6px);border-color:var(--rn-g);box-shadow:0 30px 70px -36px rgba(23,17,12,.45)}
+main.asan-orthodontics .ao-doctor-photo{background:var(--gray-100)}
+main.asan-orthodontics .ao-doctor-info h3{font-size:clamp(1.4rem,2vw,1.8rem);color:var(--rn-ink)}
+main.asan-orthodontics .ao-doctor-info h3 span{font-family:var(--rn-mono);font-size:.7rem;letter-spacing:.08em;color:var(--rn-g-d)}
+main.asan-orthodontics .ao-doctor-field{color:var(--ao-muted)}
+main.asan-orthodontics .ao-doctor-facts{border-top-color:var(--rn-line);color:var(--rn-ink-2)}
+main.asan-orthodontics .ao-films{gap:clamp(12px,1.6vw,22px)}
+main.asan-orthodontics .ao-film video{background:var(--rn-night)}
+main.asan-orthodontics .ao-film h3{color:var(--rn-ink)}
+main.asan-orthodontics .ao-film-body>p:not(.ao-film-meta){color:var(--ao-muted)}
+
+/* 표 */
+main.asan-orthodontics .ao-table-wrap{border:1px solid var(--rn-line-2);border-radius:22px;background:#fff}
+main.asan-orthodontics .ao-table caption{background:#fff;font-family:var(--rn-mono);font-size:.74rem;letter-spacing:.12em;font-weight:500;color:var(--rn-g-d)}
+main.asan-orthodontics .ao-table :is(th,td){border-bottom-color:var(--rn-line)}
+main.asan-orthodontics .ao-table thead th{background:var(--rn-night);color:var(--rn-g-2);font-family:var(--rn-mono);font-size:.74rem;letter-spacing:.1em;font-weight:500}
+main.asan-orthodontics .ao-table tbody th{background:var(--rn-cream);color:var(--rn-ink);font-weight:800}
+main.asan-orthodontics .ao-table td{color:var(--rn-ink-2)}
+
+/* 단계 */
+main.asan-orthodontics .ao-steps{gap:clamp(10px,1.2vw,16px)}
+main.asan-orthodontics .ao-steps li{border:1px solid var(--rn-line);border-radius:24px;padding:clamp(20px,2.2vw,30px);transition:transform .7s var(--ax-ez),border-color .4s}
+main.asan-orthodontics .ao-steps li:hover{transform:translateY(-6px);border-color:var(--rn-g)}
+main.asan-orthodontics .ao-step-num{font-family:var(--rn-serif);font-size:1.5rem;letter-spacing:0;line-height:1;font-optical-sizing:none;font-variation-settings:"opsz" 12}
+main.asan-orthodontics .ao-question{border-top-color:var(--rn-line);color:var(--rn-ink-2)!important}
+
+/* 어두운 면 */
+main.asan-orthodontics .ao-section.ao-dark{background:var(--rn-night)!important;color:#F5EFE4}
+main.asan-orthodontics .ao-dark h2{color:#F5EFE4}
+main.asan-orthodontics .ao-dark .ao-kicker{color:#B5A896}
+main.asan-orthodontics .ao-dark .ao-kicker::before{box-shadow:0 0 0 5px rgba(200,169,126,.18)}
+main.asan-orthodontics .ao-dark .ao-heading p:last-child,main.asan-orthodontics .ao-dark p{color:#B5A896}
+main.asan-orthodontics .ao-dark .ao-card{background:#1B140E;border-color:rgba(245,239,228,.16)}
+main.asan-orthodontics .ao-dark .ao-card:hover{border-color:var(--rn-g)}
+main.asan-orthodontics .ao-dark .ao-card h3{color:var(--rn-g-2)}
+main.asan-orthodontics .ao-dark .ao-card p{color:#B5A896}
+main.asan-orthodontics .ao-dark .ao-label{color:var(--rn-g)}
+main.asan-orthodontics .ao-dark :is(.ao-text-link,.ao-source-link){color:var(--rn-g-2);border-color:rgba(227,200,152,.5)}
+main.asan-orthodontics .ao-dark .ao-text-link:hover{background:none;color:#fff}
+
+/* 방문 계획 · 문의(골드 면) */
+main.asan-orthodontics .ao-plan{gap:clamp(12px,1.6vw,22px)}
+main.asan-orthodontics .ao-address{background:var(--rn-cream);color:var(--rn-ink);border-radius:26px;padding:clamp(24px,3vw,44px)}
+main.asan-orthodontics .ao-address h3{font-size:clamp(1.3rem,2vw,1.8rem)}
+main.asan-orthodontics .ao-address p{color:var(--ao-muted)}
+main.asan-orthodontics .ao-address dt{font-family:var(--rn-mono);font-size:.72rem;letter-spacing:.12em;font-weight:500;color:var(--rn-g-d)}
+main.asan-orthodontics .ao-address dd{color:var(--rn-ink);font-weight:700}
+main.asan-orthodontics .ao-address dd a{color:inherit}
+main.asan-orthodontics .ao-checklist li{border-bottom-color:var(--rn-line-2);grid-template-columns:34px 1fr}
+main.asan-orthodontics .ao-checklist li::before{font-family:var(--rn-serif);font-weight:500;font-size:1.1rem;color:var(--rn-g-d)}
+main.asan-orthodontics .ao-checklist strong{color:var(--rn-ink);font-weight:800}
+main.asan-orthodontics .ao-consult{background:var(--rn-g);border:0;border-radius:28px;padding:clamp(28px,5vw,80px);margin-top:clamp(28px,4vw,56px)}
+main.asan-orthodontics .ao-consult h3{font-family:var(--rn-mono);font-size:.74rem;letter-spacing:.14em;font-weight:500;color:var(--rn-ink);margin:0 0 clamp(16px,2vw,28px)}
+main.asan-orthodontics .ao-consult blockquote{font-size:clamp(1.5rem,3.6vw,3.2rem);font-weight:800;letter-spacing:-.05em;line-height:1.22;color:var(--rn-ink);max-width:22em;margin:0 0 clamp(22px,3vw,40px);text-wrap:balance}
+main.asan-orthodontics .ao-consult .ao-button::before{background:#fff}
+main.asan-orthodontics .ao-consult .ao-button.ao-secondary{border-color:var(--rn-ink);color:var(--rn-ink)}
+main.asan-orthodontics .ao-consult .ao-button.ao-secondary:hover{color:var(--rn-ink)}
+
+/* 질문 · 이어 읽기 · 근거 */
+main.asan-orthodontics .ao-faq{background:none;border-bottom:1px solid var(--rn-line-2)}
+main.asan-orthodontics .ao-faq:first-of-type{border-top:2px solid var(--rn-ink)}
+main.asan-orthodontics .ao-faq summary{padding:clamp(18px,2.2vw,28px) 44px clamp(18px,2.2vw,28px) 4px;font-size:clamp(1.06rem,1.5vw,1.35rem);font-weight:800;letter-spacing:-.035em;line-height:1.45;color:var(--rn-ink)}
+main.asan-orthodontics .ao-faq summary::after{font-family:var(--rn-serif);font-size:1.7rem;color:var(--rn-g-d);top:50%;transform:translateY(-50%)}
+main.asan-orthodontics .ao-faq p{color:var(--ao-muted);font-size:1.02rem;line-height:1.9;max-width:46em}
+main.asan-orthodontics .ao-related h3::after{color:var(--rn-g-d)}
+main.asan-orthodontics #ao-sources{padding:clamp(48px,6vw,80px) 0}
+main.asan-orthodontics #ao-sources h2{font-size:clamp(1.3rem,2vw,1.8rem)}
+main.asan-orthodontics .ao-reference-list{color:#7A6D60}
+main.asan-orthodontics .ao-footnote{color:#7A6D60}
+
+/* 진료별 상세 안내(공통 조각) */
+main .bd-region-guide-links{background:var(--rn-cream);border:0;color:var(--rn-ink);padding:clamp(64px,8vw,120px) clamp(20px,4.4vw,72px)}
+main .bd-region-guide-links>div{max-width:1176px}
+main .bd-region-guide-links small{font-family:var(--rn-mono);font-size:.74rem;letter-spacing:.14em;font-weight:500;color:#6B4226;display:flex;align-items:center;gap:12px;margin-bottom:clamp(16px,2vw,28px)}
+main .bd-region-guide-links small::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--rn-g);box-shadow:0 0 0 5px var(--rn-g-l);flex:none}
+main .bd-region-guide-links h2{font-size:clamp(1.8rem,3.6vw,3.2rem);font-weight:800;letter-spacing:-.05em;line-height:1.14;margin:0 0 clamp(14px,1.8vw,22px)}
+main .bd-region-guide-links p{color:var(--ax-muted);font-size:1rem;margin-bottom:clamp(22px,3vw,40px)}
+main .bd-region-guide-links nav{gap:0 clamp(16px,2vw,32px);border-top:2px solid var(--rn-ink)}
+main .bd-region-guide-links a{position:relative;isolation:isolate;overflow:hidden;background:none;border:0;border-bottom:1px solid var(--rn-line-2);border-radius:0;padding:18px 6px;color:var(--rn-ink);font-size:1.02rem;font-weight:800;letter-spacing:-.03em;transition:padding .5s var(--ax-ez)}
+main .bd-region-guide-links a::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--rn-g-l);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s var(--ax-ez)}
+main .bd-region-guide-links a:hover{padding-left:16px;background:none}
+main .bd-region-guide-links a:hover::after{transform:none}
+main .bd-region-guide-links a span{font-family:var(--rn-serif);color:var(--rn-g-d)}
+
+@media(max-width:999px){
+  main.asan-orthodontics .ao-hero-grid{grid-template-columns:minmax(0,1fr)}
+  main.asan-orthodontics .ao-heading{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:899px){
+  main.asan-orthodontics .ao-nav{top:60px}
+  main.asan-orthodontics .ao-button{min-height:52px;padding:0 20px;font-size:.95rem}
+}
+@media(max-width:640px){
+  main.asan-orthodontics .ao-nav .ao-wrap{padding:0 var(--ao-pad)}
+  main.asan-orthodontics .ao-nav a{font-size:.86rem;padding:0;min-height:50px}
+  main.asan-orthodontics .ao-plan{grid-template-columns:minmax(0,1fr)!important}
+  main.asan-orthodontics .ao-actions .ao-button{flex:1 1 auto;min-width:0;white-space:nowrap}
+  main.asan-orthodontics .ao-consult{border-radius:22px}
+}

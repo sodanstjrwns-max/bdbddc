@@ -1,0 +1,129 @@
+/* 서울비디치과 리뉴얼 — 유형 전용 층: dept (2026-11). renew.css 뒤에 얹는다.
+   의료진 전문과 소개 8쪽(첫 구역 section.treatment-page-hero). 원고·마크업은 그대로.
+   이 틀은 색·모양이 인라인 style 로 박혀 있어, 그 부분만 !important 로 팔레트(흰·크림·골드·먹)에 맞춘다.
+   흐름: 흰 첫 화면 → 진료 카드 → 크림(전문의 설명) → 검정 중간 상담 띠 → 질문 목록 → 골드 예약 → 컬럼 */
+#main-content:has(>.treatment-page-hero){--dp-pad:clamp(20px,4.4vw,72px);background:#fff;word-break:keep-all;overflow:clip}
+.treatment-page-hero>.container,.treatment-page-hero~section>.container{max-width:1320px!important;margin:0 auto;padding-left:var(--dp-pad)!important;padding-right:var(--dp-pad)!important;box-sizing:border-box;width:100%}
+
+/* ── 첫 화면 ── */
+section.treatment-page-hero{background:#fff!important;text-align:left;padding:calc(72px + clamp(28px,6vh,72px)) 0 clamp(56px,8vw,120px);overflow:visible}
+section.treatment-page-hero::before{display:none}
+.treatment-page-hero .breadcrumb{justify-content:flex-start;font-family:var(--rn-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#8E8273;margin:0 0 clamp(24px,3.4vw,52px)}
+.treatment-page-hero .breadcrumb a{color:#8E8273}
+.treatment-page-hero .breadcrumb a:hover{color:var(--rn-g-d)}
+.treatment-page-hero .page-badge{background:none!important;color:#6B4226!important;border:0;border-radius:0;padding:0;font-family:var(--rn-mono);font-size:.76rem;letter-spacing:.14em;font-weight:500;gap:12px;margin:0 0 clamp(16px,2vw,28px)}
+.treatment-page-hero .page-badge i{display:none}
+.treatment-page-hero .page-badge::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--rn-g);box-shadow:0 0 0 5px var(--rn-g-l);flex:none}
+.treatment-page-hero h1{font-size:clamp(2.2rem,6vw,5.6rem);font-weight:800;letter-spacing:-.055em;line-height:1.1;color:var(--rn-ink);margin:0 0 clamp(22px,3vw,44px);max-width:15em;text-wrap:balance}
+.treatment-page-hero h1 .text-gradient{background:linear-gradient(transparent 62%,var(--rn-g) 62%,var(--rn-g) 94%,transparent 94%);-webkit-text-fill-color:currentColor;color:inherit;padding:0 .06em}
+.treatment-page-hero .hero-desc{font-size:clamp(1.02rem,1.3vw,1.22rem);line-height:1.85;color:var(--rn-ink-2);max-width:40em;margin:0}
+.treatment-page-hero .hero-desc strong{color:var(--rn-ink);font-weight:800}
+.treatment-page-hero .hero-desc a{color:var(--rn-ink);border-bottom:1.5px solid var(--rn-g)}
+.treatment-page-hero .treatment-definition{background:var(--rn-cream)!important;border:0!important;border-left:2px solid var(--rn-g)!important;border-radius:0 22px 22px 0!important;padding:clamp(20px,2.4vw,34px) clamp(20px,2.8vw,40px)!important;margin:0 0 clamp(20px,2.6vw,36px)!important;max-width:60em}
+.treatment-page-hero .treatment-definition h2{font-family:var(--rn-mono);font-size:.76rem!important;font-weight:500!important;letter-spacing:.14em;color:var(--rn-g-d)!important;margin:0 0 12px!important}
+.treatment-page-hero .treatment-definition p{font-size:clamp(1rem,1.2vw,1.12rem)!important;line-height:1.85!important;color:var(--rn-ink-2)!important}
+.treatment-page-hero .treatment-definition p strong{color:var(--rn-ink)}
+
+/* ── 구역 공통 ── */
+.treatment-page-hero~.section{padding:clamp(80px,11vw,170px) 0;background:#fff}
+.treatment-page-hero~.section[style*="background"]{background:var(--rn-cream)!important}
+.treatment-page-hero~.section .section-header h2{font-size:clamp(1.9rem,4.4vw,4rem);font-weight:800;letter-spacing:-.05em;line-height:1.14;color:var(--rn-ink);margin:0 0 clamp(12px,1.6vw,22px)}
+.treatment-page-hero~.section .section-header .section-subtitle{font-size:clamp(1.02rem,1.3vw,1.25rem);color:var(--rn-ink-2)}
+#main-content:has(>.treatment-page-hero) [style*="-webkit-text-fill-color:transparent"]{background:none!important;-webkit-text-fill-color:currentColor!important;color:inherit!important}
+
+/* ── 진료 카드 ── */
+.treatment-page-hero~.section .concern-grid{max-width:none;margin:0;gap:clamp(12px,1.6vw,22px);grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))!important;counter-reset:dpc}
+.treatment-page-hero~.section .concern-card{position:relative;counter-increment:dpc;text-align:left;background:#fff;border:1px solid var(--rn-line);border-radius:26px;padding:clamp(22px,2.6vw,36px);box-shadow:none;transition:transform .7s var(--rn-ease),box-shadow .7s var(--rn-ease),border-color .4s}
+.treatment-page-hero~.section .concern-card:hover{transform:translateY(-6px);border-color:var(--rn-g);box-shadow:0 30px 70px -36px rgba(23,17,12,.45)}
+.treatment-page-hero~.section .concern-card::after{content:counter(dpc,decimal-leading-zero);position:absolute;right:clamp(22px,2.6vw,36px);top:clamp(22px,2.6vw,36px);font-family:var(--rn-serif);font-weight:500;font-optical-sizing:none;font-variation-settings:"opsz" 12;font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1;letter-spacing:-.02em;color:var(--rn-g)}
+.treatment-page-hero~.section .concern-card .concern-icon{width:56px;height:56px;margin:0 0 clamp(22px,3vw,40px);background:var(--rn-g-l);color:var(--rn-g-d)}
+.treatment-page-hero~.section .concern-card .concern-icon i{color:var(--rn-g-d)!important}
+.treatment-page-hero~.section .concern-card h3{font-size:clamp(1.15rem,1.7vw,1.5rem);font-weight:800;letter-spacing:-.04em;line-height:1.35;color:var(--rn-ink);margin:0 0 12px}
+.treatment-page-hero~.section .concern-card p{font-size:.98rem;line-height:1.75;color:#5E5247}
+
+/* ── 인라인 style 상자(설명 글·의료진 카드) ── */
+.treatment-page-hero~.section .container>div[style*="max-width"]{max-width:1000px!important;margin-left:0!important;margin-right:0!important}
+.treatment-page-hero~.section div[style*="box-shadow"]:not([style*="border-radius:50%"]){background:#fff!important;border:1px solid var(--rn-line-2)!important;border-radius:28px!important;box-shadow:none!important;padding:clamp(24px,3.4vw,52px)!important;transition:border-color .4s,transform .7s var(--rn-ease)}
+.treatment-page-hero~.section div[style*="box-shadow"]:not([style*="border-radius:50%"]):hover{border-color:var(--rn-g)!important}
+.treatment-page-hero~.section div[style*="box-shadow"][style*="line-height:1.8"]{font-size:clamp(1.02rem,1.25vw,1.16rem);line-height:1.9!important;color:var(--rn-ink-2)!important}
+.treatment-page-hero~.section div[style*="box-shadow"] strong{color:var(--rn-ink)}
+.treatment-page-hero~.section div[style*="height:4px"][style*="position:absolute"]{display:none}
+.treatment-page-hero~.section div[style*="border-radius:50%"]{border:1px solid var(--rn-g)!important;box-shadow:0 0 0 6px var(--rn-g-l)!important}
+.treatment-page-hero~.section :is(h2,h3)[style]{color:var(--rn-ink)!important;font-weight:800!important;letter-spacing:-.045em}
+.treatment-page-hero~.section h2[style*="font-size:1.6rem"]{font-size:clamp(1.8rem,3.2vw,2.8rem)!important;line-height:1.15;margin-bottom:10px!important}
+.treatment-page-hero~.section h3[style*="font-size:1.5rem"]{font-size:clamp(1.6rem,2.6vw,2.2rem)!important}
+.treatment-page-hero~.section :is(h2,h3)[style] span[style]{color:#8E8273!important;letter-spacing:-.01em}
+.treatment-page-hero~.section p[style*="color:#"]{color:#5E5247!important}
+.treatment-page-hero~.section p[style*="font-weight:600"]{color:var(--rn-g-d)!important;font-weight:700!important}
+.treatment-page-hero~.section p[style*="background:#"]{background:var(--rn-cream)!important;border-left:2px solid var(--rn-g);border-radius:0 14px 14px 0!important;font-size:.96rem!important;line-height:1.8!important;padding:14px 18px!important}
+.treatment-page-hero~.section ul[style]{font-size:.95rem!important;color:var(--rn-ink-2)!important}
+.treatment-page-hero~.section i[style*="color"]{color:var(--rn-g-d)!important}
+.treatment-page-hero~.section :is(a,strong,b)[style*="color:#"]:not([style*="border-radius"]){color:var(--rn-ink)!important}
+.treatment-page-hero~.section a[style*="color:#"]:not([style*="border-radius"]){border-bottom:1.5px solid var(--rn-g);text-decoration:none!important}
+/* 알약 표식 */
+.treatment-page-hero~.section span[style*="border-radius:50px"]{background:var(--rn-g-l)!important;color:var(--rn-g-d)!important;font-weight:700!important;padding:5px 13px!important}
+.treatment-page-hero~.section span[style*="border-radius:50px"][style*="color:#fff"]{background:var(--rn-ink)!important;color:var(--rn-g-2)!important}
+/* 알약 버튼 */
+.treatment-page-hero~.section a[style*="border-radius:50px"]{min-height:50px;padding:0 24px!important;background:var(--rn-ink)!important;color:#fff!important;border:1.5px solid var(--rn-ink)!important;border-radius:999px!important;font-size:.92rem!important;font-weight:700!important;box-sizing:border-box;transition:background .4s,color .4s,border-color .4s}
+.treatment-page-hero~.section a[style*="border-radius:50px"]:hover{background:var(--rn-g)!important;border-color:var(--rn-g)!important;color:var(--rn-ink)!important}
+.treatment-page-hero~.section a[style*="border-radius:50px"][href^="/reservation"]{background:var(--rn-g)!important;border-color:var(--rn-g)!important;color:var(--rn-ink)!important}
+.treatment-page-hero~.section a[style*="border-radius:50px"][href^="/reservation"]:hover{background:var(--rn-ink)!important;border-color:var(--rn-ink)!important;color:#fff!important}
+.treatment-page-hero~.section a[style*="border-radius:50px"][style*="background:#fff"]{background:transparent!important;color:var(--rn-ink)!important;border-color:var(--rn-line-2)!important}
+.treatment-page-hero~.section a[style*="border-radius:50px"][style*="background:#fff"]:hover{background:var(--rn-g-l)!important;border-color:var(--rn-g)!important;color:var(--rn-ink)!important}
+.treatment-page-hero~.section a[style*="border-radius:50px"] i{color:inherit!important}
+
+/* ── 중간 상담 띠(스크립트가 넣는 #midReserveCta): 어두운 면 ── */
+#main-content:has(>.treatment-page-hero) #midReserveCta{background:#fff}
+#main-content:has(>.treatment-page-hero) #midReserveCta>.container{padding-top:0!important;padding-bottom:clamp(40px,6vw,90px)!important}
+#main-content:has(>.treatment-page-hero) #midReserveCta>.container>div{background:var(--rn-night)!important;border-radius:28px!important;box-shadow:none!important;padding:clamp(28px,4.4vw,68px)!important;gap:clamp(20px,3vw,40px)!important}
+#main-content:has(>.treatment-page-hero) #midReserveCta p:first-child{font-size:clamp(1.5rem,3.2vw,2.8rem)!important;font-weight:800!important;letter-spacing:-.05em;line-height:1.2;color:#F5EFE4!important;margin:0 0 12px!important}
+#main-content:has(>.treatment-page-hero) #midReserveCta p+p{font-size:clamp(.95rem,1.15vw,1.08rem)!important;color:#B5A896!important;line-height:1.7}
+#main-content:has(>.treatment-page-hero) #midReserveCta a{min-height:58px;padding:0 28px!important;box-sizing:border-box;border-radius:999px!important;background:var(--rn-g)!important;color:var(--rn-ink)!important;border:1.5px solid var(--rn-g)!important;font-weight:700!important;font-size:1rem!important;transition:background .4s,color .4s,border-color .4s}
+#main-content:has(>.treatment-page-hero) #midReserveCta a:hover{background:#fff!important;border-color:#fff!important}
+#main-content:has(>.treatment-page-hero) #midReserveCta a+a{background:transparent!important;color:#F5EFE4!important;border-color:rgba(245,239,228,.4)!important}
+#main-content:has(>.treatment-page-hero) #midReserveCta a+a:hover{background:#F5EFE4!important;color:var(--rn-ink)!important}
+
+/* ── 질문 목록 ── */
+.treatment-page-hero~.faq-inline-section{background:#fff!important;border-top:0}
+.treatment-page-hero~.faq-inline-section .faq-list{max-width:none;margin:0;gap:0;border-top:2px solid var(--rn-ink)}
+.treatment-page-hero~.faq-inline-section .faq-item,.treatment-page-hero~.faq-inline-section .faq-item:hover,.treatment-page-hero~.faq-inline-section .faq-item.active{background:none;border:0;border-bottom:1px solid var(--rn-line-2);border-radius:0;margin:0;box-shadow:none;transform:none;overflow:visible}
+.treatment-page-hero~.faq-inline-section .faq-question{display:grid;grid-template-columns:clamp(40px,6vw,96px) minmax(0,1fr) auto;align-items:center;gap:clamp(8px,1.4vw,20px);padding:clamp(18px,2.2vw,30px) 4px;position:relative;isolation:isolate;text-align:left}
+.treatment-page-hero~.faq-inline-section .faq-question::before{content:"Q";width:auto;height:auto;min-width:0;justify-content:flex-start;background:none;border-radius:0;box-shadow:none;font-family:var(--rn-serif);font-weight:500;font-optical-sizing:none;font-variation-settings:"opsz" 12;font-size:clamp(1.4rem,2.6vw,2.4rem);line-height:1;color:var(--rn-g-d);padding-left:4px}
+.treatment-page-hero~.faq-inline-section .faq-question .faq-q-text,.treatment-page-hero~.faq-inline-section .faq-item.active .faq-q-text{font-size:clamp(1.08rem,1.7vw,1.45rem);font-weight:800;letter-spacing:-.035em;line-height:1.4;color:var(--rn-ink)}
+.treatment-page-hero~.faq-inline-section .faq-question .faq-toggle-icon{flex:none;width:40px;height:40px;border-radius:50%;background:none;border:1px solid var(--rn-line-2);display:grid;place-items:center;color:var(--rn-ink);font-size:.8rem;transition:transform .5s var(--rn-ease),background .4s,border-color .4s}
+.treatment-page-hero~.faq-inline-section .faq-question:hover .faq-toggle-icon{background:var(--rn-g-l);border-color:var(--rn-g)}
+.treatment-page-hero~.faq-inline-section .faq-item.active .faq-toggle-icon,.treatment-page-hero~.faq-inline-section .faq-question[aria-expanded="true"] .faq-toggle-icon{background:var(--rn-g);border-color:var(--rn-g);transform:rotate(180deg)}
+.treatment-page-hero~.faq-inline-section .faq-item.active .faq-answer,.treatment-page-hero~.faq-inline-section .faq-question[aria-expanded="true"]+.faq-answer{max-height:1200px;padding:0 4px clamp(22px,3vw,40px) calc(clamp(40px,6vw,96px) + clamp(8px,1.4vw,20px) + 4px)}
+.treatment-page-hero~.faq-inline-section .faq-answer p{font-size:clamp(1rem,1.15vw,1.1rem);line-height:1.9;color:#5E5247;max-width:48em;border-left:2px solid var(--rn-g);padding:2px 0 2px clamp(16px,2vw,28px)}
+.treatment-page-hero~.faq-inline-section .faq-answer p::before{display:none}
+.treatment-page-hero~.faq-inline-section .faq-answer a{color:var(--rn-ink)!important;border-bottom:1.5px solid var(--rn-g)}
+
+/* ── 마지막 예약(골드 면): 공통 층을 따르되 시간 줄만 정리 ── */
+.treatment-page-hero~.cta-section .cta-box>p:not(.cta-badge):not(.cta-phone){color:#3B2E20;opacity:1;font-size:clamp(1.02rem,1.3vw,1.25rem);margin:clamp(14px,2vw,24px) 0 clamp(22px,3vw,40px)}
+.treatment-page-hero~.cta-section .cta-box .cta-phone{font-family:var(--rn-mono);font-size:.78rem;letter-spacing:.06em;color:#3B2E20;opacity:1;border-top:1px solid rgba(23,17,12,.28);padding-top:18px;margin-top:clamp(22px,3vw,40px)}
+.treatment-page-hero~.cta-section .cta-box .cta-badge{display:flex;align-items:center;gap:12px}
+.treatment-page-hero~.cta-section .cta-box .cta-badge::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--rn-ink);box-shadow:0 0 0 5px rgba(23,17,12,.14);flex:none}
+.treatment-page-hero~.cta-section .btn-primary:hover{color:var(--rn-ink)}
+
+/* ── 원장 컬럼 ── */
+.treatment-page-hero~.col-deeplinks{max-width:1320px;margin:0 auto;padding:clamp(80px,10vw,150px) var(--dp-pad);box-sizing:border-box}
+.treatment-page-hero~.col-deeplinks h2{font-size:clamp(1.9rem,4.4vw,4rem);font-weight:800;letter-spacing:-.05em;line-height:1.14;color:var(--rn-ink);margin:0 0 clamp(12px,1.6vw,22px)}
+.treatment-page-hero~.col-deeplinks .cdl-sub{font-size:clamp(1.02rem,1.3vw,1.25rem);color:var(--rn-ink-2);margin:0 0 clamp(28px,4vw,56px)}
+.treatment-page-hero~.col-deeplinks ul{gap:clamp(12px,1.6vw,22px);grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.treatment-page-hero~.col-deeplinks li a{gap:clamp(18px,2.4vw,36px);justify-content:space-between;padding:clamp(22px,2.6vw,36px);border:1px solid var(--rn-line);border-radius:26px;background:#fff;transition:transform .7s var(--rn-ease),box-shadow .7s var(--rn-ease),border-color .4s}
+.treatment-page-hero~.col-deeplinks li a:hover{transform:translateY(-6px);border-color:var(--rn-g);box-shadow:0 30px 70px -36px rgba(23,17,12,.45)}
+.treatment-page-hero~.col-deeplinks .cdl-t{font-size:clamp(1.12rem,1.6vw,1.4rem);font-weight:800;letter-spacing:-.04em;line-height:1.4;color:var(--rn-ink)}
+.treatment-page-hero~.col-deeplinks .cdl-d{font-family:var(--rn-mono);font-size:.74rem;letter-spacing:.1em;color:var(--rn-g-d)}
+.treatment-page-hero~.col-deeplinks .cdl-all{margin:clamp(22px,3vw,40px) 0 0}
+.treatment-page-hero~.col-deeplinks .cdl-all a{display:inline-flex;align-items:center;min-height:58px;padding:0 28px;border:1.5px solid var(--rn-ink);border-radius:999px;color:var(--rn-ink);font-size:1rem;font-weight:700;transition:background .4s,color .4s}
+.treatment-page-hero~.col-deeplinks .cdl-all a:hover{background:var(--rn-ink);color:var(--rn-g-2);text-decoration:none}
+
+@media(max-width:899px){
+  section.treatment-page-hero{padding-top:calc(60px + 28px);padding-bottom:24px}
+  .treatment-page-hero~.faq-inline-section .faq-question .faq-toggle-icon{width:34px;height:34px}
+  .treatment-page-hero~.faq-inline-section .faq-item.active .faq-answer,.treatment-page-hero~.faq-inline-section .faq-question[aria-expanded="true"]+.faq-answer{padding-left:4px}
+  #main-content:has(>.treatment-page-hero) #midReserveCta a{min-height:52px;padding:0 20px!important;font-size:.95rem!important}
+  .treatment-page-hero~.col-deeplinks .cdl-all a{min-height:52px;padding:0 20px;font-size:.95rem}
+  .treatment-page-hero~.section a[style*="border-radius:50px"]{min-height:46px;padding:0 18px!important}
+}
+.treatment-page-hero~.faq-inline-section .faq-item.active .faq-question::before{background:none;box-shadow:none;transform:none;color:var(--rn-g-d)}

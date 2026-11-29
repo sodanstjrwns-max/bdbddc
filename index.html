@@ -109,139 +109,11 @@ src="https://www.facebook.com/tr?id=971255062435276&ev=PageView&noscript=1"
   
   <!-- ■ Icons -->
   <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="/images/referral-map/frame_0001.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="/images/renew/city-aerial/dark-2560.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width:760px)"><link rel="preload" href="/images/renew/city-aerial/dark-1280.webp" as="image" type="image/webp" fetchpriority="high" media="(max-width:759px)">
   <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"></noscript>
   <link rel="stylesheet" href="/css/site-v5.css?v=91b2be45">
   <link rel="stylesheet" href="/css/micro.css?v=ac2f0073">
-  <link rel="stylesheet" href="/css/immersive.css?v=f897ec93">
-  <style>
-    /* ===== Hero 벡터 일러스트 (SVG, Spline 3D 대체) ===== */
-    .hero-vector{position:relative;width:100%;max-width:520px;margin:0 auto;animation:vectorFloat 6s ease-in-out infinite}
-    @keyframes vectorFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-    .hero-vector svg{width:100%;height:auto;display:block}
-    /* 치아 외곽선 드로잉 */
-    .tooth-outline{stroke-dasharray:1200;stroke-dashoffset:1200;animation:drawTooth 1.6s ease-out .3s forwards}
-    @keyframes drawTooth{to{stroke-dashoffset:0}}
-    .tooth-fill{opacity:0;animation:vFadeIn .8s ease .9s forwards}
-    @keyframes vFadeIn{to{opacity:1}}
-    /* 14인 협진 도트 — 순차 등장 + 궤도 회전 */
-    .doc-dot{opacity:0;transform-origin:center;transform-box:fill-box;animation:popDot .45s cubic-bezier(.34,1.56,.64,1) forwards}
-    @keyframes popDot{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
-    .orbit-ring{transform-origin:260px 240px;animation:orbitSpin 40s linear infinite}
-    @keyframes orbitSpin{to{transform:rotate(360deg)}}
-    /* 체크 배지 + 반짝임 + 라벨 */
-    .check-badge{opacity:0;transform-origin:center;transform-box:fill-box;animation:popDot .5s cubic-bezier(.34,1.56,.64,1) 2.2s forwards}
-    .check-mark{stroke-dasharray:40;stroke-dashoffset:40;animation:drawTooth .4s ease-out 2.5s forwards}
-    .sparkle{opacity:0;transform-origin:center;transform-box:fill-box;animation:sparkleAnim 2.6s ease-in-out 2.8s infinite}
-    .sparkle.s2{animation-delay:3.6s}
-    .sparkle.s3{animation-delay:4.4s}
-    @keyframes sparkleAnim{0%,100%{opacity:0;transform:scale(.5)}15%{opacity:1;transform:scale(1)}30%{opacity:0;transform:scale(.5)}}
-    .vector-label{opacity:0;animation:vFadeIn .6s ease 2.6s forwards}
-    /* ===== 손글씨 밑줄 애니메이션 ===== */
-    .hero-headline em.hand-underline{font-style:normal;position:relative}
-    .hero-headline em.hand-underline::after{display:none}
-    .hand-stroke{position:absolute;left:-2%;bottom:-6px;width:104%;height:22px;z-index:-1;overflow:visible}
-    .hand-stroke path{fill:none;stroke:#C8A97E;stroke-width:9;stroke-linecap:round;opacity:.55;stroke-dasharray:400;stroke-dashoffset:400;animation:drawLine .9s cubic-bezier(.65,.05,.36,1) 1.1s forwards}
-    .hand-stroke path.pass2{stroke-width:5;opacity:.35;animation-delay:1.7s;animation-duration:.6s}
-    @keyframes drawLine{to{stroke-dashoffset:0}}
-    /* 모션 최소화 환경: 애니메이션 즉시 완료 상태로 */
-    @media(prefers-reduced-motion:reduce){
-      .hero-vector,.orbit-ring{animation:none}
-      .tooth-outline,.check-mark,.hand-stroke path{stroke-dashoffset:0;animation:none}
-      .tooth-fill,.doc-dot,.check-badge,.vector-label{opacity:1;animation:none}
-      .sparkle{display:none}
-    }
-    @media(max-width:768px){
-      .hero-content[style*="grid-template-columns"]{grid-template-columns:1fr !important;gap:24px !important;}
-      .hero-vector{max-width:340px;margin-top:8px}
-    }
-    @media(max-width:480px){
-      .hero-vector{max-width:280px}
-    }
-    /* 과잉진료 안심 — 주장→증명 블록 */
-    .why-proof{margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18)}
-    .why-hero-card .why-proof-lead{font-size:.95rem;color:rgba(255,255,255,.92);margin:0 0 14px;font-weight:500}
-    .why-hero-card .why-proof-lead strong{color:#fff;font-weight:800}
-    .why-proof-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
-    .why-proof-list li{display:flex;align-items:flex-start;gap:10px;font-size:.88rem;line-height:1.5;color:rgba(255,255,255,.88)}
-    .why-proof-list li i{flex-shrink:0;margin-top:3px;width:20px;text-align:center;color:#FBBF7E;font-size:.95rem}
-    .why-proof-list li strong{color:#fff;font-weight:700}
-    @media(max-width:768px){
-      .why-proof-list{grid-template-columns:1fr;gap:10px}
-      .why-proof-list li{font-size:.85rem}
-    }
-
-    /* ── v5.88 소개 지도 몰입 히어로 (힉스필드 확산 84프레임 스크롤 스크럽) ── */
-    .rm-hero{display:block;background:#0A0D13;color:#fff;overflow:visible}
-    .rm-space{height:100vh;position:relative}
-    .rm-hero.scrub-on .rm-space{height:640vh}
-    .rm-stage{position:sticky;top:var(--header-height,72px);height:calc(100vh - var(--header-height,72px));overflow:hidden}
-    canvas#rmSeq{position:absolute;inset:0;width:100%;height:100%;display:block}
-    .rm-vignette{position:absolute;inset:0;pointer-events:none;
-      background:linear-gradient(to top,rgba(10,13,19,.6) 0%,rgba(10,13,19,0) 30%),
-                 linear-gradient(to bottom,rgba(10,13,19,.45) 0%,rgba(10,13,19,0) 22%)}
-    .rm-overlay{position:absolute;inset:0;z-index:10;pointer-events:none;font-family:var(--font-family)}
-    .rm-head{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
-      justify-content:center;text-align:center;padding:0 24px;
-      background:radial-gradient(ellipse at center,rgba(10,13,19,.72) 0%,rgba(10,13,19,.42) 55%,rgba(10,13,19,.12) 100%)}
-    .rm-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.24em;
-      color:var(--brand-gold-light,#E8D5B7);margin-bottom:2.2vh;text-transform:uppercase}
-    .rm-eyebrow::before,.rm-eyebrow::after{content:"";width:28px;height:1px;background:var(--brand-gold,#C8A97E);opacity:.7}
-    .rm-title{font-size:clamp(1.9rem,5.6vw,4.4rem);font-weight:900;line-height:1.2;letter-spacing:-.045em;color:#fff;
-      text-shadow:0 2px 8px rgba(0,0,0,.85),0 8px 60px rgba(0,0,0,.7)}
-    .rm-title em{font-style:normal;background:linear-gradient(135deg,var(--brand-gold,#C8A97E) 0%,var(--brand-gold-light,#E8D5B7) 50%,var(--brand-gold,#C8A97E) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .rm-sub{margin-top:2.4vh;font-size:clamp(.88rem,1.4vw,1.1rem);font-weight:600;color:rgba(255,255,255,.88);
-      text-shadow:0 1px 6px rgba(0,0,0,.8)}
-    .rm-hint{position:absolute;bottom:4vh;left:50%;transform:translateX(-50%);font-size:.72rem;font-weight:700;
-      letter-spacing:.2em;color:rgba(255,255,255,.75);display:flex;flex-direction:column;align-items:center;gap:8px;
-      text-shadow:0 1px 6px rgba(0,0,0,.8)}
-    .rm-hint::after{content:"";width:1px;height:38px;background:linear-gradient(to bottom,var(--brand-gold,#C8A97E),transparent);animation:rmDrop 1.6s ease-in-out infinite;transform-origin:top}
-    @keyframes rmDrop{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
-    .rm-year{position:absolute;left:4vw;bottom:6vh;opacity:0;padding:10px 18px;border-radius:16px;
-      background:rgba(10,13,19,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-    .rm-year .n{font-size:clamp(2.4rem,6.5vw,4.6rem);font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums;
-      color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.85);line-height:1.1}
-    .rm-year .l{font-size:.72rem;font-weight:700;color:var(--brand-gold-light,#E8D5B7);margin-top:2px;letter-spacing:.24em}
-    .rm-count{position:absolute;right:4vw;top:8vh;text-align:right;opacity:0;padding:10px 18px;border-radius:16px;
-      background:rgba(10,13,19,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-    .rm-count .n{font-size:clamp(1.5rem,3.6vw,2.7rem);font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;
-      background:linear-gradient(135deg,var(--brand-gold,#C8A97E) 0%,var(--brand-gold-light,#E8D5B7) 100%);
-      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-      filter:drop-shadow(0 2px 6px rgba(0,0,0,.8))}
-    .rm-count .l{font-size:.74rem;font-weight:600;color:rgba(255,255,255,.85);margin-top:2px}
-    .rm-cap{position:absolute;left:0;right:0;bottom:11vh;text-align:center;opacity:0;padding:0 5vw;pointer-events:none}
-    .rm-cap::before{content:"";position:absolute;left:0;right:0;top:-10vh;bottom:-11vh;z-index:-1;
-      background:radial-gradient(ellipse 75% 110% at 50% 100%,rgba(5,7,11,.82),rgba(5,7,11,.4) 55%,transparent 78%)}
-    .rm-cap p{display:inline-block;font-size:clamp(1.45rem,3.6vw,2.7rem);font-weight:800;letter-spacing:-.015em;color:#fff;
-      line-height:1.45;text-wrap:balance;
-      text-shadow:0 2px 6px rgba(0,0,0,.95),0 6px 28px rgba(0,0,0,.8),0 0 70px rgba(0,0,0,.6)}
-    .rm-cap p em{font-style:normal;font-weight:900;color:#FFE9BE;
-      text-shadow:0 2px 6px rgba(0,0,0,.95),0 6px 28px rgba(0,0,0,.8),0 0 34px rgba(232,184,109,.55)}
-    .rm-finale{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-      text-align:center;padding:0 24px;opacity:0;
-      background:radial-gradient(ellipse at center,rgba(10,13,19,.72) 0%,rgba(10,13,19,.42) 55%,rgba(10,13,19,.12) 100%)}
-    .rm-finale .rm-fin-h{font-size:clamp(1.9rem,5.4vw,4.2rem);font-weight:900;letter-spacing:-.045em;line-height:1.2;
-      color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.85),0 8px 60px rgba(0,0,0,.7)}
-    .rm-finale .rm-fin-h em{font-style:normal;color:#FFE9BE;
-      text-shadow:0 2px 8px rgba(0,0,0,.85),0 8px 60px rgba(0,0,0,.7)}
-    .rm-finale .rm-fin-p{margin-top:2.2vh;font-size:clamp(.9rem,1.5vw,1.15rem);color:rgba(255,255,255,.92);font-weight:600;
-      text-shadow:0 1px 6px rgba(0,0,0,.85)}
-    .rm-finale .rm-fin-cta{display:inline-flex;align-items:center;gap:8px;margin-top:3.2vh;text-decoration:none;
-      background:var(--brand,#6B4226);color:#fff;font-weight:700;font-size:1rem;padding:16px 38px;border-radius:999px;
-      transition:all .25s;border:1px solid rgba(200,169,126,.45);box-shadow:0 8px 32px rgba(0,0,0,.5),0 0 40px rgba(200,169,126,.22)}
-    .rm-finale .rm-fin-cta:hover{background:var(--brand-dark,#4A2E1A);transform:translateY(-2px)}
-    @media(max-width:768px){
-      .rm-hero.scrub-on .rm-space{height:640vh} /* v6.14: PC와 동일한 스크럽 러닝타임 */
-      .rm-year{bottom:14vh} /* 하단 고정 CTA바 회피 */
-      .rm-count{top:12vh}
-      .rm-cap{bottom:22vh}
-      .rm-finale{padding-bottom:10vh}
-    }
-    @media(prefers-reduced-motion:reduce){
-      .rm-hero.scrub-on .rm-space{height:100vh}
-      .rm-hint{display:none}
-    }
-  </style>
+  
   
   <!-- ■ Stylesheets — v4.0 (2 files only!) -->
   
@@ -597,6 +469,10 @@ src="https://www.facebook.com/tr?id=971255062435276&ev=PageView&noscript=1"
 @media (max-width:900px){.bd-f3d-stage{max-width:340px}}
 @media (prefers-reduced-motion:reduce){.bd-f3d-stage img{transition:none}}
 </style>
+<script>(function(){var d=document.documentElement;try{var q=location.search;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&q.indexOf('static')<0){d.classList.add('bx');if(q.indexOf('nointro')<0&&!sessionStorage.getItem('bdIntro'))d.classList.add('intro-on');setTimeout(function(){if(!window.__mxReady)d.classList.remove('bx','intro-on')},3500)}if(matchMedia('(pointer:fine)').matches)d.classList.add('fine')}catch(e){}})()</script>
+<link rel="preload" as="font" type="font/woff2" href="/css/fonts/suit-sub.woff2" crossorigin>
+<link rel="stylesheet" href="/css/home-renew.css?v=a1130c">
+<script>window.__HOURS=[{"d":1,"open":"09:00","close":"20:00","lunch":["12:30","14:00"]},{"d":2,"open":"09:00","close":"20:00","lunch":["12:30","14:00"]},{"d":3,"open":"09:00","close":"20:00","lunch":["12:30","14:00"]},{"d":4,"open":"09:00","close":"20:00","lunch":["12:30","14:00"]},{"d":5,"open":"09:00","close":"20:00","lunch":["12:30","14:00"]},{"d":6,"open":"09:00","close":"13:00","lunch":null},{"d":0,"open":"09:00","close":"13:00","lunch":null}]</script>
 </head>
 
 <body>
@@ -717,1186 +593,368 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- ■ MAIN -->
   <main id="main-content" role="main">
+<!-- BD-RENEW-HOME -->
+<div class="intro" aria-hidden="true"><div class="intro-in"><img src="/images/renew/logo-bd-full-light.svg?v=3" alt="" width="232" height="80"><p class="intro-n"><b data-intro-n>01</b><span>/ 14</span></p><p class="mono">SEOUL BD DENTAL · 서울대 출신 원장 14인</p></div></div>
+<div class="cur" aria-hidden="true"><i></i><b></b></div>
 
-  <!-- ═══ v5.88 소개 지도 몰입 히어로 · 힉스필드 확산 84프레임 (기존 히어로 위 별도 섹션) ═══ -->
-  <section class="rm-hero" id="rmHero" aria-label="소개로 이어진 신뢰의 지도">
-    <div class="rm-space" id="rmSpace">
-      <div class="rm-stage">
-        <canvas id="rmSeq" aria-hidden="true"></canvas>
-        <div class="rm-vignette" aria-hidden="true"></div>
 
-        <div class="rm-overlay">
-          <!-- 오프닝 (H1은 아래 본 히어로에 있으므로 장식 헤드라인만) -->
-          <div class="rm-head" id="rmHead">
-            <div class="rm-eyebrow">SEOUL BD DENTAL · SINCE 2018</div>
-            <p class="rm-title">환자 한 분으로<br>시작했습니다</p>
-            <p class="rm-sub">스크롤하면, 9년이 흐릅니다</p>
-          </div>
-          <div class="rm-hint" id="rmHint">SCROLL</div>
-
-          <!-- 연도 카운터 -->
-          <div class="rm-year" id="rmYear">
-            <div class="n" id="rmYearN">2018</div>
-            <div class="l">YEAR</div>
-          </div>
-
-          <!-- 누적 카운터: 개원 후 함께한 날 (팩트) -->
-          <div class="rm-count" id="rmCount">
-            <div class="n" id="rmCountN">0</div>
-            <div class="l">환자분들과 함께한 날</div>
-          </div>
-
-          <!-- 확산 캡션 -->
-          <div class="rm-cap" id="rmCap0"><p>2018년 6월, <em>첫 환자분</em></p></div>
-          <div class="rm-cap" id="rmCap1"><p>그분이 <em>어머니</em>를 모시고 왔습니다</p></div>
-          <div class="rm-cap" id="rmCap2"><p>어머니는 옆집을, 옆집은 <em>직장 동료</em>를</p></div>
-          <div class="rm-cap" id="rmCap3"><p><em>소개가 소개를</em> 낳았습니다</p></div>
-
-          <!-- 피날레 -->
-          <div class="rm-finale" id="rmFinale">
-            <p class="rm-fin-h">이 불빛이 전부,<br><em>신뢰</em>입니다</p>
-            <p class="rm-fin-p">한 분이 한 분을 모시고 온 9년 — 서울대 출신 14인이 함께합니다</p>
-            <a href="/reservation" class="rm-fin-cta"><i class="fas fa-calendar-check"></i> 상담 예약하기</a>
-          </div>
-        </div>
+<section class="rm" data-theme="ink" aria-label="소개로 이어진 신뢰의 지도">
+  <div class="rm-pin">
+    <canvas class="rm-cv" data-rm-cv aria-hidden="true"></canvas>
+    <img class="rm-still" src="/images/renew/city-aerial/lit-1280.webp" alt="" width="1280" height="720" loading="lazy">
+    <div class="rm-vig" aria-hidden="true"></div>
+    <div class="rm-head" data-rm-head>
+      <p class="eyebrow mono"><i></i>SEOUL BD DENTAL · SINCE 2018</p>
+      <p class="rm-title"><span class="ln"><span class="ph">환자 한 분으로</span></span> <span class="ln"><span class="ph"><em>시작했습니다.</em></span></span></p>
+      <p class="rm-sub">스크롤하면, 9년이 흐릅니다</p>
+      <div class="rm-cta">
+        <a class="xb btn-g mag" href="https://naver.me/5yPnKmqQ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.2 12.6 8.6 3H3v18h5.8v-9.6L15.4 21H21V3h-5.8z" fill="currentColor"/></svg><span>네이버 예약</span></a>
+        <a class="xb btn-ghost mag" href="tel:041-415-2892"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6 1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span>041-415-2892</span></a>
       </div>
     </div>
-  </section>
-
-  <!-- ═══════ HERO ═══════ -->
-  <section class="hero" aria-label="서울비디치과 메인">
-    <div class="hero-bg-pattern" aria-hidden="true"></div>
-    <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
-    <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
-    
-    <div class="container hero-content" style="display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;">
-      <div class="hero-text">
-        <h1 class="hero-brand-name reveal">천안치과 서울비디치과 | 서울대 출신 치과의사 14인 협진</h1>
-        
-        <p class="hero-headline reveal delay-1" role="doc-subtitle">
-          "이건 치료<br><em class="hand-underline" style="color:#6B4226;">안하셔도 됩니다<svg class="hand-stroke" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4,14 Q60,6 120,11 T230,9 Q300,6 396,12"/><path class="pass2" d="M10,17 Q90,11 180,14 T390,15"/></svg></em>"
-        </p>
-        
-        <p class="hero-sub reveal delay-2">
-          저희가 자주 드리는 말씀입니다.<br>
-          <strong>진료과별 협진으로 필요한 치료와 대안을 함께 검토합니다.</strong>
-        </p>
-        
-        <div class="hero-trust-row reveal delay-3">
-          <span class="hero-trust-item"><i class="fas fa-graduation-cap"></i> 서울대 14인 협진</span>
-          <span class="hero-trust-divider"></span>
-          <span class="hero-trust-item"><i class="fas fa-calendar-check"></i> 365일 진료</span>
-          <span class="hero-trust-divider"></span>
-          <span class="hero-trust-item"><i class="fas fa-clock"></i> 평일 야간 20시</span>
-          <span class="hero-trust-divider desktop-only"></span>
-          <span class="hero-trust-item desktop-only"><i class="fas fa-map-marker-alt"></i> 천안 불당동</span>
-        </div>
-        
-        <div class="hero-cta-group reveal delay-4">
-          <a href="/treatments/" class="btn btn-primary btn-lg">
-            <i class="fas fa-tooth"></i> 진료 안내 보기
-          </a>
-          <a href="/reservation" class="btn btn-outline btn-lg">
-            <i class="fas fa-calendar-check"></i> 상담 예약하기
-          </a>
-        </div>
-      </div>
-      <!-- 벡터 치아 일러스트 (인라인 SVG ~6KB, 외부 의존 없음) -->
-      <div class="hero-vector" aria-hidden="true">
-        <svg viewBox="0 0 520 480" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="toothGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#FFFFFF"/>
-              <stop offset="100%" stop-color="#F3EBE2"/>
-            </linearGradient>
-            <linearGradient id="strokeGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#6B4226"/>
-              <stop offset="100%" stop-color="#C8A97E"/>
-            </linearGradient>
-            <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
-              <feDropShadow dx="0" dy="10" stdDeviation="18" flood-color="#6B4226" flood-opacity="0.12"/>
-            </filter>
-          </defs>
-          <!-- 점선 궤도 -->
-          <circle cx="260" cy="240" r="185" fill="none" stroke="#C8A97E" stroke-width="1.5" stroke-dasharray="3 9" opacity="0.5"/>
-          <!-- 회전하는 14인 협진 도트 -->
-          <g class="orbit-ring">
-            <g class="doc-dot" style="animation-delay:1.0s"><circle cx="445" cy="240" r="13" fill="#6B4226"/><text x="445" y="245" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="Pretendard,sans-serif">+</text></g>
-            <g class="doc-dot" style="animation-delay:1.08s"><circle cx="432.5" cy="320.3" r="10" fill="#C8A97E"/></g>
-            <g class="doc-dot" style="animation-delay:1.16s"><circle cx="396.4" cy="386.9" r="13" fill="#8B6344"/><text x="396.4" y="391.9" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="Pretendard,sans-serif">+</text></g>
-            <g class="doc-dot" style="animation-delay:1.24s"><circle cx="333.4" cy="426.6" r="10" fill="#E8D5B7"/></g>
-            <g class="doc-dot" style="animation-delay:1.32s"><circle cx="260" cy="425" r="13" fill="#6B4226"/><text x="260" y="430" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="Pretendard,sans-serif">+</text></g>
-            <g class="doc-dot" style="animation-delay:1.40s"><circle cx="186.6" cy="426.6" r="10" fill="#C8A97E"/></g>
-            <g class="doc-dot" style="animation-delay:1.48s"><circle cx="123.6" cy="386.9" r="13" fill="#8B6344"/><text x="123.6" y="391.9" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="Pretendard,sans-serif">+</text></g>
-            <g class="doc-dot" style="animation-delay:1.56s"><circle cx="87.5" cy="320.3" r="10" fill="#E8D5B7"/></g>
-            <g class="doc-dot" style="animation-delay:1.64s"><circle cx="75" cy="240" r="13" fill="#6B4226"/><text x="75" y="245" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="Pretendard,sans-serif">+</text></g>
-            <g class="doc-dot" style="animation-delay:1.72s"><circle cx="87.5" cy="159.7" r="10" fill="#C8A97E"/></g>
-            <g class="doc-dot" style="animation-delay:1.80s"><circle cx="123.6" cy="93.1" r="13" fill="#8B6344"/><text x="123.6" y="98.1" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="Pretendard,sans-serif">+</text></g>
-            <g class="doc-dot" style="animation-delay:1.88s"><circle cx="186.6" cy="53.4" r="10" fill="#E8D5B7"/></g>
-            <g class="doc-dot" style="animation-delay:1.96s"><circle cx="260" cy="55" r="13" fill="#6B4226"/><text x="260" y="60" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="Pretendard,sans-serif">+</text></g>
-            <g class="doc-dot" style="animation-delay:2.04s"><circle cx="333.4" cy="53.4" r="10" fill="#C8A97E"/></g>
-          </g>
-          <!-- 중앙 치아 (통통한 어금니) -->
-          <g filter="url(#softShadow)">
-            <path class="tooth-fill" fill="url(#toothGrad)" d="M260,118
-              C232,118 222,128 206,128
-              C176,128 162,152 162,182
-              C162,212 176,232 184,262
-              C192,294 196,338 222,341
-              C244,343 240,290 260,290
-              C280,290 276,343 298,341
-              C324,338 328,294 336,262
-              C344,232 358,212 358,182
-              C358,152 344,128 314,128
-              C298,128 288,118 260,118 Z"/>
-            <path class="tooth-outline" fill="none" stroke="url(#strokeGrad)" stroke-width="6" stroke-linecap="round" d="M260,118
-              C232,118 222,128 206,128
-              C176,128 162,152 162,182
-              C162,212 176,232 184,262
-              C192,294 196,338 222,341
-              C244,343 240,290 260,290
-              C280,290 276,343 298,341
-              C324,338 328,294 336,262
-              C344,232 358,212 358,182
-              C358,152 344,128 314,128
-              C298,128 288,118 260,118 Z"/>
-          </g>
-          <!-- 치아 하이라이트 (윤기) -->
-          <path class="tooth-fill" d="M196,158 Q188,185 196,212" fill="none" stroke="#C8A97E" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
-          <circle class="tooth-fill" cx="206" cy="148" r="5" fill="#C8A97E" opacity="0.4"/>
-          <!-- 웃는 얼굴 -->
-          <g class="tooth-fill">
-            <circle cx="233" cy="200" r="6.5" fill="#4A2E1A"/>
-            <circle cx="287" cy="200" r="6.5" fill="#4A2E1A"/>
-            <circle cx="235" cy="197.5" r="2.2" fill="#fff"/>
-            <circle cx="289" cy="197.5" r="2.2" fill="#fff"/>
-            <path d="M240,228 Q260,246 280,228" fill="none" stroke="#4A2E1A" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="212" cy="222" r="9" fill="#E8B89B" opacity="0.55"/>
-            <circle cx="308" cy="222" r="9" fill="#E8B89B" opacity="0.55"/>
-          </g>
-          <!-- 체크 배지 (과잉진료 없음) -->
-          <g class="check-badge">
-            <circle cx="352" cy="138" r="30" fill="#6B4226"/>
-            <circle cx="352" cy="138" r="30" fill="none" stroke="#fff" stroke-width="3" opacity="0.25"/>
-            <path class="check-mark" d="M338,138 L348,148 L367,127" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-          <!-- 반짝임 -->
-          <g class="sparkle"><path d="M150,120 L154,130 L164,134 L154,138 L150,148 L146,138 L136,134 L146,130 Z" fill="#C8A97E"/></g>
-          <g class="sparkle s2"><path d="M352,300 L355,308 L363,311 L355,314 L352,322 L349,314 L341,311 L349,308 Z" fill="#E8D5B7"/></g>
-          <g class="sparkle s3"><path d="M205,90 L208,97 L215,100 L208,103 L205,110 L202,103 L195,100 L202,97 Z" fill="#8B6344"/></g>
-          <!-- 라벨 -->
-          <g class="vector-label">
-            <rect x="118" y="380" width="284" height="38" rx="19" fill="#fff" stroke="#E8E6E3"/>
-            <text x="260" y="404" text-anchor="middle" fill="#6B4226" font-size="15" font-weight="700" font-family="Pretendard,sans-serif">환자분들의 좋은 경험에 집중합니다</text>
-          </g>
-        </svg>
-      </div>
+    <p class="rm-year" data-rm-year aria-hidden="true"><b data-rm-year-n>2018</b><span class="mono">YEAR</span></p>
+    <p class="rm-count" data-rm-count aria-hidden="true"><b data-rm-count-n>0</b><span class="mono">환자분들과 함께한 날</span></p>
+    <div class="rm-caps">
+      <p class="rm-cap" data-rm-cap>2018년 6월, <em>첫 환자분</em></p>
+      <p class="rm-cap" data-rm-cap>그분이 <em>어머니</em>를 모시고 왔습니다</p>
+      <p class="rm-cap" data-rm-cap><span class="pb">어머니는 옆집을,</span> <span class="pb">옆집은 <em>직장 동료</em>를</span></p>
+      <p class="rm-cap" data-rm-cap><em>소개가 소개를</em> 낳았습니다</p>
     </div>
-    
-    <div class="hero-scroll-hint" aria-hidden="true">
-      <span>SCROLL</span>
-      <div class="scroll-line"></div>
+    <div class="rm-fin" data-rm-fin>
+      <p class="rm-fin-h">이 불빛이 전부,<br><em>신뢰</em>입니다.</p>
+      <p class="rm-fin-p"><span class="pb">한 분이 한 분을 모시고 온 9년 —</span> <span class="pb">서울대 출신 14인이 함께합니다</span></p>
     </div>
-  </section>
-
-  <!-- ═══════ VIDEO INTRO ═══════ -->
-  <section class="video-intro-section section" aria-label="병원 소개 영상" style="padding-left:0;padding-right:0;overflow:hidden;">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-badge"><i class="fas fa-play-circle"></i> 병원 소개</span>
-        <h2 class="section-title">서울비디치과를 <span class="text-gradient">소개합니다</span></h2>
-        <p class="section-subtitle">서울대 출신 14인 원장이 직접 진료합니다</p>
-      </div>
-    </div>
-    
-    <!-- 전체 화면 영상 -->
-    <div class="video-wrapper video-fullwidth reveal" style="border-radius:0;box-shadow:none;width:100vw;position:relative;left:50%;right:50%;margin-left:-50vw;margin-right:-50vw;">
-      <div style="position:relative;width:100%;padding-bottom:56.25%;background:#000;">
-        <iframe 
-          src="https://www.youtube.com/embed/vMafU02A_pI?rel=0&modestbranding=1&autoplay=1&mute=1&loop=1&playlist=vMafU02A_pI" 
-          title="서울비디치과 5층 로비 소개 영상"
-          style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-          allowfullscreen
-          loading="lazy"
-        ></iframe>
-      </div>
-    </div>
-    
-    <div class="container">
-      <div class="video-stats reveal">
-        <div class="video-stat">
-          <div class="video-stat-number" data-count="14" data-suffix="인">14<span>인</span></div>
-          <div class="video-stat-label">서울대 출신 원장</div>
-        </div>
-        <div class="video-stat">
-          <div class="video-stat-number" data-count="365" data-suffix="일">365<span>일</span></div>
-          <div class="video-stat-label">연중무휴 진료</div>
-        </div>
-        <div class="video-stat">
-          <div class="video-stat-number">1~5<span>층</span></div>
-          <div class="video-stat-label">전문 진료 공간</div>
-        </div>
-        <div class="video-stat">
-          <div class="video-stat-number" data-count="6" data-suffix="개">6<span>개</span></div>
-          <div class="video-stat-label">임플란트 수술방</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════ 장면 전환 (스크롤 몰입) ═══════ -->
-  <section class="mx-scene" aria-label="서울비디치과 진료 원칙">
-    <div class="mx-scene-pin">
-      <div class="mx-scene-bg" style="background-image:url('/images/facility/waiting-room.webp')"></div>
-      <div class="mx-scene-veil"></div>
-      <div class="mx-scene-copy">
-        <small>SEOUL BD DENTAL</small>
-        <p><span>서울대 출신 <em>14인 원장</em>이</span><br><span>한 건물, <em>다섯 개 층</em>에서</span><br><span><em>365일</em> 직접 진료합니다.</span></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════ WHY CHOOSE US ═══════ -->
-  <section class="why-section section" aria-label="왜 서울비디치과인가">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-badge"><i class="fas fa-heart"></i> 왜 서울비디치과일까요?</span>
-        <h2 class="section-title">천안치과, <span class="text-gradient">어디서 치료받으시겠어요?</span></h2>
-        <p class="section-subtitle">같은 치료라도 결과가 다릅니다</p>
-      </div>
-      
-      <!-- Hero Card : 주장 → 증명 구조 (과잉진료 안심) -->
-      <div class="why-hero-card reveal">
-        <h3>"이건 안 해도 돼요"<br>라고 솔직히 말하는 치과</h3>
-        <p>필요 없는 치료는 권하지 않습니다. 환자분께 정말 필요한 치료만 추천드립니다.</p>
-        <span class="why-hero-badge"><i class="fas fa-shield-alt"></i> No 과잉진료</span>
-
-        <!-- 증명: 왜 과잉진료가 '구조적으로' 어려운가 -->
-        <div class="why-proof">
-          <p class="why-proof-lead">말로만 드리는 약속이 아닙니다. <strong>이렇게 진료하니까요.</strong></p>
-          <ul class="why-proof-list">
-            <li><i class="fas fa-users-cog"></i><span><strong>14인 치과의사가 함께 진단합니다.</strong> 환자 상태에 따라 필요한 진료과가 함께 치료 계획을 검토합니다.</span></li>
-            <li><i class="fas fa-chalkboard-teacher"></i><span><strong>왜 필요한지 먼저 설명드립니다.</strong> 영상·시각 자료로 이해되실 때까지, 동의 없이 진행하지 않습니다.</span></li>
-            <li><i class="fas fa-hourglass-half"></i><span><strong>급하지 않으면 "지금 안 하셔도 된다"고 말씀드려요.</strong> 당장의 매출보다 환자분의 시간을 존중합니다.</span></li>
-            <li><i class="fas fa-file-signature"></i><span><strong>치료 계획을 서면으로 안내드립니다.</strong> 무엇을·왜·얼마에 하는지 기록으로 남겨, 말이 바뀌지 않습니다.</span></li>
-          </ul>
-        </div>
-      </div>
-      
-      <!-- Grid -->
-      <div class="why-grid">
-        <div class="why-card reveal delay-1">
-          <div class="why-card-icon"><i class="fas fa-users-cog"></i></div>
-          <h3>14인 원장이 함께 고민</h3>
-          <p>어려운 케이스도 포기하지 않습니다. 서울대 출신 14인 원장이 모여 최적의 치료법을 찾습니다.</p>
-          <div class="why-card-stat"><span class="num">14</span><span class="unit">명의 전문의 협진</span></div>
-        </div>
-        <div class="why-card reveal delay-2">
-          <div class="why-card-icon"><i class="fas fa-calendar-check"></i></div>
-          <h3>일요일에도 진료합니다</h3>
-          <p>바쁜 일상 때문에 치료를 미루셨나요? 365일, 평일 야간까지 진료합니다.</p>
-          <div class="why-card-stat"><span class="num">365</span><span class="unit">일 연중무휴</span></div>
-        </div>
-        <div class="why-card reveal delay-3">
-          <div class="why-card-icon"><i class="fas fa-hospital-alt"></i></div>
-          <h3>전문 의료 규모</h3>
-          <p>5개 층 각각 전문 진료 공간, 6개 수술실, 원내 기공소, 첨단 디지털 장비까지.</p>
-          <div class="why-card-stat"><span class="num">5</span><span class="unit">개 층 전문 공간</span></div>
-        </div>
-        <div class="why-card reveal delay-1">
-          <div class="why-card-icon"><i class="fas fa-chalkboard-teacher"></i></div>
-          <h3>눈으로 보며 설명드려요</h3>
-          <p>덴탈커넥트와 시각 자료로 이해하실 때까지 충분히 설명드립니다.</p>
-          <div class="why-card-stat"><span class="num">100</span><span class="unit">% 이해될 때까지</span></div>
-        </div>
-        <div class="why-card reveal delay-2">
-          <div class="why-card-icon"><i class="fas fa-shield-virus"></i></div>
-          <h3>수술실 위생까지 걱정되셨나요?</h3>
-          <p>1인 1기구 원칙, 개별 멸균 패키지, 에어샤워 시스템으로 공기까지 관리합니다.</p>
-          <div class="why-card-stat"><span class="num">1:1</span><span class="unit">기구 멸균 원칙</span></div>
-        </div>
-        <div class="why-card reveal delay-3">
-          <div class="why-card-icon"><i class="fas fa-tools"></i></div>
-          <h3>보철 때문에 두 번 오실 필요 없습니다</h3>
-          <p>충남권 대규모 원내 기공소 — 5인 전문 기공사가 제작부터 당일 조정까지 한 건물에서 끝냅니다.</p>
-          <div class="why-card-stat"><span class="num">5</span><span class="unit">인 전문 기공사</span></div>
-        </div>
-      </div>
-      
-      <!-- Patient Concerns -->
-      <div class="patient-concerns reveal">
-        <h3><i class="fas fa-question-circle"></i> 이런 고민, 하고 계시지 않나요?</h3>
-        <div class="concerns-grid">
-          <div class="concern-item">
-            <i class="fas fa-times-circle"></i>
-            <span class="problem-text">"치과가 무서워서 미루고 있어요"</span>
-            <i class="fas fa-arrow-right"></i>
-            <span class="solution">수면 치료로 편안하게</span>
-          </div>
-          <div class="concern-item">
-            <i class="fas fa-times-circle"></i>
-            <span class="problem-text">"평일엔 시간이 없어요"</span>
-            <i class="fas fa-arrow-right"></i>
-            <span class="solution">일요일, 공휴일도 OK</span>
-          </div>
-          <div class="concern-item">
-            <i class="fas fa-times-circle"></i>
-            <span class="problem-text">"비용이 얼마나 들지 걱정돼요"</span>
-            <i class="fas fa-arrow-right"></i>
-            <span class="solution">투명한 비용 안내</span>
-          </div>
-          <div class="concern-item">
-            <i class="fas fa-times-circle"></i>
-            <span class="problem-text">"다른 치과에서 안 된다고 했어요"</span>
-            <i class="fas fa-arrow-right"></i>
-            <span class="solution">14인 협진으로 해결</span>
-          </div>
-          <div class="concern-item">
-            <i class="fas fa-times-circle"></i>
-            <span class="problem-text">"아이가 치과를 너무 무서워해요"</span>
-            <i class="fas fa-arrow-right"></i>
-            <span class="solution">소아 전문의 3인 상주</span>
-          </div>
-          <div class="concern-item">
-            <i class="fas fa-times-circle"></i>
-            <span class="problem-text">"여러 군데 다니기 번거로워요"</span>
-            <i class="fas fa-arrow-right"></i>
-            <span class="solution">한 건물에서 모든 진료</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════ TREATMENTS ═══════ -->
-  <section class="treatment-section section" aria-label="진료 안내">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-badge"><i class="fas fa-tooth"></i> 진료 안내</span>
-        <h2 class="section-title">어떤 치료가 <span class="text-gradient">필요하신가요?</span></h2>
-        <p class="section-subtitle">내가 겪게 될 일이 궁금하다면, 기대와 부담을 함께 살펴보세요.</p>
-      </div>
-      
-      <!-- SUBPAGE-CARDS:START -->
-<div id="home-treatment-cards" class="subpage-card-grid" aria-label="궁금한 진료부터 살펴보기"><a class="subpage-card" href="/treatments/implant"><img src="/images/treatment-editorial/implant/4043c51b9f1d4b56/thumbnail.jpg" alt="뼈 속 임플란트 위에 지대주와 드라이버가 놓인 단면 설명 모형" width="600" height="600" loading="lazy" decoding="async"><div class="subpage-card-copy"><h3>천안 임플란트</h3><p>수술이 두렵고, 비용도 막막하다면</p><span class="subpage-card-more">장점·부담·준비 사항 읽기 <span aria-hidden="true">↗</span></span></div></a>
-<a class="subpage-card" href="/treatments/invisalign"><img src="/images/treatment-editorial/invisalign/70de63e6bb0b7bb4/thumbnail.jpg" alt="장갑 낀 손이 윗니 아래에서 투명 교정장치를 들고 있는 설명 이미지" width="600" height="600" loading="lazy" decoding="async"><div class="subpage-card-copy"><h3>천안 교정·인비절라인</h3><p>내 생활에 맞는 교정 방법이 궁금하다면</p><span class="subpage-card-more">장점·부담·준비 사항 읽기 <span aria-hidden="true">↗</span></span></div></a>
-<a class="subpage-card" href="/treatments/glownate"><img src="/images/treatment-editorial/glownate/9bb87e91ad25d393/thumbnail.jpg" alt="앞니 표면 앞에 얇은 세라믹 보철을 들고 있는 설명 이미지" width="600" height="600" loading="lazy" decoding="async"><div class="subpage-card-copy"><h3>천안 글로우네이트</h3><p>치아를 다듬는 양과 자연스러움이 걱정된다면</p><span class="subpage-card-more">장점·부담·준비 사항 읽기 <span aria-hidden="true">↗</span></span></div></a>
-<a class="subpage-card" href="/treatments/wisdom-tooth"><img src="/images/treatment-editorial/wisdom-tooth/256ef33eb3eb7c4b/thumbnail.jpg" alt="분리된 사랑니 조각을 기구가 잡고 아래 치아와 뼈 단면이 보이는 설명용 모형" width="600" height="600" loading="lazy" decoding="async"><div class="subpage-card-copy"><h3>천안 사랑니 발치</h3><p>꼭 뽑아야 할지, 발치 후에는 어떨지</p><span class="subpage-card-more">장점·부담·준비 사항 읽기 <span aria-hidden="true">↗</span></span></div></a>
-<a class="subpage-card" href="/treatments/pediatric"><img src="/images/treatment-editorial/pediatric/8f17d13986873e7d/thumbnail.jpg" alt="다듬은 유치 어금니 위에 금속 크라운을 들고 있는 설명 이미지" width="600" height="600" loading="lazy" decoding="async"><div class="subpage-card-copy"><h3>천안 소아치과</h3><p>아이가 무서워하고 울어도 괜찮을까요</p><span class="subpage-card-more">장점·부담·준비 사항 읽기 <span aria-hidden="true">↗</span></span></div></a>
-<a class="subpage-card" href="/treatments/cavity"><img src="/images/treatment-editorial/cavity/81583dd586bb2974/thumbnail.jpg" alt="갈색 충치 부위가 있는 어금니 단면에 둥근 기구와 별도의 흡입 기구가 놓인 설명용 모형" width="600" height="600" loading="lazy" decoding="async"><div class="subpage-card-copy"><h3>천안 충치치료</h3><p>얼마나 깊은지, 어떤 재료가 필요한지</p><span class="subpage-card-more">장점·부담·준비 사항 읽기 <span aria-hidden="true">↗</span></span></div></a></div>
-<!-- SUBPAGE-CARDS:END -->
-      <aside id="home-symptom-checker" aria-labelledby="home-symptom-title" style="margin:0 0 28px;padding:24px;border:1px solid #d8c7b4;border-radius:18px;background:#faf7f3;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
-        <div style="flex:1 1 260px;">
-          <h3 id="home-symptom-title" style="margin:0 0 8px;color:#6B4226;font-size:1.15rem;">어떤 진료인지 모르겠다면? 증상으로 찾아보세요</h3>
-          <p style="margin:0;color:#57534e;line-height:1.7;">불편한 부위와 증상을 선택하면 관련 진료와 사례를 안내합니다.<br>검사 전 참고 정보이며, 진단이나 치료 결정은 아닙니다.</p>
-        </div>
-        <a id="home-symptom-link" href="/symptom-checker" class="btn btn-primary" style="white-space:normal;min-height:48px;">내 증상으로 진료 찾기 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-      </aside>
-
-      <div class="treatment-grid">
-
-
-        <a href="/treatments/orthodontics" class="treatment-card reveal delay-3">
-          <span class="treatment-card-arrow"><i class="fas fa-arrow-right"></i></span>
-          <div class="treatment-card-icon"><i class="fas fa-tooth"></i></div>
-          <h3>치아교정</h3>
-          <p>삐뚤어진 치아와 부정교합을 바로잡아<br>기능과 미소를 함께 되찾는 치료<br>메탈·세라믹·설측 · 서울대 교정 전문의 · 1F</p>
-        </a>
-
-        <a href="/treatments/implant-revision" class="treatment-card featured reveal delay-1" data-treatment="implant-revision">
-          <span class="treatment-card-arrow"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-          <div class="treatment-card-icon"><i class="fas fa-arrow-rotate-left" aria-hidden="true"></i></div>
-          <h3>임플란트 재수술</h3>
-          <p>또 수술해야 할까, 이번에는 괜찮을까.<br>반복되는 불편과 걱정부터 듣고<br>유지할 수 있는 방법부터 살핍니다.</p>
-          <span class="treatment-tag">재수술 · 재치료 상담</span>
-        </a>
-
-        <a href="/treatments/aesthetic" class="treatment-card reveal delay-3">
-          <span class="treatment-card-arrow"><i class="fas fa-arrow-right"></i></span>
-          <div class="treatment-card-icon"><i class="fas fa-smile-beam"></i></div>
-          <h3>심미치료</h3>
-          <p>변색·깨짐·벌어진 치아를 개선해<br>자연스럽고 조화로운 미소를 디자인<br>라미네이트 · 미백 · 잇몸 성형 · 5F</p>
-        </a>
-        <a href="/treatments/sedation" class="treatment-card reveal delay-2">
-          <span class="treatment-card-arrow"><i class="fas fa-arrow-right"></i></span>
-          <div class="treatment-card-icon"><i class="fas fa-moon"></i></div>
-          <h3>수면치과</h3>
-          <p>치과 공포가 심한 분을 위한 진정 치료<br>웃음가스·수면마취로 편안히 잠든 사이<br>임플란트·발치·충치 치료까지 완료</p>
-        </a>
-      </div>
-      
-      <!-- 임플란트 세부 진료 바로가기 (크롤링 depth 축소용 내부 링크) -->
-      <div class="reveal" style="margin-top:32px;background:linear-gradient(135deg,#f8f5f1 0%,#f0ebe4 100%);border-radius:16px;padding:28px 24px;text-align:center;">
-        <p style="font-size:1.05rem;color:#6B4226;margin-bottom:14px;font-weight:700;"><i class="fas fa-tooth" style="margin-right:6px;"></i>천안 임플란트 세부 진료</p>
-        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
-          <a href="/treatments/implant-sedation" style="display:inline-block;padding:7px 14px;background:#fff;color:#6B4226;border:1px solid #d4c4b0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">😴 수면 임플란트</a>
-          <a href="/treatments/implant-sinus-lift" style="display:inline-block;padding:7px 14px;background:#fff;color:#6B4226;border:1px solid #d4c4b0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">🦴 상악동거상술</a>
-          <a href="/treatments/fixture-straumann-roxolid" style="display:inline-block;padding:7px 14px;background:#fff;color:#6B4226;border:1px solid #d4c4b0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">🇨🇭 스트라우만 임플란트</a>
-          <a href="/treatments/implant-navigation" style="display:inline-block;padding:7px 14px;background:#fff;color:#6B4226;border:1px solid #d4c4b0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">🎯 네비게이션 임플란트</a>
-          <a href="/treatments/implant-immediate" style="display:inline-block;padding:7px 14px;background:#fff;color:#6B4226;border:1px solid #d4c4b0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">⚡ 발치즉시 임플란트</a>
-          <a href="/treatments/implant-full-mouth" style="display:inline-block;padding:7px 14px;background:#fff;color:#6B4226;border:1px solid #d4c4b0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">🔄 전체 임플란트</a>
-          <a href="/treatments/implant-advanced" style="display:inline-block;padding:7px 14px;background:#fff;color:#6B4226;border:1px solid #d4c4b0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">💪 고난도 임플란트</a>
-          <a href="/treatments/implant-flapless" style="display:inline-block;padding:7px 14px;background:#fff;color:#6B4226;border:1px solid #d4c4b0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">✂️ 비절개 임플란트</a>
-          <a href="/treatments/implant-revision" style="display:inline-block;padding:7px 14px;background:#fff;color:#6B4226;border:1px solid #d4c4b0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">🔧 임플란트 재수술</a>
-          <a href="/treatments/implant-hybrid" style="display:inline-block;padding:7px 14px;background:#fff;color:#6B4226;border:1px solid #d4c4b0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">🏗️ 올온4·올온6</a>
-          <a href="/treatments/implant-immediate-loading" style="display:inline-block;padding:7px 14px;background:#fff;color:#6B4226;border:1px solid #d4c4b0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">⏱️ 즉시로딩 임플란트</a>
-          <a href="/treatments/implant-overdenture" style="display:inline-block;padding:7px 14px;background:#fff;color:#6B4226;border:1px solid #d4c4b0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">🦷 임플란트 틀니</a>
-          <a href="/treatments/fixture-osstem-ca" style="display:inline-block;padding:7px 14px;background:#fff;color:#6B4226;border:1px solid #d4c4b0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">🇰🇷 오스템 CA</a>
-          <a href="/treatments/fixture-osstem-soi" style="display:inline-block;padding:7px 14px;background:#fff;color:#6B4226;border:1px solid #d4c4b0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">🇰🇷 오스템 SOI</a>
-          <a href="/treatments/implant-holiday" style="display:inline-block;padding:7px 14px;background:#fff;color:#6B4226;border:1px solid #d4c4b0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">📅 공휴일 임플란트</a>
-        </div>
-      </div>
-
-      <!-- 인비절라인·교정 세부 진료 바로가기 (크롤링 depth 축소용 내부 링크) -->
-      <div class="reveal" style="margin-top:20px;background:linear-gradient(135deg,#f1f5f8 0%,#e4ebe4 100%);border-radius:16px;padding:28px 24px;text-align:center;">
-        <p style="font-size:1.05rem;color:#2E6B4F;margin-bottom:14px;font-weight:700;"><i class="fas fa-teeth" style="margin-right:6px;"></i>천안 인비절라인·교정 세부 진료</p>
-        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
-          <a href="/treatments/invisalign-best" style="display:inline-block;padding:7px 14px;background:#fff;color:#2E6B4F;border:1px solid #b0d4c0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">💎 인비절라인 컴프리헨시브</a>
-          <a href="/treatments/invisalign-moderate" style="display:inline-block;padding:7px 14px;background:#fff;color:#2E6B4F;border:1px solid #b0d4c0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">⚖️ 인비절라인 모더레이트</a>
-          <a href="/treatments/invisalign-light" style="display:inline-block;padding:7px 14px;background:#fff;color:#2E6B4F;border:1px solid #b0d4c0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">🪶 인비절라인 라이트</a>
-          <a href="/treatments/invisalign-express" style="display:inline-block;padding:7px 14px;background:#fff;color:#2E6B4F;border:1px solid #b0d4c0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">⚡ 인비절라인 익스프레스</a>
-          <a href="/treatments/invisalign-first" style="display:inline-block;padding:7px 14px;background:#fff;color:#2E6B4F;border:1px solid #b0d4c0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">👶 인비절라인 퍼스트</a>
-          <a href="/treatments/ortho-best" style="display:inline-block;padding:7px 14px;background:#fff;color:#2E6B4F;border:1px solid #b0d4c0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">🏆 교정 베스트 프로그램</a>
-          <a href="/treatments/ortho-moderate" style="display:inline-block;padding:7px 14px;background:#fff;color:#2E6B4F;border:1px solid #b0d4c0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">📐 교정 모더레이트</a>
-          <a href="/treatments/ortho-light" style="display:inline-block;padding:7px 14px;background:#fff;color:#2E6B4F;border:1px solid #b0d4c0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">🍃 교정 라이트</a>
-          <a href="/treatments/ortho-express" style="display:inline-block;padding:7px 14px;background:#fff;color:#2E6B4F;border:1px solid #b0d4c0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">🚀 교정 익스프레스</a>
-          <a href="/treatments/ortho-first" style="display:inline-block;padding:7px 14px;background:#fff;color:#2E6B4F;border:1px solid #b0d4c0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">🧒 교정 퍼스트</a>
-          <a href="/treatments/orthodontic-clarity-ultra" style="display:inline-block;padding:7px 14px;background:#fff;color:#2E6B4F;border:1px solid #b0d4c0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">✨ 클래리티 울트라</a>
-          <a href="/treatments/orthodontic-clippy-c" style="display:inline-block;padding:7px 14px;background:#fff;color:#2E6B4F;border:1px solid #b0d4c0;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">🔗 클리피씨 교정</a>
-        </div>
-      </div>
-
-      <!-- 천안 라미네이트(글로우네이트) 세부 진료 바로가기 -->
-      <div class="reveal" style="margin-top:20px;background:linear-gradient(135deg,#fdf6f0 0%,#f5e8d8 100%);border-radius:16px;padding:28px 24px;text-align:center;">
-        <p style="font-size:1.05rem;color:#8B4513;margin-bottom:14px;font-weight:700;"><i class="fas fa-sparkles" style="margin-right:6px;"></i>천안 라미네이트(글로우네이트) 세부 진료</p>
-        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
-          <a href="/treatments/glownate" style="display:inline-block;padding:7px 14px;background:#fff;color:#8B4513;border:1px solid #d4b896;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">✨ 글로우네이트 (천안 라미네이트)</a>
-          <a href="/guide/laminate" style="display:inline-block;padding:7px 14px;background:#fff;color:#8B4513;border:1px solid #d4b896;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">📖 천안 라미네이트 완벽 가이드</a>
-          <a href="/treatments/aesthetic" style="display:inline-block;padding:7px 14px;background:#fff;color:#8B4513;border:1px solid #d4b896;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">💎 천안 심미치료</a>
-          <a href="/treatments/whitening" style="display:inline-block;padding:7px 14px;background:#fff;color:#8B4513;border:1px solid #d4b896;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">🦷 천안 치아미백</a>
-          <a href="/area/cheonan" style="display:inline-block;padding:7px 14px;background:#fff;color:#8B4513;border:1px solid #d4b896;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">📍 천안 치과 안내</a>
-          <a href="/area/asan" style="display:inline-block;padding:7px 14px;background:#fff;color:#8B4513;border:1px solid #d4b896;border-radius:20px;text-decoration:none;font-size:0.82rem;font-weight:600;">📍 아산 치과 안내</a>
-        </div>
-      </div>
-
-      <div class="text-center mt-8 reveal">
-        <a href="/treatments/" class="btn btn-outline btn-lg">
-          전체 진료 안내 보기 <i class="fas fa-arrow-right"></i>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════ 가격 안내 진입 블록 (AEO: /pricing 내부링크 허브) ═══════ -->
-  <!-- 2026-07-02 신설: '천안 치과 가격/비용' 질문 매칭 + /pricing 앵커 링크 그물망 -->
-  <section class="section" id="home-pricing-entry" aria-label="천안 치과 가격 안내 바로가기" style="background:#FBF8F4;padding:56px 0;">
-    <div class="container" style="max-width:960px;">
-      <div class="section-header reveal" style="text-align:center;margin-bottom:28px;">
-        <span class="section-badge" style="display:inline-block;padding:6px 16px;background:#6B4226;color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.1em;border-radius:999px;margin-bottom:14px;"><i class="fas fa-won-sign"></i> 가격 안내</span>
-        <h2 class="section-title" style="font-size:clamp(1.5rem,3.2vw,2.2rem);font-weight:800;color:#1a1917;margin-bottom:10px;letter-spacing:-.02em;">치료 가격이 <span class="text-gradient">궁금하세요?</span></h2>
-        <p class="section-subtitle" style="color:#6b6862;">천안 서울비디치과는 비급여 수가표·가격을 전 항목 투명하게 공개합니다 — 임플란트 80~160만원, 인비절라인 300~700만원, 라미네이트 1본 80만원</p>
-      </div>
-      <nav aria-label="시술별 가격 바로가기" class="reveal" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:24px;">
-        <a href="/pricing#implant-price" style="display:inline-block;padding:8px 16px;background:#fff;color:#6B4226;border:1px solid #d4b896;border-radius:20px;text-decoration:none;font-size:0.85rem;font-weight:600;">🦷 임플란트 가격 80~160만원</a>
-        <a href="/pricing#ortho-price" style="display:inline-block;padding:8px 16px;background:#fff;color:#6B4226;border:1px solid #d4b896;border-radius:20px;text-decoration:none;font-size:0.85rem;font-weight:600;">😁 교정·인비절라인 300~700만원</a>
-        <a href="/pricing#laminate-price" style="display:inline-block;padding:8px 16px;background:#fff;color:#6B4226;border:1px solid #d4b896;border-radius:20px;text-decoration:none;font-size:0.85rem;font-weight:600;">✨ 라미네이트 1본 80만원</a>
-        <a href="/pricing#scaling-price" style="display:inline-block;padding:8px 16px;background:#fff;color:#6B4226;border:1px solid #d4b896;border-radius:20px;text-decoration:none;font-size:0.85rem;font-weight:600;">🪥 스케일링 보험 약 1.5~2만원</a>
-        <a href="/pricing#resin-price" style="display:inline-block;padding:8px 16px;background:#fff;color:#6B4226;border:1px solid #d4b896;border-radius:20px;text-decoration:none;font-size:0.85rem;font-weight:600;">🔧 레진 충치치료 5~25만원</a>
-        <a href="/pricing#crown-price" style="display:inline-block;padding:8px 16px;background:#fff;color:#6B4226;border:1px solid #d4b896;border-radius:20px;text-decoration:none;font-size:0.85rem;font-weight:600;">👑 크라운·인레이 35~55만원</a>
-        <a href="/pricing#denture-price" style="display:inline-block;padding:8px 16px;background:#fff;color:#6B4226;border:1px solid #d4b896;border-radius:20px;text-decoration:none;font-size:0.85rem;font-weight:600;">🦷 틀니 150~200만원</a>
-        <a href="/pricing#whitening-price" style="display:inline-block;padding:8px 16px;background:#fff;color:#6B4226;border:1px solid #d4b896;border-radius:20px;text-decoration:none;font-size:0.85rem;font-weight:600;">💎 치아미백 4.9만원~</a>
-      </nav>
-      <div class="text-center reveal">
-        <a href="/pricing" class="btn btn-lg" style="display:inline-flex;align-items:center;gap:8px;padding:14px 28px;background:#6B4226;color:#fff;border-radius:12px;text-decoration:none;font-weight:700;">
-          <i class="fas fa-list"></i> 전체 비급여 수가표·가격 보기
-        </a>
-        <p style="margin-top:12px;font-size:0.82rem;color:#8b877f;">숨겨진 추가 비용 없이, 치료 전 모든 비용을 투명하게 안내합니다</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="home-local-care" class="section" aria-labelledby="home-local-title" style="background:#f5f4ef;padding:76px 0;">
-    <style>#home-local-care .local-pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}#home-local-care .local-city{padding:34px;background:white;border:1px solid #d7ddda;border-radius:5px}#home-local-care .local-city h3{font-size:1.8rem;color:#172d38;margin:12px 0 16px}#home-local-care p{line-height:1.85;color:#53626a;word-break:keep-all}#home-local-care .local-links{display:grid;gap:0;margin-top:23px}#home-local-care .local-links a{padding:15px 0;border-top:1px solid #dde2df;font-weight:700;color:#235e68;display:flex;justify-content:space-between;text-decoration:none}#home-local-care .local-links small{font-weight:400;color:#607179}#home-local-care details{padding:19px 0;border-bottom:1px solid #d7ddda}#home-local-care summary{cursor:pointer;font-weight:700;color:#172d38;line-height:1.6}#home-local-care details p{margin-top:12px}#home-local-care a:focus-visible,#home-local-care summary:focus-visible{outline:3px solid #b28b55;outline-offset:4px}@media(max-width:700px){#home-local-care .local-pair{grid-template-columns:1fr}#home-local-care .local-city{padding:26px}#home-local-care .local-links small{display:none}}</style>
-    <div class="container"><div class="section-header" style="text-align:left;max-width:750px;margin-bottom:32px;"><p style="color:#856238;font-size:.78rem;font-weight:700;letter-spacing:.16em;">CHEONAN & ASAN</p><h2 id="home-local-title" style="font-size:clamp(1.8rem,3.5vw,2.8rem);line-height:1.3;color:#172d38;margin:15px 0;">천안과 아산,<br>생활 가까이에서 이어가는 진료</h2><p>치료 방법뿐 아니라 오가는 시간과 다음 방문도 중요합니다. 거주 지역에서 준비할 내용을 살펴보세요. 서울비디치과의 실제 진료 장소는 천안 불당동입니다.</p></div>
-    <div class="local-pair"><article class="local-city"><p style="font-size:.78rem;letter-spacing:.15em;color:#856238;">CHEONAN</p><h3>천안에서 찾는 진료</h3><p>불당동을 비롯한 천안 생활권에서 치아의 불편과 치료 선택을 살펴보세요. 진료 과정과 위치·주차 안내를 함께 확인할 수 있습니다.</p><div class="local-links"><a href="/area/cheonan">천안 치과 방문 안내 <span aria-hidden="true">↗</span></a><a href="/treatments/implant">천안 임플란트 <small>검사·수술·보철·관리</small></a><a href="/treatments/orthodontics">천안 치아교정 <small>진단·장치·유지관리</small></a><a href="/treatments/invisalign">천안 인비절라인 <small>투명교정과 일상</small></a><a href="/treatments/glownate">천안 라미네이트 <small>앞니의 모양과 색</small></a><a href="/area/buldang">불당동 위치·주차 안내 <span aria-hidden="true">↗</span></a></div></article>
-    <article class="local-city"><p style="font-size:.78rem;letter-spacing:.15em;color:#856238;">ASAN</p><h3>아산에서 찾는 진료</h3><p>배방·탕정·온양 등 아산에서 방문하는 분을 위해 치료 선택, 비용 상담, 반복 내원 준비를 정리했습니다. 나에게 필요한 안내부터 읽어보세요.</p><div class="local-links"><a href="/area/asan">아산 치과 종합 안내 <span aria-hidden="true">↗</span></a><a href="/area/asan-implant">아산 임플란트 <small>치료 비교·비용·내원</small></a><a href="/area/asan-orthodontics">아산 치아교정 <small>아동·성인·장치 선택</small></a><a href="/area/asan-invisalign">아산 인비절라인 <small>착용·관리·진료계획</small></a><a href="/area/asan-laminate">아산 라미네이트 <small>보존 범위·대안 비교</small></a><a href="/area/asan#asan-visit">아산 출발 방문 준비 <span aria-hidden="true">↗</span></a></div></article></div>
-    <div style="margin-top:30px"><details><summary>아산에서 천안 치과까지 얼마나 걸리나요?</summary><p>아산의 출발 지역과 교통 상황에 따라 다릅니다. 배방·탕정·온양 등 실제 출발지에서 충남 천안시 서북구 불당34길 14까지의 경로를 확인해 주세요. 진료시간뿐 아니라 환승과 주차 시간도 함께 고려하는 것이 좋습니다.</p></details><details><summary>아산에서 임플란트와 교정을 상담하려면 무엇을 확인하나요?</summary><p>임플란트는 검사·수술·보철·관리, 치아교정은 진단·장치 선택·정기 내원·유지관리까지 확인해 주세요. 아산 진료 가이드에서 치료별 선택 기준과 방문 준비를 살펴볼 수 있습니다. 실제 진료는 천안 불당동 서울비디치과에서 이루어집니다.</p></details></div></div>
-  </section>
-
-  <!-- ═══════ 종합 가이드 SECTION ═══════ -->
-  <section class="guide-section section" aria-label="치과 진료 종합 가이드" style="background:linear-gradient(180deg,#fafaf9 0%,#f5f4f1 100%);padding:80px 0;">
-    <div class="container">
-      <div class="text-center mb-10 reveal">
-        <div style="display:inline-block;padding:6px 16px;background:#1a1917;color:#C8A97E;font-size:.75rem;font-weight:700;letter-spacing:.15em;border-radius:999px;margin-bottom:16px;">
-          ENCYCLOPEDIA · 백과사전급 가이드
-        </div>
-        <h2 style="font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;color:#1a1917;margin-bottom:14px;letter-spacing:-.02em;">
-          치과 진료, <span style="color:#C8A97E;">제대로 알고 받자</span>
-        </h2>
-        <p style="font-size:1.05rem;color:#555;max-width:720px;margin:0 auto;line-height:1.7;">
-          서울대 출신 전문의 14인이 정리한 임플란트·인비절라인·라미네이트 종합 가이드.<br>
-          광고가 아닌 학술 근거 기반의 100+ FAQ로 모든 궁금증을 해결하세요.
-        </p>
-      </div>
-
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:40px;">
-        
-        <!-- Card 1: 임플란트 가이드 -->
-        <a href="/guide/implant" class="reveal" style="display:block;background:#fff;border:1px solid #e8e6e0;border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;transition:all .3s ease;box-shadow:0 4px 20px rgba(0,0,0,.04);">
-          <div style="background:linear-gradient(135deg,#1a1917 0%,#2d2926 100%);padding:32px 28px;position:relative;">
-            <div style="position:absolute;top:16px;right:16px;background:#C8A97E;color:#1a1917;font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.1em;">GUIDE 01</div>
-            <div style="font-size:2.5rem;margin-bottom:12px;">🦷</div>
-            <h3 style="color:#fff;font-size:1.5rem;font-weight:800;margin:0 0 8px;letter-spacing:-.01em;">천안 임플란트 완벽 가이드</h3>
-            <p style="color:#C8A97E;font-size:.9rem;margin:0;font-weight:600;">천안·아산 임플란트 종류·비용·과정·수명·부작용</p>
-          </div>
-          <div style="padding:24px 28px;">
-            <p style="color:#555;font-size:.95rem;line-height:1.7;margin:0 0 16px;">
-              Cochrane Review·Pjetursson 2007 등 학술 근거 기반. 골이식·상악동거상술·디지털 임플란트까지 모든 정보를 한 페이지에 담았습니다.
-            </p>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;">
-              <span style="font-size:.75rem;background:#f5f4f1;color:#666;padding:4px 10px;border-radius:999px;">35+ FAQ</span>
-              <span style="font-size:.75rem;background:#f5f4f1;color:#666;padding:4px 10px;border-radius:999px;">16 섹션</span>
-              <span style="font-size:.75rem;background:#f5f4f1;color:#666;padding:4px 10px;border-radius:999px;">학술 근거</span>
-            </div>
-            <div style="color:#C8A97E;font-weight:700;font-size:.9rem;display:flex;align-items:center;gap:8px;">
-              가이드 읽기 <i class="fas fa-arrow-right"></i>
-            </div>
-          </div>
-        </a>
-
-        <!-- Card 2: 인비절라인 가이드 -->
-        <a href="/guide/invisalign" class="reveal" style="display:block;background:#fff;border:1px solid #e8e6e0;border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;transition:all .3s ease;box-shadow:0 4px 20px rgba(0,0,0,.04);">
-          <div style="background:linear-gradient(135deg,#1a1917 0%,#2d2926 100%);padding:32px 28px;position:relative;">
-            <div style="position:absolute;top:16px;right:16px;background:#C8A97E;color:#1a1917;font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.1em;">GUIDE 02</div>
-            <div style="font-size:2.5rem;margin-bottom:12px;">😁</div>
-            <h3 style="color:#fff;font-size:1.5rem;font-weight:800;margin:0 0 8px;letter-spacing:-.01em;">천안 인비절라인 완벽 가이드</h3>
-            <p style="color:#C8A97E;font-size:.9rem;margin:0;font-weight:600;">천안·아산 인비절라인 7가지 패키지·치료기간·비용</p>
-          </div>
-          <div style="padding:24px 28px;">
-            <p style="color:#555;font-size:.95rem;line-height:1.7;margin:0 0 16px;">
-              SmartTrack 소재과학부터 Express·Lite·Comprehensive·Teen까지 7가지 패키지 비교. ClinCheck·어트랙먼트·IPR 원리를 모두 설명합니다.
-            </p>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;">
-              <span style="font-size:.75rem;background:#f5f4f1;color:#666;padding:4px 10px;border-radius:999px;">35+ FAQ</span>
-              <span style="font-size:.75rem;background:#f5f4f1;color:#666;padding:4px 10px;border-radius:999px;">19 섹션</span>
-              <span style="font-size:.75rem;background:#f5f4f1;color:#666;padding:4px 10px;border-radius:999px;">패키지 비교</span>
-            </div>
-            <div style="color:#C8A97E;font-weight:700;font-size:.9rem;display:flex;align-items:center;gap:8px;">
-              가이드 읽기 <i class="fas fa-arrow-right"></i>
-            </div>
-          </div>
-        </a>
-
-        <!-- Card 3: 라미네이트 가이드 -->
-        <a href="/guide/laminate" class="reveal" style="display:block;background:#fff;border:1px solid #e8e6e0;border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;transition:all .3s ease;box-shadow:0 4px 20px rgba(0,0,0,.04);">
-          <div style="background:linear-gradient(135deg,#1a1917 0%,#2d2926 100%);padding:32px 28px;position:relative;">
-            <div style="position:absolute;top:16px;right:16px;background:#C8A97E;color:#1a1917;font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.1em;">GUIDE 03</div>
-            <div style="font-size:2.5rem;margin-bottom:12px;">✨</div>
-            <h3 style="color:#fff;font-size:1.5rem;font-weight:800;margin:0 0 8px;letter-spacing:-.01em;">천안 라미네이트 완벽 가이드</h3>
-            <p style="color:#C8A97E;font-size:.9rem;margin:0;font-weight:600;">천안·아산 라미네이트 5가지 종류·수명·글로우네이트</p>
-          </div>
-          <div style="padding:24px 28px;">
-            <p style="color:#555;font-size:.95rem;line-height:1.7;margin:0 0 16px;">
-              emax·empress·지르코니아 비교부터 '무삭제 라미네이트의 진실'까지. 차세대 옵션 글로우네이트와의 7가지 차이도 한눈에.
-            </p>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;">
-              <span style="font-size:.75rem;background:#f5f4f1;color:#666;padding:4px 10px;border-radius:999px;">30+ FAQ</span>
-              <span style="font-size:.75rem;background:#f5f4f1;color:#666;padding:4px 10px;border-radius:999px;">16 섹션</span>
-              <span style="font-size:.75rem;background:#f5f4f1;color:#666;padding:4px 10px;border-radius:999px;">글로우네이트</span>
-            </div>
-            <div style="color:#C8A97E;font-weight:700;font-size:.9rem;display:flex;align-items:center;gap:8px;">
-              가이드 읽기 <i class="fas fa-arrow-right"></i>
-            </div>
-          </div>
-        </a>
-
-      </div>
-
-      <div class="text-center mt-8 reveal" style="margin-top:40px;">
-        <a href="/guide/" class="btn btn-outline btn-lg">
-          전체 가이드 보기 <i class="fas fa-arrow-right"></i>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════ 치BTI BANNER ═══════ -->
-  <section class="checkup-banner-section" aria-label="치BTI 구강 유형 테스트" style="padding:0;overflow:hidden;">
-    <div style="position:relative;background:linear-gradient(135deg, #0F0A1A 0%, #1A1035 50%, #0F0A1A 100%);padding:80px 24px;overflow:hidden;">
-      
-      <!-- Background decorations -->
-      <div style="position:absolute;top:-60px;right:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(124,58,237,0.15),transparent 70%);border-radius:50%;"></div>
-      <div style="position:absolute;bottom:-40px;left:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(236,72,153,0.12),transparent 70%);border-radius:50%;"></div>
-      
-      <!-- Floating emojis -->
-      <div style="position:absolute;top:20%;left:8%;font-size:2rem;opacity:0.12;animation:float1 6s ease-in-out infinite;">🦷</div>
-      <div style="position:absolute;top:55%;right:8%;font-size:1.5rem;opacity:0.08;animation:float2 8s ease-in-out infinite;">🧬</div>
-      <div style="position:absolute;bottom:15%;left:20%;font-size:1.8rem;opacity:0.06;animation:float1 7s ease-in-out infinite reverse;">☠️</div>
-      <div style="position:absolute;top:30%;right:25%;font-size:1.3rem;opacity:0.06;animation:float2 9s ease-in-out infinite reverse;">👑</div>
-      
-      <style>
-        @keyframes float1 { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-15px) rotate(5deg)} }
-        @keyframes float2 { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-20px) rotate(-8deg)} }
-        
-        .chbti-cta-btn {
-          display:inline-flex;align-items:center;gap:10px;
-          padding:18px 40px;
-          background:linear-gradient(135deg,#7C3AED,#EC4899);
-          color:white;
-          font-size:1.15rem;font-weight:800;
-          border-radius:60px;
-          text-decoration:none;
-          transition:all 0.3s ease;
-          box-shadow:0 4px 24px rgba(124,58,237,0.35);
-          position:relative;
-          overflow:hidden;
-        }
-        .chbti-cta-btn:hover {
-          transform:translateY(-3px) scale(1.02);
-          box-shadow:0 8px 40px rgba(124,58,237,0.5);
-          color:white;
-        }
-        .chbti-cta-btn::after {
-          content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
-          background:linear-gradient(45deg,transparent,rgba(255,255,255,0.12),transparent);
-          transform:rotate(45deg);
-          animation:shimmer 3s ease-in-out infinite;
-        }
-        @keyframes shimmer {
-          0%{transform:translateX(-100%) rotate(45deg)}
-          100%{transform:translateX(100%) rotate(45deg)}
-        }
-        
-        .chbti-type-preview {
-          display:inline-flex;align-items:center;justify-content:center;
-          width:100px;height:100px;
-          border:3px solid rgba(124,58,237,0.3);
-          border-radius:50%;
-          font-size:3rem;
-          position:relative;
-          animation:pulseGlow 2s ease-in-out infinite;
-        }
-        @keyframes pulseGlow {
-          0%,100%{box-shadow:0 0 20px rgba(124,58,237,0.2)}
-          50%{box-shadow:0 0 40px rgba(124,58,237,0.4)}
-        }
-        
-        .chbti-banner-pills {
-          display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px;
-        }
-        .chbti-pill {
-          padding:8px 18px;
-          background:rgba(255,255,255,0.06);
-          border:1px solid rgba(255,255,255,0.1);
-          border-radius:30px;
-          font-size:0.85rem;font-weight:600;
-          color:rgba(255,255,255,0.7);
-          display:flex;align-items:center;gap:6px;
-        }
-        .chbti-pill i { color:#A78BFA; }
-      </style>
-      
-      <div style="position:relative;z-index:2;max-width:800px;margin:0 auto;text-align:center;">
-        
-        <div class="chbti-type-preview reveal" style="margin-bottom:28px;">🦷</div>
-        
-        <div style="display:inline-flex;align-items:center;gap:8px;padding:8px 20px;background:rgba(124,58,237,0.15);border-radius:30px;font-size:0.85rem;font-weight:700;color:#A78BFA;margin-bottom:20px;">
-          <i class="fas fa-dna"></i> 16가지 구강 유형 테스트
-        </div>
-        
-        <h2 class="reveal delay-1" style="font-size:clamp(1.8rem,5vw,2.8rem);font-weight:900;color:white;line-height:1.2;margin-bottom:16px;letter-spacing:-0.03em;">
-          MBTI 말고<br><span style="background:linear-gradient(135deg,#7C3AED,#EC4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">치BTI</span> 해봤어?
-        </h2>
-        
-        <p class="reveal delay-2" style="font-size:1.05rem;color:rgba(255,255,255,0.5);line-height:1.7;margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto;">
-          나는 🦷교과서? 🍀구강로또? ☠️전설의용사?<br>
-          4가지 축으로 분석하는 나만의 구강 성격표!
-        </p>
-        
-        <div class="reveal delay-3">
-          <a href="/checkup" class="chbti-cta-btn">
-            🦷 치BTI 시작하기
-          </a>
-        </div>
-        
-        <div class="chbti-banner-pills reveal delay-4">
-          <div class="chbti-pill"><i class="fas fa-dna"></i> 16가지 유형</div>
-          <div class="chbti-pill"><i class="fas fa-clock"></i> ~2분 완료</div>
-          <div class="chbti-pill"><i class="fas fa-share-alt"></i> SNS 공유</div>
-          <div class="chbti-pill"><i class="fas fa-lock"></i> 개인정보 수집 없음</div>
-        </div>
-        <p class="reveal delay-4" style="font-size:0.72rem;color:rgba(255,255,255,0.3);margin-top:16px;">* 의료 진단이 아닌 흥미·교육 목적의 콘텐츠입니다</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════ FLOOR GUIDE — Side by Side ═══════ -->
-  <section class="floor-section section" aria-label="비디치과 둘러보기">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-badge"><i class="fas fa-building"></i> 비디치과를 둘러보세요</span>
-        <h2 class="section-title">한 건물에서 <span class="text-gradient">모든 진료를</span></h2>
-        <p class="section-subtitle">5개 층 각각 특색있는 진료 공간으로 꾸몄어요</p>
-      </div>
-
-      <style>
-        .floor-side {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 40px;
-          align-items: center;
-        }
-        .floor-side-illust {
-          position: sticky;
-          top: 100px;
-          text-align: center;
-        }
-        .floor-side-illust picture img {
-          width: 100%;
-          max-width: 440px;
-          height: auto;
-          border-radius: 20px;
-          box-shadow: 0 12px 40px rgba(107,66,38,0.12);
-          border: 3px solid rgba(200,169,126,0.2);
-          transition: transform 0.3s ease;
-        }
-        .floor-side-illust picture img:hover {
-          transform: scale(1.02);
-        }
-        .floor-side-illust .illust-caption {
-          margin-top: 12px;
-          font-size: 0.85rem;
-          color: var(--text-tertiary);
-          font-weight: 600;
-        }
-        .floor-side-cards .floor-stack {
-          max-width: none;
-        }
-        /* 모바일: 세로 배치, 일러스트 위 → 카드 아래 */
-        @media (max-width: 900px) {
-          .floor-side {
-            grid-template-columns: 1fr;
-            gap: 28px;
-          }
-          .floor-side-illust {
-            position: static;
-          }
-          .floor-side-illust picture img {
-            max-width: 320px;
-          }
-        }
-      </style>
-
-      <div class="floor-side">
-        <!-- 왼쪽: 일러스트 (스크롤 시 sticky) -->
-        <div class="floor-side-illust reveal">
-          <div class="bd-f3d" data-f3d data-names='{"0": "전관 · 5개 층", "5": "5F 종합진료센터", "4": "4F 임플란트센터", "3": "3F BDX검진 · 소아치과센터", "2": "2F 디지털기공 · 위생관리센터", "1": "1F 인비절라인 치아교정센터"}'>
-  <div class="bd-f3d-stage">
-    <img class="bd-f3d-all" src="/images/floors3d/all.webp?v=89c5c348" alt="서울비디치과 5개 층을 실제 도면대로 쌓아 올린 3D 그림. 위에서부터 5F 종합진료센터, 4F 임플란트센터, 3F BDX검진·소아치과센터, 2F 디지털기공·위생관리센터, 1F 인비절라인 치아교정센터" width="880" height="1320" loading="lazy" decoding="async">
-    <img class="bd-f3d-one" data-f="5" data-src="/images/floors3d/5f.webp?v=81dcbb60" alt="5F 종합진료센터 3D 배치 (실제 도면 기반)" width="880" height="1320" decoding="async">
-    <img class="bd-f3d-one" data-f="4" data-src="/images/floors3d/4f.webp?v=6d4a11fb" alt="4F 임플란트센터 3D 배치 (실제 도면 기반)" width="880" height="1320" decoding="async">
-    <img class="bd-f3d-one" data-f="3" data-src="/images/floors3d/3f.webp?v=5d2194a7" alt="3F BDX검진 · 소아치과센터 3D 배치 (실제 도면 기반)" width="880" height="1320" decoding="async">
-    <img class="bd-f3d-one" data-f="2" data-src="/images/floors3d/2f.webp?v=740b447f" alt="2F 디지털기공 · 위생관리센터 3D 배치 (실제 도면 기반)" width="880" height="1320" decoding="async">
-    <img class="bd-f3d-one" data-f="1" data-src="/images/floors3d/1f.webp?v=f1d4e29b" alt="1F 인비절라인 치아교정센터 3D 배치 (실제 도면 기반)" width="880" height="1320" decoding="async">
-    <span class="bd-f3d-tag" aria-live="polite">전관 · 5개 층</span>
+    <p class="rm-osm"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener nofollow">© OpenStreetMap contributors</a></p>
+    <p class="rm-hint mono" data-rm-hint aria-hidden="true"><i></i>SCROLL</p>
   </div>
-  <div class="bd-f3d-tabs" role="group" aria-label="층 고르기"><button type="button" data-f="0" aria-pressed="true">전관</button><button type="button" data-f="5" aria-pressed="false">5F</button><button type="button" data-f="4" aria-pressed="false">4F</button><button type="button" data-f="3" aria-pressed="false">3F</button><button type="button" data-f="2" aria-pressed="false">2F</button><button type="button" data-f="1" aria-pressed="false">1F</button></div>
-  <p class="illust-caption"><i class="fas fa-cube" style="color:var(--brand-gold);margin-right:4px;"></i> 400평, 5개 층 전문 진료 공간 · 실제 도면을 단순화한 3D예요 · 층을 고르면 그 층을 보여 드려요</p>
-</div>
-        </div>
+</section>
 
-        <!-- 오른쪽: 층별 카드 -->
-        <div class="floor-side-cards">
-          <div class="floor-stack">
-            <div class="floor-item reveal delay-1" data-f3d-card="5">
-              <div class="floor-number">5F</div>
-              <div class="floor-info"><h3>종합진료센터</h3><p>일반진료, 사랑니, 잇몸, 신경, 미백</p><a class="bd-f3d-walk" href="/tour?floor=5">3D로 이 층 걷기 →</a></div>
-              <div class="floor-icon"><i class="fas fa-stethoscope"></i></div>
-            </div>
-            <div class="floor-item reveal delay-2" data-f3d-card="4">
-              <div class="floor-number">4F</div>
-              <div class="floor-info"><h3>임플란트센터</h3><p>6개 수술방, 2개 회복실, 네비게이션</p><a class="bd-f3d-walk" href="/tour?floor=4">3D로 이 층 걷기 →</a></div>
-              <div class="floor-icon"><i class="fas fa-tooth"></i></div>
-            </div>
-            <div class="floor-item reveal delay-3" data-f3d-card="3">
-              <div class="floor-number">3F</div>
-              <div class="floor-info"><h3>BDX검진센터 · 소아치과센터</h3><p>정밀검진, 소아전문의 3인</p><a class="bd-f3d-walk" href="/tour?floor=3">3D로 이 층 걷기 →</a></div>
-              <div class="floor-icon"><i class="fas fa-child"></i></div>
-            </div>
-            <div class="floor-item reveal delay-4" data-f3d-card="2">
-              <div class="floor-number">2F</div>
-              <div class="floor-info"><h3>디지털기공센터 · 위생관리센터</h3><p>원내 기공소, 위생관리, 전략기획실</p><a class="bd-f3d-walk" href="/tour?floor=2">3D로 이 층 걷기 →</a></div>
-              <div class="floor-icon"><i class="fas fa-cogs"></i></div>
-            </div>
-            <div class="floor-item reveal delay-1" data-f3d-card="1">
-              <div class="floor-number">1F</div>
-              <div class="floor-info"><h3>인비절라인 치아교정센터</h3><p>서울대 교정 전문의 2인, 대규모</p><a class="bd-f3d-walk" href="/tour?floor=1">3D로 이 층 걷기 →</a></div>
-              <div class="floor-icon"><i class="fas fa-teeth"></i></div>
-            </div>
-          </div>
-          
-          <div class="text-center" style="margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-            <a href="/floor-guide" class="btn btn-outline">
-              둘러보기 <i class="fas fa-arrow-right"></i>
-            </a>
-            <a href="/tour" class="btn btn-outline">
-              <i class="fas fa-cube"></i> 3D로 걸어보기
-            </a>
-          </div>
-        </div>
+<section class="xhero" data-theme="light" aria-labelledby="heroTitle">
+  <div class="xhero-pin">
+    <div class="xhero-media">
+      <div class="xhero-i2"><img src="/images/clinic-interior.jpg" alt="서울비디치과 로비와 대기 공간" width="1024" height="683" loading="lazy" decoding="async"></div>
+      <div class="xhero-i1" data-hero-rot><img class="on" src="/images/renew/hr/explain-1800.webp" srcset="/images/renew/hr/explain-900.webp 900w, /images/renew/hr/explain-1800.webp 1800w" sizes="(max-width:768px) 150vw, 75vw" alt="환자에게 치료 계획을 설명하는 서울비디치과 의료진" width="1800" height="1200" loading="lazy" decoding="async" style="object-position:90% 35%"><img src="/images/renew/hr/focus-1800.webp" srcset="/images/renew/hr/focus-900.webp 900w, /images/renew/hr/focus-1800.webp 1800w" sizes="(max-width:768px) 150vw, 75vw" alt="진료에 집중하는 서울비디치과 의료진" width="1800" height="1201" loading="lazy" decoding="async" style="object-position:62% 40%"><img src="/images/renew/hr/team-1800.webp" srcset="/images/renew/hr/team-900.webp 900w, /images/renew/hr/team-1800.webp 1800w" sizes="(max-width:768px) 150vw, 75vw" alt="함께 진료하는 서울비디치과 의료진" width="1800" height="1200" loading="lazy" decoding="async" style="object-position:42% 40%"><img src="/images/renew/hr/chair-1800.webp" srcset="/images/renew/hr/chair-900.webp 900w, /images/renew/hr/chair-1800.webp 1800w" sizes="(max-width:768px) 150vw, 75vw" alt="환자 곁에서 진료를 준비하는 서울비디치과 의료진" width="1800" height="1200" loading="lazy" decoding="async" style="object-position:70% 45%"><img src="/images/renew/hr/kids-1800.webp" srcset="/images/renew/hr/kids-900.webp 900w, /images/renew/hr/kids-1800.webp 1800w" sizes="(max-width:768px) 150vw, 75vw" alt="어린이 환자와 눈높이를 맞추는 서울비디치과 소아치과 의료진" width="1800" height="1200" loading="lazy" decoding="async" style="object-position:72% 40%"><img src="/images/renew/hr/care-1800.webp" srcset="/images/renew/hr/care-900.webp 900w, /images/renew/hr/care-1800.webp 1800w" sizes="(max-width:768px) 150vw, 75vw" alt="진료 중인 서울비디치과 의료진" width="1800" height="1200" loading="lazy" decoding="async" style="object-position:64% 45%"><img src="/images/renew/hr/treat-1800.webp" srcset="/images/renew/hr/treat-900.webp 900w, /images/renew/hr/treat-1800.webp 1800w" sizes="(max-width:768px) 150vw, 75vw" alt="진료 중인 서울비디치과 의료진" width="1800" height="1200" loading="lazy" decoding="async" style="object-position:62% 40%"><img src="/images/renew/hr/surgery-1800.webp" srcset="/images/renew/hr/surgery-900.webp 900w, /images/renew/hr/surgery-1800.webp 1800w" sizes="(max-width:768px) 150vw, 75vw" alt="수술실에서 수술 중인 서울비디치과 의료진" width="1800" height="1200" loading="lazy" decoding="async" style="object-position:58% 40%"></div>
+      <div class="xhero-shade"></div>
+      <div class="xhero-cap">
+        <p class="mono">CHEONAN BULDANG — 365 DAYS</p>
+        <p class="xhero-cap-t"><span class="pb">서울대 출신 14인이</span> <span class="pb">한 건물, 다섯 개 층에서</span> <span class="pb">365일 직접 진료합니다.</span></p>
       </div>
     </div>
-  </section>
-
-  <!-- ═══════ FACILITY GALLERY — Magazine Layout ═══════ -->
-  <section class="fac-mag section" aria-label="치과 공간 둘러보기">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-badge"><i class="fas fa-door-open"></i> 공간 둘러보기</span>
-        <h2 class="section-title">오시기 전에,<br><span class="text-gradient">미리 만나보세요</span></h2>
-        <p class="section-subtitle">환자분이 머무는 모든 순간을 설계했습니다</p>
-      </div>
-
-      <!-- 매거진 그리드: 비대칭 잡지 레이아웃 -->
-      <div class="fac-mag-grid reveal">
-
-        <!-- 히어로 카드: 로비 (2열 넓은 배치) -->
-        <div class="fac-mag-card fac-hero">
-          <picture>
-            <source srcset="/images/facility/waiting-room.webp" type="image/webp">
-            <img src="/images/facility/waiting-room.webp" loading="lazy" alt="서울비디치과 카페 같은 대기 공간" width="800" height="500" decoding="async">
-          </picture>
-          <div class="fac-mag-overlay">
-            <span class="fac-mag-num">01</span>
-            <div class="fac-mag-text">
-              <h3>카페 같은 대기 공간</h3>
-              <p>치과가 아닌 것처럼 — 넓은 로비, 대형 스크린, 편안한 소파에서 여유롭게 기다리세요.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 1/3 카드: 진료실 -->
-        <div class="fac-mag-card">
-          <picture>
-            <source srcset="/images/facility/treatment-room.webp" type="image/webp">
-            <img src="/images/facility/treatment-room.webp" loading="lazy" alt="서울비디치과 개별 진료 공간" width="400" height="500" decoding="async">
-          </picture>
-          <div class="fac-mag-overlay">
-            <span class="fac-mag-num">02</span>
-            <div class="fac-mag-text">
-              <h3>나만의 진료 공간</h3>
-              <p>독립된 파티션으로 프라이버시를 지키며, 모니터로 실시간 진료 과정을 확인할 수 있어요.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 1/3 카드: 수술실 -->
-        <div class="fac-mag-card">
-          <picture>
-            <source srcset="/images/facility/surgery-tools.webp" type="image/webp">
-            <img src="/images/facility/surgery-tools.webp" loading="lazy" alt="서울비디치과 무균 수술실 장비" width="400" height="500" decoding="async">
-          </picture>
-          <div class="fac-mag-overlay">
-            <span class="fac-mag-num">03</span>
-            <div class="fac-mag-text">
-              <h3>6개 독립 수술실</h3>
-              <p>대학병원급 무균 환경. 에어샤워 시스템으로 수술 시작 전부터 감염을 차단합니다.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 1/3 카드: CT -->
-        <div class="fac-mag-card">
-          <picture>
-            <source srcset="/images/facility/xray-equipment.webp" type="image/webp">
-            <img src="/images/facility/xray-equipment.webp" loading="lazy" alt="서울비디치과 3D CT 진단 장비" width="400" height="500" decoding="async">
-          </picture>
-          <div class="fac-mag-overlay">
-            <span class="fac-mag-num">04</span>
-            <div class="fac-mag-text">
-              <h3>3D 정밀 진단</h3>
-              <p>CT·파노라마·구강카메라 — 눈으로 직접 보면서 이해할 수 있도록 설명해 드립니다.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 1/3 카드: 소아 -->
-        <div class="fac-mag-card">
-          <picture>
-            <source srcset="/images/facility/kids-playroom.webp" type="image/webp">
-            <img src="/images/facility/kids-playroom.webp" loading="lazy" alt="서울비디치과 소아치과 키즈 놀이공간" width="400" height="500" decoding="async">
-          </picture>
-          <div class="fac-mag-overlay">
-            <span class="fac-mag-num">05</span>
-            <div class="fac-mag-text">
-              <h3>아이가 좋아하는 치과</h3>
-              <p>쿠션 놀이방과 귀여운 인형 친구들 — 무서운 치과가 아닌, 다시 오고 싶은 곳.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 히어로 카드: 기공소 (2열 넓은 배치) -->
-        <div class="fac-mag-card fac-hero">
-          <picture>
-            <source srcset="/images/facility/dental-lab.webp" type="image/webp">
-            <img src="/images/facility/dental-lab.webp" loading="lazy" alt="서울비디치과 원내 디지털 기공소" width="800" height="500" decoding="async">
-          </picture>
-          <div class="fac-mag-overlay">
-            <span class="fac-mag-num">06</span>
-            <div class="fac-mag-text">
-              <h3>원내 디지털 기공소</h3>
-              <p>5인의 전문 기공사가 원내에 상주 — 보철물 제작부터 수정까지 빠르고 정밀하게.</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- 하단 한 줄 요약 -->
-      <div class="fac-mag-footer reveal">
-        <div class="fac-mag-stat"><span class="fac-mag-stat-num">400</span><span class="fac-mag-stat-unit">평</span><span class="fac-mag-stat-label">진료 면적</span></div>
-        <div class="fac-mag-stat-divider"></div>
-        <div class="fac-mag-stat"><span class="fac-mag-stat-num">1~5</span><span class="fac-mag-stat-unit">층</span><span class="fac-mag-stat-label">전문 센터</span></div>
-        <div class="fac-mag-stat-divider"></div>
-        <div class="fac-mag-stat"><span class="fac-mag-stat-num">6</span><span class="fac-mag-stat-unit">개</span><span class="fac-mag-stat-label">독립 수술실</span></div>
-        <div class="fac-mag-stat-divider"></div>
-        <div class="fac-mag-stat"><span class="fac-mag-stat-num">5</span><span class="fac-mag-stat-unit">인</span><span class="fac-mag-stat-label">원내 기공사</span></div>
+    <div class="xhero-copy">
+      <p class="eyebrow mono"><i></i>천안 불당동 · 서울대 출신 14인 협진 · 365일</p>
+      <h1 class="xhero-h" id="heroTitle"><span class="sr">천안치과 서울비디치과 | 서울대 출신 치과의사 14인 협진 — </span><span class="ln"><span class="ph">이건 치료</span></span> <span class="ln"><span class="ph">안 하셔도 <mark class="hl">됩니다.</mark></span></span></h1>
+      <p class="xhero-sub" data-rv><span class="pb">저희가 자주 드리는 말씀입니다.</span> <span class="pb">필요한 치료와 대안을</span> <span class="pb">진료과별 협진으로 함께 검토합니다.</span></p>
+      <div class="xhero-cta" data-rv>
+        <a class="xb btn-ink mag" href="https://naver.me/5yPnKmqQ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.2 12.6 8.6 3H3v18h5.8v-9.6L15.4 21H21V3h-5.8z" fill="currentColor"/></svg><span>네이버 예약</span></a>
+        <a class="xb btn-line mag" href="tel:041-415-2892"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6 1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span>041-415-2892</span></a>
       </div>
     </div>
-  </section>
+    <div class="xhero-badge" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="bdg" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs><text><textPath href="#bdg">SEOUL BD DENTAL · OPEN 365 DAYS · WEEKDAYS UNTIL 20:00 · </textPath></text></svg><b>365</b></div>
+    <p class="xhero-scroll mono" aria-hidden="true"><i></i>SCROLL</p>
+  </div>
+</section>
 
-  <!-- ═══════ FEATURES BANNER ═══════ -->
-  <section class="features-banner" aria-label="핵심 특징">
-    <div class="container">
-      <div class="features-ticker">
-        <div class="feature-item"><i class="fas fa-clock"></i> 365일 진료 (일요일·공휴일 포함)</div>
-        <div class="feature-item"><i class="fas fa-moon"></i> 평일 매일 야간진료 20시</div>
-        <div class="feature-item"><i class="fas fa-user-md"></i> 서울대 출신 14인 원장</div>
-        <div class="feature-item"><i class="fas fa-building"></i> 400평 5개 층 전문 공간</div>
-        <div class="feature-item"><i class="fas fa-shield-virus"></i> 철저한 감염관리</div>
-        <!-- 반복 (무한 스크롤) -->
-        <div class="feature-item"><i class="fas fa-clock"></i> 365일 진료 (일요일·공휴일 포함)</div>
-        <div class="feature-item"><i class="fas fa-moon"></i> 평일 매일 야간진료 20시</div>
-        <div class="feature-item"><i class="fas fa-user-md"></i> 서울대 출신 14인 원장</div>
-        <div class="feature-item"><i class="fas fa-building"></i> 400평 5개 층 전문 공간</div>
-        <div class="feature-item"><i class="fas fa-shield-virus"></i> 철저한 감염관리</div>
+<section class="ans" data-theme="light" aria-labelledby="qaTitle">
+  <div class="wrap ans-in">
+    <h2 class="mono ans-k" id="qaTitle">서울비디치과는 어떤 곳인가요?</h2>
+    <p class="ans-p" data-rv>서울비디치과는 천안 불당동에 있는 치과로, 서울대 출신 치과의사 14인이 진료과별로 협진합니다. 5개 층 400평 공간에서 임플란트·교정·소아·보존·구강내과 진료를 한 건물에서 받을 수 있고, 일요일과 공휴일을 포함해 365일 진료합니다.</p>
+    <dl class="spec" aria-label="서울비디치과 한눈에 보기">
+      <div data-rv><dt class="mono">위치</dt><dd>충남 천안시 서북구 불당34길 14, 1~5층</dd></div>
+      <div data-rv><dt class="mono">진료 시간</dt><dd>평일 09:00–20:00(점심 12:30–14:00) · 토·일·공휴일 09:00–13:00</dd></div>
+      <div data-rv><dt class="mono">의료진</dt><dd>서울대 출신 14인 — 교정과 2 · 소아치과 3 · 보존과 2 · 구강내과 1 · 통합치의학과 7</dd></div>
+      <div data-rv><dt class="mono">진료</dt><dd><a href="/treatments/implant">임플란트</a> · <a href="/treatments/invisalign">교정·인비절라인</a> · <a href="/treatments/glownate">글로우네이트</a> · <a href="/treatments/wisdom-tooth">사랑니 발치</a> · <a href="/treatments/pediatric">소아치과</a> · <a href="/treatments/cavity">충치치료</a></dd></div>
+      <div data-rv><dt class="mono">예약</dt><dd><a href="tel:041-415-2892">041-415-2892</a> · <a href="https://naver.me/5yPnKmqQ">네이버 예약</a> · <a href="https://pf.kakao.com/_Cxivlxb">카카오톡 상담</a></dd></div>
+      <div data-rv><dt class="mono">규모</dt><dd>5개 층 400평 · 임플란트 수술실 6개 · 원내 기공소</dd></div>
+    </dl>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-t"><span>임플란트</span><i>✦</i><span>인비절라인</span><i>✦</i><span>치아교정</span><i>✦</i><span>글로우네이트</span><i>✦</i><span>소아치과</span><i>✦</i><span>사랑니 발치</span><i>✦</i><span>충치치료</span><i>✦</i><span>구강내과</span><i>✦</i><span>임플란트</span><i>✦</i><span>인비절라인</span><i>✦</i><span>치아교정</span><i>✦</i><span>글로우네이트</span><i>✦</i><span>소아치과</span><i>✦</i><span>사랑니 발치</span><i>✦</i><span>충치치료</span><i>✦</i><span>구강내과</span><i>✦</i></div></div>
+
+<section class="vd" data-theme="light" aria-labelledby="vdTitle">
+  <div class="vd-pin">
+    <div class="vd-words" aria-hidden="true"><p>SEOUL BD DENTAL — SEOUL BD DENTAL — SEOUL BD DENTAL</p><p>BEST DEDICATION — BEST DEDICATION — BEST DEDICATION</p><p>365 DAYS · 14 DOCTORS · 5 FLOORS · 365 DAYS · 14 DOCTORS</p></div>
+    <div class="vd-frame" data-vd>
+      <video muted loop playsinline preload="none" data-vd-video data-src="/videos/clinic-intro.mp4"></video>
+      <div class="vd-shade"></div>
+      <div class="vd-cap">
+        <p class="mono">CLINIC FILM</p>
+        <h2 class="vd-h" id="vdTitle"><span class="pb">서울비디치과를</span> <span class="pb">소개합니다.</span></h2>
+        <p class="vd-p">서울대 출신 14인 원장이 직접 진료합니다</p>
+      </div>
+      <span class="vd-play" aria-hidden="true">PLAY</span>
+    </div>
+  </div>
+</section>
+
+<section class="team" data-theme="light" aria-labelledby="teamTitle">
+  <div class="team-pin">
+    <div class="wrap team-in">
+      <div class="team-l">
+        <p class="eyebrow mono"><i></i>FOURTEEN DOCTORS</p>
+        <h2 class="h-xl" id="teamTitle"><span class="ln"><span class="ph">한 사람이 아니라,</span></span> <span class="ln"><span class="ph"><mark class="hl">열네 명</mark>이 봅니다.</span></span></h2>
+        <p class="team-n" aria-hidden="true"><b data-team-n>14</b><span>/ 14</span></p>
+        <p class="team-now" aria-live="off"><span class="mono" data-team-dept>서울대 출신 원장</span><strong data-team-name>14인 협진</strong></p>
+        <a class="lnk team-all" href="/doctors/">의료진 전체 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <ul class="team-grid">
+        <li class="tm" data-tm data-name="문석준" data-dept="대표원장"><a href="/doctors/moon" data-cur="약력"><img src="/images/doctors/moon-profile.webp" alt="대표원장 문석준 원장" width="600" height="840" loading="lazy" decoding="async"><span class="tm-cap"><small>대표원장</small><b>문석준</b></span><i class="tm-no">01</i></a></li>
+        <li class="tm" data-tm data-name="김민수" data-dept="대표원장"><a href="/doctors/kim" data-cur="약력"><img src="/images/doctors/kim-profile.webp" alt="대표원장 김민수 원장" width="600" height="840" loading="lazy" decoding="async"><span class="tm-cap"><small>대표원장</small><b>김민수</b></span><i class="tm-no">02</i></a></li>
+        <li class="tm" data-tm data-name="현정민" data-dept="대표원장"><a href="/doctors/hyun" data-cur="약력"><img src="/images/doctors/hyun-profile.webp" alt="대표원장 현정민 원장" width="600" height="840" loading="lazy" decoding="async"><span class="tm-cap"><small>대표원장</small><b>현정민</b></span><i class="tm-no">03</i></a></li>
+        <li class="tm" data-tm data-name="이승엽" data-dept="임플란트센터"><a href="/doctors/lee" data-cur="약력"><img src="/images/doctors/lee-profile.webp" alt="임플란트센터 이승엽 원장" width="600" height="840" loading="lazy" decoding="async"><span class="tm-cap"><small>임플란트센터</small><b>이승엽</b></span><i class="tm-no">04</i></a></li>
+        <li class="tm" data-tm data-name="최종훈" data-dept="통합진료센터"><a href="/doctors/choi" data-cur="약력"><img src="/images/doctors/choi-profile.webp" alt="통합진료센터 최종훈 원장" width="600" height="840" loading="lazy" decoding="async"><span class="tm-cap"><small>통합진료센터</small><b>최종훈</b></span><i class="tm-no">05</i></a></li>
+        <li class="tm" data-tm data-name="박수빈" data-dept="통합진료센터"><a href="/doctors/park-sb" data-cur="약력"><img src="/images/doctors/park-sb-profile.webp" alt="통합진료센터 박수빈 원장" width="600" height="840" loading="lazy" decoding="async"><span class="tm-cap"><small>통합진료센터</small><b>박수빈</b></span><i class="tm-no">06</i></a></li>
+        <li class="tm" data-tm data-name="임지원" data-dept="교정과"><a href="/doctors/lim" data-cur="약력"><img src="/images/doctors/lim-profile.webp" alt="교정과 임지원 원장" width="600" height="840" loading="lazy" decoding="async"><span class="tm-cap"><small>교정과</small><b>임지원</b></span><i class="tm-no">07</i></a></li>
+        <li class="tm" data-tm data-name="김민규" data-dept="교정과"><a href="/doctors/kim-mg" data-cur="약력"><img src="/images/doctors/kim-mg-profile.webp" alt="교정과 김민규 원장" width="600" height="840" loading="lazy" decoding="async"><span class="tm-cap"><small>교정과</small><b>김민규</b></span><i class="tm-no">08</i></a></li>
+        <li class="tm" data-tm data-name="강민지" data-dept="보존과"><a href="/doctors/kang-mj" data-cur="약력"><img src="/images/doctors/kang-mj-profile.webp" alt="보존과 강민지 원장" width="600" height="840" loading="lazy" decoding="async"><span class="tm-cap"><small>보존과</small><b>강민지</b></span><i class="tm-no">09</i></a></li>
+        <li class="tm" data-tm data-name="조설아" data-dept="보존과"><a href="/doctors/jo" data-cur="약력"><img src="/images/doctors/jo-profile.webp" alt="보존과 조설아 원장" width="600" height="840" loading="lazy" decoding="async"><span class="tm-cap"><small>보존과</small><b>조설아</b></span><i class="tm-no">10</i></a></li>
+        <li class="tm" data-tm data-name="김민진" data-dept="소아치과"><a href="/doctors/kim-mj" data-cur="약력"><img src="/images/doctors/kim-mj-profile.webp" alt="소아치과 김민진 원장" width="600" height="840" loading="lazy" decoding="async"><span class="tm-cap"><small>소아치과</small><b>김민진</b></span><i class="tm-no">11</i></a></li>
+        <li class="tm" data-tm data-name="서희원" data-dept="소아치과"><a href="/doctors/seo" data-cur="약력"><img src="/images/doctors/seo-profile.webp" alt="소아치과 서희원 원장" width="600" height="840" loading="lazy" decoding="async"><span class="tm-cap"><small>소아치과</small><b>서희원</b></span><i class="tm-no">12</i></a></li>
+        <li class="tm" data-tm data-name="박상현" data-dept="소아치과"><a href="/doctors/park" data-cur="약력"><img src="/images/doctors/park-profile.webp" alt="소아치과 박상현 원장" width="600" height="840" loading="lazy" decoding="async"><span class="tm-cap"><small>소아치과</small><b>박상현</b></span><i class="tm-no">13</i></a></li>
+        <li class="tm" data-tm data-name="이병민" data-dept="구강내과"><a href="/doctors/lee-bm" data-cur="약력"><img src="/images/doctors/lee-bm-profile.webp" alt="구강내과 이병민 원장" width="600" height="840" loading="lazy" decoding="async"><span class="tm-cap"><small>구강내과</small><b>이병민</b></span><i class="tm-no">14</i></a></li>
+        <li class="tm tm-end" data-tm-end><a href="/doctors/"><b>14</b><span>서울대 출신<br>원장 전원 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="rec sec" data-theme="light" aria-labelledby="recTitle">
+  <div class="wrap">
+    <header class="sec-hd">
+      <p class="eyebrow mono"><i></i>HOW WE WORK</p>
+      <h2 class="h-xl" id="recTitle"><span class="ln"><span class="ph">말로만 드리는</span></span> <span class="ln"><span class="ph"><mark class="hl">약속</mark>이 아닙니다.</span></span></h2>
+      <p class="sec-lead" data-rv><span class="pb">이렇게 진료하니까요.</span> <span class="pb">여섯 가지를 적어 둡니다.</span></p>
+    </header>
+    <div class="stats">
+      <div class="stat" data-rv><b><span data-count="14" data-suffix="인">14인</span></b><span>서울대 출신 원장</span></div>
+      <div class="stat" data-rv><b><span data-count="365" data-suffix="일">365일</span></b><span>일요일·공휴일 진료</span></div>
+      <div class="stat" data-rv><b><span data-count="400" data-suffix="평">400평</span></b><span>5개 층 진료 공간</span></div>
+      <div class="stat" data-rv><b><span data-count="6" data-suffix="개">6개</span></b><span>임플란트 수술실</span></div>
+    </div>
+    <ol class="rec-list">
+      <li class="rec-row"><span class="rec-n">01</span><span class="rec-k mono">협진</span><div class="rec-t"><h3><span class="pb">14인 치과의사가</span> <span class="pb">함께 진단합니다</span></h3><p>환자 상태에 따라 필요한 진료과가 함께 치료 계획을 검토합니다.</p></div><i class="rec-fill" aria-hidden="true"></i></li>
+      <li class="rec-row"><span class="rec-n">02</span><span class="rec-k mono">설명</span><div class="rec-t"><h3><span class="pb">왜 필요한지</span> <span class="pb">먼저 설명드립니다</span></h3><p>영상·시각 자료로 이해되실 때까지, 동의 없이 진행하지 않습니다.</p></div><i class="rec-fill" aria-hidden="true"></i></li>
+      <li class="rec-row"><span class="rec-n">03</span><span class="rec-k mono">보류</span><div class="rec-t"><h3><span class="pb">급하지 않으면</span> <span class="pb">“지금 안 하셔도 됩니다”</span></h3><p>당장의 매출보다 환자분의 시간을 존중합니다.</p></div><i class="rec-fill" aria-hidden="true"></i></li>
+      <li class="rec-row"><span class="rec-n">04</span><span class="rec-k mono">서면</span><div class="rec-t"><h3><span class="pb">치료 계획을</span> <span class="pb">서면으로 안내드립니다</span></h3><p>무엇을·왜·얼마에 하는지 기록으로 남겨, 말이 바뀌지 않습니다.</p></div><i class="rec-fill" aria-hidden="true"></i></li>
+      <li class="rec-row"><span class="rec-n">05</span><span class="rec-k mono">멸균</span><div class="rec-t"><h3><span class="pb">1인 1기구,</span> <span class="pb">개별 멸균 패키지</span></h3><p>에어샤워 시스템으로 수술실 공기까지 관리합니다.</p></div><i class="rec-fill" aria-hidden="true"></i></li>
+      <li class="rec-row"><span class="rec-n">06</span><span class="rec-k mono">기공</span><div class="rec-t"><h3><span class="pb">원내 기공소,</span> <span class="pb">5인 전문 기공사</span></h3><p>보철물 제작부터 당일 조정까지 한 건물에서 끝냅니다.</p></div><i class="rec-fill" aria-hidden="true"></i></li>
+    </ol>
+  </div>
+</section>
+
+<section class="fl" data-theme="cream" aria-labelledby="flTitle">
+  <div class="fl-pin">
+    <div class="wrap fl-in">
+      <div class="fl-l">
+        <p class="eyebrow mono"><i></i>FIVE FLOORS</p>
+        <h2 class="h-xl" id="flTitle"><span class="ln"><span class="ph">한 건물에서,</span></span> <span class="ln"><span class="ph"><mark class="hl">끝까지.</mark></span></span></h2>
+        <ol class="fl-list">
+          <li data-fl="1"><b>5F</b><div><h3>종합진료센터</h3><p>일반진료 · 사랑니 · 잇몸 · 신경 · 미백</p></div></li>
+          <li data-fl="2"><b>4F</b><div><h3>임플란트센터</h3><p>6개 수술방 · 2개 회복실 · 네비게이션</p></div></li>
+          <li data-fl="3"><b>3F</b><div><h3>BDX검진센터 · 소아치과센터</h3><p>정밀검진 · 소아전문의 3인</p></div></li>
+          <li data-fl="4"><b>2F</b><div><h3>디지털기공센터 · 위생관리센터</h3><p>원내 기공소 · 위생관리</p></div></li>
+          <li data-fl="5"><b>1F</b><div><h3>인비절라인 치아교정센터</h3><p>서울대 교정 전문의 2인</p></div></li>
+        </ol>
+        <a class="lnk" href="/floor-guide">3D로 걸어 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="fl-stage">
+        <p class="fl-big" aria-hidden="true" data-fl-big></p>
+        <img class="on" data-fl-img="0" src="/images/floors3d/all.webp" alt="서울비디치과 전관 400평, 5개 층 3D 평면도" width="880" height="1320" loading="lazy" decoding="async">
+        <img class="" data-fl-img="1" src="/images/floors3d/5f.webp" alt="서울비디치과 5F 종합진료센터 3D 평면도" width="880" height="1320" loading="lazy" decoding="async">
+        <img class="" data-fl-img="2" src="/images/floors3d/4f.webp" alt="서울비디치과 4F 임플란트센터 3D 평면도" width="880" height="1320" loading="lazy" decoding="async">
+        <img class="" data-fl-img="3" src="/images/floors3d/3f.webp" alt="서울비디치과 3F BDX검진센터 · 소아치과센터 3D 평면도" width="880" height="1320" loading="lazy" decoding="async">
+        <img class="" data-fl-img="4" src="/images/floors3d/2f.webp" alt="서울비디치과 2F 디지털기공센터 · 위생관리센터 3D 평면도" width="880" height="1320" loading="lazy" decoding="async">
+        <img class="" data-fl-img="5" src="/images/floors3d/1f.webp" alt="서울비디치과 1F 인비절라인 치아교정센터 3D 평면도" width="880" height="1320" loading="lazy" decoding="async">
+        <p class="fl-note mono">실제 도면을 단순화한 3D입니다</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ═══════ PHILOSOPHY ═══════ -->
-  <section class="philosophy-section section" aria-label="우리의 철학">
-    <div class="container">
-      <div class="philosophy-quote reveal">
-        <span class="section-badge"><i class="fas fa-quote-left"></i> 우리의 철학</span>
-        <h2>치료를 잘하는 건 <span class="highlight">기본</span>,<br>경험을 다르게 만드는 게 저희의 일입니다.</h2>
-      </div>
-      
-      <div class="philosophy-cards">
-        <div class="philosophy-card reveal delay-1">
-          <div class="philosophy-card-icon"><i class="fas fa-heart"></i></div>
-          <p>"환자분이 느끼는 <strong>감정</strong>까지 포함해 진료를 설계합니다."</p>
-          <p class="sub-text">불안함, 두려움, 기대… 모든 감정을 고려합니다.</p>
-        </div>
-        <div class="philosophy-card reveal delay-2">
-          <div class="philosophy-card-icon"><i class="fas fa-hand-holding-heart"></i></div>
-          <p>"기계로는 못 만드는 <strong>따뜻함</strong>을 저희의 기준으로 삼습니다."</p>
-          <p class="sub-text">좋은 장비보다 중요한 건 사람의 마음입니다.</p>
-        </div>
-        <div class="philosophy-card reveal delay-3">
-          <div class="philosophy-card-icon"><i class="fas fa-comments"></i></div>
-          <p>"<strong>설명</strong> 하나가 진료 경험을 바꿉니다. 그래서 설명을 거의 집착처럼 합니다."</p>
-          <p class="sub-text">이해될 때까지, 납득될 때까지 설명드립니다.</p>
-        </div>
+<section class="tx sec" data-theme="light" aria-labelledby="txTitle">
+  <div class="wrap">
+    <header class="sec-hd">
+      <p class="eyebrow mono"><i></i>WHAT WE TREAT</p>
+      <h2 class="h-xl" id="txTitle"><span class="ln"><span class="ph">어떤 치료가</span></span> <span class="ln"><span class="ph">필요하신가요?</span></span></h2>
+      <p class="sec-lead" data-rv><span class="pb">내가 겪게 될 일이 궁금하다면,</span> <span class="pb">기대와 부담을 함께 살펴보세요.</span></p>
+    </header>
+    <aside id="home-symptom-checker" class="tx-sym"><p>어떤 진료인지 모르겠다면, 증상으로 찾아보세요.</p><a class="xb btn-line mag" href="/symptom-checker"><span>내 증상으로 진료 찾기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></aside>
+    <ul class="tx-cards">
+      <li data-rv><a class="tx-card" href="/treatments/orthodontics"><b>치아교정</b><p>삐뚤어진 치아와 부정교합을 바로잡아 기능과 미소를 함께 되찾는 치료</p><small>메탈·세라믹·설측 · 서울대 교정 전문의 · 1F</small><span class="tx-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li data-rv><a class="tx-card treatment-card" href="/treatments/implant-revision"><b>임플란트 재수술</b><p>또 수술해야 할까, 이번에는 괜찮을까. 반복되는 불편과 걱정부터 듣고 유지할 수 있는 방법부터 살핍니다.</p><small>재수술 · 재치료 상담</small><span class="tx-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li data-rv><a class="tx-card" href="/treatments/aesthetic"><b>심미치료</b><p>변색·깨짐·벌어진 치아를 개선해 자연스럽고 조화로운 미소를 디자인</p><small>라미네이트 · 미백 · 잇몸 성형 · 5F</small><span class="tx-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li data-rv><a class="tx-card" href="/treatments/sedation"><b>수면치과</b><p>치과 공포가 심한 분을 위한 진정 치료. 웃음가스·수면마취로 편안히 잠든 사이 임플란트·발치·충치 치료까지</p><small>진정 치료</small><span class="tx-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+    </ul>
+    <div class="tx-sub" aria-label="세부 진료 전체">
+      <div class="tx-grp" data-rv><h3><span class="mono">임플란트</span>천안 임플란트 세부 진료</h3><ul><li><a href="/treatments/implant-sedation">수면 임플란트</a></li><li><a href="/treatments/implant-sinus-lift">상악동거상술</a></li><li><a href="/treatments/fixture-straumann-roxolid">스트라우만 임플란트</a></li><li><a href="/treatments/implant-navigation">네비게이션 임플란트</a></li><li><a href="/treatments/implant-immediate">발치즉시 임플란트</a></li><li><a href="/treatments/implant-full-mouth">전체 임플란트</a></li><li><a href="/treatments/implant-advanced">고난도 임플란트</a></li><li><a href="/treatments/implant-flapless">비절개 임플란트</a></li><li><a href="/treatments/implant-revision">임플란트 재수술</a></li><li><a href="/treatments/implant-hybrid">올온4·올온6</a></li><li><a href="/treatments/implant-immediate-loading">즉시로딩 임플란트</a></li><li><a href="/treatments/implant-overdenture">임플란트 틀니</a></li><li><a href="/treatments/fixture-osstem-ca">오스템 CA</a></li><li><a href="/treatments/fixture-osstem-soi">오스템 SOI</a></li><li><a href="/treatments/implant-holiday">공휴일 임플란트</a></li></ul></div>
+      <div class="tx-grp" data-rv><h3><span class="mono">교정</span>천안 인비절라인·교정 세부 진료</h3><ul><li><a href="/treatments/invisalign-best">인비절라인 컴프리헨시브</a></li><li><a href="/treatments/invisalign-moderate">인비절라인 모더레이트</a></li><li><a href="/treatments/invisalign-light">인비절라인 라이트</a></li><li><a href="/treatments/invisalign-express">인비절라인 익스프레스</a></li><li><a href="/treatments/invisalign-first">인비절라인 퍼스트</a></li><li><a href="/treatments/ortho-best">교정 베스트 프로그램</a></li><li><a href="/treatments/ortho-moderate">교정 모더레이트</a></li><li><a href="/treatments/ortho-light">교정 라이트</a></li><li><a href="/treatments/ortho-express">교정 익스프레스</a></li><li><a href="/treatments/ortho-first">교정 퍼스트</a></li><li><a href="/treatments/orthodontic-clarity-ultra">클래리티 울트라</a></li><li><a href="/treatments/orthodontic-clippy-c">클리피씨 교정</a></li></ul></div>
+      <div class="tx-grp" data-rv><h3><span class="mono">심미</span>천안 라미네이트(글로우네이트) 세부 진료</h3><ul><li><a href="/treatments/glownate">글로우네이트 (천안 라미네이트)</a></li><li><a href="/guide/laminate">천안 라미네이트 완벽 가이드</a></li><li><a href="/treatments/aesthetic">천안 심미치료</a></li><li><a href="/treatments/whitening">천안 치아미백</a></li></ul></div>
+      <div class="tx-grp" data-rv><h3><span class="mono">일반</span>일반·보존·구강내과 진료</h3><ul><li><a href="/treatments/cavity">충치치료</a></li><li><a href="/treatments/resin">레진치료</a></li><li><a href="/treatments/crown">크라운</a></li><li><a href="/treatments/inlay">인레이·온레이</a></li><li><a href="/treatments/root-canal">신경치료</a></li><li><a href="/treatments/scaling">스케일링</a></li><li><a href="/treatments/gum">잇몸치료</a></li><li><a href="/treatments/wisdom-tooth">사랑니 발치</a></li><li><a href="/treatments/oral-medicine">구강내과</a></li><li><a href="/treatments/tmj">턱관절장애</a></li><li><a href="/treatments/bruxism">이갈이·이악물기</a></li><li><a href="/treatments/pediatric">소아치과</a></li></ul></div>
+      <div class="tx-grp" data-rv><h3><span class="mono">지역</span>지역별 안내</h3><ul><li><a href="/area/cheonan">천안 치과 안내</a></li><li><a href="/area/asan">아산 치과 안내</a></li></ul></div>
+    </div>
+    <div class="tx-more" data-rv>
+      <a class="lnk" href="/treatments/">전체 진료 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+  
+</section>
+
+<section class="cs" data-theme="ink" aria-labelledby="csTitle">
+  <div class="cs-pin">
+    <header class="cs-hd wrap">
+      <p class="eyebrow mono"><i></i>BEFORE / AFTER</p>
+      <h2 class="h-xl" id="csTitle"><span class="ln"><span class="ph">말보다,</span></span> <span class="ln"><span class="ph"><mark class="hl">사례</mark>로 보여 드립니다.</span></span></h2>
+    </header>
+    <div class="cs-track" data-cs-track>
+      <a class="cs-card" href="/cases/implant-molar-front-teeth-hypertension" data-cur="사례"><span class="cs-top"><span class="mono">CASE 01</span><span class="cs-chip">임플란트</span></span><span class="cs-ph"><img src="/images/renew/cs/01.webp" alt="고혈압이 있는데 어금니·앞니 임플란트를 원해요 — 치료 전 구내 사진" width="960" height="517" loading="lazy" decoding="async"><em class="mono">BEFORE · 치료 전</em></span><span class="cs-bot"><b><span class="pb">고혈압이 있는데</span> <span class="pb">어금니·앞니 임플란트를 원해요</span></b><small>문석준 원장</small></span><span class="cs-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="cs-card" href="/cases/glownate-front-teeth-chipped" data-cur="사례"><span class="cs-top"><span class="mono">CASE 02</span><span class="cs-chip">글로우네이트</span></span><span class="cs-ph"><img src="/images/renew/cs/02.webp" alt="앞니가 깨졌을 때 글로우네이트 — 치료 전 구내 사진" width="960" height="502" loading="lazy" decoding="async"><em class="mono">BEFORE · 치료 전</em></span><span class="cs-bot"><b><span class="pb">앞니가 깨졌을 때</span> <span class="pb">글로우네이트</span></b><small>김민수 원장</small></span><span class="cs-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="cs-card" href="/cases/orthodontics-extraction-crowding-extraction-ortho" data-cur="사례"><span class="cs-top"><span class="mono">CASE 03</span><span class="cs-chip">교정</span></span><span class="cs-ph"><img src="/images/renew/cs/03.webp" alt="덧니 교정 — 발치 교정 — 치료 전 구내 사진" width="960" height="571" loading="lazy" decoding="async"><em class="mono">BEFORE · 치료 전</em></span><span class="cs-bot"><b><span class="pb">덧니 교정 —</span> <span class="pb">발치 교정</span></b><small>김민규 원장</small></span><span class="cs-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="cs-card" href="/cases/front-crown-front-teeth-aesthetic-speech" data-cur="사례"><span class="cs-top"><span class="mono">CASE 04</span><span class="cs-chip">앞니 크라운</span></span><span class="cs-ph"><img src="/images/renew/cs/04.webp" alt="앞니로 씹기 어렵고 발음이 새요 — 치료 전 구내 사진" width="960" height="505" loading="lazy" decoding="async"><em class="mono">BEFORE · 치료 전</em></span><span class="cs-bot"><b><span class="pb">앞니로 씹기 어렵고</span> <span class="pb">발음이 새요</span></b><small>문석준 원장</small></span><span class="cs-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="cs-card" href="/cases/aesthetic-resin-front-teeth-chipped" data-cur="사례"><span class="cs-top"><span class="mono">CASE 05</span><span class="cs-chip">심미레진</span></span><span class="cs-ph"><img src="/images/renew/cs/05.webp" alt="젓가락을 씹어서 앞니가 깨졌어요 — 치료 전 구내 사진" width="960" height="593" loading="lazy" decoding="async"><em class="mono">BEFORE · 치료 전</em></span><span class="cs-bot"><b><span class="pb">젓가락을 씹어서</span> <span class="pb">앞니가 깨졌어요</span></b><small>현정민 원장</small></span><span class="cs-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="cs-card" href="/cases/invisalign-front-teeth-ortho-gap" data-cur="사례"><span class="cs-top"><span class="mono">CASE 06</span><span class="cs-chip">인비절라인</span></span><span class="cs-ph"><img src="/images/renew/cs/06.webp" alt="아래 앞니가 벌어져서 고민일 때 — 치료 전 구내 사진" width="960" height="461" loading="lazy" decoding="async"><em class="mono">BEFORE · 치료 전</em></span><span class="cs-bot"><b><span class="pb">아래 앞니가</span> <span class="pb">벌어져서 고민일 때</span></b><small>김민규 원장</small></span><span class="cs-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="cs-card cs-end" href="/cases/"><b><span class="pb">더 많은 사례가</span> <span class="pb">기다립니다.</span></b><span class="xb btn-g"><span>전체 케이스 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    </div>
+    <p class="cs-note wrap">서울비디치과에서 진료한 실제 사례입니다. 치료 결과는 개인에 따라 다를 수 있습니다.</p>
+  </div>
+</section>
+
+<section class="pr sec" data-theme="warm" aria-labelledby="prTitle">
+  <div class="wrap pr-in">
+    <header class="sec-hd">
+      <p class="eyebrow mono"><i></i>PRICE</p>
+      <h2 class="h-xl" id="prTitle"><span class="ln"><span class="ph">비용은,</span></span> <span class="ln"><span class="ph"><mark class="hl">먼저</mark> 공개합니다.</span></span></h2>
+      <p class="sec-lead" data-rv><span class="pb">비급여 수가표를 전 항목 공개합니다.</span> <span class="pb">치료 전에 모든 비용을 안내합니다.</span></p>
+      <a class="xb btn-ink mag" href="/pricing" data-rv><span>전체 수가표 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </header>
+    <ul class="pr-list">
+      <li data-rv><span>임플란트</span><b>80~160<small>만원</small></b></li>
+      <li data-rv><span>교정·인비절라인</span><b>300~700<small>만원</small></b></li>
+      <li data-rv><span>라미네이트 1본</span><b>80<small>만원</small></b></li>
+      <li data-rv><span>크라운·인레이</span><b>35~55<small>만원</small></b></li>
+      <li data-rv><span>레진 충치치료</span><b>5~25<small>만원</small></b></li>
+      <li data-rv><span>치아미백</span><b>4.9<small>만원~</small></b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="ph sec" data-theme="ink" aria-labelledby="phTitle">
+  <div class="wrap ph-in">
+    <div class="ph-tx">
+      <p class="eyebrow mono"><i></i>PHILOSOPHY</p>
+      <h2 class="ph-say" id="phTitle" data-words><span class="pl">치료를 잘하는 건 기본,</span> <span class="pl">경험을 다르게 만드는 게</span> <span class="pl">저희의 일입니다.</span></h2>
+      <ul class="ph-pts">
+        <li data-rv><b>01</b><h3><span class="pb">감정까지 포함해</span> <span class="pb">진료를 설계합니다</span></h3><p>불안함, 두려움, 기대. 환자분이 느끼는 모든 감정을 고려합니다.</p></li>
+        <li data-rv><b>02</b><h3><span class="pb">기계로는 못 만드는</span> <span class="pb">따뜻함이 기준입니다</span></h3><p>좋은 장비보다 중요한 건 사람의 마음입니다.</p></li>
+        <li data-rv><b>03</b><h3><span class="pb">설명을 거의</span> <span class="pb">집착처럼 합니다</span></h3><p>이해될 때까지, 납득될 때까지 설명드립니다.</p></li>
+      </ul>
+    </div>
+    <figure class="ph-fig">
+      <div class="ph-rot" data-hero-rot><img class="on" src="/images/renew/hr/listen-1800.webp" srcset="/images/renew/hr/listen-900.webp 900w, /images/renew/hr/listen-1800.webp 1800w" sizes="(max-width:999px) 150vw, 80vw" alt="파노라마 사진을 보며 환자와 이야기하는 서울비디치과 직원" width="1800" height="1200" loading="lazy" decoding="async" style="object-position:78% 40%"><img src="/images/renew/hr/bedside-1800.webp" srcset="/images/renew/hr/bedside-900.webp 900w, /images/renew/hr/bedside-1800.webp 1800w" sizes="(max-width:999px) 150vw, 80vw" alt="환자 눈높이에 맞춰 설명하는 서울비디치과 직원" width="1800" height="1200" loading="lazy" decoding="async" style="object-position:56% 40%"><img src="/images/renew/hr/scan-1800.webp" srcset="/images/renew/hr/scan-900.webp 900w, /images/renew/hr/scan-1800.webp 1800w" sizes="(max-width:999px) 150vw, 80vw" alt="구강 스캐너로 정밀 진단하는 서울비디치과 직원" width="1800" height="1200" loading="lazy" decoding="async" style="object-position:36% 45%"><img src="/images/renew/hr/huddle-1800.webp" srcset="/images/renew/hr/huddle-900.webp 900w, /images/renew/hr/huddle-1800.webp 1800w" sizes="(max-width:999px) 150vw, 80vw" alt="진료 전 함께 모여 회의하는 서울비디치과 직원들" width="1800" height="1200" loading="lazy" decoding="async" style="object-position:52% 50%"></div>
+      <figcaption class="mono">설명 하나가 진료 경험을 바꿉니다</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="col sec" data-theme="light" aria-labelledby="colTitle">
+  <div class="wrap col-in">
+    <figure class="col-fig">
+      <img src="/images/doctors/moon-profile.webp" alt="서울비디치과 문석준 대표원장" width="600" height="840" loading="lazy" decoding="async">
+      <figcaption><span class="mono">COLUMN BY</span><b>문석준 대표원장</b></figcaption>
+    </figure>
+    <div class="col-r">
+      <header class="sec-hd">
+        <p class="eyebrow mono"><i></i>DOCTOR'S COLUMN</p>
+        <h2 class="h-xl" id="colTitle"><span class="ln"><span class="ph">진료실에서</span></span> <span class="ln"><span class="ph"><mark class="hl">가장 많이</mark> 받은 질문.</span></span></h2>
+        <p class="sec-lead" data-rv><span class="pb">환자분이 가장 많이 궁금해하시는 질문에</span> <span class="pb">정직하게 답합니다.</span></p>
+      </header>
+      <ol class="col-list">
+        <li><a class="col-row" href="/column/implant-anesthesia-options" data-cur="읽기"><span class="col-n">01</span><span class="col-t">임플란트 수면 마취, 진짜 잠드는 건가요?</span><time class="mono">2026.5.13</time><span class="col-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><i class="col-bg" aria-hidden="true"></i></a></li>
+        <li><a class="col-row" href="/column/implant-cost-comparison" data-cur="읽기"><span class="col-n">02</span><span class="col-t">임플란트 가격이 차이 나는 진짜 이유 7가지</span><time class="mono">2026.5.12</time><span class="col-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><i class="col-bg" aria-hidden="true"></i></a></li>
+        <li><a class="col-row" href="/column/bone-graft-implant-success-rate" data-cur="읽기"><span class="col-n">03</span><span class="col-t">뼈이식 임플란트, 일반과 뭐가 다른가요?</span><time class="mono">2026.5.11</time><span class="col-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><i class="col-bg" aria-hidden="true"></i></a></li>
+        <li><a class="col-row" href="/column/implant-surgery-time" data-cur="읽기"><span class="col-n">04</span><span class="col-t">임플란트 식립 자체는 1~3분입니다</span><time class="mono">2026.5.9</time><span class="col-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><i class="col-bg" aria-hidden="true"></i></a></li>
+        <li><a class="col-row" href="/column/implant-lifespan-20-years" data-cur="읽기"><span class="col-n">05</span><span class="col-t">임플란트 20년 후에도 살아있을까?</span><time class="mono">2026.5.8</time><span class="col-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><i class="col-bg" aria-hidden="true"></i></a></li>
+        <li><a class="col-row" href="/column/implant-bleeding-recovery" data-cur="읽기"><span class="col-n">06</span><span class="col-t">임플란트 수술 후 출혈, 잘못된 걸까요?</span><time class="mono">2026.5.7</time><span class="col-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><i class="col-bg" aria-hidden="true"></i></a></li>
+      </ol>
+      <a class="lnk" href="/column/" data-rv>컬럼 전체 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="sp" data-theme="light" aria-labelledby="spTitle">
+  <div class="sp-hd wrap"><p class="eyebrow mono"><i></i>SPACE</p><h2 class="h-lg" id="spTitle"><span class="pb">오시기 전에,</span> <span class="pb">미리 만나 보세요.</span></h2></div>
+  <div class="sp-big" aria-hidden="true">SEOUL BD — 400평 — FIVE FLOORS — SEOUL BD</div>
+  <div class="sp-rail"><div class="sp-track">
+    <figure><img src="/images/facility/waiting-room.webp" alt="서울비디치과 카페 같은 대기 공간" width="1024" height="683" loading="lazy" decoding="async"><figcaption><span class="mono">01</span><b>카페 같은 대기 공간</b><small>넓은 로비와 편안한 소파</small></figcaption></figure>
+    <figure class="tall"><img src="/images/facility/treatment-room.webp" alt="서울비디치과 나만의 진료 공간" width="1024" height="683" loading="lazy" decoding="async"><figcaption><span class="mono">02</span><b>나만의 진료 공간</b><small>독립된 파티션, 모니터로 보는 진료 과정</small></figcaption></figure>
+    <figure><img src="/images/facility/surgery-tools.webp" alt="서울비디치과 6개 독립 수술실" width="1024" height="683" loading="lazy" decoding="async"><figcaption><span class="mono">03</span><b>6개 독립 수술실</b><small>에어샤워 시스템</small></figcaption></figure>
+    <figure class="tall"><img src="/images/facility/xray-equipment.webp" alt="서울비디치과 3D 정밀 진단" width="1024" height="683" loading="lazy" decoding="async"><figcaption><span class="mono">04</span><b>3D 정밀 진단</b><small>CT · 파노라마 · 구강카메라</small></figcaption></figure>
+    <figure><img src="/images/facility/kids-playroom.webp" alt="서울비디치과 아이가 좋아하는 치과" width="1024" height="683" loading="lazy" decoding="async"><figcaption><span class="mono">05</span><b>아이가 좋아하는 치과</b><small>쿠션 놀이방</small></figcaption></figure>
+    <figure class="tall"><img src="/images/facility/dental-lab.webp" alt="서울비디치과 원내 디지털 기공소" width="1024" height="683" loading="lazy" decoding="async"><figcaption><span class="mono">06</span><b>원내 디지털 기공소</b><small>5인 전문 기공사 상주</small></figcaption></figure>
+  </div></div>
+</section>
+
+<section class="bt" data-theme="ink" aria-labelledby="btTitle">
+  <div class="bt-marq" aria-hidden="true"><div class="bt-marq-t"><span>교과서</span><i>✦</i><span>구강로또</span><i>✦</i><span>전설의 용사</span><i>✦</i><span>16가지 유형</span><i>✦</i><span>4가지 축</span><i>✦</i><span>약 2분</span><i>✦</i><span>교과서</span><i>✦</i><span>구강로또</span><i>✦</i><span>전설의 용사</span><i>✦</i><span>16가지 유형</span><i>✦</i><span>4가지 축</span><i>✦</i><span>약 2분</span><i>✦</i></div></div>
+  <div class="wrap bt-in">
+    <p class="eyebrow mono"><i></i>16가지 구강 유형 테스트</p>
+    <h2 class="bt-h" id="btTitle"><span class="bt-s">MBTI 말고,</span><span class="bt-big" data-chars>치BTI</span><span class="bt-s">해 봤어?</span></h2>
+    <p class="bt-p" data-rv><span class="pb">나는 교과서? 구강로또? 전설의 용사?</span> <span class="pb">4가지 축으로 분석하는 나만의 구강 성격표.</span></p>
+    <div class="bt-act" data-rv>
+      <a class="xb btn-g mag" href="/checkup"><span>치BTI 시작하기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <ul class="bt-chips"><li>16가지 유형</li><li>약 2분</li><li>SNS 공유</li><li>개인정보 수집 없음</li></ul>
+    </div>
+    <p class="bt-note">* 의료 진단이 아닌 흥미·교육 목적의 콘텐츠입니다</p>
+  </div>
+</section>
+
+<section class="more sec" data-theme="warm" aria-labelledby="moreTitle">
+  <div class="wrap">
+    <header class="sec-hd">
+      <p class="eyebrow mono"><i></i>CHEONAN &amp; ASAN</p>
+      <h2 class="h-lg" id="moreTitle"><span class="pb">천안과 아산,</span> <span class="pb">생활 가까이에서 이어가는 진료</span></h2>
+      <p class="sec-lead" data-rv><span class="pb">실제 진료 장소는</span> <span class="pb">천안 불당동입니다.</span></p>
+    </header>
+    <div class="more-grid">
+      <div class="more-col" data-rv><h3 class="mono">지역별 진료 안내</h3><ul><li><a href="/area/cheonan">천안 치과 방문 안내<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/treatments/implant">천안 임플란트 검사·수술·보철·관리<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/treatments/orthodontics">천안 치아교정 진단·장치·유지관리<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/treatments/invisalign">천안 인비절라인 투명교정과 일상<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/treatments/glownate">천안 라미네이트 앞니의 모양과 색<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/area/buldang">불당동 위치·주차 안내<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/area/asan">아산 치과 종합 안내<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/area/asan-implant">아산 임플란트 치료 비교·비용·내원<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/area/asan-orthodontics">아산 치아교정 아동·성인·장치 선택<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/area/asan-invisalign">아산 인비절라인 착용·관리·진료계획<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/area/asan-laminate">아산 라미네이트 보존 범위·대안 비교<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/area/asan#asan-visit">아산 출발 방문 준비<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div>
+      <div class="more-col" data-rv><h3 class="mono">종합 가이드</h3><ul><li><a href="/guide/implant">천안 임플란트 완벽 가이드<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/guide/invisalign">천안 인비절라인 완벽 가이드<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/guide/laminate">천안 라미네이트 완벽 가이드<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/guide/">전체 가이드 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/encyclopedia/">치과 백과사전<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/video/">영상으로 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div>
+      <div class="more-col" data-rv><h3 class="mono">거주 지역에서 준비하기</h3><ul class="chips"><li><a href="/area/cheonan">천안 치과 안내</a></li><li><a href="/area/asan">아산 치과 안내</a></li><li><a href="/area/yesan">예산 치과 안내</a></li><li><a href="/area/seosan">서산 치과 안내</a></li><li><a href="/area/hongseong">홍성 치과 안내</a></li><li><a href="/area/dangjin">당진 치과 안내</a></li><li><a href="/area/pyeongtaek">평택 치과 안내</a></li><li><a href="/area/anseong">안성 치과 안내</a></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="info sec" data-theme="light" aria-labelledby="infoTitle">
+  <div class="wrap info-in">
+    <div class="info-l">
+      <p class="eyebrow mono"><i></i>VISIT</p>
+      <h2 class="h-xl" id="infoTitle"><span class="ln"><span class="ph">일요일에도,</span></span> <span class="ln"><span class="ph"><mark class="hl">문을 엽니다.</mark></span></span></h2>
+      <p class="info-addr" data-rv><span class="pb">충남 천안시 서북구</span> <span class="pb">불당34길 14,</span> <span class="pb">1~5층</span></p>
+      <p class="info-road" data-rv>천안·아산·세종·대전·청주에서 오시는 길을 안내해 드립니다.</p>
+      <div class="info-btns" data-rv>
+        <a class="xb btn-ink mag" href="https://map.naver.com/p/entry/place/1541238930" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.800 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z" fill="currentColor"/></svg><span>네이버 지도</span></a>
+        <a class="xb btn-line mag" href="/directions"><span>오시는 길·주차</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
-  </section>
-
-  <!-- ═══════ REVIEWS ═══════ -->
-  <!-- ═══════ REVIEWS (외부 리뷰 링크) ═══════ -->
-  <section class="reviews-section section" aria-label="리뷰 확인">
-    <div class="reviews-container">
-      <div class="reviews-header reveal">
-        <span class="section-badge">환자분들의 생생한 이야기</span>
-        <h2>서울비디치과의<br><span class="highlight">리뷰를 확인해보세요</span></h2>
-        <p>네이버, 구글에서 직접 확인하실 수 있습니다</p>
-      </div>
-      
-      <div class="reviews-external-links reveal" style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:32px;margin-bottom:24px;">
-        <a href="https://map.naver.com/p/entry/place/1541238930?c=15,0,0,0,dh,nil,nil,nil,review" target="_blank" rel="noopener" 
-           style="display:inline-flex;align-items:center;gap:10px;padding:16px 32px;background:#03C75A;color:white;border-radius:12px;text-decoration:none;font-size:1rem;font-weight:700;transition:all 0.3s;box-shadow:0 4px 14px rgba(3,199,90,0.3);">
-          <i class="fas fa-star" style="font-size:1.2rem;"></i> 네이버 리뷰 확인하기
-        </a>
-        <a href="https://www.google.com/maps/search/불당본점서울비디치과의원" target="_blank" rel="noopener"
-           style="display:inline-flex;align-items:center;gap:10px;padding:16px 32px;background:#4285F4;color:white;border-radius:12px;text-decoration:none;font-size:1rem;font-weight:700;transition:all 0.3s;box-shadow:0 4px 14px rgba(66,133,244,0.3);">
-          <i class="fab fa-google" style="font-size:1.2rem;"></i> 구글 리뷰 확인하기
-        </a>
-      </div>
+    <div class="info-r" data-rv>
+      <div class="info-live"><span class="live" data-live role="status"><i></i><b>진료 시간 확인 중</b></span></div>
+      <table class="hours"><caption class="sr">진료 시간</caption><tbody><tr data-day="1"><th scope="row">월요일</th><td>09:00 – 20:00</td><td>야간진료 · 점심 12:30 – 14:00</td></tr><tr data-day="2"><th scope="row">화요일</th><td>09:00 – 20:00</td><td>야간진료 · 점심 12:30 – 14:00</td></tr><tr data-day="3"><th scope="row">수요일</th><td>09:00 – 20:00</td><td>야간진료 · 점심 12:30 – 14:00</td></tr><tr data-day="4"><th scope="row">목요일</th><td>09:00 – 20:00</td><td>야간진료 · 점심 12:30 – 14:00</td></tr><tr data-day="5"><th scope="row">금요일</th><td>09:00 – 20:00</td><td>야간진료 · 점심 12:30 – 14:00</td></tr><tr data-day="6"><th scope="row">토요일</th><td>09:00 – 13:00</td><td>점심시간 없이 진료</td></tr><tr data-day="0"><th scope="row">일요일</th><td>09:00 – 13:00</td><td>점심시간 없이 진료</td></tr></tbody></table>
+      <p class="info-note">공휴일은 09:00 – 13:00 진료합니다.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ═══════ PROMISE (이런 분들께) ═══════ -->
-  <section class="promise-section section" aria-label="추천 대상">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-badge"><i class="fas fa-check-circle"></i> 이런 분들께 추천드려요</span>
-        <h2 class="section-title">서울비디치과에 <span class="text-gradient">오시면 좋은 분들</span></h2>
-        <p class="section-subtitle">해당되신다면, 저희가 도와드릴 수 있습니다</p>
-      </div>
-      
-      <div class="promise-grid">
-        <div class="promise-card reveal delay-1">
-          <div class="icon-wrap"><i class="fas fa-ghost"></i></div>
-          <h3>겁이 너무 많으신 분</h3>
-          <p>치과만 생각하면 긴장되시나요? 수면치료, 웃음가스로 편안하게 진료받으실 수 있어요.</p>
-        </div>
-        <div class="promise-card reveal delay-2">
-          <div class="icon-wrap"><i class="fas fa-briefcase"></i></div>
-          <h3>바빠서 시간 내기 어려우신 분</h3>
-          <p>평일 야간, 주말, 공휴일까지 365일 진료로 원하시는 시간에 오세요.</p>
-        </div>
-        <div class="promise-card reveal delay-3">
-          <div class="icon-wrap"><i class="fas fa-times-circle"></i></div>
-          <h3>다른 곳에서 안 된다고 하신 분</h3>
-          <p>고난도 케이스도 포기하지 않습니다. 14인 치과의사가 함께 방법을 찾아드려요.</p>
-        </div>
-        <div class="promise-card reveal delay-1">
-          <div class="icon-wrap"><i class="fas fa-question-circle"></i></div>
-          <h3>설명을 충분히 듣고 싶으신 분</h3>
-          <p>왜 이 치료가 필요한지, 비용은 얼마인지 납득될 때까지 설명드립니다.</p>
-        </div>
-        <div class="promise-card reveal delay-2">
-          <div class="icon-wrap"><i class="fas fa-search"></i></div>
-          <h3>좋은 치과 찾는데 지치신 분</h3>
-          <p>여기저기 알아보느라 지치셨죠? 이제 그만 찾으셔도 됩니다.</p>
-        </div>
-        <div class="promise-card reveal delay-3">
-          <div class="icon-wrap"><i class="fas fa-teeth"></i></div>
-          <h3>가지런한 치아를 원하시는 분</h3>
-          <p>서울대 교정 전문의 2인이 인비절라인 전문 센터에서 진료합니다.</p>
-        </div>
-      </div>
+<section class="cta" data-theme="gold" aria-labelledby="ctaTitle">
+  <div class="wrap cta-in">
+    <p class="eyebrow mono"><i></i>365일 진료 · 평일 야간진료</p>
+    <h2 class="h-xl" id="ctaTitle"><span class="ln"><span class="ph">지금 바로,</span></span> <span class="ln"><span class="ph">상담 받아 보세요.</span></span></h2>
+    <a class="cta-tel" href="tel:041-415-2892" data-cur="전화" aria-label="041-415-2892"><span class="ch" aria-hidden="true"><i>0</i></span><span class="ch" aria-hidden="true"><i>4</i></span><span class="ch" aria-hidden="true"><i>1</i></span><span class="ch" aria-hidden="true"><i>-</i></span><span class="ch" aria-hidden="true"><i>4</i></span><span class="ch" aria-hidden="true"><i>1</i></span><span class="ch" aria-hidden="true"><i>5</i></span><span class="ch" aria-hidden="true"><i>-</i></span><span class="ch" aria-hidden="true"><i>2</i></span><span class="ch" aria-hidden="true"><i>8</i></span><span class="ch" aria-hidden="true"><i>9</i></span><span class="ch" aria-hidden="true"><i>2</i></span></a>
+    <div class="cta-btns" data-rv>
+      <a class="xb btn-ink mag" href="https://naver.me/5yPnKmqQ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.2 12.6 8.6 3H3v18h5.8v-9.6L15.4 21H21V3h-5.8z" fill="currentColor"/></svg><span>네이버 예약</span></a>
+      <a class="xb btn-line mag" href="https://pf.kakao.com/_Cxivlxb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.500 2 10.800c0 2.800 1.900 5.200 4.700 6.600l-1 3.700c-.1.300.3.600.6.400l4.400-2.900c.4 0 .9.100 1.300.100 5.500 0 10-3.500 10-7.900S17.500 3 12 3z" fill="currentColor"/></svg><span>카카오톡 상담</span></a>
+      <a class="xb btn-line mag" href="/reservation"><span>온라인 상담 신청</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ═══════ AREA LINKS (내부 링크 SEO) ═══════ -->
-  <section class="section" aria-label="천안치과 오시는 길 안내" style="padding:48px 0 32px;">
-    <div class="container">
-      <div class="reveal" style="background:linear-gradient(135deg,#faf6f1 0%,#f0e8df 100%);border-radius:20px;padding:36px 32px;text-align:center;">
-        <h2 style="font-size:1.4rem;color:#6B4226;margin-bottom:8px;font-weight:800;">천안치과 서울비디치과, 어떻게 오시나요?</h2>
-        <p style="color:#666;font-size:0.95rem;margin-bottom:20px;line-height:1.7;">충남 천안시 서북구 불당34길 14 · 천안 불당동 400평 대규모 치과<br>천안·아산·세종·대전·청주·서산·예산·당진에서 찾아오시는 분들을 위해 안내드립니다.</p>
-        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
-          <a href="/area/cheonan" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;background:#6B4226;color:#fff;border-radius:10px;text-decoration:none;font-weight:600;font-size:0.9rem;transition:all 0.2s;"><i class="fas fa-map-marker-alt"></i> 천안에서 오시는 길</a>
-          <a href="/area/asan" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;background:#fff;color:#6B4226;border:1.5px solid #6B4226;border-radius:10px;text-decoration:none;font-weight:600;font-size:0.9rem;transition:all 0.2s;"><i class="fas fa-directions"></i> 아산에서 오시는 길</a>
-          <a href="/directions" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;background:#fff;color:#6B4226;border:1.5px solid #6B4226;border-radius:10px;text-decoration:none;font-weight:600;font-size:0.9rem;transition:all 0.2s;"><i class="fas fa-route"></i> 오시는 길 안내</a>
-          <a href="/pricing" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;background:#fff;color:#6B4226;border:1.5px solid #6B4226;border-radius:10px;text-decoration:none;font-weight:600;font-size:0.9rem;transition:all 0.2s;"><i class="fas fa-won-sign"></i> 비용 안내</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════ CTA ═══════ -->
-  <section class="cta-section section" aria-label="상담 예약">
-    <div class="container">
-      <div class="cta-box reveal">
-        <p class="cta-badge">365일 진료 · 평일 야간진료</p>
-        <h2>지금 바로 상담 받아보세요</h2>
-        <p class="cta-desc">서울대 출신 14인 원장이<br>정확한 진단과 맞춤 치료 계획을 제안드립니다.</p>
-        <div class="cta-buttons">
-          <a href="https://naver.me/5yPnKmqQ" target="_blank" rel="noopener" class="btn-naver"><i class="fas fa-calendar-check"></i> 네이버 예약하기</a>
-          <a href="https://pf.kakao.com/_Cxivlxb" target="_blank" rel="noopener" class="btn-kakao"><i class="fas fa-comment"></i> 카카오톡 상담</a>
-        </div>
-        <p class="cta-phone"><i class="fas fa-phone"></i> 전화 예약: <a href="tel:041-415-2892">041-415-2892</a></p>
-        <p class="cta-response-note" style="font-size:.8rem;color:rgba(255,255,255,.75);margin-top:8px;"><i class="fas fa-bolt"></i> 카카오톡·전화 문의는 진료시간 내(365일 09:00~) 빠른 답변을 드립니다 · <a href="/reservation" style="color:inherit;text-decoration:underline;">온라인 상담 신청</a>은 24시간 접수</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ■ 원장 컬럼 최신글 (크롤링 depth 축소용 직접 링크) -->
-  <section class="section" style="padding:48px 0 32px;">
-    <div class="container">
-      <div class="reveal" style="background:linear-gradient(135deg,#faf7f3 0%,#f5f0eb 100%);border-radius:24px;padding:36px 28px;border:1px solid #ede6dd;">
-        <div style="text-align:center;margin-bottom:24px;">
-          <span style="display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:#6B4226;background:#fff;padding:5px 14px;border-radius:50px;margin-bottom:10px;"><i class="fas fa-pen-nib"></i> 원장 컬럼</span>
-          <h2 style="font-size:1.4rem;font-weight:800;color:#333;margin:0 0 6px;">문석준 대표원장의 진료실 이야기</h2>
-          <p style="font-size:.88rem;color:#888;margin:0;">환자분이 가장 많이 궁금해하시는 질문에 정직하게 답합니다</p>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px;">
-          <a href="/column/implant-anesthesia-options" style="display:flex;align-items:center;gap:14px;padding:16px;background:#fff;border-radius:16px;text-decoration:none;color:inherit;border:1px solid #ede6dd;transition:all .2s;">
-            <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#6B4226,#8B5E3C);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-moon" style="color:#fff;font-size:1.1rem;"></i></div>
-            <div style="min-width:0;"><div style="font-size:.9rem;font-weight:700;color:#333;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">임플란트 수면 마취, 진짜 잠드는 건가요?</div><div style="font-size:.72rem;color:#999;margin-top:3px;">2026.5.13</div></div>
-          </a>
-          <a href="/column/implant-cost-comparison" style="display:flex;align-items:center;gap:14px;padding:16px;background:#fff;border-radius:16px;text-decoration:none;color:inherit;border:1px solid #ede6dd;transition:all .2s;">
-            <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#6B4226,#8B5E3C);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-won-sign" style="color:#fff;font-size:1.1rem;"></i></div>
-            <div style="min-width:0;"><div style="font-size:.9rem;font-weight:700;color:#333;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">임플란트 가격이 차이 나는 진짜 이유 7가지</div><div style="font-size:.72rem;color:#999;margin-top:3px;">2026.5.12</div></div>
-          </a>
-          <a href="/column/bone-graft-implant-success-rate" style="display:flex;align-items:center;gap:14px;padding:16px;background:#fff;border-radius:16px;text-decoration:none;color:inherit;border:1px solid #ede6dd;transition:all .2s;">
-            <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#6B4226,#8B5E3C);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-bone" style="color:#fff;font-size:1.1rem;"></i></div>
-            <div style="min-width:0;"><div style="font-size:.9rem;font-weight:700;color:#333;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">뼈이식 임플란트, 일반과 뭐가 다른가요?</div><div style="font-size:.72rem;color:#999;margin-top:3px;">2026.5.11</div></div>
-          </a>
-          <a href="/column/implant-surgery-time" style="display:flex;align-items:center;gap:14px;padding:16px;background:#fff;border-radius:16px;text-decoration:none;color:inherit;border:1px solid #ede6dd;transition:all .2s;">
-            <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#6B4226,#8B5E3C);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-clock" style="color:#fff;font-size:1.1rem;"></i></div>
-            <div style="min-width:0;"><div style="font-size:.9rem;font-weight:700;color:#333;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">임플란트 식립 자체는 1~3분입니다</div><div style="font-size:.72rem;color:#999;margin-top:3px;">2026.5.9</div></div>
-          </a>
-          <a href="/column/implant-lifespan-20-years" style="display:flex;align-items:center;gap:14px;padding:16px;background:#fff;border-radius:16px;text-decoration:none;color:inherit;border:1px solid #ede6dd;transition:all .2s;">
-            <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#6B4226,#8B5E3C);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-chart-line" style="color:#fff;font-size:1.1rem;"></i></div>
-            <div style="min-width:0;"><div style="font-size:.9rem;font-weight:700;color:#333;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">임플란트 20년 후에도 살아있을까?</div><div style="font-size:.72rem;color:#999;margin-top:3px;">2026.5.8</div></div>
-          </a>
-          <a href="/column/implant-bleeding-recovery" style="display:flex;align-items:center;gap:14px;padding:16px;background:#fff;border-radius:16px;text-decoration:none;color:inherit;border:1px solid #ede6dd;transition:all .2s;">
-            <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#6B4226,#8B5E3C);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-tint" style="color:#fff;font-size:1.1rem;"></i></div>
-            <div style="min-width:0;"><div style="font-size:.9rem;font-weight:700;color:#333;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">임플란트 수술 후 출혈, 잘못된 걸까요?</div><div style="font-size:.72rem;color:#999;margin-top:3px;">2026.5.7</div></div>
-          </a>
-        </div>
-        <div style="text-align:center;margin-top:20px;">
-          <a href="/column/" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;background:#6B4226;color:#fff;border-radius:50px;text-decoration:none;font-weight:600;font-size:.9rem;transition:all .2s;"><i class="fas fa-pen-nib"></i> 컬럼 전체 보기 <i class="fas fa-arrow-right" style="font-size:.75rem;"></i></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ■ Before/After 케이스 (크롤링 depth 축소용 직접 링크) -->
-  <section class="section" style="padding:48px 0 32px;">
-    <div class="container">
-      <div class="reveal" style="background:linear-gradient(135deg,#f5f8fa 0%,#eef3f7 100%);border-radius:24px;padding:36px 28px;border:1px solid #dde6ed;">
-        <div style="text-align:center;margin-bottom:24px;">
-          <span style="display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:#2563eb;background:#fff;padding:5px 14px;border-radius:50px;margin-bottom:10px;"><i class="fas fa-images"></i> Before / After</span>
-          <h2 style="font-size:1.4rem;font-weight:800;color:#333;margin:0 0 6px;">실제 환자 치료 전후 사례</h2>
-          <p style="font-size:.88rem;color:#888;margin:0;">서울대 출신 전문의 협진으로 완성한 치료 결과를 확인하세요</p>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px;">
-          <a href="/cases/implant-molar-front-teeth-hypertension" style="display:flex;align-items:center;gap:14px;padding:16px;background:#fff;border-radius:16px;text-decoration:none;color:inherit;border:1px solid #dde6ed;transition:all .2s;">
-            <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#3b82f6);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-tooth" style="color:#fff;font-size:1.1rem;"></i></div>
-            <div style="min-width:0;"><div style="font-size:.9rem;font-weight:700;color:#333;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">고혈압있는데 어금니 앞니 임플란트 원해요</div><div style="font-size:.72rem;color:#999;margin-top:3px;">임플란트 · 문석준 원장</div></div>
-          </a>
-          <a href="/cases/glownate-front-teeth-chipped" style="display:flex;align-items:center;gap:14px;padding:16px;background:#fff;border-radius:16px;text-decoration:none;color:inherit;border:1px solid #dde6ed;transition:all .2s;">
-            <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#3b82f6);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-star" style="color:#fff;font-size:1.1rem;"></i></div>
-            <div style="min-width:0;"><div style="font-size:.9rem;font-weight:700;color:#333;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">앞니 깨졌을 때 글로우네이트</div><div style="font-size:.72rem;color:#999;margin-top:3px;">글로우네이트 · 김민수 원장</div></div>
-          </a>
-          <a href="/cases/orthodontics-extraction-crowding-extraction-ortho" style="display:flex;align-items:center;gap:14px;padding:16px;background:#fff;border-radius:16px;text-decoration:none;color:inherit;border:1px solid #dde6ed;transition:all .2s;">
-            <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#3b82f6);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-teeth" style="color:#fff;font-size:1.1rem;"></i></div>
-            <div style="min-width:0;"><div style="font-size:.9rem;font-weight:700;color:#333;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">덧니 교정 - 발치교정</div><div style="font-size:.72rem;color:#999;margin-top:3px;">교정 · 김민규 원장</div></div>
-          </a>
-          <a href="/cases/front-crown-front-teeth-aesthetic-speech" style="display:flex;align-items:center;gap:14px;padding:16px;background:#fff;border-radius:16px;text-decoration:none;color:inherit;border:1px solid #dde6ed;transition:all .2s;">
-            <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#3b82f6);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-crown" style="color:#fff;font-size:1.1rem;"></i></div>
-            <div style="min-width:0;"><div style="font-size:.9rem;font-weight:700;color:#333;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">앞니 씹기가 어렵고 발음이 새요. 앞니 크라운 심미치료</div><div style="font-size:.72rem;color:#999;margin-top:3px;">앞니크라운 · 문석준 원장</div></div>
-          </a>
-          <a href="/cases/aesthetic-resin-front-teeth-chipped" style="display:flex;align-items:center;gap:14px;padding:16px;background:#fff;border-radius:16px;text-decoration:none;color:inherit;border:1px solid #dde6ed;transition:all .2s;">
-            <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#3b82f6);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-magic" style="color:#fff;font-size:1.1rem;"></i></div>
-            <div style="min-width:0;"><div style="font-size:.9rem;font-weight:700;color:#333;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">젓가락 씹어서 앞니 깨졌어요</div><div style="font-size:.72rem;color:#999;margin-top:3px;">심미레진 · 현정민 원장</div></div>
-          </a>
-          <a href="/cases/invisalign-front-teeth-ortho-gap" style="display:flex;align-items:center;gap:14px;padding:16px;background:#fff;border-radius:16px;text-decoration:none;color:inherit;border:1px solid #dde6ed;transition:all .2s;">
-            <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#3b82f6);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-teeth-open" style="color:#fff;font-size:1.1rem;"></i></div>
-            <div style="min-width:0;"><div style="font-size:.9rem;font-weight:700;color:#333;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">아래 앞니가 벌어져서 고민일 때는 인비절라인 치아교정</div><div style="font-size:.72rem;color:#999;margin-top:3px;">인비절라인 · 김민규 원장</div></div>
-          </a>
-        </div>
-        <div style="text-align:center;margin-top:20px;">
-          <a href="/cases/" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;background:#2563eb;color:#fff;border-radius:50px;text-decoration:none;font-weight:600;font-size:.9rem;transition:all .2s;"><i class="fas fa-images"></i> 전체 케이스 보기 <i class="fas fa-arrow-right" style="font-size:.75rem;"></i></a>
-        </div>
-      </div>
-    </div>
-  </section>
-<section id="bd-region-guide-links" class="bd-region-guide-links" aria-labelledby="bd-region-guide-title"><div><small>진료 선택과 내원 준비</small><h2 id="bd-region-guide-title">거주 지역에서 준비하는 치과 진료</h2><p>천안과 아산을 비롯해 각 지역에서 치료를 고민하는 분들을 위한 안내입니다. 필요한 진료의 선택 기준과 단계, 담당 의료진과 내원 준비를 살펴보세요. 실제 진료 장소는 천안 불당동입니다.</p><nav aria-label="지역과 진료별 상세 안내"><a href="/area/cheonan">천안 치과 안내 <span aria-hidden="true">→</span></a><a href="/area/asan">아산 치과 안내 <span aria-hidden="true">→</span></a><a href="/area/yesan">예산 치과 안내 <span aria-hidden="true">→</span></a><a href="/area/seosan">서산 치과 안내 <span aria-hidden="true">→</span></a><a href="/area/hongseong">홍성 치과 안내 <span aria-hidden="true">→</span></a><a href="/area/dangjin">당진 치과 안내 <span aria-hidden="true">→</span></a><a href="/area/pyeongtaek">평택 치과 안내 <span aria-hidden="true">→</span></a><a href="/area/anseong">안성 치과 안내 <span aria-hidden="true">→</span></a></nav></div></section>
 </main>
 
   <!-- ■ FOOTER -->
@@ -2081,7 +1139,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- ■ Scripts -->
   <script src="/js/main.js?v=202604190433" defer></script>
-  <script src="/js/micro.js?v=fc744130" defer></script>
   <script src="/js/gnb-v2.js?v=20261013implantmenus" defer></script>
   <script src="/static/chatbot.js?v=20260813v2" defer></script>
   
@@ -2237,7 +1294,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="/js/immersive.js?v=14c458b4" defer></script>
+<script src="/js/home-renew.js?v=a1130c" defer></script>
 <script>
 (function () {
   var root = document.querySelector('[data-f3d]'); if (!root) return;
