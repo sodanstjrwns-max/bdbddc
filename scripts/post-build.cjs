@@ -283,9 +283,20 @@ console.log(
     + '<script defer fetchpriority="high" src="/js/renew.js?v=' + h('js/renew.js') + '"></script>';
   // RN-PRELOAD-1125: 쪽마다 renew.js 가 끼우는 첫 화면 사진을 미리 받게 한다(목록은 scripts/renew-hero-manifest.mjs 가 만든다. 없으면 건너뜀)
   const HERO = fs.existsSync('scripts/renew-hero-preload.json') ? JSON.parse(fs.readFileSync('scripts/renew-hero-preload.json', 'utf8')) : {};
+  // RN-HOLD-1130: js/renew.js 와 같은 규칙을 미리 넣는 사진 틀에도 적용한다 — 휴대폰은 900 판을 고르게(sizes 60vw), 둘째 사진부터는 주소를 보류했다가 페이지가 뜬 뒤 받는다.
+  const SZ_OLD = '(max-width:899px) 100vw, 70vw', SZ_NEW = '(max-width:899px) 60vw, 70vw';
+  for (const k of Object.keys(HERO)) {
+    const r = HERO[k];
+    if (r && typeof r.html === 'string') r.html = r.html.split(SZ_OLD).join(SZ_NEW).replace(/<img loading="lazy" src="(\/images\/renew\/hr\/[^"]+)" srcset="([^"]+)"/g, '<img loading="lazy" data-rn-src="$1" data-rn-srcset="$2"');
+    for (const o of [r, r && r.preload, r && r.hp]) if (o && typeof o === 'object') for (const f of Object.keys(o)) if (typeof o[f] === 'string' && f !== 'html') o[f] = o[f].split(SZ_OLD).join(SZ_NEW);
+  }
   const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
   // RN-BAKE-1125: 같은 목록으로 사진 틀 자체를 HTML 에 넣는다(scripts/renew-hero-bake.cjs). 성공한 쪽은 본문을 가릴 필요가 없다.
   const { bake } = require('./renew-hero-bake.cjs');
+  // RN-ALONE-1130: 공통 틀을 쓰지 않는 독립 페이지(외국어·가이드·로그인·택시·3D 둘러보기)에는 전용 테마 층을 붙인다(scripts/renew-alone.cjs)
+  const alone = require('./renew-alone.cjs');
+  const ALONE_VER = h('css/renew-alone.css');
+  let nAlone = 0;
   let baked = 0, bakeFail = [];
   let n = 0, skipped = 0;
   const walk = (dir) => {
@@ -294,7 +305,12 @@ console.log(
       if (e.isDirectory()) { if (!/^(admin|report|tables|assets|node_modules)$/.test(e.name)) walk(full); continue; }
       if (!/\.html$/i.test(e.name)) continue;
       let html = fs.readFileSync(full, 'utf8');
-      if (html.indexOf('<!-- BD-RENEW -->') !== -1 || html.indexOf('site-v5.css') === -1) { skipped++; continue; }
+      if (html.indexOf('<!-- BD-RENEW -->') === -1 && html.indexOf('site-v5.css') === -1) {
+        const al = alone.apply(html, path.relative('dist', full).split(path.sep).join('/'), ALONE_VER);
+        if (al) { fs.writeFileSync(full, al); nAlone++; } else skipped++;
+        continue;
+      }
+      if (html.indexOf('<!-- BD-RENEW -->') !== -1) { skipped++; continue; }
       const i = html.search(/<\/head>/i);
       if (i === -1) { skipped++; continue; }
       // 진료 페이지(tg 틀)에는 유형 전용 층을 더한다
@@ -317,7 +333,8 @@ console.log(
       // RN-WAIT-1125: renew.js 가 첫 화면에 사진을 끼워 넣는 유형은, 끼우기 전까지 본문을 가려 화면 밀림(CLS)을 없앤다. 스크립트가 꺼져 있으면 표식이 안 붙고, 3초 뒤에는 무조건 보인다.
       // 지역(신형): 진료공간·수술팀 사진 카드는 빌드 때 큰 틀 표식을 붙여 둔다(renew.js 가 나중에 붙이면 밀림이 생기고 본문을 가려야 해서)
       html = html.replace(/<figure class="ai-hero-media">(\s*<img\b[^>]*\bsrc="\/images\/(?:ortho-gallery|implant-gallery)\/)/, '<figure class="ai-hero-media rn-agbig">$1');
-      const hp = HERO[path.relative('dist', full).split(path.sep).join('/')];
+      // 새 홈 구성(home-renew.css)을 쓰는 쪽은 첫 화면이 따로 있으므로 사진 틀·미리 받기를 넣지 않는다(영어·일본어 홈이 새 구성으로 바뀜, 목록에는 예전 항목이 남아 있음)
+      const hp = html.indexOf('/css/home-renew.css') !== -1 ? null : HERO[path.relative('dist', full).split(path.sep).join('/')];
       let BAKED = false;
       if (hp && hp.html) { const b2 = bake(html, hp); if (b2) { html = b2; BAKED = true; baked++; } else bakeFail.push(path.relative('dist', full)); }
       const DR = BAKED && hp.dr ? "<script>document.documentElement.classList.add('rn-dr')</script>" : '';
@@ -326,6 +343,8 @@ console.log(
       // 서체: 굵기마다 750KB 통파일 대신 쓰는 글자 조각만 받는 판(같은 Pretendard, 같은 이름)
       const PRE = hp && hp.src ? '<link rel="preload" as="image" fetchpriority="high" href="' + esc(hp.src) + '"' + (hp.srcset ? ' imagesrcset="' + esc(hp.srcset) + '" imagesizes="' + esc(hp.sizes || '100vw') + '"' : '') + '>' : '';
       let out = html.slice(0, i) + RENEW + PRE + TG + TYPE + DR + WAIT + '\n' + html.slice(i);
+      // RN-HOMEVER-1130: 홈 전용 스크립트·언어별 보정 스타일의 ?v= 도 파일 해시로(하루~1년 캐시에 걸리지 않게). 한국어·영어·일본어 홈이 같은 파일을 쓴다.
+      out = out.replace(/\/(js\/home-renew\.js|css\/home-renew-(?:en|jp)\.css)(?:\?v=[0-9A-Za-z]+)?(?=["'])/g, (m0, f) => (fs.existsSync(f) ? '/' + f + '?v=' + h(f) : m0));
       out = out.split('/dist/web/static/pretendard.min.css').join('/dist/web/static/pretendard-dynamic-subset.min.css');
       // 서체 스타일은 첫 표시를 막지 않게 뒤에서 붙인다(글자는 기본 서체로 먼저 보이고 곧 바뀐다 — 원래도 swap 이라 동작은 같다)
       out = out.replace(/<link\b(?![^>]*onload)[^>]*pretendard-dynamic-subset\.min\.css[^>]*>/g, '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" media="print" onload="this.media=\'all\'">');
@@ -335,6 +354,19 @@ console.log(
   };
   walk('dist');
   fs.writeFileSync(path.join('dist', '_renew-head.txt'), RENEW);
+  // RN-SSRVER-1130: 서버가 끼우는 테마 주소(src/index.tsx RENEW_HEAD)의 ?v= 도 파일 해시로 맞춘다.
+  // /css/* 는 1년 고정 캐시라 손으로 적은 문자열이면 이후 수정이 서버 생성 페이지에 반영되지 않는다.
+  {
+    const wf = path.join('dist', '_worker.js');
+    let w = fs.readFileSync(wf, 'utf8'), hit = 0;
+    for (const f of ['css/renew.css', 'js/renew.js', 'css/renew-ssr.css']) {
+      w = w.replace(new RegExp('/' + f.replace(/\./g, '\\.') + '\\?v=[0-9A-Za-z]+', 'g'), () => { hit++; return '/' + f + '?v=' + h(f); });
+    }
+    if (hit < 3) throw new Error('RN-SSRVER: _worker.js 에서 테마 주소를 찾지 못했습니다 (' + hit + '/3)');
+    fs.writeFileSync(wf, w);
+  }
   console.log('[renew] hero photo baked into ' + baked + ' html files, fallback to script: ' + bakeFail.length + (bakeFail.length ? ' (' + bakeFail.slice(0, 12).join(', ') + ')' : ''));
   console.log('[renew] theme layer injected into ' + n + ' html files (' + skipped + ' skipped)');
+  console.log('[renew] standalone theme layer injected into ' + nAlone + ' html files');
+  if (nAlone < 39) throw new Error('RN-ALONE: 독립 페이지 테마가 ' + nAlone + '쪽에만 붙었습니다(39쪽이어야 함)');
 }

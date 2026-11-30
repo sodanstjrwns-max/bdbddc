@@ -12,15 +12,16 @@
     var PH = [['explain', '90% 35%'], ['focus', '62% 40%'], ['team', '42% 40%'], ['chair', '70% 45%'], ['kids', '72% 40%'], ['care', '64% 45%'], ['treat', '62% 40%'], ['surgery', '58% 40%']]
     var ST = [['listen', '70% 40%'], ['bedside', '56% 38%'], ['scan', '40% 45%'], ['huddle', '50% 55%']]
     var pth = location.pathname, hsh = 0; for (var ci = 0; ci < pth.length; ci++) hsh = (hsh * 31 + pth.charCodeAt(ci)) % 997
-    var src = function (n, sizes) { return ' src="/images/renew/hr/' + n + '-1800.webp" srcset="/images/renew/hr/' + n + '-900.webp 900w, /images/renew/hr/' + n + '-1800.webp 1800w" sizes="' + sizes + '" alt="" decoding="async"' }
+    /* RN-HOLD-1130: hold 이면 주소를 보류(data-rn-*)한다. js/renew.js 가 페이지가 다 뜬 뒤에 채운다(첫 장이 먼저 그려지게) */
+    var src = function (n, sizes, hold) { return (hold ? ' data-rn-src' : ' src') + '="/images/renew/hr/' + n + '-1800.webp" ' + (hold ? 'data-rn-srcset' : 'srcset') + '="/images/renew/hr/' + n + '-900.webp 900w, /images/renew/hr/' + n + '-1800.webp 1800w" sizes="' + sizes + '" alt="" decoding="async"' }
     var hgrid = main.querySelector('.tg-hero-grid'), hcopy = main.querySelector('.tg-hero-copy'), band = null
     if (hgrid && hcopy && !hgrid.querySelector('.rn-hph')) {
       var GEN = [0, 1, 2, 3, 5, 6], pool = /pediatric/.test(pth) ? [4, 2, 5] : /implant|wisdom|apico|gum-surgery|sedation/.test(pth) ? [7, 6, 1] : [GEN[hsh % 6], GEN[(hsh + 2) % 6], GEN[(hsh + 4) % 6]]
       var fig = d.createElement('div'), hs = ''; fig.className = 'rn-hph'; fig.setAttribute('aria-hidden', 'true')
-      for (var k = 0; k < 3; k++) { var ph = PH[pool[k]]; hs += '<img' + (k ? ' loading="lazy"' : ' class="on" fetchpriority="high"') + src(ph[0], '(max-width:899px) 150vw, 70vw') + ' style="object-position:' + ph[1] + '">' }
+      for (var k = 0; k < 3; k++) { var ph = PH[pool[k]]; hs += '<img' + (k ? ' loading="lazy"' : ' class="on" fetchpriority="high"') + src(ph[0], '(max-width:899px) 60vw, 70vw', k) + ' style="object-position:' + ph[1] + '">' }
       fig.innerHTML = hs + '<i class="rn-hph-seal">365</i><span class="rn-hph-tag">SEOUL BD DENTAL · CHEONAN</span>'
       hcopy.insertAdjacentElement('afterend', fig)
-      if (!reduce) { var him = fig.querySelectorAll('img'), hi = 0; setInterval(function () { var r = fig.getBoundingClientRect(); if (d.hidden || r.bottom < 0 || r.top > window.innerHeight) return; var n = him[(hi + 1) % him.length]; if (!n.complete || !n.naturalWidth) { n.loading = 'eager'; return } him[hi].classList.remove('on'); n.classList.add('on'); hi = (hi + 1) % him.length }, 3800) }
+      if (!reduce) { var him = fig.querySelectorAll('img'), hi = 0; setInterval(function () { var r = fig.getBoundingClientRect(); if (d.hidden || r.bottom < 0 || r.top > window.innerHeight) return; var n = him[(hi + 1) % him.length]; if (n.hasAttribute('data-rn-srcset')) return; if (!n.complete || !n.naturalWidth) { n.loading = 'eager'; return } him[hi].classList.remove('on'); n.classList.add('on'); hi = (hi + 1) % him.length }, 3800) }
     }
 
     // TG-COMPACT-1122 — 종류 카드: 가로로 넘기는 줄(끌기·화살표), 자주 묻는 질문: 6개까지만 펼쳐 두고 나머지는 버튼으로

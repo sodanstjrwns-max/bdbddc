@@ -273,14 +273,14 @@ function renderGallery(): string {
     ...WIDGETS.filter(w => !w.galleryHidden).map(w => ({ slug: w.slug, emoji: w.emoji, title: w.title, desc: w.desc, term: w.term, height: w.height, linkLabel: w.linkLabel })),
   ]
   const cards = all.map(w => `
-<article style="border:1px solid #e8e0d8;border-radius:16px;padding:20px;background:#fff;display:flex;flex-direction:column;gap:10px;">
-  <h2 style="font-size:1.02rem;font-weight:800;color:#3E2B1F;margin:0;display:flex;align-items:center;gap:8px;">${w.emoji} ${w.title}</h2>
-  <p style="font-size:0.86rem;color:#6f6257;line-height:1.65;margin:0;flex:1;">${w.desc}</p>
+<article style="border:1px solid #D9CDBA;border-radius:22px;padding:24px;background:#fff;display:flex;flex-direction:column;gap:12px;">
+  <h2 style="font-size:1.1rem;font-weight:800;letter-spacing:-.035em;color:#17110C;margin:0;display:flex;align-items:center;gap:8px;">${w.emoji} ${w.title}</h2>
+  <p style="font-size:0.9rem;color:#5E5247;line-height:1.65;margin:0;flex:1;">${w.desc}</p>
   <div style="display:flex;gap:8px;flex-wrap:wrap;">
-    <a href="/widgets/${w.slug}" target="_blank" rel="noopener" style="flex:1;text-align:center;background:#6B4226;color:#fff;border-radius:10px;padding:9px 12px;font-size:0.82rem;font-weight:700;text-decoration:none;">미리보기</a>
-    <a href="/encyclopedia/${encodeURIComponent(w.term)}" style="flex:1;text-align:center;background:#faf7f3;color:#6B4226;border:1px solid #e0d4c0;border-radius:10px;padding:9px 12px;font-size:0.82rem;font-weight:700;text-decoration:none;">해설 보기</a>
+    <a href="/widgets/${w.slug}" target="_blank" rel="noopener" class="b1" style="flex:1;text-align:center;background:#17110C;color:#fff;border-radius:999px;padding:13px 14px;font-size:0.86rem;font-weight:700;text-decoration:none;">미리보기</a>
+    <a href="/encyclopedia/${encodeURIComponent(w.term)}" class="b2" style="flex:1;text-align:center;background:#fff;color:#17110C;border:1.5px solid #17110C;border-radius:999px;padding:11.5px 14px;font-size:0.86rem;font-weight:700;text-decoration:none;">해설 보기</a>
   </div>
-  <button type="button" data-slug="${w.slug}" data-h="${w.height}" data-term="${encodeURIComponent(w.term)}" data-label="${w.linkLabel.replace(/"/g, '&quot;')}" data-title="${w.title.replace(/"/g, '&quot;')}" class="cpy" style="cursor:pointer;border:1px dashed #d4b896;background:#fffdf9;color:#6B4226;border-radius:10px;padding:9px 12px;font-size:0.8rem;font-weight:700;font-family:inherit;">📋 퍼가기 코드 복사</button>
+  <button type="button" data-slug="${w.slug}" data-h="${w.height}" data-term="${encodeURIComponent(w.term)}" data-label="${w.linkLabel.replace(/"/g, '&quot;')}" data-title="${w.title.replace(/"/g, '&quot;')}" class="cpy" style="cursor:pointer;border:0;background:#F6ECDB;color:#17110C;border-radius:999px;padding:13px 14px;font-size:0.84rem;font-weight:700;font-family:inherit;">📋 퍼가기 코드 복사</button>
 </article>`).join('')
 
   return `<!DOCTYPE html>
@@ -308,21 +308,29 @@ function renderGallery(): string {
 })}</script>
 <style>
 *{box-sizing:border-box;}
-body{font-family:'Pretendard',-apple-system,sans-serif;margin:0;background:#faf7f3;color:#333;}
-.page{max-width:1120px;margin:0 auto;padding:40px 20px 70px;}
-.hero{text-align:center;margin-bottom:36px;}
-.hero h1{font-size:1.85rem;font-weight:900;color:#3E2B1F;margin:0 0 12px;line-height:1.35;}
-.hero p{font-size:0.95rem;color:#6f6257;line-height:1.75;margin:0 auto;max-width:640px;}
+body{font-family:'Pretendard',-apple-system,sans-serif;margin:0;background:#fff;color:#17110C;word-break:keep-all;}
+.page{max-width:1240px;margin:0 auto;padding:0 20px 90px;}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #EAE1D3;}
+.top img{display:block;width:148px;height:51px;}
+.top a.tel{background:#17110C;color:#fff;border-radius:999px;padding:12px 20px;font-size:.88rem;font-weight:700;text-decoration:none;white-space:nowrap;}
+.b1,.b2,.cpy,.top a.tel{transition:background .4s,color .4s;}
+.b1:hover,.top a.tel:hover{background:#C8A97E!important;color:#17110C!important;}
+.b2:hover{background:#17110C!important;color:#fff!important;}
+.cpy:hover{background:#C8A97E!important;}
+.hero{text-align:left;margin:clamp(40px,7vw,96px) 0 clamp(32px,4vw,56px);}
+.hero h1{font-size:clamp(2.1rem,5.4vw,4.2rem);font-weight:800;letter-spacing:-.05em;color:#17110C;margin:0 0 20px;line-height:1.12;}
+.hero p{font-size:clamp(1rem,1.25vw,1.16rem);color:#44392F;line-height:1.75;margin:0;max-width:720px;}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;}
-.note{margin-top:36px;background:#fff;border:1px solid #e8e0d8;border-radius:16px;padding:22px 24px;font-size:0.86rem;color:#6f6257;line-height:1.8;}
-.note b{color:#3E2B1F;}
-#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#3E2B1F;color:#fff;padding:12px 22px;border-radius:50px;font-size:0.85rem;font-weight:700;opacity:0;transition:all .25s;pointer-events:none;z-index:99;}
+.note{margin-top:44px;background:#FAF6EF;border:0;border-radius:22px;padding:28px 30px;font-size:0.9rem;color:#5E5247;line-height:1.8;}
+.note b{color:#17110C;}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#17110C;color:#fff;padding:12px 22px;border-radius:50px;font-size:0.85rem;font-weight:700;opacity:0;transition:all .25s;pointer-events:none;z-index:99;}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
-@media(max-width:600px){.hero h1{font-size:1.45rem;}.page{padding:28px 16px 56px;}}
+@media(max-width:600px){.page{padding:0 16px 56px;}.top img{width:122px;height:42px;}}
 </style>
 </head>
 <body>
 <div class="page">
+<div class="top"><a href="/" aria-label="서울비디치과 홈"><img src="/images/renew/logo-bd-full.svg?v=3" alt="서울비디치과" width="148" height="51"></a><a class="tel" href="tel:0414152892">041-415-2892</a></div>
 <header class="hero">
 <h1>🧩 치과 위젯 모음 21종<br>블로그에 무료로 퍼가세요</h1>
 <p>서울비디치과 치과 백과사전이 만든 인터랙티브 위젯입니다. iframe 한 줄이면 어떤 블로그·홈페이지에도 붙습니다. 상업적 이용 포함 <b>무료</b>이며, 출처 링크만 함께 남겨 주시면 됩니다.</p>
@@ -333,10 +341,10 @@ body{font-family:'Pretendard',-apple-system,sans-serif;margin:0;background:#faf7
 <p style="margin:0 0 6px;">• 개인 블로그, 병원 홈페이지, 커뮤니티 어디에나 자유롭게 임베드하실 수 있습니다.</p>
 <p style="margin:0 0 6px;">• 위젯은 안내·참고용 정보이며 의학적 진단을 대체하지 않습니다.</p>
 <p style="margin:0 0 6px;">• 코드에 포함된 <b>출처 링크는 삭제하지 말아 주세요.</b> 그 한 줄이 이 위젯을 계속 무료로 유지하는 힘입니다.</p>
-<p style="margin:0;">• 문의: 서울비디치과 <a href="tel:0414152892" style="color:#6B4226;font-weight:700;">041-415-2892</a></p>
+<p style="margin:0;">• 문의: 서울비디치과 <a href="tel:0414152892" style="color:#17110C;font-weight:700;">041-415-2892</a></p>
 </section>
 <p style="text-align:center;margin-top:28px;font-size:0.82rem;color:#a8997f;">
-<a href="/encyclopedia" style="color:#6B4226;font-weight:700;text-decoration:none;">← 치과 백과사전 838개 용어 보러 가기</a>
+<a href="/encyclopedia" style="color:#17110C;font-weight:700;text-decoration:underline;text-decoration-color:#C8A97E;text-decoration-thickness:2px;text-underline-offset:4px;">← 치과 백과사전 838개 용어 보러 가기</a>
 </p>
 </div>
 <div id="toast">📋 코드가 복사되었습니다!</div>

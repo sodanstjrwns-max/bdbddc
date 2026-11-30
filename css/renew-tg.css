@@ -257,3 +257,5 @@ main:is(.tg,.rn-tgm) .treatment-page-hero .tg-legacy-title{color:#F5EFE4!importa
 main:is(.tg,.rn-tgm) .treatment-page-hero .tg-legacy-title .text-gradient{background:none!important;-webkit-text-fill-color:#C8A97E!important;color:#C8A97E!important;padding:0}
 main:is(.tg,.rn-tgm) .treatment-page-hero :is(.hero-stat-number,.stat-number,.hero-stat strong){color:#C8A97E!important}
 main:is(.tg,.rn-tgm) .type-card .type-badge{position:static!important;align-self:flex-start;width:auto!important;inset:auto!important;background:#C8A97E!important;color:#17110C!important;border-radius:999px!important;padding:4px 12px!important;font-size:.66rem!important;letter-spacing:.1em;margin:0 0 12px!important;transform:none!important}
+/* RN-CLS-1130: 좁은 화면에서는 버튼 두 개를 처음부터 위아래로 둔다. 서체가 늦게 바뀔 때 한 줄↔두 줄을 오가며 화면이 밀리던 것 방지(최종 모습은 그대로) */
+@media(max-width:560px){main:is(.tg,.rn-tgm) .tg-actions{flex-direction:column;align-items:flex-start}}

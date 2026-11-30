@@ -60,7 +60,9 @@ assert "menuBtn.addEventListener" not in js and "onScroll, { passive" not in js
 a = live.index('<main id="main-content" role="main">') + len('<main id="main-content" role="main">'); b = live.index('</main>', a)
 out = live[:a] + '\n' + body + '\n' + live[b:]
 out = out.replace('<span class="sr">천안치과 서울비디치과 — </span>', '<span class="sr">천안치과 서울비디치과 | 서울대 출신 치과의사 14인 협진 — </span>')
-boot = "<script>(function(){var d=document.documentElement;try{var q=location.search;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&q.indexOf('static')<0){d.classList.add('bx');if(q.indexOf('nointro')<0&&!sessionStorage.getItem('bdIntro'))d.classList.add('intro-on');setTimeout(function(){if(!window.__mxReady)d.classList.remove('bx','intro-on')},3500)}if(matchMedia('(pointer:fine)').matches)d.classList.add('fine')}catch(e){}})()</script>"
+# RN-H1-1130: 핵심 문구를 숨기지 않고 h1 안의 작은 윗줄로 보이게 한다(기존 윗줄 문단은 대체)
+out = re.sub(r'<p class="eyebrow mono"><i></i>[^<]*</p>(\s*<h1 class="xhero-h" id="heroTitle">)<span class="sr">천안치과 서울비디치과 \| 서울대 출신 치과의사 14인 협진 — </span>', r'\1<span class="xhero-kw"><i></i><span class="pb">천안치과 서울비디치과</span> <b>|</b> <span class="pb">서울대 출신 치과의사 14인 협진</span></span><span class="sr"> — </span>', out, count=1)
+boot = "<script>(function(){var d=document.documentElement;try{var q=location.search;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&q.indexOf('static')<0){d.classList.add('bx');if(q.indexOf('nointro')<0&&!sessionStorage.getItem('bdIntro'))d.classList.add('intro-on');var k=function(){if(!window.__mxReady)d.classList.remove('bx','intro-on')};document.addEventListener('DOMContentLoaded',k);setTimeout(k,9000)}if(matchMedia('(pointer:fine)').matches)d.classList.add('fine')}catch(e){}})()</script>"
 hours = re.search(r'<script>window\.__HOURS=.*?</script>', mock).group(0)
 head_add = boot + '\n<link rel="preload" as="font" type="font/woff2" href="/css/fonts/suit-sub.woff2" crossorigin>\n<link rel="stylesheet" href="/css/home-renew.css?v=__V__">\n' + hours + '\n'
 out = re.sub(r'\s*<link rel="stylesheet" href="/css/immersive\.css[^>]*>', '', out)

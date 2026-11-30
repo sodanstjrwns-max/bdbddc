@@ -1,0 +1,36 @@
+/* 일본어 홈 전용 보정 — css/home-renew.css 바로 뒤에 읽는다.
+   글꼴(시스템 일본어 고딕) · 줄바꿈(한국어용 keep-all 해제) · 일본어 길이에 맞춘 크기만 다룬다. */
+:root{
+  --jp:'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','YuGothic','Noto Sans JP',Meiryo,sans-serif;
+  --disp:'SUIT Variable','SUIT','Pretendard Variable',Pretendard,var(--jp);
+  --sans:'Pretendard Variable',Pretendard,var(--jp);
+  --mono:'DM Mono',ui-monospace,Menlo,var(--jp);
+}
+/* 일본어는 낱자 사이에서 끊겨야 한다. 제목·짧은 글은 문절 단위(지원 브라우저만) */
+main#main-content{word-break:normal;line-break:strict;overflow-wrap:anywhere}
+main#main-content :is(h1,h2,h3,summary,figcaption,.sec-lead,.xhero-sub,.ans-p,.rm-cap,.rm-fin-p,.tx-card p,.tx-sym p,.rec-t p,.ph-pts p,.loc-p,.loc-qa p,.pr-note,.cs-note,.info-road,.info-note,.bt-p,.bt-note,.subpage-card-copy p,.section-subtitle){word-break:auto-phrase!important}
+main#main-content :is(.cs-bot b,.cs-end b,.tx-card b,.loc-card h3,.col-t,.xhero-cap-t,.info-addr){word-break:auto-phrase!important}
+/* 가나·한자는 한글보다 자간이 넉넉해야 읽힌다 */
+main#main-content :is(.h-xl,.h-lg,.xhero-h,.rm-title,.rm-fin-h,.vd-h,.ph-say,.ans-p,.bt-h){letter-spacing:-.02em}
+/* 철학 문장: 낱말 조각 사이 공백을 없앤다(스크립트가 공백으로 이어 붙인다) */
+.ph-say .pl{display:flex;flex-wrap:wrap}
+/* 일본어 낱말이 길어 카드 제목을 한 단계 줄인다 */
+.tx-card b{font-size:clamp(1.15rem,1.5vw,1.45rem);letter-spacing:-.02em;line-height:1.3}
+.cs-bot b{font-size:clamp(1.1rem,1.55vw,1.5rem);letter-spacing:-.02em;line-height:1.35}
+.cs-end b{font-size:clamp(1.4rem,2.2vw,2.2rem);letter-spacing:-.02em}
+/* 진료 사진 카드 아래 안내문(일본어 원고에만 있다) */
+.tx .section-subtitle{max-width:none;margin:calc(-1*clamp(14px,2vw,30px)) 0 clamp(28px,4vw,56px);font-size:.8rem;line-height:1.6;letter-spacing:0;color:var(--ink-4);text-align:left}
+/* 진료 시간표 */
+.hours th{white-space:nowrap;width:auto}
+.hours tr.today th::after{content:"本日"}
+/* 좁은 화면의 진료 사진 카드: 일본어 설명이 길어 사진 위 글씨가 묻히지 않게 그늘을 넓힌다 */
+@media(max-width:759px){#home-treatment-cards .subpage-card::after{inset:0;background:linear-gradient(180deg,rgba(16,12,8,.18),rgba(16,12,8,.82) 58%)}}
+/* 끊기면 안 되는 덩어리(이름의 성·이름, 짧은 물음) */
+.nb{display:inline-block}
+@media(max-width:759px){
+  .tm-cap b{font-size:.62rem;letter-spacing:-.04em;line-height:1.25}
+  .pr-list span{font-size:.9rem}
+  .pr-list b{font-size:1.6rem}
+  .pr-list small{font-size:.76rem;margin-left:4px}
+}
+.pr-list em{display:inline-block;white-space:nowrap}

@@ -1,6 +1,11 @@
 /* 서울비디치과 리뉴얼 — 전 페이지 공통 동작 (진행선 · 구역 제목 등장). 의존성 없음 */
 (function () {
   var d = document, html = d.documentElement
+  /* RN-HOLD-1130: 넘겨 보여 주는 사진은 첫 장만 바로 받고, 나머지는 주소를 보류(data-rn-src·data-rn-srcset)했다가 페이지가 다 뜬 뒤에 받는다.
+     세 장을 한꺼번에 받으면 느린 휴대폰에서 첫 장이 늦게 그려진다. 빌드 때 넣는 사진 틀(scripts/post-build.cjs)도 같은 규칙. */
+  function rnWake(i) { var ss = i.getAttribute('data-rn-srcset'), sr = i.getAttribute('data-rn-src'); i.removeAttribute('data-rn-srcset'); i.removeAttribute('data-rn-src'); if (ss) i.srcset = ss; if (sr) i.src = sr }
+  function rnWakeAll() { setTimeout(function () { [].forEach.call(d.querySelectorAll('img[data-rn-srcset]'), rnWake) }, 600) }
+  if (d.readyState === 'complete') rnWakeAll(); else window.addEventListener('load', rnWakeAll)
   function boot() {
     if (d.querySelector('.rn-progress')) return
     var p = d.createElement('div'); p.className = 'rn-progress'; p.setAttribute('aria-hidden', 'true'); p.innerHTML = '<i></i>'
@@ -34,7 +39,7 @@
     if (still) return
     ;[].forEach.call(d.querySelectorAll('.rn-drp'), function (box) {
       var im = box.querySelectorAll('img'), i = 0; if (im.length < 2) return
-      setInterval(function () { var r = box.getBoundingClientRect(); if (d.hidden || r.bottom < 0 || r.top > innerHeight) return; var n = im[(i + 1) % im.length]; if (!n.complete || !n.naturalWidth) { n.loading = 'eager'; return } im[i].classList.remove('on'); n.classList.add('on'); i = (i + 1) % im.length }, 3800)
+      setInterval(function () { var r = box.getBoundingClientRect(); if (d.hidden || r.bottom < 0 || r.top > innerHeight) return; var n = im[(i + 1) % im.length]; if (n.hasAttribute('data-rn-srcset')) { rnWake(n); return } if (!n.complete || !n.naturalWidth) { n.loading = 'eager'; return } im[i].classList.remove('on'); n.classList.add('on'); i = (i + 1) % im.length }, 3800)
     })
     ;[].forEach.call(d.querySelectorAll('.rn-strip'), function (st) {
       var si = st.querySelector('img'), tick = false; if (!si) return
@@ -58,9 +63,9 @@
       box.innerHTML = '<img src="' + prof.getAttribute('src') + '" alt="" decoding="async" fetchpriority="high"><i class="rn-drp-seal">365</i><span class="rn-drp-tag">SEOUL BD DENTAL · CHEONAN</span>'
     } else {
       var P = [['team', '42% 40%'], ['explain', '90% 35%'], ['care', '64% 45%'], ['focus', '62% 40%']], h = ''
-      P.forEach(function (p, k) { h += '<img' + (k ? ' loading="lazy"' : ' class="on" fetchpriority="high"') + ' src="/images/renew/hr/' + p[0] + '-1800.webp" srcset="/images/renew/hr/' + p[0] + '-900.webp 900w, /images/renew/hr/' + p[0] + '-1800.webp 1800w" sizes="(max-width:899px) 100vw, 70vw" alt="" decoding="async" style="object-position:' + p[1] + '">' })
+      P.forEach(function (p, k) { h += '<img' + (k ? ' loading="lazy"' : ' class="on" fetchpriority="high"') + (k ? ' data-rn-src' : ' src') + '="/images/renew/hr/' + p[0] + '-1800.webp" ' + (k ? 'data-rn-srcset' : 'srcset') + '="/images/renew/hr/' + p[0] + '-900.webp 900w, /images/renew/hr/' + p[0] + '-1800.webp 1800w" sizes="(max-width:899px) 60vw, 70vw" alt="" decoding="async" style="object-position:' + p[1] + '">' })
       box.innerHTML = h + '<i class="rn-drp-seal">14</i><span class="rn-drp-tag">SEOUL BD DENTAL · 14 DOCTORS</span>'
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { var im = box.querySelectorAll('img'), i = 0; setInterval(function () { var r = box.getBoundingClientRect(); if (d.hidden || r.bottom < 0 || r.top > innerHeight) return; var n = im[(i + 1) % im.length]; if (!n.complete || !n.naturalWidth) { n.loading = 'eager'; return } im[i].classList.remove('on'); n.classList.add('on'); i = (i + 1) % im.length }, 3800) }
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { var im = box.querySelectorAll('img'), i = 0; setInterval(function () { var r = box.getBoundingClientRect(); if (d.hidden || r.bottom < 0 || r.top > innerHeight) return; var n = im[(i + 1) % im.length]; if (n.hasAttribute('data-rn-srcset')) { rnWake(n); return } if (!n.complete || !n.naturalWidth) { n.loading = 'eager'; return } im[i].classList.remove('on'); n.classList.add('on'); i = (i + 1) % im.length }, 3800) }
     }
     text.insertAdjacentElement('afterend', box)
   }
@@ -72,14 +77,14 @@
   var d = document
   function photo(pool, seal, tag) {
     var box = d.createElement('div'), h = ''; box.className = 'rn-drp'; box.setAttribute('aria-hidden', 'true')
-    pool.forEach(function (p, k) { h += '<img' + (k ? ' loading="lazy"' : ' class="on" fetchpriority="high"') + ' src="/images/renew/hr/' + p[0] + '-1800.webp" srcset="/images/renew/hr/' + p[0] + '-900.webp 900w, /images/renew/hr/' + p[0] + '-1800.webp 1800w" sizes="(max-width:899px) 100vw, 70vw" alt="" decoding="async" style="object-position:' + p[1] + '">' })
+    pool.forEach(function (p, k) { h += '<img' + (k ? ' loading="lazy"' : ' class="on" fetchpriority="high"') + (k ? ' data-rn-src' : ' src') + '="/images/renew/hr/' + p[0] + '-1800.webp" ' + (k ? 'data-rn-srcset' : 'srcset') + '="/images/renew/hr/' + p[0] + '-900.webp 900w, /images/renew/hr/' + p[0] + '-1800.webp 1800w" sizes="(max-width:899px) 60vw, 70vw" alt="" decoding="async" style="object-position:' + p[1] + '">' })
     box.innerHTML = h + '<i class="rn-drp-seal">' + seal + '</i><span class="rn-drp-tag">' + tag + '</span>'
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { var im = box.querySelectorAll('img'), i = 0; setInterval(function () { var r = box.getBoundingClientRect(); if (d.hidden || r.bottom < 0 || r.top > innerHeight) return; var n = im[(i + 1) % im.length]; if (!n.complete || !n.naturalWidth) { n.loading = 'eager'; return } im[i].classList.remove('on'); n.classList.add('on'); i = (i + 1) % im.length }, 3800) }
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { var im = box.querySelectorAll('img'), i = 0; setInterval(function () { var r = box.getBoundingClientRect(); if (d.hidden || r.bottom < 0 || r.top > innerHeight) return; var n = im[(i + 1) % im.length]; if (n.hasAttribute('data-rn-srcset')) { rnWake(n); return } if (!n.complete || !n.naturalWidth) { n.loading = 'eager'; return } im[i].classList.remove('on'); n.classList.add('on'); i = (i + 1) % im.length }, 3800) }
     return box
   }
   function fold(grid, n, word) {
     var shown = n, btn = d.createElement('button'); btn.type = 'button'; btn.className = 'rn-more'
-    function apply() { var vis = [].filter.call(grid.children, function (c) { return c.style.display !== 'none' }), left = vis.length - shown; vis.forEach(function (c, i) { c.classList.toggle('rn-hid', i >= shown && !c.classList.contains('rn-feat')) }); btn.hidden = left <= 0; if (left > 0) btn.textContent = word + ' ' + Math.min(n, left) + '개 더 보기 (남은 ' + left + '개) ↓' }
+    function apply() { var vis = [].filter.call(grid.children, function (c) { return c.style.display !== 'none' }), left = vis.length - shown; vis.forEach(function (c, i) { c.classList.toggle('rn-hid', i >= shown && !c.classList.contains('rn-feat')) }); btn.hidden = left <= 0; if (left > 0) { var m = Math.min(n, left), lg = (d.documentElement.lang || 'ko').slice(0, 2); /* RN-I18N-1130: 일본어·영어 쪽에서는 그 언어로 */ btn.textContent = lg === 'ja' ? 'さらに' + m + '件を表示（残り' + left + '件）↓' : lg === 'en' ? 'Show ' + m + ' more (' + left + ' left) ↓' : word + ' ' + m + '개 더 보기 (남은 ' + left + '개) ↓' } }
     btn.addEventListener('click', function () { shown += n; apply() }); grid.insertAdjacentElement('afterend', btn); apply()
     return { apply: apply, reset: function () { shown = n; apply() } }
   }
@@ -128,7 +133,7 @@
   }
   function imgs(pl, first) {
     var h = ''
-    pl.forEach(function (p, k) { h += '<img' + (k || !first ? ' loading="lazy"' : ' class="on" fetchpriority="high"') + ' src="/images/renew/hr/' + p[0] + '-1800.webp" srcset="/images/renew/hr/' + p[0] + '-900.webp 900w, /images/renew/hr/' + p[0] + '-1800.webp 1800w" sizes="(max-width:899px) 100vw, 70vw" alt="" decoding="async" style="object-position:' + p[1] + '">' })
+    pl.forEach(function (p, k) { h += '<img' + (k || !first ? ' loading="lazy"' : ' class="on" fetchpriority="high"') + (k ? ' data-rn-src' : ' src') + '="/images/renew/hr/' + p[0] + '-1800.webp" ' + (k ? 'data-rn-srcset' : 'srcset') + '="/images/renew/hr/' + p[0] + '-900.webp 900w, /images/renew/hr/' + p[0] + '-1800.webp 1800w" sizes="(max-width:899px) 60vw, 70vw" alt="" decoding="async" style="object-position:' + p[1] + '">' })
     return h
   }
   function spin(box, withBase) {
@@ -137,6 +142,7 @@
     setInterval(function () {
       var r = box.getBoundingClientRect(); if (d.hidden || r.bottom < 0 || r.top > innerHeight) return
       var ni = i + 1 >= im.length ? (withBase ? -1 : 0) : i + 1
+      if (ni >= 0 && im[ni].hasAttribute('data-rn-srcset')) { rnWake(im[ni]); return }
       if (ni >= 0 && (!im[ni].complete || !im[ni].naturalWidth)) { im[ni].loading = 'eager'; return }
       if (i >= 0) im[i].classList.remove('on'); if (ni >= 0) im[ni].classList.add('on'); i = ni
     }, 3800)
@@ -194,9 +200,9 @@
   }
   function photo(pl, seal, tag) {
     var box = d.createElement('div'), h = ''; box.className = 'rn-drp'; box.setAttribute('aria-hidden', 'true')
-    pl.forEach(function (p, k) { h += '<img' + (k ? ' loading="lazy"' : ' class="on" fetchpriority="high"') + ' src="/images/renew/hr/' + p[0] + '-1800.webp" srcset="/images/renew/hr/' + p[0] + '-900.webp 900w, /images/renew/hr/' + p[0] + '-1800.webp 1800w" sizes="(max-width:899px) 100vw, 70vw" alt="" decoding="async" style="object-position:' + p[1] + '">' })
+    pl.forEach(function (p, k) { h += '<img' + (k ? ' loading="lazy"' : ' class="on" fetchpriority="high"') + (k ? ' data-rn-src' : ' src') + '="/images/renew/hr/' + p[0] + '-1800.webp" ' + (k ? 'data-rn-srcset' : 'srcset') + '="/images/renew/hr/' + p[0] + '-900.webp 900w, /images/renew/hr/' + p[0] + '-1800.webp 1800w" sizes="(max-width:899px) 60vw, 70vw" alt="" decoding="async" style="object-position:' + p[1] + '">' })
     box.innerHTML = h + '<i class="rn-drp-seal">' + seal + '</i><span class="rn-drp-tag">' + tag + '</span>'
-    if (!still) { var im = box.querySelectorAll('img'), i = 0; setInterval(function () { var r = box.getBoundingClientRect(); if (d.hidden || r.bottom < 0 || r.top > innerHeight) return; var n = im[(i + 1) % im.length]; if (!n.complete || !n.naturalWidth) { n.loading = 'eager'; return } im[i].classList.remove('on'); n.classList.add('on'); i = (i + 1) % im.length }, 3800) }
+    if (!still) { var im = box.querySelectorAll('img'), i = 0; setInterval(function () { var r = box.getBoundingClientRect(); if (d.hidden || r.bottom < 0 || r.top > innerHeight) return; var n = im[(i + 1) % im.length]; if (n.hasAttribute('data-rn-srcset')) { rnWake(n); return } if (!n.complete || !n.naturalWidth) { n.loading = 'eager'; return } im[i].classList.remove('on'); n.classList.add('on'); i = (i + 1) % im.length }, 3800) }
     return box
   }
   function go() {

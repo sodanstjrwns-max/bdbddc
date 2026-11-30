@@ -11,6 +11,16 @@
   if (!MX) { html.classList.remove('bx', 'intro-on') } else { window.__mxReady = true; gsap.registerPlugin(ST) }
   var pad2 = function (n) { return (n < 10 ? '0' : '') + n }
 
+  /* RN-HOMEI18N-1130: 영어·일본어 홈도 같은 스크립트를 쓴다. 화면에 써 넣는 문구만 <html lang> 으로 고른다 */
+  var LG = (document.documentElement.lang || 'ko').slice(0, 2).toLowerCase()
+  var TX = ({
+    en: { closed: 'Closed for today', before: function (t) { return 'Opens at ' + t }, lunch: function (t) { return 'Lunch break · reopens at ' + t }, open: function (t) { return 'Open now · until ' + t },
+      mOpen: 'Open menu', mClose: 'Close menu', dept: 'SNU-trained dentists', one: 'Meet them one by one', all: '14 dentists diagnose together', dr: function (n) { return 'Dr. ' + n } },
+    ja: { closed: '本日の診療は終了しました', before: function (t) { return '診療前 · ' + t + ' 開始' }, lunch: function (t) { return '昼休み · ' + t + ' 再開' }, open: function (t) { return '診療中 · ' + t + ' まで' },
+      mOpen: 'メニューを開く', mClose: 'メニューを閉じる', dept: 'ソウル大学出身の院長', one: 'お一人ずつご紹介します', all: '14名がともに診断します', dr: function (n) { return n + ' 院長' } }
+  })[LG] || { closed: '오늘 진료 종료', before: function (t) { return '진료 전 · ' + t + ' 시작' }, lunch: function (t) { return '점심시간 · ' + t + ' 재개' }, open: function (t) { return '진료 중 · ' + t + '까지' },
+    mOpen: '메뉴 열기', mClose: '메뉴 닫기', dept: '서울대 출신 원장', one: '한 분씩 소개합니다', all: '14인이 함께 진단합니다', dr: function (n) { return n + ' 원장' } }
+
   /* ── 진료 시간 · 오늘 · 진료 중 ── */
   var kst = {}
   try { new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).forEach(function (x) { kst[x.type] = x.value }) } catch (e) {}
@@ -21,12 +31,12 @@
     var now = (parseInt(kst.hour, 10) % 24) * 60 + parseInt(kst.minute, 10)
     var m = function (t) { return parseInt(t.slice(0, 2), 10) * 60 + parseInt(t.slice(3), 10) }
     var h = H.filter(function (x) { return x.d === day })[0]
-    var cls = '', txt = '오늘 진료 종료'
+    var cls = '', txt = TX.closed
     if (h && h.open) {
-      if (now < m(h.open)) txt = '진료 전 · ' + h.open + ' 시작'
-      else if (now >= m(h.close)) txt = '오늘 진료 종료'
-      else if (h.lunch && now >= m(h.lunch[0]) && now < m(h.lunch[1])) { cls = 'lunch'; txt = '점심시간 · ' + h.lunch[1] + ' 재개' }
-      else { cls = 'open'; txt = '진료 중 · ' + h.close + '까지' }
+      if (now < m(h.open)) txt = TX.before(h.open)
+      else if (now >= m(h.close)) txt = TX.closed
+      else if (h.lunch && now >= m(h.lunch[0]) && now < m(h.lunch[1])) { cls = 'lunch'; txt = TX.lunch(h.lunch[1]) }
+      else { cls = 'open'; txt = TX.open(h.close) }
     }
     $$('[data-live]').forEach(function (el) { if (cls) el.classList.add(cls); $('b', el).textContent = txt })
     $$('.hours tr[data-day="' + day + '"]').forEach(function (tr) { tr.classList.add('today') })
@@ -39,7 +49,7 @@
     drawer.classList.toggle('open', open)
     drawer.setAttribute('aria-hidden', String(!open))
     menuBtn.setAttribute('aria-expanded', String(open))
-    menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기')
+    menuBtn.setAttribute('aria-label', open ? TX.mClose : TX.mOpen)
     body.style.overflow = open ? 'hidden' : ''
     if (lenis) open ? lenis.stop() : lenis.start()
   }
@@ -323,10 +333,10 @@
       if (n === shown) return
       shown = n
       tms.forEach(function (t, i) { t.classList.toggle('now', i === n - 1 && n < tms.length + 1) })
-      if (n <= 0) { nB.textContent = '00'; dept.textContent = '서울대 출신 원장'; nm.textContent = '한 분씩 소개합니다'; return }
-      if (n > tms.length) { nB.textContent = '14'; dept.textContent = '서울대 출신 원장'; nm.textContent = '14인이 함께 진단합니다'; return }
+      if (n <= 0) { nB.textContent = '00'; dept.textContent = TX.dept; nm.textContent = TX.one; return }
+      if (n > tms.length) { nB.textContent = '14'; dept.textContent = TX.dept; nm.textContent = TX.all; return }
       var t = tms[n - 1]
-      nB.textContent = pad2(n); dept.textContent = t.getAttribute('data-dept'); nm.textContent = t.getAttribute('data-name') + ' 원장'
+      nB.textContent = pad2(n); dept.textContent = t.getAttribute('data-dept'); nm.textContent = TX.dr(t.getAttribute('data-name'))
     }
     var STEP = 0.058, HOLD = 0.06
     var tl = gsap.timeline({

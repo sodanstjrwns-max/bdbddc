@@ -152,7 +152,8 @@ function syncLocalizedHome(html, locale, manifest=readManifest()) {
   const schemaAnchor='<!-- TREATMENT-EDITORIAL-HOME-SCHEMA-ANCHOR -->';
   let schemaFound=false;
   html=html.replace(/<script\b[^>]*id=["']home-treatment-cards-schema["'][^>]*>[\s\S]*?<\/script>\s*/g,()=>{if(schemaFound)return '';schemaFound=true;return schemaAnchor;});
-  const grid=/<div\b[^>]*class=["'][^"']*\btreatment-grid\b[^"']*["'][^>]*>/;
+  // RN-HOMEI18N-1130: 새 홈 구성(home-renew.css)으로 바뀐 영어·일본어 홈에는 treatment-grid 가 없다. 한국어 새 홈과 같은 자리(증상 찾기 띠 앞)에 넣는다.
+  const grid=html.includes('/css/home-renew.css')?/<aside\b[^>]*class=["']tx-sym["'][^>]*>/:/<div\b[^>]*class=["'][^"']*\btreatment-grid\b[^"']*["'][^>]*>/;
   if(!grid.test(html))throw Error('Localized home treatment grid missing: '+locale);
   const cards=coreSlugs.map((slug,i)=>{
     const image=manifest.images[slug];if(!image?.thumbnail?.src)throw Error('Missing home thumbnail: '+slug);
