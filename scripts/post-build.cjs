@@ -353,7 +353,6 @@ console.log(
     }
   };
   walk('dist');
-  fs.writeFileSync(path.join('dist', '_renew-head.txt'), RENEW);
   // RN-SSRVER-1130: 서버가 끼우는 테마 주소(src/index.tsx RENEW_HEAD)의 ?v= 도 파일 해시로 맞춘다.
   // /css/* 는 1년 고정 캐시라 손으로 적은 문자열이면 이후 수정이 서버 생성 페이지에 반영되지 않는다.
   {

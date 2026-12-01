@@ -8,9 +8,8 @@ const TYPES = [
   ['auth', (h) => h.indexOf('class="auth-page"') !== -1],
   ['taxi', (h) => h.indexOf('class="taxi-note"') !== -1],
   ['tour', (h) => h.indexOf('id="stage"') !== -1 && h.indexOf('class="plate"') !== -1],
-  // RN-GAME-1130: 게임 2쪽 — 시작 화면·메뉴의 색과 글씨만(3D 장면·조작은 그대로)
-  ['enamel', (h) => h.indexOf('/css/enamel.css') !== -1 && h.indexOf('id="title-screen"') !== -1],
-  ['cavity', (h) => h.indexOf('data-arcade="defense"') !== -1],
+  // RN-GAME2-1201: 게임 4쪽은 새로 만든 판(css/cd2·enamel2·flight2·run2.css)이 자체 디자인을 갖고 있어 표식만 붙이고 테마 스타일은 싣지 않는다
+  ['play', (h) => /\/css\/(cd2|enamel2|flight2|run2)\.css/.test(h)],
 ];
 // 외국어 페이지 첫 화면 사진(장식): 파일 이름으로 고른다
 const PHOTO = [[/implant/, 'surgery'], [/invisalign/, 'scan'], [/laminate/, 'focus'], [/pricing/, 'explain'], [/directions|travel/, 'care'], [/faq/, 'listen']];
@@ -30,12 +29,10 @@ function apply(html, rel, ver) {
     cls += ' rn-ph-' + ph;
     pre = '<link rel="preload" as="image" href="/images/renew/hr/' + ph + '-1800.webp" media="(min-width:1000px)">';
   }
-  const head = MARK
+  const head = t[0] === 'play' ? MARK : MARK
     + '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
     + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=DM+Mono:wght@400;500&display=swap" media="print" onload="this.media=\'all\'">'
-    + '<link rel="stylesheet" href="/css/renew-alone.css?v=' + ver + '">' + pre
-    // 게임 쪽은 Pretendard 를 안 싣고 있어 제목 서체를 맞추려면 따로 받는다(첫 표시를 막지 않게 뒤에서)
-    + (t[0] === 'enamel' || t[0] === 'cavity' ? '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" media="print" onload="this.media=\'all\'">' : '');
+    + '<link rel="stylesheet" href="/css/renew-alone.css?v=' + ver + '">' + pre;
   let out = html.slice(0, i) + head + '\n' + html.slice(i);
   // <html ...> 에 클래스 추가
   const m = out.match(/<html\b[^>]*>/i);

@@ -263,7 +263,8 @@ src="https://www.facebook.com/tr?id=971255062435276&ev=PageView&noscript=1"
   }
 </script>
 <!-- End Microsoft Clarity -->
-<link rel="stylesheet" href="/css/arcade-hub.css?v=20261007c">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/css/play2.css?v=20261201a">
 </head>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"게임존 | 서울비디치과","description":"BD PLAY — 에나멜: 잃어버린 빛의 첫 3D 탐험 지역과 치석 플라이트, 투쓰런, 치BTI를 설치 없이 즐겨보세요. 에나멜은 개발 중인 게임입니다.","url":"https://bdbddc.com/games","isPartOf":{"@id":"https://bdbddc.com/#website"},"publisher":{"@id":"https://bdbddc.com/#dentist"},"speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".game-description"]},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://bdbddc.com"},{"@type":"ListItem","position":2,"name":"게임존","item":"https://bdbddc.com/games"}]}}
@@ -455,20 +456,123 @@ src="https://www.facebook.com/tr?id=971255062435276&ev=PageView&noscript=1"
   </nav>
   <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
 
-  <main class="arcade-hub" id="main-content">
-    <section class="play-hero">
-      <div class="play-hero-content"><p class="play-eyebrow">SEOUL BD DENTAL / THE ARCADE</p><h1>바람이 부르는<br><em>새로운 세계.</em></h1><p class="play-lead">에나멜: 잃어버린 빛 — 새롭게 만드는 3D 탐험 액션.<br>첫 지역에서 이동·전투·활공을 직접 경험해 보세요.</p><a href="/game/enamel" class="play-explore">새 세계 들어가기 <span>↗</span></a><div class="play-meta"><span>NEW WORLD / 개발 중</span><span>설치 없이 바로 플레이</span></div></div>
-      <span class="play-art-caption">ENAMEL · 실제 게임 화면</span>
+  <main class="p2" id="main-content">
+    <section class="p2-hero" aria-labelledby="p2-title">
+      <div class="p2-hero-bg" aria-hidden="true"><i class="p2-stars"></i></div>
+      <p class="p2-eyebrow">SEOUL BD DENTAL / THE ARCADE</p>
+      <p class="p2-mark" aria-label="BD PLAY"><span class="p2-mark-a" aria-hidden="true">BD</span><span class="p2-mark-b" aria-hidden="true">PLAY</span></p>
+      <div class="p2-hero-copy">
+        <h1 id="p2-title">바람이 부르는<br><em>새로운 세계.</em></h1>
+        <p class="p2-lead game-description">에나멜: 잃어버린 빛 — 새롭게 만드는 3D 탐험 액션. <br>첫 지역에서 이동·전투·활공을 직접 경험해 보세요.</p>
+        <div class="p2-cta">
+          <a href="/game/enamel" class="p2-pill p2-pill--gold">새 세계 들어가기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+          <a href="#choose-game" class="p2-pill p2-pill--line">게임 네 편 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
+          <span class="p2-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13h6l-1 8 8-10h-6z"/></svg><span>설치 없이 바로 플레이</span></span>
+        </div>
+      </div>
+      <a class="p2-screen p2-rv" href="/game/enamel" style="--d:.25s" aria-label="에나멜: 잃어버린 빛 플레이하기">
+        <img src="/images/play2/enamel.webp" alt="에나멜: 잃어버린 빛 실제 플레이 화면" width="1200" height="750" decoding="async" fetchpriority="high">
+        <span class="p2-screen-cap">ENAMEL · 실제 게임 화면</span>
+        <span class="p2-screen-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 7 4.5z"/></svg></span>
+      </a>
+      <nav class="p2-line p2-rv" style="--d:.4s" aria-label="게임 바로가기">
+        <a href="/game/cavity-defense"><b>01</b><span>충치 디펜스</span></a>
+        <a href="/game/enamel"><b>02</b><span>에나멜</span></a>
+        <a href="/flight"><b>03</b><span>치석 플라이트</span></a>
+        <a href="/run"><b>04</b><span>투쓰런</span></a>
+      </nav>
     </section>
-    <section class="play-library" id="choose-game" aria-labelledby="library-title"><div class="play-section-head"><div><p class="play-eyebrow">CHOOSE YOUR ADVENTURE</p><h2 id="library-title">어디부터 떠날까요?</h2></div><p>익숙한 아케이드도 그대로.<br>기록을 한 번 더 넘어보세요.</p></div>
-    <div class="play-grid">
-      <a class="play-card play-flight" href="/flight"><div class="play-card-art"><img src="/images/arcade/flight-enamel-v2.webp" alt="치석 플라이트 실제 플레이 화면" width="720" height="480" loading="lazy"><span class="play-card-no">01</span><span class="play-card-kind">3D FLIGHT</span></div><div class="play-card-body"><p>ENAMEL CANYON / 아케이드 슈팅</p><h3>치석 플라이트 <span>↗</span></h3><div>입체 협곡과 유적 위로, 한 번 더 날아오르기.<br>충격파를 모았다가, 위기의 순간에 터뜨리세요.</div><footer><span>드래그 · 방향키</span><span>충격파 / 연속 격파</span></footer></div></a>
-      <a class="play-card play-run" href="/run"><div class="play-card-art"><img src="/images/arcade/run-enamel-v2.webp" alt="투쓰런 실제 플레이 화면" width="720" height="480" loading="lazy"><span class="play-card-no">02</span><span class="play-card-kind">3D RUNNER</span></div><div class="play-card-body"><p>ENAMEL VALLEY / 무한 러너</p><h3>투쓰런 <span>↗</span></h3><div>점프 한 번에 달라지는 다음 순간.<br>숲과 유적을 달리며 30초 너머를 향해.</div><footer><span>탭 · Space / 2단 점프</span><span>기록 / 캐릭터 해금</span></footer></div></a>
-      <a class="play-card play-defense" href="/game/cavity-defense"><div class="play-card-art"><img src="/images/arcade/defense-enamel-v2.webp" alt="충치 디펜스 실제 플레이 화면" width="720" height="480" loading="lazy"><span class="play-card-no">03</span><span class="play-card-kind">STRATEGY</span></div><div class="play-card-body"><p>THE LAST MOLAR / 타워 디펜스</p><h3>충치 디펜스 <span>↗</span></h3><div>입체 성채를 지킬 작전이 필요해요.<br>다음 적을 읽고, 길목에 타워를 배치하세요.</div><footer><span>탑 위치 선택 · 배치</span><span>3개 전장 / 5종 타워</span></footer></div></a>
-    </div>
-    <a href="/checkup" class="play-quiz" style="background:linear-gradient(90deg,#09232af5,#09232ac9),url('/images/chbti/observatory.webp') center 42%/cover"><div><p class="play-eyebrow">CHBTI / DENTAL HABIT TEST</p><h3>MBTI 말고 치BTI 해봤어?</h3><p>치과 예약부터 양치, 턱의 긴장, 미소 취향까지. 16개 질문으로 나의 치아 관리 유형을 만나보세요. 건강 진단용 검사는 아닙니다.</p></div><span>내 치BTI 알아보기 ↗</span></a>
-    <p class="play-disclaimer">게임의 점수·등급·공격 효과는 재미를 위한 가상 설정이며 실제 구강 건강이나 치료 효과를 나타내지 않습니다. 비행·러닝은 3D 표시를 지원하지 않는 환경에서 기본 그래픽으로 실행됩니다.</p>
+
+    <section class="p2-lib" id="choose-game" aria-labelledby="library-title">
+      <div class="p2-lib-head">
+        <div><p class="p2-eyebrow">CHOOSE YOUR ADVENTURE</p><h2 id="library-title">어디부터 떠날까요?</h2></div>
+        <p class="p2-rv">익숙한 아케이드도 그대로. <br>기록을 한 번 더 넘어보세요.</p>
+      </div>
+
+      <div class="p2-deck">
+        <a class="p2-card game-card p2-card--defense" href="/game/cavity-defense" style="--i:0">
+          <div class="p2-art">
+            <img class="p2-pic" src="/images/play2/defense.webp" alt="충치 디펜스 실제 플레이 화면" width="1200" height="750" loading="lazy" decoding="async">
+            <span class="p2-kind">TOWER DEFENSE</span><span class="p2-shot" aria-hidden="true">IN-GAME</span>
+          </div>
+          <div class="p2-body">
+            <span class="p2-no" aria-hidden="true">01</span>
+            <p class="p2-tag">THE LAST MOLAR / 타워 디펜스</p>
+            <h3>충치 디펜스</h3>
+            <p class="p2-desc">입체 성채를 지킬 작전이 필요해요. <br>다음 적을 읽고, 길목에 타워를 배치하세요.</p>
+            <ul class="p2-spec">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.7-2.3L4.5 15a1.6 1.6 0 0 1 2.4-2L9 15"/></svg>탑 위치 선택 · 배치</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4m0 1h11l-2 4 2 4H5"/></svg>3개 전장 / 5종 타워</li>
+            </ul>
+            <span class="p2-pill p2-pill--gold">플레이 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="p2-card game-card p2-card--enamel" href="/game/enamel" style="--i:1">
+          <div class="p2-art">
+            <img class="p2-pic" src="/images/play2/enamel.webp" alt="에나멜: 잃어버린 빛 실제 플레이 화면" width="1200" height="750" loading="lazy" decoding="async">
+            <span class="p2-kind">3D ADVENTURE</span><span class="p2-shot" aria-hidden="true">IN-GAME</span>
+          </div>
+          <div class="p2-body">
+            <span class="p2-no" aria-hidden="true">02</span>
+            <p class="p2-tag">THE LOST LIGHT / 탐험 액션</p>
+            <h3>에나멜 <small>잃어버린 빛</small></h3>
+            <p class="p2-desc">바람이 흐르는 계곡을 탐험하고, <br>잠든 세 봉화를 깨워 밤을 새벽으로 바꾸세요.</p>
+            <ul class="p2-spec">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="3"/><path d="M7 11h.01M11 11h.01M15 11h.01M8 14.5h8"/></svg>WASD · 조이스틱</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c3-5 15-5 18 0-3-1.6-5 .2-6 2-1.4-2-4.6-2-6 0-1-1.800-3-3.600-6-2zm9 2v6"/></svg>달리기 · 베기 · 활공</li>
+            </ul>
+            <span class="p2-pill p2-pill--gold">플레이 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="p2-card game-card p2-card--flight" href="/flight" style="--i:2">
+          <div class="p2-art">
+            <svg viewBox="0 0 240 150" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 118c40-8 62-34 92-52s66-26 120-30" stroke-dasharray="3 7"/><path d="M150 54l34-18-10 36-8-12z"/><path d="M166 60l18-24"/><circle cx="52" cy="40" r="2"/><circle cx="96" cy="22" r="1.4"/><circle cx="206" cy="92" r="2"/><path d="M20 138h200" opacity=".5"/></svg>
+            <span class="p2-pic" role="img" aria-label="치석 플라이트 실제 플레이 화면"></span>
+            <span class="p2-kind">3D FLIGHT</span>
+          </div>
+          <div class="p2-body">
+            <span class="p2-no" aria-hidden="true">03</span>
+            <p class="p2-tag">ENAMEL CANYON / 아케이드 슈팅</p>
+            <h3>치석 플라이트</h3>
+            <p class="p2-desc">금빛 밤하늘 아래 치아 협곡 위로, 한 번 더 날아오르기. <br>충격파를 모았다가, 위기의 순간에 터뜨리세요.</p>
+            <ul class="p2-spec">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3m3-3 3 3m-3 15-3-3m3 3 3-3M3 12l3-3m-3 3 3 3m15-3-3-3m3 3-3 3"/></svg>드래그 · 방향키</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="12" r="6" opacity=".7"/><circle cx="12" cy="12" r="9.500" opacity=".4"/></svg>충격파 / 연속 격파</li>
+            </ul>
+            <span class="p2-pill p2-pill--gold">플레이 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="p2-card game-card p2-card--run" href="/run" style="--i:3">
+          <div class="p2-art">
+            <svg viewBox="0 0 240 150" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 122h220"/><path d="M34 122c14-44 34-66 58-66s40 22 52 66" stroke-dasharray="3 7"/><path d="M150 122v-22h16v22M186 122v-34h16v34"/><path d="M78 44c0-8 6-13 14-13s14 5 14 13c0 7-3 10-4 17-1 5-3 8-5 8s-3-3-5-9c-2 6-3 9-5 9s-4-3-5-8c-1-7-4-10-4-17z"/><path d="M14 136h40M70 136h20M110 136h60" opacity=".5"/></svg>
+            <span class="p2-pic" role="img" aria-label="투쓰런 실제 플레이 화면"></span>
+            <span class="p2-kind">3D RUNNER</span>
+          </div>
+          <div class="p2-body">
+            <span class="p2-no" aria-hidden="true">04</span>
+            <p class="p2-tag">NIGHT ARCH / 무한 러너</p>
+            <h3>투쓰런</h3>
+            <p class="p2-desc">점프 한 번에 달라지는 다음 순간. <br>밤의 치열 위를 달리며 30초 너머를 향해.</p>
+            <ul class="p2-spec">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 15c1-6 3-9 5-9s4 3 5 9M12 6V3m-2 2 2-2 2 2"/></svg>탭 · Space / 2단 점프</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1.500 4.500 3.500 5M17 6h3c0 3-1.500 4.500-3.500 5M12 14v4m-4 2h8"/></svg>기록 / 캐릭터 해금</li>
+            </ul>
+            <span class="p2-pill p2-pill--gold">플레이 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+      </div>
+
+      <a href="/checkup" class="p2-quiz p2-rv">
+        <div><p class="p2-eyebrow">CHBTI / DENTAL HABIT TEST</p><h3>MBTI 말고 치BTI 해봤어?</h3><p>치과 예약부터 양치, 턱의 긴장, 미소 취향까지. 16개 질문으로 나의 치아 관리 유형을 만나보세요. 건강 진단용 검사는 아닙니다.</p></div>
+        <span class="p2-pill p2-pill--ink">내 치BTI 알아보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+      </a>
+      <p class="p2-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.500v.01"/></svg><span>게임의 점수·등급·공격 효과는 재미를 위한 가상 설정이며 실제 구강 건강이나 치료 효과를 나타내지 않습니다. 비행·러닝은 3D 표시를 지원하지 않는 환경에서 기본 그래픽으로 실행됩니다.</span></p>
     </section>
+    <span class="p2-end" aria-hidden="true">BD PLAY</span>
+    <script src="/js/play2.js?v=20261201a" defer></script>
   </main>
   <script src="/js/micro.js?v=fc744130" defer></script>
   <script src="/static/chatbot.js?v=20260813v2" defer></script>

@@ -53,252 +53,8 @@ src="https://www.facebook.com/tr?id=971255062435276&ev=PageView&noscript=1"
   <link rel="canonical" href="https://bdbddc.com/run">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
   <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" crossorigin="anonymous"></script>
 
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: #0a0a1a;
-      color: #fff;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      overflow: hidden;
-      touch-action: none;
-      -webkit-user-select: none;
-      user-select: none;
-      height: 100vh;
-      height: 100dvh;
-    }
-
-    /* --- SCREENS --- */
-    .screen { display: none; position: fixed; inset: 0; z-index: 10; }
-    .screen.active { display: flex; flex-direction: column; align-items: center; justify-content: center; }
-
-    /* --- INTRO --- */
-    #introScreen {
-      background: linear-gradient(180deg, #87CEEB 0%, #98FB98 40%, #8FBC8F 100%);
-      text-align: center;
-      padding: 20px;
-      overflow-y: auto;
-    }
-    .intro-char { font-size: 80px; animation: bounceChar 1s ease-in-out infinite; filter: drop-shadow(0 4px 20px rgba(0,0,0,0.2)); }
-    @keyframes bounceChar {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-20px); }
-    }
-    .intro-title {
-      font-size: 2.4rem; font-weight: 900;
-      background: linear-gradient(135deg, #FF6B6B, #FF8E53, #FFA07A);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text; margin-bottom: 4px;
-      text-shadow: none;
-    }
-    .intro-subtitle { font-size: 0.9rem; color: rgba(0,0,0,0.5); margin-bottom: 20px; font-weight: 600; }
-    .intro-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(255,107,107,0.15); border: 1px solid rgba(255,107,107,0.3);
-      border-radius: 20px; padding: 5px 14px; font-size: 0.72rem; color: #FF6B6B; font-weight: 700; margin-bottom: 16px;
-    }
-
-    /* Character Select */
-    .char-select { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
-    .char-option {
-      width: 70px; height: 90px; border-radius: 16px; border: 3px solid rgba(0,0,0,0.1);
-      background: rgba(255,255,255,0.6); display: flex; flex-direction: column; align-items: center; justify-content: center;
-      cursor: pointer; transition: all 0.2s; position: relative;
-    }
-    .char-option.selected { border-color: #FF6B6B; background: rgba(255,107,107,0.15); transform: scale(1.1); }
-    .char-option.locked { opacity: 0.4; cursor: not-allowed; }
-    .char-option.locked::after {
-      content: '🔒'; position: absolute; top: 4px; right: 4px; font-size: 0.7rem;
-    }
-    .char-option-emoji { font-size: 1.8rem; margin-bottom: 2px; }
-    .char-option-name { font-size: 0.55rem; color: rgba(0,0,0,0.6); font-weight: 600; }
-    .char-option-req { font-size: 0.5rem; color: #FF6B6B; font-weight: 700; }
-
-    .intro-enemies { display: flex; gap: 12px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
-    .intro-enemy {
-      background: rgba(0,0,0,0.08); border: 1px solid rgba(0,0,0,0.1);
-      border-radius: 14px; padding: 10px 14px; text-align: center; min-width: 70px;
-    }
-    .intro-enemy-emoji { font-size: 1.5rem; margin-bottom: 2px; }
-    .intro-enemy-name { font-size: 0.65rem; color: rgba(0,0,0,0.5); font-weight: 600; }
-
-    .intro-how {
-      background: rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.08);
-      border-radius: 16px; padding: 14px 18px; max-width: 320px; text-align: left; margin-bottom: 16px;
-    }
-    .intro-how-title { font-size: 0.8rem; font-weight: 700; color: #FF6B6B; margin-bottom: 6px; }
-    .intro-how-row { font-size: 0.72rem; color: rgba(0,0,0,0.5); margin-bottom: 3px; display: flex; gap: 8px; font-weight: 500; }
-    .intro-how-row span { min-width: 20px; }
-
-    .btn-start {
-      background: linear-gradient(135deg, #FF6B6B, #FF8E53);
-      color: #fff; border: none; padding: 18px 48px; border-radius: 60px;
-      font-size: 1.2rem; font-weight: 800; cursor: pointer;
-      animation: pulseBtn 2s ease-in-out infinite; margin-bottom: 8px;
-      box-shadow: 0 4px 20px rgba(255,107,107,0.4);
-    }
-    @keyframes pulseBtn {
-      0%, 100% { transform: scale(1); box-shadow: 0 4px 20px rgba(255,107,107,0.4); }
-      50% { transform: scale(1.05); box-shadow: 0 8px 30px rgba(255,107,107,0.6); }
-    }
-    .intro-controls { font-size: 0.72rem; color: rgba(0,0,0,0.3); margin-bottom: 16px; }
-    .intro-footer-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.08);
-      border-radius: 20px; padding: 6px 14px; font-size: 0.7rem; color: rgba(0,0,0,0.4);
-    }
-
-    /* --- GAME CANVAS --- */
-    #gameCanvas { display: block; position: fixed; inset: 0; z-index: 1; }
-
-    /* --- HUD --- */
-    .hud {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: none;
-      padding: 12px 16px; background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, transparent 100%);
-    }
-    .hud.active { display: flex; justify-content: space-between; align-items: center; }
-    .hud-time { font-size: 1.6rem; font-weight: 900; color: #FEE500; }
-    .hud-time small { font-size: 0.6rem; color: rgba(255,255,255,0.5); font-weight: 400; }
-    .hud-hp { display: flex; gap: 4px; }
-    .hud-hp-heart { font-size: 1.2rem; transition: all 0.3s; }
-    .hud-hp-heart.lost { opacity: 0.2; transform: scale(0.7); }
-    .hud-warn {
-      position: fixed; top: 50px; left: 50%; transform: translateX(-50%);
-      z-index: 6; font-size: 1rem; font-weight: 800; color: #FF6B6B;
-      opacity: 0; transition: opacity 0.5s; display: none;
-      text-shadow: 0 0 20px rgba(255,107,107,0.5);
-    }
-    .hud-warn.active { opacity: 1; display: block; }
-
-    /* --- POWERUP --- */
-    .powerup-indicator {
-      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      z-index: 7; font-size: 1.8rem; font-weight: 900; text-align: center;
-      pointer-events: none; opacity: 0; transition: opacity 0.5s;
-    }
-    .powerup-indicator.active { opacity: 1; animation: powerupFlash 1.5s ease-out; }
-    @keyframes powerupFlash {
-      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
-      20% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
-      100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
-    }
-
-    /* --- DAMAGE FLASH --- */
-    .damage-flash {
-      position: fixed; inset: 0; z-index: 4;
-      background: rgba(239, 68, 68, 0.3); pointer-events: none; opacity: 0; transition: opacity 0.1s;
-    }
-    .damage-flash.active { opacity: 1; }
-
-    /* --- RESULT --- */
-    #resultScreen {
-      background: linear-gradient(180deg, #87CEEB 0%, #98FB98 40%, #8FBC8F 100%);
-      text-align: center; padding: 20px; overflow-y: auto;
-    }
-    .result-char { font-size: 72px; margin-bottom: 8px; }
-    .result-grade {
-      font-size: 1.1rem; font-weight: 700; padding: 6px 20px; border-radius: 20px;
-      display: inline-block; margin-bottom: 10px;
-    }
-    .grade-skull { background: rgba(239,68,68,0.2); color: #EF4444; }
-    .grade-tartar { background: rgba(245,158,11,0.2); color: #F59E0B; }
-    .grade-decent { background: rgba(59,130,246,0.2); color: #3B82F6; }
-    .grade-almost { background: rgba(168,85,247,0.2); color: #A855F7; }
-    .grade-legend { background: linear-gradient(135deg, rgba(255,107,107,0.2), rgba(255,142,83,0.2)); color: #FF6B6B; }
-
-    .result-time {
-      font-size: 3.5rem; font-weight: 900;
-      background: linear-gradient(135deg, #FF6B6B, #FF8E53);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 2px;
-    }
-    .result-time-label { font-size: 0.8rem; color: rgba(0,0,0,0.4); margin-bottom: 16px; }
-
-    .result-stats { display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap; }
-    .result-stat {
-      background: rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.08);
-      border-radius: 12px; padding: 10px 14px; min-width: 85px;
-    }
-    .result-stat-val { font-size: 1.2rem; font-weight: 800; color: #FF6B6B; }
-    .result-stat-label { font-size: 0.6rem; color: rgba(0,0,0,0.4); margin-top: 2px; }
-
-    /* Unlock notification */
-    .result-unlock {
-      background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,107,107,0.15));
-      border: 2px solid rgba(255,215,0,0.4); border-radius: 16px;
-      padding: 14px 20px; margin-bottom: 14px; max-width: 380px; margin-left: auto; margin-right: auto;
-      animation: unlockGlow 1.5s ease-in-out infinite;
-    }
-    @keyframes unlockGlow {
-      0%, 100% { box-shadow: 0 0 10px rgba(255,215,0,0.2); }
-      50% { box-shadow: 0 0 25px rgba(255,215,0,0.4); }
-    }
-    .result-unlock-title { font-size: 0.9rem; font-weight: 800; color: #B8860B; margin-bottom: 4px; }
-    .result-unlock-char { font-size: 2rem; }
-    .result-unlock-name { font-size: 0.8rem; font-weight: 700; color: rgba(0,0,0,0.6); }
-
-    .result-doctor {
-      background: rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.08);
-      border-radius: 16px; padding: 16px; margin-bottom: 16px; max-width: 380px; margin-left: auto; margin-right: auto;
-    }
-    .result-doctor-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .result-doctor-avatar {
-      width: 40px; height: 40px; border-radius: 50%;
-      background: linear-gradient(135deg, #FF6B6B, #FF8E53);
-      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
-    }
-    .result-doctor-info { text-align: left; }
-    .result-doctor-name { font-size: 0.8rem; font-weight: 700; color: rgba(0,0,0,0.8); }
-    .result-doctor-title { font-size: 0.6rem; color: rgba(0,0,0,0.4); }
-    .result-doctor-text { font-size: 0.85rem; color: rgba(0,0,0,0.7); line-height: 1.5; text-align: left; }
-
-    .result-ranking {
-      background: rgba(255,215,0,0.08); border: 1px solid rgba(255,215,0,0.2);
-      border-radius: 16px; padding: 14px 18px; margin-bottom: 16px; max-width: 380px; margin-left: auto; margin-right: auto;
-      display: none;
-    }
-    .result-ranking-title { font-size: 0.8rem; font-weight: 700; color: #B8860B; margin-bottom: 6px; }
-    .result-ranking-row { display: flex; justify-content: space-between; font-size: 0.78rem; color: rgba(0,0,0,0.5); padding: 3px 0; }
-    .result-ranking-row strong { color: rgba(0,0,0,0.8); }
-
-    .result-share { margin-bottom: 14px; }
-    .result-share-title { font-size: 1rem; font-weight: 800; color: rgba(0,0,0,0.8); margin-bottom: 2px; }
-    .result-share-sub { font-size: 1.1rem; font-weight: 800; color: #FF6B6B; margin-bottom: 14px; }
-    .result-share-btns { display: flex; gap: 10px; justify-content: center; margin-bottom: 10px; }
-    .btn-share {
-      flex: 1; max-width: 170px; padding: 12px 18px; border-radius: 14px;
-      border: 2px solid rgba(0,0,0,0.1); background: rgba(255,255,255,0.5);
-      color: rgba(0,0,0,0.7); font-size: 0.82rem; font-weight: 700; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s;
-    }
-    .btn-share:active { transform: scale(0.95); }
-    .btn-share.kakao { background: rgba(254,229,0,0.3); border-color: rgba(254,229,0,0.4); color: #8B7500; }
-
-    .btn-cta-result {
-      display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px;
-      border-radius: 60px; border: none; font-size: 0.95rem; font-weight: 800;
-      cursor: pointer; margin-bottom: 10px; text-decoration: none;
-    }
-    .btn-cta-primary { background: linear-gradient(135deg, #FF6B6B, #FF8E53); color: #fff; box-shadow: 0 4px 15px rgba(255,107,107,0.3); }
-    .btn-retry {
-      background: transparent; border: 2px solid rgba(0,0,0,0.15); color: rgba(0,0,0,0.5);
-      padding: 12px 24px; border-radius: 60px; font-size: 0.85rem; font-weight: 700;
-      cursor: pointer; margin-bottom: 14px; display: inline-flex; align-items: center; gap: 8px;
-    }
-    .result-disclaimer { font-size: 0.6rem; color: rgba(0,0,0,0.2); padding-bottom: env(safe-area-inset-bottom, 20px); }
-
-    /* --- TOAST --- */
-    .toast {
-      position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%);
-      background: rgba(255,107,107,0.9); color: #fff; padding: 12px 24px;
-      border-radius: 30px; font-size: 0.85rem; font-weight: 600; z-index: 100;
-      opacity: 0; transition: opacity 0.3s; pointer-events: none;
-    }
-    .toast.show { opacity: 1; }
-  </style>
-  <link rel="stylesheet" href="/css/site-v5.css?v=91b2be45">
-  <link rel="stylesheet" href="/css/micro.css?v=ac2f0073">
 <!-- Microsoft Clarity (idle 시 로드 → TBT 개선) -->
 <script>
   if ('requestIdleCallback' in window) {
@@ -320,1268 +76,249 @@ src="https://www.facebook.com/tr?id=971255062435276&ev=PageView&noscript=1"
   }
 </script>
 <!-- End Microsoft Clarity -->
-<link rel="stylesheet" href="/css/arcade-upgrade.css?v=20261007d">
+  <meta name="theme-color" content="#100C08">
+  <link rel="preload" as="font" type="font/woff2" href="/css/fonts/suit-play.woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=DM+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/css/run2.css?v=20261201a">
 </head>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"플라그 런 | 서울비디치과","description":"서울비디치과 플라그 런 게임 — 충치균을 물리치며 구강 건강 상식을 배우는 인터랙티브 게임입니다.","url":"https://bdbddc.com/run","isPartOf":{"@id":"https://bdbddc.com/#website"},"publisher":{"@id":"https://bdbddc.com/#dentist"},"speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".game-intro"]},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://bdbddc.com"},{"@type":"ListItem","position":2,"name":"게임존","item":"https://bdbddc.com/games"},{"@type":"ListItem","position":3,"name":"플라그 런","item":"https://bdbddc.com/run"}]}}
 </script>
-<body data-arcade="run">
-
-<header class="site-header" id="siteHeader">
-    <div class="header-container">
-      <div class="header-brand">
-        <a href="/" class="site-logo" aria-label="서울비디치과 홈">
-          <span class="logo-icon">🦷</span>
-          <span class="logo-text">서울비디치과</span>
-        </a>
-        <div class="clinic-status open" aria-live="polite">
-          <span class="status-dot"></span>
-          <span class="status-text">진료중</span>
-          <span class="status-time">20:00까지</span>
-        </div>
-      </div>
-      
-      <nav class="main-nav" id="mainNav" aria-label="메인 네비게이션">
-        <ul>
-          <li class="nav-item has-dropdown">
-            <a href="/treatments/">진료</a>
-            <div class="mega-dropdown">
-              <div class="mega-dropdown-grid">
-                <div class="mega-dropdown-section">
-                  <strong class="section-heading">전문센터</strong>
-                  <ul>
-                    <li><a href="/treatments/glownate">✨ 라미네이트(글로우네이트)</a></li>
-                    <li><a href="/treatments/implant">임플란트 <span class="badge">6개 수술실</span></a></li>
-                    <li><a href="/treatments/invisalign">인비절라인 <span class="badge">다이아몬드</span></a></li>
-                    <li><a href="/treatments/orthodontics">치아교정 <span class="badge">장치교정</span></a></li>
-                    <li><a href="/treatments/pediatric">소아치과 <span class="badge">전문의 3인</span></a></li>
-                    <li><a href="/treatments/whitening" style="color:#0369a1;font-weight:600;">치아미백 <span class="badge">전문센터</span></a></li>
-                  </ul>
-                </div>
-                <div class="mega-dropdown-section">
-                  <strong class="section-heading">일반/보존 진료</strong>
-                  <ul>
-                    <li><a href="/treatments/cavity">충치치료</a></li>
-                    <li><a href="/treatments/resin">레진치료</a></li>
-                    <li><a href="/treatments/crown">크라운</a></li>
-                    <li><a href="/treatments/inlay">인레이/온레이</a></li>
-                    <li><a href="/treatments/root-canal">신경치료</a></li>
-                    <li><a href="/treatments/aesthetic">심미레진</a></li>
-                  </ul>
-                </div>
-                <div class="mega-dropdown-section">
-                  <strong class="section-heading">구강내과/외과</strong>
-                  <ul>
-                    <li><a href="/treatments/oral-medicine" style="color:#6B4226;font-weight:600;">구강내과 <span class="badge">전문의</span></a></li>
-                    <li><a href="/treatments/tmj">턱관절장애</a></li>
-                    <li><a href="/treatments/bruxism">이갈이/이악물기</a></li>
-                    <li><a href="/treatments/scaling">스케일링</a></li>
-                    <li><a href="/treatments/gum">잇몸치료</a></li>
-                    <li><a href="/treatments/wisdom-tooth">사랑니 발치</a></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li class="nav-item"><a href="/doctors/">의료진</a></li>
-          <li class="nav-item"><a href="/mission">비디미션</a></li>
-          <li class="nav-item has-dropdown">
-            <a href="/cases/">콘텐츠</a>
-            <ul class="simple-dropdown">
-              <li><a href="/cases/" style="color:#6B4226;font-weight:600;">🔥 비포/애프터</a></li>
-<li><a href="/symptom-checker" style="color:#EC4899;font-weight:600;">🩺 AI 증상체커</a></li>
-              <li><a href="/blog/"><i class="fas fa-blog"></i> 블로그</a></li>
-              <li><a href="/video/"><i class="fab fa-youtube"></i> 영상</a></li>
-                          <li><a href="/encyclopedia/"><i class="fas fa-book-medical"></i> 치과 백과사전</a></li><li><a href="/column/"><i class="fas fa-pen-nib"></i> 원장 컬럼</a></li>
-            </ul>
-          </li>
-          <li class="nav-item has-dropdown">
-            <a href="/about">안내</a>
-            <ul class="simple-dropdown">
-              <li><a href="/pricing" class="nav-highlight">💰 비용 안내</a></li>
-              <li><a href="/floor-guide">비디치과 둘러보기</a></li>
-              <li><a href="/directions">오시는 길</a></li>
-              <li><a href="/faq">자주 묻는 질문</a></li>
-              <li><a href="/notice/"><i class="fas fa-bullhorn"></i> 공지사항</a></li>
-              <li><a href="/careers"><i class="fas fa-user-tie"></i> 상시채용</a></li>
-            </ul>
-          </li>
-          <li class="nav-item has-dropdown">
-            <a href="/games" style="color:#EC4899;font-weight:700;">🎮 플레이</a>
-            <ul class="simple-dropdown">
-              <li><a href="/flight"><i class="fas fa-rocket"></i> 치석 플라이트</a></li>
-              <li><a href="/run"><i class="fas fa-running"></i> 투쓰런</a></li>
-              <li><a href="/checkup"><i class="fas fa-dna"></i> 치BTI</a></li>
-              <li><a href="/games"><i class="fas fa-th"></i> 전체 게임</a></li>
-            </ul>
-          </li>
-        </ul>
-      </nav>
-      
-      <div class="header-actions">
-        <a href="tel:0414152892" class="header-phone" aria-label="전화 문의"><i class="fas fa-phone"></i></a>
-        <div class="auth-buttons">
-          <a href="/auth/login" class="btn-auth btn-login"><i class="fas fa-sign-in-alt"></i> 로그인</a>
-          <a href="/auth/register" class="btn-auth btn-register"><i class="fas fa-user-plus"></i> 회원가입</a>
-        </div>
-        <a href="/reservation" class="btn-reserve"><i class="fas fa-calendar-check"></i> 예약하기</a>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
-      </div>
-    </div>
-  </header>
-<nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴">
-    <div class="mobile-nav-header">
-      <span class="logo-icon">🦷</span>
-      <button class="mobile-nav-close" id="mobileNavClose" aria-label="메뉴 닫기"><i class="fas fa-times"></i></button>
-    </div>
-    <ul class="mobile-nav-menu">
-      <li class="mobile-nav-item has-submenu">
-        <a href="javascript:void(0)" class="mobile-nav-submenu-toggle" role="button" aria-expanded="false">
-          <i class="fas fa-tooth"></i> 진료 <i class="fas fa-chevron-down toggle-icon"></i>
-        </a>
-        <ul class="mobile-nav-submenu">
-          <li><a href="/treatments/">전체 진료</a></li>
-          <li class="submenu-divider">전문센터</li>
-          <li><a href="/treatments/glownate" style="color:#6B4226;font-weight:600;">✨ 라미네이트(글로우네이트)</a></li>
-          <li><a href="/treatments/implant">임플란트센터</a></li>
-          <li><a href="/treatments/invisalign">인비절라인</a></li><li><a href="/treatments/orthodontics">치아교정</a></li>
-          <li><a href="/treatments/pediatric">소아치과</a></li>
-          <li><a href="/treatments/aesthetic">심미레진</a></li>
-          <li class="submenu-divider">일반 진료</li>
-          <li><a href="/treatments/cavity">충치치료</a></li>
-          <li><a href="/treatments/resin">레진치료</a></li>
-          <li><a href="/treatments/scaling">스케일링</a></li>
-          <li><a href="/treatments/gum">잇몸치료</a></li>
-          <li><a href="/treatments/root-canal">신경치료</a></li>
-          <li><a href="/treatments/wisdom-tooth">사랑니 발치</a></li>
-          <li class="submenu-divider">구강내과</li>
-          <li><a href="/treatments/tmj">턱관절장애</a></li>
-          <li><a href="/treatments/bruxism">이갈이/이악물기</a></li>
-        </ul>
-      </li>
-      <li><a href="/doctors/"><i class="fas fa-user-md"></i> 의료진</a></li>
-      <li><a href="/mission"><i class="fas fa-heart"></i> 비디미션</a></li>
-      <li class="mobile-nav-item has-submenu">
-        <a href="javascript:void(0)" class="mobile-nav-submenu-toggle" role="button" aria-expanded="false">
-          <i class="fas fa-newspaper"></i> 콘텐츠 <i class="fas fa-chevron-down toggle-icon"></i>
-        </a>
-        <ul class="mobile-nav-submenu">
-          <li><a href="/cases/" style="color:#6B4226;font-weight:600;">🔥 비포/애프터</a></li>
-<li><a href="/symptom-checker" style="color:#EC4899;font-weight:600;">🩺 AI 증상체커</a></li>
-          <li><a href="/blog/"><i class="fas fa-blog"></i> 블로그</a></li>
-          <li><a href="/video/"><i class="fab fa-youtube"></i> 영상</a></li>
-                  <li><a href="/encyclopedia/"><i class="fas fa-book-medical"></i> 치과 백과사전</a></li><li><a href="/column/"><i class="fas fa-pen-nib"></i> 원장 컬럼</a></li>
-        </ul>
-      </li>
-      <li class="mobile-nav-item has-submenu">
-        <a href="javascript:void(0)" class="mobile-nav-submenu-toggle" role="button" aria-expanded="false">
-          <i class="fas fa-hospital"></i> 안내 <i class="fas fa-chevron-down toggle-icon"></i>
-        </a>
-        <ul class="mobile-nav-submenu">
-          <li><a href="/pricing">💰 비용 안내</a></li>
-          <li><a href="/floor-guide">비디치과 둘러보기</a></li>
-          <li><a href="/directions">오시는 길</a></li>
-          <li><a href="/faq">자주 묻는 질문</a></li>
-          <li><a href="/notice/"><i class="fas fa-bullhorn"></i> 공지사항</a></li>
-              <li><a href="/careers"><i class="fas fa-user-tie"></i> 상시채용</a></li>
-        </ul>
-      </li>
-      <li class="mobile-nav-item has-submenu">
-        <a href="javascript:void(0)" class="mobile-nav-submenu-toggle" role="button" aria-expanded="false" style="color:#EC4899;font-weight:700;">
-          🎮 플레이 <i class="fas fa-chevron-down toggle-icon"></i>
-        </a>
-        <ul class="mobile-nav-submenu">
-          <li><a href="/flight"><i class="fas fa-rocket"></i> 치석 플라이트</a></li>
-          <li><a href="/run"><i class="fas fa-running"></i> 투쓰런</a></li>
-          <li><a href="/checkup"><i class="fas fa-dna"></i> 치BTI</a></li>
-          <li><a href="/games"><i class="fas fa-th"></i> 전체 게임</a></li>
-        </ul>
-      </li>
-      <li><a href="/reservation" class="highlight"><i class="fas fa-calendar-check"></i> 예약하기</a></li>
-    </ul>
-    <div class="mobile-auth-buttons">
-      <a href="/auth/login" class="btn-auth"><i class="fas fa-sign-in-alt"></i> 로그인</a>
-      <a href="/auth/register" class="btn-auth"><i class="fas fa-user-plus"></i> 회원가입</a>
-    </div>
-    <div class="mobile-nav-footer">
-      <p class="mobile-nav-hours"><i class="fas fa-clock"></i> 365일 진료 | 평일 야간진료</p>
-      <div class="mobile-nav-quick-btns">
-        <a href="/pricing" class="btn btn-secondary btn-lg"><i class="fas fa-won-sign"></i> 비용 안내</a>
-        <a href="tel:041-415-2892" class="btn btn-primary btn-lg"><i class="fas fa-phone"></i> 전화 예약</a>
-      </div>
-    </div>
-  </nav>
-  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
-  <!-- INTRO SCREEN -->
-  <div class="screen active" id="introScreen"><div class="arcade-launch"><p class="arcade-kicker">BD PLAY / 02 · ENAMEL VALLEY</p><h1>한 번 더.<br><span>조금 더 멀리.</span></h1><p class="arcade-description">오래된 숲과 유적을 달리는 작은 수호자.<br>장애물을 뛰어넘고, 아이템을 잡고,<br>30초 너머의 새 기록에 도전하세요.</p><span id="introCharPreview" hidden></span><div class="char-select" id="charSelect"></div><div class="arcade-controls"><div><b>JUMP</b>화면 탭 · Space · ↑ · 2단 점프</div><div><b>CHALLENGE</b>30초 도전 · 캐릭터 해금</div><div><b>PAUSE</b>일시정지 버튼 · Esc</div></div><button class="btn-start-game" onclick="startGame()" disabled>달리기 시작하기 &nbsp; ↗</button><p class="arcade-note">게임 속 능력과 점수는 실제 구강 건강·치료 효과를 나타내지 않습니다.<br>소리는 직접 켤 수 있습니다.</p></div></div>
-  <canvas id="gameCanvas"></canvas>
-
-  <!-- HUD -->
-  <div class="hud" id="hud">
-    <div>
-      <div class="hud-time" id="hudTime">0.0<small> 초</small></div>
-    </div>
-    <div class="hud-hp" id="hudHp">
-      <span class="hud-hp-heart">❤️</span>
-      <span class="hud-hp-heart">❤️</span>
-      <span class="hud-hp-heart">❤️</span>
-    </div>
-  </div>
-  <div class="hud-warn" id="hudWarn"></div>
-
-  <!-- POWERUP INDICATOR -->
-  <div class="powerup-indicator" id="powerupIndicator"></div>
-
-  <!-- DAMAGE FLASH -->
-  <div class="damage-flash" id="damageFlash"></div>
-
-  <!-- RESULT SCREEN -->
-  <div class="pause-overlay" id="pauseOverlay"><div class="pause-text">잠깐 쉬어가기</div><button class="btn-resume" onclick="resumeGame()">계속하기</button></div>
-<div class="screen" id="resultScreen"></div>
-
-  <!-- TOAST -->
-  <div class="toast" id="toast"></div>
-
-  <script>
-  // ============================================
-  // TOOTH RUN v1.0 — 무한 러너
-  // by 서울비디치과
-  // ============================================
-
-  var canvas, ctx, W, H;
-  var gameRunning = false;
-  var gamePaused = false;
-  var animFrameId = null;
-  var GROUND_Y; // calculated on resize
-  var GRAVITY = 2800; // px/s²
-  var JUMP_FORCE = -820; // px/s
-
-  // Characters
-  var CHARACTERS = [
-    { id: 'basic', emoji: '🦷', name: '기본 치아', desc: '귀여운 기본 캐릭터', req: 0, unlocked: true },
-    { id: 'glownate', emoji: '💎', name: '글로우네이트', desc: '반짝반짝 라미네이트', req: 15, unlocked: false },
-    { id: 'ortho', emoji: '🦷', name: '교정 치아', desc: '브라켓 달린 진지한 치아', req: 20, unlocked: false, bracket: true },
-    { id: 'sleep', emoji: '😴', name: '수면 치아', desc: '전설 캐릭터', req: 30, unlocked: false }
-  ];
-  var selectedChar = 0;
-
-  // Player
-  var player = {
-    x: 0, y: 0, w: 44, h: 44,
-    vy: 0, onGround: true, jumps: 0,
-    hp: 3, maxHp: 3,
-    invincible: false, invincibleTimer: 0,
-    shieldActive: false, shieldTimer: 0,
-    runFrame: 0, runTimer: 0
-  };
-
-  // Game state
-  var elapsed = 0;
-  var lastTime = 0;
-  var spawnTimer = 0;
-  var itemSpawnTimer = 0;
-  var obstacles = [];
-  var items = [];
-  var particles = [];
-  var floatingTexts = [];
-  var bgElements = [];
-  var groundOffset = 0;
-  var bestTime = 0;
-  var gameSpeed = 1;
-  var dodgeCount = 0;
-  var itemCount = 0;
-  var warningShown = {};
-
-  // Enemy types
-  var ENEMY_TYPES = {
-    tartar: { emoji: '🪨', name: '치석', w: 40, h: 40, speed: 1.0, damage: 1, ground: true },
-    cavity: { emoji: '🦠', name: '충치균', w: 32, h: 32, speed: 1.4, damage: 1, ground: false, zigzag: true },
-    sugar:  { emoji: '🍬', name: '당분', w: 26, h: 26, speed: 1.8, damage: 1, ground: true },
-    soda:   { emoji: '🥤', name: '산성음료', w: 50, h: 58, speed: 0.8, damage: 2, ground: true }
-  };
-
-  // Item types
-  var ITEM_TYPES = {
-    toothbrush: { emoji: '🪥', name: '칫솔 무적', w: 32, h: 32, effect: 'shield', duration: 3000 },
-    floss:      { emoji: '🧵', name: '치실 폭탄', w: 30, h: 30, effect: 'clearAll', duration: 0 },
-    fluoride:   { emoji: '💊', name: '불소 회복', w: 28, h: 28, effect: 'heal', duration: 0 }
-  };
-
-  // Grades
-  var GRADES = [
-    { min: 30, emoji: '👑', name: '치아 전설', cls: 'grade-legend',
-      comment: '30초 돌파! 멋진 집중력으로 협곡을 달렸어요.',
-      cta: '정기검진 예약하기', ctaIcon: 'fa-calendar-check' },
-    { min: 25, emoji: '🔥', name: '거의 전설', cls: 'grade-almost',
-      comment: '30초가 눈앞이에요. 다음 점프에서 기록을 넘겨보세요.',
-      cta: '편하게 상담 예약하기', ctaIcon: 'fa-calendar-check' },
-    { min: 15, emoji: '😏', name: '제법인데요', cls: 'grade-decent',
-      comment: '좋은 출발이에요. 한 번 더 도전해 볼까요?',
-      cta: '편하게 상담 예약하기', ctaIcon: 'fa-calendar-check' },
-    { min: 5, emoji: '😬', name: '협곡 탐험가', cls: 'grade-tartar',
-      comment: '조금 더 하면 될 것 같죠? 그게 함정입니다 ㅋㅋ',
-      cta: '편하게 상담 예약하기', ctaIcon: 'fa-calendar-check' },
-    { min: 0, emoji: '💀', name: '첫 번째 모험', cls: 'grade-skull',
-      comment: '첫 점프부터 차근차근. 다음 모험에서 다시 만나요.',
-      cta: '편하게 상담 예약하기', ctaIcon: 'fa-calendar-check' }
-  ];
-
-  // ---- LOAD UNLOCKS ----
-  function loadUnlocks() {
-    try {
-      var saved = JSON.parse(localStorage.getItem('toothrun_unlocks') || '{}');
-      bestTime = saved.bestTime || 0;
-      CHARACTERS.forEach(function(ch) {
-        if (ch.req === 0) { ch.unlocked = true; return; }
-        ch.unlocked = bestTime >= ch.req;
-      });
-      if (saved.selectedChar !== undefined) selectedChar = saved.selectedChar;
-      if (!CHARACTERS[selectedChar].unlocked) selectedChar = 0;
-    } catch(e) {}
-  }
-
-  function saveUnlocks(survivalSec) {
-    var newUnlocks = [];
-    if (survivalSec > bestTime) bestTime = survivalSec;
-    CHARACTERS.forEach(function(ch) {
-      if (!ch.unlocked && bestTime >= ch.req) {
-        ch.unlocked = true;
-        newUnlocks.push(ch);
-      }
-    });
-    try {
-      localStorage.setItem('toothrun_unlocks', JSON.stringify({
-        bestTime: bestTime, selectedChar: selectedChar
-      }));
-    } catch(e) {}
-    return newUnlocks;
-  }
-
-  // ---- CHAR SELECT UI ----
-  function renderCharSelect() {
-    var container = document.getElementById('charSelect');
-    container.innerHTML = '';
-    CHARACTERS.forEach(function(ch, i) {
-      var div = document.createElement('div');
-      div.className = 'char-option' + (i === selectedChar ? ' selected' : '') + (!ch.unlocked ? ' locked' : '');
-      var emoji = ch.emoji;
-      if (ch.id === 'ortho') emoji = '🦷';
-      div.innerHTML = '<div class="char-option-emoji">' + emoji + '</div>'
-        + '<div class="char-option-name">' + ch.name + '</div>'
-        + (ch.req > 0 && !ch.unlocked ? '<div class="char-option-req">' + ch.req + '초</div>' : '');
-      div.onclick = function() {
-        if (!ch.unlocked) {
-          showToast('🔒 ' + ch.req + '초 달성 시 해제!');
-          return;
-        }
-        selectedChar = i;
-        renderCharSelect();
-        document.getElementById('introCharPreview').textContent = getCharEmoji(i);
-      };
-      container.appendChild(div);
-    });
-  }
-
-  function getCharEmoji(idx) {
-    var ch = CHARACTERS[idx || selectedChar];
-    if (!ch) return '🦷';
-    if (ch.id === 'sleep') return '😴';
-    if (ch.id === 'glownate') return '💎';
-    return '🦷';
-  }
-
-  // ---- INIT ----
-  function init() {
-    canvas = document.getElementById('gameCanvas');
-    ctx = canvas.getContext('2d');
-    resize();
-    window.addEventListener('resize', resize);
-    loadUnlocks();
-    renderCharSelect();
-    document.getElementById('introCharPreview').textContent = getCharEmoji(selectedChar);
-    drawIntroBackground();
-  }
-
-  function resize() {
-    W = window.innerWidth;
-    H = window.innerHeight;
-    canvas.width = W;
-    canvas.height = H;
-    GROUND_Y = H - 80;
-  }
-
-  function drawIntroBackground() {
-    ctx.fillStyle = '#87CEEB';
-    ctx.fillRect(0, 0, W, H);
-  }
-
-  // ---- BG ELEMENTS ----
-  function initBg() {
-    bgElements = [];
-    // Clouds
-    for (var i = 0; i < 6; i++) {
-      bgElements.push({
-        type: 'cloud', x: Math.random() * W * 1.5, y: 40 + Math.random() * (H * 0.3),
-        w: 60 + Math.random() * 80, speed: 0.2 + Math.random() * 0.3, alpha: 0.3 + Math.random() * 0.3
-      });
-    }
-    // Bushes
-    for (var j = 0; j < 4; j++) {
-      bgElements.push({
-        type: 'bush', x: Math.random() * W * 1.5, y: GROUND_Y - 10 - Math.random() * 20,
-        size: 20 + Math.random() * 30, speed: 0.5 + Math.random() * 0.3
-      });
-    }
-  }
-
-  // ---- START GAME ----
-  function startGame() {
-    document.getElementById('damageFlash').classList.remove('active');
-    document.getElementById('powerupIndicator').classList.remove('active');
-    document.getElementById('introScreen').classList.remove('active');
-    document.getElementById('resultScreen').classList.remove('active');
-    document.getElementById('hud').classList.add('active');
-
-    player.x = W * 0.2;
-    player.y = GROUND_Y - player.h;
-    player.vy = 0;
-    player.onGround = true;
-    player.jumps = 0;
-    player.hp = 3;
-    player.invincible = false;
-    player.invincibleTimer = 0;
-    player.shieldActive = false;
-    player.shieldTimer = 0;
-    player.runFrame = 0;
-    player.runTimer = 0;
-
-    elapsed = 0;
-    spawnTimer = 0;
-    itemSpawnTimer = 0;
-    obstacles = [];
-    items = [];
-    particles = [];
-    floatingTexts = [];
-    gameSpeed = 1;
-    dodgeCount = 0;
-    itemCount = 0;
-    warningShown = {};
-    groundOffset = 0;
-
-    initBg();
-    updateHud();
-    gameRunning = true;
-    gamePaused = false;
-    document.getElementById("pauseOverlay").classList.remove("active");
-    lastTime = performance.now();
-    if (animFrameId) cancelAnimationFrame(animFrameId);
-    gameLoop(lastTime);
-
-    if (window.bdAnalytics && bdAnalytics.trackGameStart) {
-      bdAnalytics.trackGameStart('tooth_run');
-    }
-    if (navigator.vibrate) navigator.vibrate(50);
-  }
-
-  // ---- GAME LOOP ----
-  function gameLoop(now) {
-    if (!gameRunning) return;
-    if (gamePaused) { animFrameId = requestAnimationFrame(gameLoop); return; }
-    var dt = Math.min(now - lastTime, 50);
-    lastTime = now;
-    elapsed += dt;
-    update(dt);
-    render();
-    animFrameId = requestAnimationFrame(gameLoop);
-  }
-
-  // ---- UPDATE ----
-  function update(dt) {
-    var dtSec = dt / 1000;
-    var sec = elapsed / 1000;
-
-    // Game speed increases over time
-    gameSpeed = getGameSpeed(sec);
-
-    // Player physics
-    updatePlayer(dt);
-
-    // Spawn obstacles
-    spawnTimer += dt;
-    var spawnInterval = getSpawnInterval(sec);
-    while (spawnTimer >= spawnInterval) {
-      spawnTimer -= spawnInterval;
-      spawnObstacle(sec);
-    }
-
-    // Spawn items
-    itemSpawnTimer += dt;
-    var itemInterval = getItemInterval(sec);
-    if (itemSpawnTimer >= itemInterval) {
-      itemSpawnTimer = 0;
-      if (Math.random() < 0.4) spawnItem();
-    }
-
-    // Update obstacles
-    updateObstacles(dt, sec);
-
-    // Update items
-    updateItems(dt);
-
-    // Update particles
-    updateParticles(dt);
-
-    // Update floating texts
-    updateFloatingTexts(dt);
-
-    // Update BG
-    updateBg(dt);
-
-    // Shield timer
-    if (player.shieldActive) {
-      player.shieldTimer -= dt;
-      if (player.shieldTimer <= 0) {
-        player.shieldActive = false;
-        player.invincible = false;
-      }
-    }
-
-    // Invincibility timer (after hit)
-    if (player.invincible && !player.shieldActive) {
-      player.invincibleTimer -= dt;
-      if (player.invincibleTimer <= 0) player.invincible = false;
-    }
-
-    // Warning messages
-    if (sec >= 5 && !warningShown[5]) { warningShown[5] = true; showWarn('⚡ 속도 UP!'); }
-    if (sec >= 15 && !warningShown[15]) { warningShown[15] = true; showWarn('💀 충치균 폭주!'); }
-    if (sec >= 25 && !warningShown[25]) { warningShown[25] = true; showWarn('🔥 카오스 돌입!'); }
-
-    // Ground scroll
-    groundOffset = (groundOffset + gameSpeed * 400 * dtSec) % 40;
-
-    // Player run animation
-    player.runTimer += dt;
-    if (player.runTimer > 120) { player.runTimer = 0; player.runFrame = (player.runFrame + 1) % 4; }
-
-    updateHud();
-  }
-
-  function getGameSpeed(sec) {
-    if (sec < 5) return 1.0;
-    if (sec < 10) return 1.5;
-    if (sec < 15) return 2.0;
-    if (sec < 20) return 2.6;
-    if (sec < 25) return 3.2;
-    if (sec < 30) return 4.0;
-    return 4.5 + (sec - 30) * 0.08;
-  }
-
-  function getSpawnInterval(sec) {
-    if (sec < 5) return 1200;
-    if (sec < 10) return 800;
-    if (sec < 15) return 550;
-    if (sec < 20) return 400;
-    if (sec < 25) return 300;
-    if (sec < 30) return 220;
-    return Math.max(120, 200 - (sec - 30) * 3);
-  }
-
-  function getItemInterval(sec) {
-    if (sec < 10) return 6000;
-    if (sec < 20) return 8000;
-    return 10000;
-  }
-
-  // ---- PLAYER ----
-  function updatePlayer(dt) {
-    var dtSec = dt / 1000;
-    // Gravity
-    player.vy += GRAVITY * dtSec;
-    player.y += player.vy * dtSec;
-
-    // Ground collision
-    if (player.y >= GROUND_Y - player.h) {
-      player.y = GROUND_Y - player.h;
-      player.vy = 0;
-      player.onGround = true;
-      player.jumps = 0;
-    } else {
-      player.onGround = false;
-    }
-  }
-
-  function jump() {
-    if (!gameRunning || gamePaused) return;
-    if (player.onGround || player.jumps < 2) {
-      player.jumps = player.onGround ? 1 : 2;
-      player.vy = JUMP_FORCE * (player.jumps === 2 ? .82 : 1);
-      player.onGround = false;
-      if (navigator.vibrate) navigator.vibrate(20);
-    }
-  }
-
-  // ---- SPAWN ----
-  function spawnObstacle(sec) {
-    var types = ['tartar'];
-    if (sec >= 5) types.push('cavity', 'sugar');
-    if (sec >= 10) types.push('cavity', 'cavity', 'sugar');
-    if (sec >= 15) types.push('cavity', 'cavity', 'sugar', 'sugar');
-    if (sec >= 20) types.push('soda');
-    if (sec >= 25) types.push('soda', 'cavity', 'sugar', 'sugar');
-
-    var typeKey = types[Math.floor(Math.random() * types.length)];
-    var type = ENEMY_TYPES[typeKey];
-
-    var yPos;
-    if (type.ground) {
-      yPos = GROUND_Y - type.h;
-    } else {
-      // Flying enemy — random height
-      yPos = GROUND_Y - type.h - 40 - Math.random() * 120;
-    }
-
-    var ob = {
-      type: typeKey, emoji: type.emoji,
-      x: W + 20 + Math.random() * 100,
-      y: yPos, w: type.w, h: type.h,
-      speed: type.speed, damage: type.damage,
-      zigzag: type.zigzag || false,
-      zigzagPhase: Math.random() * Math.PI * 2,
-      zigzagAmp: 30 + Math.random() * 40,
-      zigzagSpeed: 3 + Math.random() * 3,
-      rotation: 0, rotSpeed: (Math.random() - 0.5) * 4,
-      passed: false
-    };
-
-    obstacles.push(ob);
-
-    // Multi-spawn for harder sections
-    if (sec >= 15 && Math.random() < 0.5) {
-      var typeKey2 = types[Math.floor(Math.random() * types.length)];
-      var type2 = ENEMY_TYPES[typeKey2];
-      var ob2 = Object.assign({}, ob);
-      ob2.type = typeKey2; ob2.emoji = type2.emoji;
-      ob2.w = type2.w; ob2.h = type2.h;
-      ob2.speed = type2.speed; ob2.damage = type2.damage;
-      ob2.x += 60 + Math.random() * 80;
-      ob2.y = type2.ground ? GROUND_Y - type2.h : GROUND_Y - type2.h - 40 - Math.random() * 100;
-      ob2.zigzag = type2.zigzag || false;
-      obstacles.push(ob2);
-    }
-    if (sec >= 25 && Math.random() < 0.4) {
-      // Triple threat!
-      var typeKey3 = types[Math.floor(Math.random() * types.length)];
-      var type3 = ENEMY_TYPES[typeKey3];
-      obstacles.push({
-        type: typeKey3, emoji: type3.emoji,
-        x: W + 180 + Math.random() * 60,
-        y: type3.ground ? GROUND_Y - type3.h : GROUND_Y - type3.h - 60 - Math.random() * 80,
-        w: type3.w, h: type3.h, speed: type3.speed, damage: type3.damage,
-        zigzag: type3.zigzag || false, zigzagPhase: Math.random() * Math.PI * 2,
-        zigzagAmp: 30, zigzagSpeed: 4, rotation: 0, rotSpeed: (Math.random()-0.5)*4, passed: false
-      });
-    }
-  }
-
-  function spawnItem() {
-    var types = ['toothbrush', 'fluoride'];
-    if (Math.random() < 0.2) types.push('floss');
-    var typeKey = types[Math.floor(Math.random() * types.length)];
-    var type = ITEM_TYPES[typeKey];
-
-    items.push({
-      type: typeKey, emoji: type.emoji,
-      x: W + 20,
-      y: GROUND_Y - type.h - 60 - Math.random() * 80,
-      w: type.w, h: type.h,
-      glow: 0, glowDir: 1
-    });
-  }
-
-  // ---- UPDATE ENTITIES ----
-  function updateObstacles(dt, sec) {
-    var dtSec = dt / 1000;
-    var baseSpeed = 350 * gameSpeed;
-
-    for (var i = obstacles.length - 1; i >= 0; i--) {
-      var ob = obstacles[i];
-      ob.x -= baseSpeed * ob.speed * dtSec;
-      ob.rotation += ob.rotSpeed * dtSec;
-
-      // Zigzag (flying enemies)
-      if (ob.zigzag) {
-        ob.zigzagPhase += ob.zigzagSpeed * dtSec;
-        ob.y += Math.sin(ob.zigzagPhase) * ob.zigzagAmp * dtSec;
-        ob.y = Math.max(50, Math.min(GROUND_Y - ob.h, ob.y));
-      }
-
-      // Collision with player
-      if (!player.invincible) {
-        if (checkCollision(player, ob)) {
-          hitPlayer(ob.damage);
-          spawnHitParticles(ob.x, ob.y, '#EF4444');
-          obstacles.splice(i, 1);
-          continue;
-        }
-      } else if (player.shieldActive && checkCollision(player, ob)) {
-        spawnHitParticles(ob.x, ob.y, '#10B981');
-        addFloatingText(ob.x, ob.y, '💥', '#10B981');
-        obstacles.splice(i, 1);
-        continue;
-      }
-
-      // Dodge bonus
-      if (!ob.passed && ob.x + ob.w < player.x) {
-        ob.passed = true;
-        dodgeCount++;
-      }
-
-      // Remove offscreen
-      if (ob.x < -100) obstacles.splice(i, 1);
-    }
-  }
-
-  function updateItems(dt) {
-    var dtSec = dt / 1000;
-    var baseSpeed = 350 * gameSpeed;
-
-    for (var i = items.length - 1; i >= 0; i--) {
-      var item = items[i];
-      item.x -= baseSpeed * 0.8 * dtSec;
-      item.glow += item.glowDir * dtSec * 3;
-      if (item.glow > 1) item.glowDir = -1;
-      if (item.glow < 0) item.glowDir = 1;
-
-      if (checkCollision(player, item)) {
-        collectItem(item);
-        items.splice(i, 1);
-        continue;
-      }
-
-      if (item.x < -60) items.splice(i, 1);
-    }
-  }
-
-  function updateBg(dt) {
-    var dtSec = dt / 1000;
-    bgElements.forEach(function(bg) {
-      bg.x -= bg.speed * gameSpeed * 200 * dtSec;
-      if (bg.type === 'cloud' && bg.x < -bg.w) { bg.x = W + Math.random() * 200; bg.y = 40 + Math.random() * (H * 0.3); }
-      if (bg.type === 'bush' && bg.x < -bg.size * 2) { bg.x = W + Math.random() * 200; }
-    });
-  }
-
-  function updateParticles(dt) {
-    var dtSec = dt / 1000;
-    for (var i = particles.length - 1; i >= 0; i--) {
-      var p = particles[i];
-      p.x += p.vx * dtSec; p.y += p.vy * dtSec;
-      p.vy += 400 * dtSec; // gravity on particles
-      p.life -= dtSec; p.alpha = Math.max(0, p.life / p.maxLife); p.size *= 0.98;
-      if (p.life <= 0) particles.splice(i, 1);
-    }
-  }
-
-  function updateFloatingTexts(dt) {
-    var dtSec = dt / 1000;
-    for (var i = floatingTexts.length - 1; i >= 0; i--) {
-      var ft = floatingTexts[i];
-      ft.y -= 50 * dtSec; ft.life -= dtSec;
-      ft.alpha = Math.max(0, ft.life / ft.maxLife);
-      if (ft.life <= 0) floatingTexts.splice(i, 1);
-    }
-  }
-
-  // ---- COLLISION ----
-  function checkCollision(a, b) {
-    var pad = 6;
-    return a.x + pad < b.x + b.w - pad &&
-           a.x + a.w - pad > b.x + pad &&
-           a.y + pad < b.y + b.h - pad &&
-           a.y + a.h - pad > b.y + pad;
-  }
-
-  // ---- PLAYER HIT ----
-  function hitPlayer(damage) {
-    player.hp -= damage;
-    if (player.hp < 0) player.hp = 0;
-
-    var flash = document.getElementById('damageFlash');
-    flash.classList.add('active');
-    setTimeout(function() { flash.classList.remove('active'); }, 200);
-    if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
-
-    player.invincible = true;
-    player.invincibleTimer = 1500;
-
-    if (player.hp <= 0) gameOver();
-  }
-
-  // ---- COLLECT ITEM ----
-  function collectItem(item) {
-    var type = ITEM_TYPES[item.type];
-    itemCount++;
-
-    if (type.effect === 'shield') {
-      player.shieldActive = true;
-      player.shieldTimer = type.duration;
-      player.invincible = true;
-      showPowerup('🪥 3초 무적!');
-    } else if (type.effect === 'clearAll') {
-      obstacles.forEach(function(ob) { spawnHitParticles(ob.x, ob.y, '#3B82F6'); });
-      obstacles = [];
-      showPowerup('🧵 전체 클리어!');
-    } else if (type.effect === 'heal') {
-      player.hp = Math.min(player.maxHp, player.hp + 1);
-      showPowerup('💊 HP 회복!');
-    }
-
-    spawnHitParticles(item.x, item.y, '#10B981');
-    if (navigator.vibrate) navigator.vibrate(30);
-  }
-
-  // ---- PARTICLES ----
-  function spawnHitParticles(x, y, color) {
-    for (var i = 0; i < 10; i++) {
-      var angle = (Math.PI * 2 / 10) * i + Math.random() * 0.5;
-      var speed = 80 + Math.random() * 180;
-      particles.push({
-        x: x, y: y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 100,
-        size: 3 + Math.random() * 4, color: color,
-        life: 0.5 + Math.random() * 0.4, maxLife: 0.9, alpha: 1
-      });
-    }
-  }
-
-  function addFloatingText(x, y, text, color) {
-    floatingTexts.push({ x: x, y: y, text: text, color: color, life: 1, maxLife: 1, alpha: 1 });
-  }
-
-  // ---- RENDER ----
-  function render() {
-    ctx.clearRect(0, 0, W, H);
-
-    // Sky gradient
-    var skyGrad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
-    var sec = elapsed / 1000;
-    if (sec < 15) {
-      skyGrad.addColorStop(0, '#87CEEB');
-      skyGrad.addColorStop(1, '#E0F7FA');
-    } else if (sec < 25) {
-      skyGrad.addColorStop(0, '#FFA07A');
-      skyGrad.addColorStop(1, '#FFE4B5');
-    } else {
-      skyGrad.addColorStop(0, '#4A0E0E');
-      skyGrad.addColorStop(1, '#8B0000');
-    }
-    ctx.fillStyle = skyGrad;
-    ctx.fillRect(0, 0, W, GROUND_Y);
-
-    // BG elements
-    renderBg();
-
-    // Ground
-    renderGround();
-
-    // Obstacles
-    obstacles.forEach(function(ob) {
-      ctx.save();
-      ctx.translate(ob.x + ob.w / 2, ob.y + ob.h / 2);
-      ctx.rotate(ob.rotation);
-      ctx.font = ob.w + 'px serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(ob.emoji, 0, 0);
-      ctx.restore();
-    });
-
-    // Items
-    items.forEach(function(item) {
-      ctx.save();
-      ctx.translate(item.x + item.w / 2, item.y + item.h / 2);
-      ctx.shadowColor = '#10B981';
-      ctx.shadowBlur = 8 + item.glow * 12;
-      ctx.font = item.w + 'px serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(item.emoji, 0, 0);
-      ctx.shadowBlur = 0;
-      ctx.restore();
-    });
-
-    // Particles
-    particles.forEach(function(p) {
-      ctx.globalAlpha = p.alpha;
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fill();
-    });
-    ctx.globalAlpha = 1;
-
-    // Floating texts
-    floatingTexts.forEach(function(ft) {
-      ctx.globalAlpha = ft.alpha;
-      ctx.fillStyle = ft.color;
-      ctx.font = 'bold 18px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(ft.text, ft.x, ft.y);
-    });
-    ctx.globalAlpha = 1;
-
-    // Player
-    renderPlayer();
-  }
-
-  function renderBg() {
-    bgElements.forEach(function(bg) {
-      if (bg.type === 'cloud') {
-        ctx.globalAlpha = bg.alpha;
-        ctx.fillStyle = '#fff';
-        ctx.beginPath();
-        ctx.ellipse(bg.x, bg.y, bg.w / 2, bg.w / 4, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.ellipse(bg.x - bg.w * 0.25, bg.y + 5, bg.w / 3, bg.w / 5, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.ellipse(bg.x + bg.w * 0.25, bg.y + 3, bg.w / 3, bg.w / 5, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.globalAlpha = 1;
-      }
-      if (bg.type === 'bush') {
-        ctx.fillStyle = '#6B8E23';
-        ctx.globalAlpha = 0.4;
-        ctx.beginPath();
-        ctx.ellipse(bg.x, bg.y, bg.size, bg.size * 0.6, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.globalAlpha = 1;
-      }
-    });
-  }
-
-  function renderGround() {
-    // Green grass
-    ctx.fillStyle = '#4CAF50';
-    ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
-
-    // Darker bottom
-    ctx.fillStyle = '#388E3C';
-    ctx.fillRect(0, GROUND_Y + 15, W, H - GROUND_Y - 15);
-
-    // Scrolling ground pattern
-    ctx.strokeStyle = 'rgba(255,255,255,0.1)';
-    ctx.lineWidth = 1;
-    for (var gx = -groundOffset; gx < W + 40; gx += 40) {
-      ctx.beginPath();
-      ctx.moveTo(gx, GROUND_Y);
-      ctx.lineTo(gx, H);
-      ctx.stroke();
-    }
-  }
-
-  function renderPlayer() {
-    ctx.save();
-    ctx.translate(player.x + player.w / 2, player.y + player.h / 2);
-
-    // Shield glow
-    if (player.shieldActive) {
-      ctx.beginPath();
-      ctx.arc(0, 0, 32, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(16,185,129,0.6)';
-      ctx.lineWidth = 3;
-      ctx.shadowColor = '#10B981';
-      ctx.shadowBlur = 20;
-      ctx.stroke();
-      ctx.shadowBlur = 0;
-    }
-
-    // Blink when invincible
-    if (player.invincible && !player.shieldActive) {
-      ctx.globalAlpha = Math.sin(performance.now() * 0.015) > 0 ? 1 : 0.3;
-    }
-
-    // Running bounce
-    var bounceY = player.onGround ? Math.abs(Math.sin(player.runFrame * Math.PI / 2)) * 4 : 0;
-
-    // Character emoji
-    var ch = CHARACTERS[selectedChar];
-    ctx.font = '40px serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-
-    if (ch.id === 'glownate') {
-      // Sparkle effect
-      ctx.shadowColor = '#FFD700';
-      ctx.shadowBlur = 15 + Math.sin(performance.now() * 0.005) * 8;
-      ctx.fillText('💎', 0, -bounceY);
-      ctx.shadowBlur = 0;
-    } else if (ch.id === 'ortho') {
-      ctx.fillText('🦷', 0, -bounceY);
-      // Draw brackets
-      ctx.font = 'bold 10px sans-serif';
-      ctx.fillStyle = '#9CA3AF';
-      ctx.fillText('[ ]', 0, -bounceY + 2);
-    } else if (ch.id === 'sleep') {
-      ctx.fillText('😴', 0, -bounceY);
-      // Zzz particles
-      if (Math.random() < 0.1) {
-        particles.push({
-          x: player.x + player.w / 2 + 15, y: player.y - 5,
-          vx: 20 + Math.random() * 30, vy: -40 - Math.random() * 30,
-          size: 2, color: '#A78BFA', life: 0.8, maxLife: 0.8, alpha: 1
-        });
-      }
-    } else {
-      // Basic tooth with eyes
-      ctx.fillText('🦷', 0, -bounceY);
-    }
-
-    // Running dust
-    if (player.onGround && player.runFrame % 2 === 0) {
-      ctx.globalAlpha = 0.3;
-      ctx.fillStyle = '#8FBC8F';
-      ctx.beginPath();
-      ctx.arc(-20 - Math.random() * 10, player.h / 2, 3 + Math.random() * 4, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    ctx.globalAlpha = 1;
-    ctx.restore();
-  }
-
-  // ---- HUD ----
-  function updateHud() {
-    var sec = elapsed / 1000;
-    document.getElementById('hudTime').innerHTML = sec.toFixed(1) + '<small> 초</small>';
-
-    var hpEl = document.getElementById('hudHp');
-    var hearts = hpEl.querySelectorAll('.hud-hp-heart');
-    for (var i = 0; i < hearts.length; i++) {
-      hearts[i].classList.toggle('lost', i >= player.hp);
-    }
-  }
-
-  function showWarn(text) {
-    var el = document.getElementById('hudWarn');
-    el.textContent = text;
-    el.classList.add('active');
-    setTimeout(function() { el.classList.remove('active'); }, 2000);
-  }
-
-  function showPowerup(text) {
-    var el = document.getElementById('powerupIndicator');
-    el.textContent = text;
-    el.classList.remove('active');
-    void el.offsetWidth;
-    el.classList.add('active');
-    setTimeout(function() { el.classList.remove('active'); }, 1500);
-  }
-
-  // ---- GAME OVER ----
-  function gameOver() {
-    gameRunning = false;
-    document.getElementById('hud').classList.remove('active');
-
-    if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 200]);
-
-    var survivalSec = elapsed / 1000;
-    var survivalFixed = survivalSec.toFixed(1);
-
-    // Check unlocks
-    var newUnlocks = saveUnlocks(survivalSec);
-
-    // Determine grade
-    var grade = GRADES[GRADES.length - 1];
-    for (var i = 0; i < GRADES.length; i++) {
-      if (survivalSec >= GRADES[i].min) { grade = GRADES[i]; break; }
-    }
-
-    // Save to DB
-    saveScoreToDB(survivalFixed, grade.name);
-
-    // Build result screen
-    var html = '';
-    html += '<div class="result-char">' + grade.emoji + '</div>';
-    html += '<div class="result-grade ' + grade.cls + '">' + grade.name + '</div>';
-    html += '<div class="result-time">' + survivalFixed + '</div>';
-    html += '<div class="result-time-label">초 생존</div>';
-
-    // Stats
-    html += '<div class="result-stats">';
-    html += '<div class="result-stat"><div class="result-stat-val">' + dodgeCount + '</div><div class="result-stat-label">장애물 회피</div></div>';
-    html += '<div class="result-stat"><div class="result-stat-val">' + itemCount + '</div><div class="result-stat-label">아이템</div></div>';
-    html += '<div class="result-stat"><div class="result-stat-val">' + bestTime.toFixed(1) + '</div><div class="result-stat-label">최고 기록</div></div>';
-    html += '</div>';
-
-    // New unlocks!
-    newUnlocks.forEach(function(ch) {
-      html += '<div class="result-unlock">';
-      html += '<div class="result-unlock-title">🎉 새 캐릭터 해제!</div>';
-      html += '<div class="result-unlock-char">' + (ch.id === 'ortho' ? '🦷' : ch.emoji) + '</div>';
-      html += '<div class="result-unlock-name">' + ch.name + '</div>';
-      html += '</div>';
-    });
-
-    // Ranking
-    html += '<div class="result-ranking" id="resultRanking"></div>';
-
-    // Doctor
-    html += '<div class="result-doctor">';
-    html += '<div class="result-doctor-header">';
-    html += '<div class="result-doctor-avatar">🦷</div>';
-    html += '<div class="result-doctor-info"><div class="result-doctor-name">비디치과 원장</div><div class="result-doctor-title">서울대 치의학과 · 서울비디치과</div></div>';
-    html += '</div>';
-    html += '<div class="result-doctor-text">"' + grade.comment + '"</div>';
-    html += '</div>';
-
-    // Share
-    html += '<div class="result-share">';
-    html += '<div class="result-share-title">' + grade.emoji + ' TOOTH RUN ' + survivalFixed + '초!</div>';
-    html += '<div class="result-share-sub">너는 30초 버틸 수 있어? 👀</div>';
-    html += '<div class="result-share-btns">';
-    html += '<button class="btn-share kakao" onclick="shareKakao()"><i class="fas fa-comment"></i> 카톡 자랑</button>';
-    html += '<button class="btn-share" onclick="shareLink()"><i class="fas fa-link"></i> 링크 복사</button>';
-    html += '</div></div>';
-
-    // CTA
-    html += '<a href="/reservation" class="btn-cta-result btn-cta-primary"><i class="fas ' + grade.ctaIcon + '"></i> ' + grade.cta + '</a><br>';
-    html += '<div style="height:6px"></div>';
-    html += '<button class="btn-retry" onclick="startGame()"><i class="fas fa-redo"></i> 다시 도전하기</button>';
-    html += '<div class="result-disclaimer">본 게임은 서울비디치과에서 제공하는 흥미·교육 목적의 콘텐츠입니다.</div>';
-
-    document.getElementById('resultScreen').innerHTML = html;
-    document.getElementById('resultScreen').classList.add('active');
-
-    window._runResult = { time: survivalFixed, grade: grade.name, emoji: grade.emoji };
-
-    if (window.bdAnalytics && bdAnalytics.trackGameOver) {
-      bdAnalytics.trackGameOver('tooth_run', parseFloat(survivalFixed), grade.name, parseFloat(survivalFixed), {
-        dodge_count: dodgeCount, item_count: itemCount, best_time: bestTime
-      });
-    }
-  }
-
-  // ---- SAVE SCORE ----
-  function saveScoreToDB(time, gradeName) {
-    fetch('/api/run/result', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ time: parseFloat(time), grade: gradeName })
-    })
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-      if (data.success) {
-        var rankEl = document.getElementById('resultRanking');
-        if (rankEl) {
-          rankEl.style.display = 'block';
-          var rhtml = '<div class="result-ranking-title">🏆 실시간 랭킹</div>';
-          rhtml += '<div class="result-ranking-row"><span>총 참여자</span><strong>' + data.total_players.toLocaleString() + '명</strong></div>';
-          if (data.rank) rhtml += '<div class="result-ranking-row"><span>내 순위</span><strong>상위 ' + data.top_percent + '%</strong></div>';
-          rhtml += '<div class="result-ranking-row"><span>평균 생존</span><strong>' + data.avg_time.toFixed(1) + '초</strong></div>';
-          rankEl.innerHTML = rhtml;
-        }
-      }
-    })
-    .catch(function(e) { console.log('Score save failed:', e); });
-  }
-
-  // ---- SHARING ----
-  function shareKakao() {
-    var result = window._runResult || {};
-    try {
-      if (window.Kakao) {
-        if (!Kakao.isInitialized()) Kakao.init('c5e7b6f82aaa722b63b2fb6e42cec872');
-        if (window.bdAnalytics && bdAnalytics.trackGameShare) {
-          bdAnalytics.trackGameShare('tooth_run', 'kakao', { time: result.time, grade: result.grade });
-        }
-        Kakao.Share.sendDefault({
-          objectType: 'feed',
-          content: {
-            title: result.emoji + ' TOOTH RUN ' + result.time + '초 생존!',
-            description: '나 ' + result.time + '초 생존했어! 너는 30초 버틸 수 있어? 👀',
-            imageUrl: 'https://bdbddc.com/images/og-checkup.jpg',
-            link: { mobileWebUrl: 'https://bdbddc.com/run', webUrl: 'https://bdbddc.com/run' }
-          },
-          buttons: [{ title: '나도 도전하기 🏃', link: { mobileWebUrl: 'https://bdbddc.com/run', webUrl: 'https://bdbddc.com/run' } }]
-        });
-        return;
-      }
-    } catch(e) { console.log('Kakao share failed:', e); }
-
-    var shareText = result.emoji + ' TOOTH RUN ' + (result.time || 0) + '초 생존!\n너는 30초 버틸 수 있어? 👀\n#투쓰런 #서울비디치과';
-    if (navigator.share) {
-      navigator.share({ title: 'TOOTH RUN', text: shareText, url: 'https://bdbddc.com/run' }).catch(function(){});
-    } else if (navigator.clipboard) {
-      navigator.clipboard.writeText(shareText + '\nhttps://bdbddc.com/run').then(function() { showToast('복사 완료! 📋'); });
-    }
-  }
-
-  function shareLink() {
-    var result = window._runResult || {};
-    if (window.bdAnalytics && bdAnalytics.trackGameShare) {
-      bdAnalytics.trackGameShare('tooth_run', 'link_copy', { time: result.time, grade: result.grade });
-    }
-    var text = result.emoji + ' TOOTH RUN ' + (result.time || 0) + '초 생존!\n너는 30초 버틸 수 있어? 👀\nhttps://bdbddc.com/run';
-    if (navigator.share) {
-      navigator.share({ title: 'TOOTH RUN!', text: text, url: 'https://bdbddc.com/run' }).catch(function(){});
-    } else if (navigator.clipboard) {
-      navigator.clipboard.writeText(text).then(function() { showToast('링크 복사 완료! 📋'); });
-    } else {
-      prompt('복사해서 공유하세요:', text);
-    }
-  }
-
-  function showToast(msg) {
-    var el = document.getElementById('toast');
-    el.textContent = msg;
-    el.classList.add('show');
-    setTimeout(function() { el.classList.remove('show'); }, 2500);
-  }
-
-  // ---- INPUT ----
-  document.addEventListener('touchstart', function(e) {
-    if (!gameRunning || gamePaused || e.target.closest('button,a,input,.arcade-toolbar')) return;
-    e.preventDefault();
-    jump();
-  }, { passive: false });
-
-  document.addEventListener('mousedown', function(e) {
-    if (!gameRunning || gamePaused || e.target.closest('button,a,input,.arcade-toolbar')) return;
-    jump();
-  });
-
-  document.addEventListener('keydown', function(e) {
-    if(e.key !== 'Escape' && e.target.closest('button,a,input,textarea')) return;
-    if ((e.key === ' ' || e.key === 'ArrowUp') && gameRunning && !gamePaused) {
-      e.preventDefault();
-      jump();
-    }
-  });
-
-  function togglePause(){gamePaused=!gamePaused;document.getElementById('pauseOverlay').classList.toggle('active',gamePaused);if(!gamePaused)lastTime=performance.now();}
-  function resumeGame(){gamePaused=false;lastTime=performance.now();document.getElementById('pauseOverlay').classList.remove('active');}
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&gameRunning)togglePause();});
-  document.addEventListener('visibilitychange',function(){if(document.hidden&&gameRunning&&!gamePaused)togglePause();});
-  // Init on load
-  init();
-  </script>
-
+<body data-arcade="run" class="r2">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KKVMVZHK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+
+  <!-- 3D 무대 -->
+  <div id="r2-stage" aria-hidden="true"><canvas id="r2-gl"></canvas></div>
+  <div class="r2-vignette" aria-hidden="true"></div>
+  <div id="r2-hurt" aria-hidden="true"></div>
+
+  <!-- 불러오는 중 -->
+  <div id="r2-loading" role="status">
+    <img src="/images/renew/logo-bd-full-light.svg?v=3" alt="서울비디치과" width="148" height="51">
+    <div class="r2-load-bar"><i></i></div>
+    <p class="r2-mono">밤의 치열에 불을 켜는 중</p>
+  </div>
+
+  <!-- 시작 화면 -->
+  <section id="r2-start" class="r2-start">
+    <header class="r2-top">
+      <a class="r2-logo" href="/" aria-label="서울비디치과 홈"><img src="/images/renew/logo-bd-full-light.svg?v=3" alt="서울비디치과" width="148" height="51"></a>
+      <nav class="r2-top-nav" aria-label="바로가기">
+        <a href="/games" class="r2-link"><span class="r2-ico" data-ico="back"></span>게임존</a>
+        <button type="button" class="r2-iconbtn" data-act="sound" aria-label="소리 켜기" aria-pressed="false"></button>
+      </nav>
+    </header>
+
+    <div class="r2-start-grid">
+      <div class="r2-hero">
+        <p class="r2-mono r2-kicker"><i></i>BD PLAY · ENDLESS RUNNER</p>
+        <p class="r2-title" aria-label="TOOTH RUN"><span>TOOTH</span><span>RUN</span></p>
+        <h1 class="r2-slogan">한 번 더.<br><span>조금 더 멀리.</span></h1>
+        <p class="r2-lead">밤의 치열 위를 달립니다. 레인을 바꾸고, 뛰어넘고, 미끄러져 30초 너머로.</p>
+        <div class="r2-hero-actions">
+          <button type="button" class="r2-pill r2-pill-gold r2-pill-lg" id="r2-go" disabled><span>달리기 시작하기</span><span class="r2-ico" data-ico="arrow"></span></button>
+          <button type="button" class="r2-pill r2-pill-line" data-act="howto"><span class="r2-ico" data-ico="book"></span>방법 안내</button>
+          <div class="r2-best" id="r2-best"><span class="r2-mono">BEST</span><b id="r2-best-n">0.0</b><i>초</i></div>
+        </div>
+      </div>
+
+      <div class="r2-pick">
+        <p class="r2-mono r2-col-label">SELECT RUNNER</p>
+        <div class="r2-chars" id="r2-chars" role="radiogroup" aria-label="캐릭터 선택"></div>
+      </div>
+    </div>
+
+    <footer class="r2-foot">
+      <p class="r2-foot-line">소리는 기본 꺼짐 <span>·</span> 게임 속 능력과 점수는 실제 구강 건강·치료 효과를 나타내지 않습니다.</p>
+      <a class="r2-more" href="#r2-about">게임 이야기<span class="r2-ico" data-ico="down"></span></a>
+    </footer>
+  </section>
+
+  <!-- 플레이 -->
+  <main id="r2-play" hidden>
+    <div id="r2-hud-top">
+      <div class="r2-chip" id="r2-hp" role="img" aria-label="체력 3"><span class="r2-ico" data-ico="toothFill"></span><span class="r2-ico" data-ico="toothFill"></span><span class="r2-ico" data-ico="toothFill"></span></div>
+      <div class="r2-chip" id="r2-shards" title="금빛 조각"><span class="r2-ico" data-ico="shard"></span><b id="r2-shards-n">0</b></div>
+      <span class="r2-hud-gap"></span>
+      <button type="button" class="r2-iconbtn" data-act="sound" aria-label="소리 켜기" aria-pressed="false"></button>
+      <button type="button" class="r2-iconbtn" id="r2-pause-btn" aria-label="일시정지"><span class="r2-ico" data-ico="pause"></span></button>
+    </div>
+    <div id="r2-time" aria-live="off">
+      <span class="r2-mono" id="r2-sec-name">NIGHT ARCADE</span>
+      <p><b id="r2-time-n">0.0</b><i>초</i></p>
+      <span class="r2-time-bar"><i id="r2-time-bar"></i><em style="left:16.66%"></em><em style="left:50%"></em><em style="left:83.33%"></em></span>
+    </div>
+    <div id="r2-powers" aria-live="polite"></div>
+    <div id="r2-pops" aria-hidden="true"></div>
+    <div id="r2-bars" aria-hidden="true"><i></i><i></i></div>
+    <div id="r2-card" aria-hidden="true"><p class="r2-mono" id="r2-card-k"></p><p id="r2-card-t"></p><p id="r2-card-s"></p></div>
+    <div id="r2-hint" hidden></div>
+    <div id="r2-hud-bottom">
+      <div class="r2-chip r2-speed" id="r2-speed"><span class="r2-ico" data-ico="bolt"></span><b id="r2-speed-n">58</b><span class="r2-mono">KM/H</span></div>
+      <div class="r2-chip r2-nearchip" id="r2-near" hidden><span class="r2-ico" data-ico="near"></span><b id="r2-near-n">0</b></div>
+    </div>
+  </main>
+
+  <!-- 결과 -->
+  <section id="r2-result" class="r2-screen" hidden>
+    <div class="r2-result-grid">
+      <div class="r2-res-main">
+        <p class="r2-mono r2-kicker" id="r2-res-k"></p>
+        <h2 class="r2-res-title" id="r2-res-title"></h2>
+        <p class="r2-res-body" id="r2-res-body"></p>
+        <div class="r2-score"><span class="r2-mono">SURVIVAL TIME</span><p><b id="r2-res-time">0.0</b><i>초</i></p></div>
+        <dl class="r2-res-stats">
+          <div><dt class="r2-mono">금빛 조각</dt><dd id="r2-res-shards">0</dd></div>
+          <div><dt class="r2-mono">아슬아슬</dt><dd id="r2-res-near">0</dd></div>
+          <div><dt class="r2-mono">장애물 회피</dt><dd id="r2-res-dodge">0</dd></div>
+          <div><dt class="r2-mono">최고 기록</dt><dd id="r2-res-best">0.0</dd></div>
+        </dl>
+        <div class="r2-rank" id="r2-rank" hidden><span class="r2-ico" data-ico="trophy"></span><div><b id="r2-rank-t"></b><small id="r2-rank-s"></small></div></div>
+        <div id="r2-unlocks"></div>
+        <div class="r2-res-actions">
+          <button type="button" class="r2-pill r2-pill-gold" id="r2-retry"><span class="r2-ico" data-ico="retry"></span>다시 하기</button>
+          <button type="button" class="r2-pill r2-pill-line" id="r2-home"><span class="r2-ico" data-ico="grid"></span>캐릭터 선택</button>
+        </div>
+        <div class="r2-res-share">
+          <button type="button" class="r2-pill r2-pill-kakao" id="r2-share-kakao"><span class="r2-ico" data-ico="talk"></span>카카오 공유</button>
+          <button type="button" class="r2-pill r2-pill-line" id="r2-share-etc"><span class="r2-ico" data-ico="share"></span>공유하기</button>
+        </div>
+      </div>
+
+      <aside class="r2-res-side">
+        <div class="r2-panel">
+          <p class="r2-mono r2-panel-k">GRADE</p>
+          <h3 class="r2-panel-t">등급 사다리</h3>
+          <ol class="r2-ladder" id="r2-ladder"></ol>
+          <p class="r2-fine" id="r2-ladder-next"></p>
+        </div>
+        <div class="r2-panel r2-cta">
+          <p class="r2-mono r2-panel-k">RESERVATION</p>
+          <p id="r2-res-cta-line"></p>
+          <a class="r2-pill r2-pill-ivory" id="r2-res-cta" href="/reservation"><span id="r2-res-cta-label">편하게 상담 예약하기</span><span class="r2-ico" data-ico="arrow"></span></a>
+          <p class="r2-fine">본 게임은 서울비디치과에서 제공하는 흥미·교육 목적의 콘텐츠입니다.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 게임 이야기(읽을 거리) -->
+  <article id="r2-about" class="r2-about">
+    <div class="r2-about-in">
+      <header class="r2-about-head">
+        <p class="r2-mono r2-kicker"><i></i>BD PLAY / 02 · ENAMEL VALLEY</p>
+        <h2 class="r2-about-t">TOOTH RUN</h2>
+        <p class="r2-about-lead game-intro">오래된 숲과 유적을 달리는 작은 수호자.<br>장애물을 뛰어넘고, 아이템을 잡고,<br>30초 너머의 새 기록에 도전하세요.</p>
+      </header>
+
+      <dl class="r2-rules">
+        <div><dt class="r2-mono">JUMP</dt><dd>화면 탭 · Space · ↑ · 2단 점프</dd></div>
+        <div><dt class="r2-mono">LANE</dt><dd>좌우 스와이프 · ← → · A D</dd></div>
+        <div><dt class="r2-mono">SLIDE</dt><dd>아래 스와이프 · ↓ · S</dd></div>
+        <div><dt class="r2-mono">CHALLENGE</dt><dd>30초 도전 · 캐릭터 해금</dd></div>
+        <div><dt class="r2-mono">PAUSE</dt><dd>일시정지 버튼 · Esc</dd></div>
+      </dl>
+
+      <div class="r2-about-cols">
+        <section>
+          <p class="r2-mono r2-panel-k">RUNNERS</p>
+          <h3>캐릭터</h3>
+          <ul class="r2-list" id="r2-about-chars">
+            <li><b>기본 치아</b><span>귀여운 기본 캐릭터</span><em class="is-txt">처음부터</em></li>
+            <li><b>글로우네이트</b><span>반짝반짝 라미네이트</span><em>15초</em></li>
+            <li><b>교정 치아</b><span>브라켓 달린 진지한 치아</span><em>20초</em></li>
+            <li><b>수면 치아</b><span>전설 캐릭터</span><em>30초</em></li>
+          </ul>
+        </section>
+        <section>
+          <p class="r2-mono r2-panel-k">GRADE</p>
+          <h3>등급</h3>
+          <ul class="r2-list">
+            <li><b>치아 전설</b><span>30초 돌파! 멋진 집중력으로 협곡을 달렸어요.</span><em>30초</em></li>
+            <li><b>거의 전설</b><span>30초가 눈앞이에요. 다음 점프에서 기록을 넘겨보세요.</span><em>25초</em></li>
+            <li><b>제법인데요</b><span>좋은 출발이에요. 한 번 더 도전해 볼까요?</span><em>15초</em></li>
+            <li><b>협곡 탐험가</b><span>조금 더 하면 될 것 같죠? 그게 함정입니다 ㅋㅋ</span><em>5초</em></li>
+            <li><b>첫 번째 모험</b><span>첫 점프부터 차근차근. 다음 모험에서 다시 만나요.</span><em>0초</em></li>
+          </ul>
+        </section>
+      </div>
+
+      <p class="r2-about-note">게임 속 능력과 점수는 실제 구강 건강·치료 효과를 나타내지 않습니다.<br>소리는 직접 켤 수 있습니다.</p>
+      <p class="r2-about-note">본 게임은 서울비디치과에서 제공하는 흥미·교육 목적의 콘텐츠입니다.</p>
+      <a class="r2-pill r2-pill-gold r2-pill-lg" href="#r2-start" id="r2-about-go"><span>달리기 시작하기</span><span class="r2-ico" data-ico="arrow"></span></a>
+    </div>
+  </article>
+
+  <!-- 바닥글 -->
+  <footer id="r2-footer" class="r2-footer">
+    <div class="r2-footer-in">
+      <a class="r2-logo" href="/" aria-label="서울비디치과 홈"><img src="/images/renew/logo-bd-full-light.svg?v=3" alt="서울비디치과" width="148" height="51" loading="lazy"></a>
+      <nav class="r2-footer-nav" aria-label="바닥글">
+        <a href="/">병원 홈</a>
+        <a href="/games">게임 모음</a>
+        <a href="/reservation">예약</a>
+      </nav>
+      <nav class="r2-footer-nav r2-footer-games" aria-label="다른 게임">
+        <span class="r2-mono">MORE GAMES</span>
+        <a href="/flight">치석 플라이트</a>
+        <a href="/game/cavity-defense">충치 디펜스</a>
+        <a href="/game/enamel">에나멜</a>
+      </nav>
+      <p class="r2-fine">© 서울비디치과</p>
+    </div>
+  </footer>
+
+  <!-- 방법 안내 -->
+  <div id="r2-howto" class="r2-modal" hidden role="dialog" aria-modal="true" aria-labelledby="r2-howto-t">
+    <div class="r2-sheet">
+      <button type="button" class="r2-iconbtn r2-sheet-x" data-close aria-label="닫기"><span class="r2-ico" data-ico="close"></span></button>
+      <p class="r2-mono r2-panel-k">HOW TO RUN</p>
+      <h2 class="r2-sheet-t" id="r2-howto-t">달리는 방법</h2>
+      <div class="r2-howto-body" id="r2-howto-body"></div>
+      <p class="r2-fine">게임 속 능력과 점수는 실제 구강 건강·치료 효과를 나타내지 않습니다.</p>
+      <button type="button" class="r2-pill r2-pill-gold r2-pill-wide" id="r2-howto-ok">확인</button>
+    </div>
+  </div>
+
+  <!-- 일시정지 -->
+  <div id="r2-pause" class="r2-modal" hidden role="dialog" aria-modal="true" aria-labelledby="r2-pause-t">
+    <div class="r2-sheet r2-sheet-sm">
+      <p class="r2-mono r2-panel-k">PAUSED</p>
+      <h2 class="r2-sheet-t" id="r2-pause-t">잠깐 쉬어가기</h2>
+      <p class="r2-pause-msg" id="r2-pause-msg"></p>
+      <button type="button" class="r2-pill r2-pill-gold r2-pill-wide" id="r2-resume"><span class="r2-ico" data-ico="play"></span>계속하기</button>
+      <button type="button" class="r2-pill r2-pill-line r2-pill-wide" id="r2-restart"><span class="r2-ico" data-ico="retry"></span>처음부터</button>
+      <button type="button" class="r2-pill r2-pill-line r2-pill-wide" data-act="howto"><span class="r2-ico" data-ico="book"></span>방법 안내</button>
+      <button type="button" class="r2-pill r2-pill-line r2-pill-wide" id="r2-quit"><span class="r2-ico" data-ico="grid"></span>나가기</button>
+      <div class="r2-opts">
+        <button type="button" class="r2-opt" data-act="sound" aria-pressed="false"><span>소리</span><b data-sound-label>꺼짐</b></button>
+        <button type="button" class="r2-opt" id="r2-quality"><span>그래픽</span><b id="r2-quality-label">높음</b></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WebGL 을 쓸 수 없을 때 -->
+  <div id="r2-nogl" class="r2-modal r2-modal-solid" hidden>
+    <div class="r2-sheet r2-sheet-sm">
+      <img src="/images/renew/logo-bd-full-light.svg?v=3" alt="서울비디치과" width="148" height="51">
+      <h2 class="r2-sheet-t">이 브라우저에서는 게임 화면을 그릴 수 없습니다</h2>
+      <p class="r2-pause-msg">3D 그래픽(WebGL)을 켤 수 없는 환경입니다. 최신 Chrome·Safari·Edge 에서 다시 열어 주세요.</p>
+      <a class="r2-pill r2-pill-gold r2-pill-wide" href="/games">게임존으로 돌아가기</a>
+    </div>
+  </div>
+
+  <div id="r2-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/run2/main.js?v=20261201a"></script>
 <script src="/js/analytics.js?v=20260904v10" defer></script>
-<script src="/js/main.js?v=202604190433" defer></script>
-  <script src="/js/micro.js?v=fc744130" defer></script>
-  <script src="/static/chatbot.js?v=20260813v2" defer></script>
-<script src="/js/gnb-v2.js?v=20260819fix" defer></script>
 
 <!-- Service Worker Registration -->
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){})});}
 </script>
-<script src="/js/lang-switcher.js?v=20260813v2" defer></script>
-<nav class="arcade-toolbar" aria-label="게임 설정"><a href="/games">← 플레이</a><button id="arcadeSound" aria-pressed="false">소리 꺼짐</button><button id="arcadePause" hidden>일시정지</button></nav><script src="/js/arcade/arcade-controls.js?v=20261007a"></script><script type="module" src="/js/arcade/arcade-3d.js?v=20261007b"></script>
 </body>
 </html>
