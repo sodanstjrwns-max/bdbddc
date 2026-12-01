@@ -1,0 +1,51 @@
+/* 서울비디치과 — 비용 안내 새 배치 (RN-PRX-1201). scripts/renew-pricing.cjs 가 dist 의 /pricing 에만 붙인다. 문구·금액은 그대로. */
+/* ── 표 구역(첫 화면 바로 아래) ── */
+html.rn-prx section[aria-label="치료별 비용"]{background:#fff!important;padding-top:clamp(40px,5vw,84px)}
+html.rn-prx section[aria-label="치료별 비용"] .section-header{text-align:left;margin-bottom:clamp(18px,2.4vw,32px)}
+html.rn-prx section[aria-label="치료별 비용"] .section-subtitle{margin-left:0}
+/* 분야 고르기: 표를 내려 보는 동안 머리줄 아래에 붙어 있다 */
+html.rn-prx #main-content .pricing-tabs{position:sticky;top:var(--header-height,72px);z-index:20;margin:0 0 0;padding:10px 0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:1!important;transform:none!important}
+/* 표: 항목 · 비고 · 금액(오른쪽) */
+html.rn-prx #main-content .pricing-table,html.rn-prx #main-content .pricing-table tbody,html.rn-prx #main-content .pricing-table thead{display:block}
+html.rn-prx #main-content .pricing-table tr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(170px,auto);align-items:center;column-gap:clamp(12px,2vw,32px);border-bottom:1px solid rgba(23,17,12,.1);padding:0 clamp(8px,1.2vw,18px)}
+html.rn-prx #main-content .pricing-table td,html.rn-prx #main-content .pricing-table th{display:block;border:0!important;padding:clamp(14px,1.5vw,20px) 0!important;background:none!important}
+html.rn-prx #main-content .pricing-table tr>:nth-child(1){order:1}
+html.rn-prx #main-content .pricing-table tr>:nth-child(3){order:2}
+html.rn-prx #main-content .pricing-table tr>:nth-child(2){order:3;text-align:right}
+html.rn-prx #main-content .pricing-table tbody tr:hover{background:#F6ECDB}
+html.rn-prx #main-content .pricing-table tr:has(>td[colspan]){display:block;padding:0;border-bottom:0;margin-top:clamp(18px,2.4vw,34px);background:none!important}
+html.rn-prx #main-content .pricing-table tr:first-child:has(>td[colspan]){margin-top:6px}
+html.rn-prx #main-content .pricing-table td[colspan]{padding:12px clamp(8px,1.2vw,18px)!important;background:#17110C!important;color:#F5EFE4!important;border-radius:12px;font-size:1rem;font-weight:800;letter-spacing:-.03em}
+html.rn-prx #main-content .pricing-table td[colspan] i{color:#C8A97E!important}
+html.rn-prx #main-content .pricing-table .treatment-name{font-size:1.02rem;line-height:1.45}
+html.rn-prx #main-content .pricing-table .treatment-name>i{display:none}
+html.rn-prx #main-content .pricing-table .price{font-size:clamp(1.5rem,2.2vw,2.1rem);white-space:nowrap}
+html.rn-prx #main-content .pricing-table .price-won{display:block;margin-top:2px}
+html.rn-prx #main-content .pricing-table .note{font-size:.9rem;color:#6B5E50}
+html.rn-prx #main-content .pricing-table-wrapper{border-top:0;overflow:visible}
+@media(max-width:760px){
+  html.rn-prx #main-content .pricing-tabs{top:var(--header-height,60px);flex-wrap:nowrap;overflow-x:auto;margin:0;padding:8px 0;scrollbar-width:none}
+  html.rn-prx #main-content .pricing-tabs::-webkit-scrollbar{display:none}
+  html.rn-prx #main-content .pricing-tab{flex:0 0 auto;white-space:nowrap}
+  html.rn-prx #main-content .pricing-table thead{display:none}
+  html.rn-prx #main-content .pricing-table tr{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n p" "m p";column-gap:12px;padding:12px 4px}
+  html.rn-prx #main-content .pricing-table td{padding:0!important}
+  html.rn-prx #main-content .pricing-table tr>:nth-child(1){grid-area:n}
+  html.rn-prx #main-content .pricing-table tr>:nth-child(3){grid-area:m;margin-top:3px}
+  html.rn-prx #main-content .pricing-table tr>:nth-child(2){grid-area:p;align-self:center}
+  html.rn-prx #main-content .pricing-table .treatment-name{font-size:.95rem}
+  html.rn-prx #main-content .pricing-table .note{font-size:.78rem}
+  html.rn-prx #main-content .pricing-table .note:empty{display:none}
+  html.rn-prx #main-content .pricing-table .price{font-size:1.45rem}
+  html.rn-prx #main-content .pricing-table td[colspan]{padding:10px 12px!important;font-size:.92rem}
+  html.rn-prx #main-content .pricing-table tr:has(>td[colspan]){padding:0}
+}
+/* ── 가격 정책(표 다음): 휴대폰은 2칸 ── */
+html.rn-prx section[aria-label="가격 정책"]{background:#F4EEE3!important}
+html.rn-prx section[aria-label="가격 정책"] .section-header{text-align:left}
+html.rn-prx section[aria-label="가격 정책"] .section-subtitle{margin-left:0}
+@media(max-width:760px){
+  html.rn-prx section[aria-label="가격 정책"] .container>div:not(.section-header){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  html.rn-prx section[aria-label="가격 정책"] .container>div:not(.section-header)>*{padding:16px 14px!important;border-radius:18px!important}
+  html.rn-prx section[aria-label="가격 정책"] .container>div:not(.section-header)>* p{font-size:.82rem!important;line-height:1.5!important}
+}

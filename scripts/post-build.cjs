@@ -297,6 +297,7 @@ console.log(
   const alone = require('./renew-alone.cjs');
   const naver = require('./renew-naver.cjs');
   const drx = require('./renew-doctors.cjs');
+  const prx = require('./renew-pricing.cjs');
   const ALONE_VER = h('css/renew-alone.css');
   let nAlone = 0;
   let baked = 0, bakeFail = [];
@@ -317,6 +318,8 @@ console.log(
       html = naver.apply(html);
       // RN-DRX-1201: 의료진 목록 새 배치(얼굴 띠·큰 사진 카드)
       if (path.relative('dist', full).split(path.sep).join('/') === 'doctors/index.html') html = drx.apply(html, h('css/renew-drx.css'));
+      // RN-PRX-1201: 비용 안내 새 배치(표를 첫 화면 아래로, 줄 단위 표)
+      if (path.relative('dist', full).split(path.sep).join('/') === 'pricing.html') html = prx.apply(html, h('css/renew-prx.css'));
       const i = html.search(/<\/head>/i);
       if (i === -1) { skipped++; continue; }
       // 진료 페이지(tg 틀)에는 유형 전용 층을 더한다
