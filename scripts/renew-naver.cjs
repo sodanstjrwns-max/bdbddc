@@ -14,6 +14,15 @@ function apply(html) {
   html = html.replace(/(<a\b[^>]*\bclass="btn-reserve[^"]*")/, '<a' + A + ' class="btn-naver rn-nv" data-cta-location="header">' + N + '네이버 예약</a>$1');
   // ③ 모바일 메뉴
   html = html.replace(/(<li>\s*<a\b[^>]*\bclass="highlight"[^>]*>(?:(?!<\/li>)[\s\S])*?<\/li>)/, '$1<li><a' + A + ' class="highlight rn-nv">' + N + ' 네이버 예약</a></li>');
+  // ④ RN-INCTA-1201: 진료 페이지 본문 중간 예약 띠 — 치료 과정 뒤, 비용 안내 뒤 (새 의료 문구 없음, 버튼만)
+  for (const id of ['tg-journey', 'tg-cost']) {
+    const st = html.search(new RegExp('<section\\b[^>]*\\bid="' + id + '"'));
+    if (st === -1) continue;
+    const en = html.indexOf('</section>', st);
+    if (en === -1 || html.slice(st + 8, en).indexOf('<section') !== -1) continue;
+    const at = en + '</section>'.length;
+    html = html.slice(0, at) + '<aside class="rn-incta" aria-label="예약 안내" data-cta-location="inline-' + id + '"><div class="rn-incta-in"><p>' + (id === 'tg-cost' ? '내 경우의 비용과 일정은 상담에서 확인하세요' : '궁금한 점은 상담에서 직접 물어보세요') + '</p><div class="rn-incta-b"><a' + A + ' class="rn-incta-nv rn-nv">' + N + '네이버 예약</a><a href="/reservation" class="rn-incta-rs">상담 예약</a><a href="tel:041-415-2892" class="rn-incta-tel">041-415-2892</a></div></div></aside>' + html.slice(at);
+  }
   return html;
 }
 module.exports = { apply };

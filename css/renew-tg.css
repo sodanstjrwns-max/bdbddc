@@ -259,3 +259,17 @@ main:is(.tg,.rn-tgm) .treatment-page-hero :is(.hero-stat-number,.stat-number,.he
 main:is(.tg,.rn-tgm) .type-card .type-badge{position:static!important;align-self:flex-start;width:auto!important;inset:auto!important;background:#C8A97E!important;color:#17110C!important;border-radius:999px!important;padding:4px 12px!important;font-size:.66rem!important;letter-spacing:.1em;margin:0 0 12px!important;transform:none!important}
 /* RN-CLS-1130: 좁은 화면에서는 버튼 두 개를 처음부터 위아래로 둔다. 서체가 늦게 바뀔 때 한 줄↔두 줄을 오가며 화면이 밀리던 것 방지(최종 모습은 그대로) */
 @media(max-width:560px){main:is(.tg,.rn-tgm) .tg-actions{flex-direction:column;align-items:flex-start}}
+
+/* RN-INCTA-1201: 본문 중간 예약 띠 (scripts/renew-naver.cjs 가 치료 과정·비용 구역 뒤에 넣는다) */
+.rn-incta{background:var(--rn-ink,#17110c);color:#fff;padding:clamp(26px,3.4vw,44px) clamp(20px,4.4vw,72px)}
+.rn-incta-in{max-width:1176px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px 32px;flex-wrap:wrap}
+.rn-incta p{margin:0;font-size:clamp(1.05rem,1.7vw,1.45rem);font-weight:700;letter-spacing:-.03em;color:#fff}
+.rn-incta-b{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.rn-incta-b a{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 22px;border-radius:999px;font-size:.98rem;font-weight:700;white-space:nowrap;text-decoration:none;transition:background .3s,color .3s,border-color .3s}
+.rn-incta-nv{background:#fff;color:#17110c!important}
+.rn-incta-nv:hover{background:#f2fbf6}
+.rn-incta-rs{background:var(--rn-g,#c8a97e);color:#17110c!important}
+.rn-incta-rs:hover{background:#fff}
+.rn-incta-tel{border:1px solid rgba(255,255,255,.35);color:#fff!important}
+.rn-incta-tel:hover{border-color:#fff}
+@media(max-width:699px){.rn-incta-b{width:100%}.rn-incta-b a{flex:1 1 0;padding:0 10px;font-size:.9rem;height:48px}.rn-incta-tel{flex-basis:100%!important}}

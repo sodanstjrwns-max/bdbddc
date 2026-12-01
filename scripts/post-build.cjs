@@ -345,7 +345,10 @@ console.log(
         ? "<script>document.documentElement.classList.add('rn-wait');setTimeout(function(){document.documentElement.classList.remove('rn-wait')},3000)</script>" : '';
       // 서체: 굵기마다 750KB 통파일 대신 쓰는 글자 조각만 받는 판(같은 Pretendard, 같은 이름)
       const PRE = hp && hp.src ? '<link rel="preload" as="image" fetchpriority="high" href="' + esc(hp.src) + '"' + (hp.srcset ? ' imagesrcset="' + esc(hp.srcset) + '" imagesizes="' + esc(hp.sizes || '100vw') + '"' : '') + '>' : '';
-      let out = html.slice(0, i) + RENEW + PRE + TG + TYPE + DR + WAIT + '\n' + html.slice(i);
+      // RN-AGPRE-1201: 지역×진료의 큰 대표 사진(rn-agbig)은 스타일을 다 받은 뒤에야 받기 시작해 느린 망에서 첫 화면이 늦었다 → 머리에서 미리 받는다
+      const agm = html.match(/<figure class="ai-hero-media rn-agbig">\s*<img\b[^>]*\bsrc="(\/images\/[^"]+)"/);
+      const AGPRE = agm ? '<link rel="preload" as="image" fetchpriority="high" href="' + esc(agm[1]) + '">' : '';
+      let out = html.slice(0, i) + RENEW + PRE + AGPRE + TG + TYPE + DR + WAIT + '\n' + html.slice(i);
       // RN-HOMEVER-1130: 홈 전용 스크립트·언어별 보정 스타일의 ?v= 도 파일 해시로(하루~1년 캐시에 걸리지 않게). 한국어·영어·일본어 홈이 같은 파일을 쓴다.
       out = out.replace(/\/(js\/home-renew\.js|css\/home-renew-(?:en|jp)\.css)(?:\?v=[0-9A-Za-z]+)?(?=["'])/g, (m0, f) => (fs.existsSync(f) ? '/' + f + '?v=' + h(f) : m0));
       out = out.split('/dist/web/static/pretendard.min.css').join('/dist/web/static/pretendard-dynamic-subset.min.css');
