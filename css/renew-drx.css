@@ -51,16 +51,14 @@ html.rn-drx .schedule-note{text-align:left;margin-top:16px}
   html.rn-drx .schedule-doctor-time{font-size:.68rem}
   html.rn-drx .schedule-result{border-radius:22px;padding:18px 12px}
 }
-/* ── 의료진 카드: 사진 위에 이름, 대표원장 3인은 크게 ── */
+/* ── 의료진 카드: 사진 위에 이름. 대표원장과 다른 원장의 크기 차이는 두지 않는다(2026-12-01 대표 지시) ── */
 html.rn-drx #doctors-section .section-header{text-align:left}
 html.rn-drx #doctors-section .section-subtitle{margin-left:0}
 html.rn-drx .doctor-filter{justify-content:flex-start}
 html.rn-drx .doctors-grid{grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:clamp(12px,1.4vw,22px)}
 html.rn-drx .doctors-grid .doctor-card-v2{display:block!important;grid-column:span 3;border:0;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(23,17,12,.08)}
-html.rn-drx .doctors-grid .doctor-card-v2.rn-lead{grid-column:span 4}
 html.rn-drx .doctors-grid .doctor-card-v2:hover{transform:translateY(-6px);box-shadow:0 0 0 2px #C8A97E}
 html.rn-drx .doctor-card-photo{position:relative;width:100%!important;min-width:0!important;height:auto!important;aspect-ratio:3/4!important;background:#EFE7DA}
-html.rn-drx .rn-lead .doctor-card-photo{aspect-ratio:4/5!important}
 html.rn-drx .doctor-card-photo img{object-position:50% 6%}
 html.rn-drx .doctor-card-photo::after{content:"";position:absolute;inset:52% 0 0;background:linear-gradient(180deg,transparent,rgba(16,12,8,.82));pointer-events:none}
 html.rn-drx .doctor-card-v2 .treatment-card-arrow{top:14px;right:14px;width:34px;height:34px;background:rgba(255,255,255,.92);color:#17110C}
@@ -68,21 +66,19 @@ html.rn-drx .doctor-card-v2:hover .treatment-card-arrow{background:#C8A97E;color
 html.rn-drx .doctor-card-body{position:relative;z-index:1;display:block!important;margin-top:-84px;padding:0 18px 18px!important}
 html.rn-drx .doctor-card-body .treatment-tag{display:inline-flex;align-items:center;height:24px;margin:0 0 8px!important;padding:0 10px!important;border-radius:999px;background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.34);color:#fff!important;font-family:var(--rn-mono,'DM Mono',monospace);font-size:.66rem!important;font-weight:500;letter-spacing:.04em;backdrop-filter:blur(6px)}
 html.rn-drx .doctor-card-body h3{display:block;height:38px;margin:0!important;color:#fff!important;font-size:clamp(1.4rem,1.9vw,1.9rem)!important;font-weight:800!important;letter-spacing:-.045em;line-height:38px!important;white-space:nowrap}
-html.rn-drx .rn-lead .doctor-card-body h3{font-size:clamp(1.6rem,2.4vw,2.4rem)!important}
 html.rn-drx .doctor-card-body .doctor-tagline{margin:28px 0 10px!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;font-style:normal;font-size:.92rem!important;font-weight:700;line-height:1.45;letter-spacing:-.03em;color:#17110C!important}
 html.rn-drx .doctor-card-body .doctor-tagline::before,html.rn-drx .doctor-card-body .doctor-tagline::after{content:none}
 html.rn-drx .doctor-card-creds li{font-size:.76rem;color:#6B5E50}
 @media(max-width:1099px){
-  html.rn-drx .doctors-grid .doctor-card-v2,html.rn-drx .doctors-grid .doctor-card-v2.rn-lead{grid-column:span 4}
+  html.rn-drx .doctors-grid .doctor-card-v2{grid-column:span 4}
 }
 @media(max-width:760px){
   html.rn-drx .doctors-grid{gap:10px}
-  html.rn-drx .doctors-grid .doctor-card-v2,html.rn-drx .doctors-grid .doctor-card-v2.rn-lead{grid-column:span 6;border-radius:16px;flex-direction:column!important}
-  html.rn-drx .rn-lead .doctor-card-photo{aspect-ratio:3/4!important}
+  html.rn-drx .doctors-grid .doctor-card-v2{grid-column:span 6;border-radius:16px;flex-direction:column!important}
   html.rn-drx .doctor-card-v2 .treatment-card-arrow{display:none}
   html.rn-drx .doctor-card-body{margin-top:-66px;padding:0 11px 12px!important}
   html.rn-drx .doctor-card-body .treatment-tag{height:20px;padding:0 8px!important;font-size:.58rem!important;margin-bottom:5px!important}
-  html.rn-drx .doctor-card-body h3,html.rn-drx .rn-lead .doctor-card-body h3{height:30px;line-height:30px!important;font-size:1.25rem!important}
+  html.rn-drx .doctor-card-body h3{height:30px;line-height:30px!important;font-size:1.25rem!important}
   html.rn-drx .doctor-card-body .doctor-tagline{margin:21px 0 7px!important;font-size:.78rem!important}
   html.rn-drx .doctor-card-creds li{font-size:.66rem;padding-left:9px}
 }
