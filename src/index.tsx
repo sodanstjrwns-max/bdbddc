@@ -138,16 +138,28 @@ app.use('*', async (c, next) => {
 // 정적 파일은 빌드 때(scripts/post-build.cjs) 이미 들어 있으므로 지문(BD-RENEW)이 있으면 건너뛴다.
 // ============================================
 const RENEW_HEAD = '<!-- BD-RENEW --><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=DM+Mono:wght@400;500&display=swap" media="print" onload="this.media=\'all\'"><link rel="stylesheet" href="/css/renew.css?v=20261125b"><script defer fetchpriority="high" src="/js/renew.js?v=20261125b"></script><link rel="stylesheet" href="/css/renew-ssr.css?v=20261112a">'
+// RN-NAVER-1201: 네이버 예약 바로가기(하단 탭바·PC 머리줄·모바일 메뉴). 정적 페이지용 scripts/renew-naver.cjs 와 같은 규칙 — 고칠 때 두 곳을 같이.
+const RN_NV_N = '<svg class="rn-nv-n" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="4.5" fill="#03C75A"/><path fill="#fff" d="M11.4 10.3 8.5 6H6v8h2.6V9.7l2.9 4.3H14V6h-2.6z"/></svg>'
+const RN_NV_A = ' href="https://naver.me/5yPnKmqQ" target="_blank" rel="noopener"'
+function rnNaver(html: string): string {
+  if (!/<html\b[^>]*\blang="ko/i.test(html) || html.indexOf('rn-nv') !== -1) return html
+  html = html.replace(/(<div class="mobile-bottom-cta)((?:(?!<\/div>)[\s\S])*?)(<a\b[^>]*\bclass="mobile-cta-btn reserve)/, (m, a, b, c) =>
+    b.indexOf('naver.me') !== -1 ? m : a + ' rn-nv5' + b + '<a' + RN_NV_A + ' class="mobile-cta-btn rn-nv">' + RN_NV_N + '<span>네이버 예약</span></a>' + c)
+  html = html.replace(/(<a\b[^>]*\bclass="btn-reserve[^"]*")/, '<a' + RN_NV_A + ' class="btn-naver rn-nv" data-cta-location="header">' + RN_NV_N + '네이버 예약</a>$1')
+  html = html.replace(/(<li>\s*<a\b[^>]*\bclass="highlight"[^>]*>(?:(?!<\/li>)[\s\S])*?<\/li>)/, '$1<li><a' + RN_NV_A + ' class="highlight rn-nv">' + RN_NV_N + ' 네이버 예약</a></li>')
+  return html
+}
 app.use('*', async (c, next) => {
   await next()
   const ct = c.res.headers.get('content-type') || ''
   if (c.res.status !== 200 || ct.indexOf('text/html') === -1) return
   const p = new URL(c.req.url).pathname
   if (p.startsWith('/admin') || p.startsWith('/widgets/') || p.startsWith('/api/')) return
-  const html = await c.res.text()
+  let html = await c.res.text()
   const headers = new Headers(c.res.headers)
   headers.delete('content-length')
   if (html.indexOf('<!-- BD-RENEW -->') !== -1 || html.indexOf('site-v5.css') === -1) { c.res = new Response(html, { status: 200, headers }); return }
+  html = rnNaver(html)
   const i = html.search(/<\/head>/i)
   // RN-WAIT-1125: 첫 화면에 사진을 끼워 넣는 유형은 끼우기 전까지 본문을 가린다(화면 밀림 방지, scripts/post-build.cjs 와 같은 규칙). 서체는 쓰는 글자 조각만 받는 판으로.
   const WAIT = /class="(?:treatment-page-hero|faq-sub-hero|guide-hero|guide-hub-hero|hero-section|io-hero|profile-header|doctors-grid|col-hero)[ "]|class="ag-hero|<section class="hero"|id="galleryGrid"/.test(html)

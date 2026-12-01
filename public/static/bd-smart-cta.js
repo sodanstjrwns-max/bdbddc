@@ -86,11 +86,12 @@
   function buildSharedBar() {
     if (!document.querySelector('link[href*="site-v5.css"]') || !document.querySelector('link[href*="fontawesome"]')) return null;
     var bar = document.createElement('div');
-    bar.className = 'mobile-bottom-cta mobile-only';
+    bar.className = 'mobile-bottom-cta mobile-only rn-nv5';
     bar.setAttribute('aria-label', '빠른 연락');
     bar.setAttribute('data-cta-location', 'floating');
     bar.innerHTML = '<a href="' + TEL + '" class="mobile-cta-btn phone"><i class="fas fa-phone-alt"></i><span>전화</span></a>'
       + '<a href="' + KAKAO + '" target="_blank" rel="noopener" class="mobile-cta-btn kakao"><i class="fas fa-comment"></i><span>카카오톡</span></a>'
+      + '<a href="https://naver.me/5yPnKmqQ" target="_blank" rel="noopener" class="mobile-cta-btn rn-nv"><svg class="rn-nv-n" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="4.5" fill="#03C75A"/><path fill="#fff" d="M11.4 10.3 8.5 6H6v8h2.6V9.7l2.9 4.3H14V6h-2.6z"/></svg><span>네이버 예약</span></a>'
       + '<a href="/reservation" class="mobile-cta-btn reserve primary"><i class="fas fa-calendar-check"></i><span>예약</span></a>'
       + '<a href="/directions" class="mobile-cta-btn location"><i class="fas fa-map-marker-alt"></i><span>오시는 길</span></a>';
     return bar;
