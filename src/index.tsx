@@ -64,6 +64,7 @@ const EN_DICT_BY_KO: Record<string, string> = {
 }
 import { TRACKING_HEAD } from './lib/layout'
 import { ADMIN_SESSION_COOKIE, SESSION_MAX_AGE, getSessionSecret, createSessionToken, verifySessionToken, verifyStaffOrAdmin, getSessionRole, isRateLimitedD1 } from './lib/security'
+import { notifyDentalLink } from './lib/dentallink-notify'
 import { SITE_SESSION_COOKIE, SITE_SESSION_MAX_AGE, hashPassword, createSiteSession, verifySiteSession, ensureMembersMigrated, findMemberByEmail, findMemberById, insertMemberD1, sha256Hex } from './lib/auth'
 import { ensurePriceItemsMigrated, getAllPriceItems, injectPublishedFees, PRICE_TABS, PRICE_TAB_LABELS, type PriceItem } from './lib/pricing'
 
@@ -1519,6 +1520,21 @@ app.post('/api/reservation', async (c) => {
       console.error('Email notification error (reservation saved):', emailErr)
     }
 
+    // === 덴탈링크 덴탈톡 알림 — 비밀값이 있을 때만, 실패해도 접수는 정상 처리 (src/lib/dentallink-notify.ts) ===
+    {
+      const dlPhone = reservation.phone.replace(/[\s-]/g, '').replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3')
+      const dlJob = notifyDentalLink(c.env, [
+        '🔔 홈페이지 상담 접수',
+        `이름: ${reservation.name}`,
+        `연락처: ${dlPhone}`,
+        `진료: ${reservation.treatment}`,
+        `희망 일시: ${[reservation.date, reservation.time].filter(Boolean).join(' ') || '미지정'}`,
+        reservation.message ? `내용: ${reservation.message}` : '',
+        `접수: ${new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })}`,
+      ])
+      if (c.executionCtx?.waitUntil) c.executionCtx.waitUntil(dlJob)
+    }
+
     return c.json({ success: true, reservation: { id: reservation.id, name: reservation.name, date: reservation.date, time: reservation.time, treatment: reservation.treatment } })
   } catch (e: any) {
     console.error('Reservation error:', e?.message || e)
@@ -1720,6 +1736,19 @@ app.post('/api/reservations', async (c) => {
         if (c.executionCtx?.waitUntil) c.executionCtx.waitUntil(sendEmail)
       }
     } catch (emailErr) { console.error('Intl email error:', emailErr) }
+
+    {
+      const dlJob = notifyDentalLink(c.env, [
+        '🌏 홈페이지 해외 문의 접수',
+        `이름: ${reservation.name}`,
+        `연락처: ${reservation.contact}`,
+        `언어: ${reservation.language}`,
+        reservation.visitDate ? `방문 희망: ${reservation.visitDate}` : '',
+        reservation.teethCount ? `치아 수: ${reservation.teethCount}` : '',
+        reservation.message ? `내용: ${reservation.message}` : '',
+      ])
+      if (c.executionCtx?.waitUntil) c.executionCtx.waitUntil(dlJob)
+    }
 
     return c.json({ success: true, id: reservation.id })
   } catch (e: any) {
