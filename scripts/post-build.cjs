@@ -296,6 +296,7 @@ console.log(
   // RN-ALONE-1130: 공통 틀을 쓰지 않는 독립 페이지(외국어·가이드·로그인·택시·3D 둘러보기)에는 전용 테마 층을 붙인다(scripts/renew-alone.cjs)
   const alone = require('./renew-alone.cjs');
   const naver = require('./renew-naver.cjs');
+  const drx = require('./renew-doctors.cjs');
   const ALONE_VER = h('css/renew-alone.css');
   let nAlone = 0;
   let baked = 0, bakeFail = [];
@@ -314,6 +315,8 @@ console.log(
       if (html.indexOf('<!-- BD-RENEW -->') !== -1) { skipped++; continue; }
       // RN-NAVER-1201: 네이버 예약 바로가기(하단 탭바·머리줄·모바일 메뉴)
       html = naver.apply(html);
+      // RN-DRX-1201: 의료진 목록 새 배치(얼굴 띠·큰 사진 카드)
+      if (path.relative('dist', full).split(path.sep).join('/') === 'doctors/index.html') html = drx.apply(html, h('css/renew-drx.css'));
       const i = html.search(/<\/head>/i);
       if (i === -1) { skipped++; continue; }
       // 진료 페이지(tg 틀)에는 유형 전용 층을 더한다

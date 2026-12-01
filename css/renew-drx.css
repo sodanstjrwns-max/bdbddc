@@ -1,0 +1,90 @@
+/* 서울비디치과 — 의료진 목록 새 배치 (RN-DRX-1201). scripts/renew-doctors.cjs 가 dist 의 /doctors/ 에만 붙인다. 원고·링크는 그대로. */
+/* ── 14인 얼굴 띠 ── */
+.rn-drw{background:#100C08;color:#F5EFE4;padding:clamp(28px,3.6vw,56px) 0}
+.rn-drw-in{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4.4vw,72px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,48px);align-items:center}
+.rn-drw-h{margin:0;display:grid;justify-items:start;gap:2px}
+.rn-drw-h b{font-family:'Bodoni Moda',serif;font-optical-sizing:none;font-variation-settings:"opsz" 12;font-weight:500;font-size:clamp(3.4rem,6.4vw,6.4rem);line-height:.86;color:#C8A97E;letter-spacing:-.03em}
+.rn-drw-h span{font-family:var(--rn-mono,'DM Mono',monospace);font-size:.66rem;letter-spacing:.2em;color:#B9AB98}
+.rn-drw ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:clamp(5px,.6vw,10px)}
+.rn-drw li{margin:0;padding:0}
+.rn-drw a{display:grid;gap:8px;color:#D9CDBB;text-decoration:none;font-size:.72rem;font-weight:600;letter-spacing:-.02em;text-align:center;white-space:nowrap}
+.rn-drw img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 8%;border-radius:12px;background:#EFE7DA;filter:saturate(.92);transition:transform .7s cubic-bezier(.22,1,.36,1),box-shadow .4s}
+.rn-drw a:hover{color:#fff}
+.rn-drw a:hover img{transform:translateY(-6px);box-shadow:0 0 0 2px #C8A97E}
+@media(max-width:999px){
+  .rn-drw-in{grid-template-columns:1fr;gap:14px;padding:0}
+  .rn-drw-h{grid-auto-flow:column;align-items:end;justify-content:start;gap:10px;padding:0 20px}
+  .rn-drw-h b{font-size:3rem}
+  .rn-drw-h span{padding-bottom:6px}
+  .rn-drw ul{display:flex;gap:8px;overflow-x:auto;padding:4px 20px 6px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .rn-drw ul::-webkit-scrollbar{display:none}
+  .rn-drw li{flex:0 0 84px;scroll-snap-align:start}
+}
+/* ── 요일별 스케줄 ── */
+html.rn-drx #weekly-schedule .section-header{text-align:left;margin-bottom:clamp(20px,2.6vw,36px)}
+html.rn-drx #weekly-schedule .section-subtitle{margin-left:0}
+html.rn-drx .schedule-day-tabs{justify-content:flex-start;gap:8px;margin-bottom:26px}
+html.rn-drx .schedule-day-btn{border:1px solid rgba(23,17,12,.16);box-shadow:none!important;transform:none!important;color:#44392F}
+html.rn-drx .schedule-day-btn:hover{border-color:#17110C;color:#17110C}
+html.rn-drx .schedule-day-btn.active{background:#17110C;border-color:#17110C;color:#fff}
+html.rn-drx .schedule-day-btn.today::after{color:#8A6630}
+html.rn-drx .schedule-result{background:#F4EEE3;border:0;border-radius:28px;padding:clamp(20px,2.6vw,36px)}
+html.rn-drx .schedule-day-title{font-size:clamp(1.15rem,1.8vw,1.5rem);font-weight:800;letter-spacing:-.03em;margin-bottom:18px}
+html.rn-drx .schedule-day-title i{display:none}
+html.rn-drx .schedule-day-title .day-count{background:#17110C;color:#E3C898;font-family:var(--rn-mono,'DM Mono',monospace);font-size:.72rem;font-weight:500;letter-spacing:.04em;padding:6px 12px}
+html.rn-drx .schedule-doctor-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+html.rn-drx .schedule-doctor-item{border:0;border-radius:18px;padding:12px 14px;gap:12px;box-shadow:none!important}
+html.rn-drx .schedule-doctor-item:hover{transform:none;box-shadow:0 0 0 2px #C8A97E!important}
+html.rn-drx .schedule-doctor-avatar{width:48px;height:48px;object-position:50% 10%}
+html.rn-drx .schedule-doctor-name{letter-spacing:-.03em}
+html.rn-drx .schedule-doctor-name .doc-role{color:#8A6630}
+html.rn-drx .schedule-doctor-time{font-family:var(--rn-mono,'DM Mono',monospace);font-size:.76rem;color:#44392F}
+html.rn-drx .schedule-doctor-time i{display:none}
+html.rn-drx .schedule-note{text-align:left;margin-top:16px}
+@media(max-width:1099px){html.rn-drx .schedule-doctor-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+  html.rn-drx .schedule-doctor-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  html.rn-drx .schedule-doctor-item{padding:10px;gap:9px;border-radius:14px}
+  html.rn-drx .schedule-doctor-avatar{width:38px;height:38px}
+  html.rn-drx .schedule-doctor-name{font-size:.86rem;line-height:1.3}
+  html.rn-drx .schedule-doctor-name .doc-role{display:block;margin:0;font-size:.66rem}
+  html.rn-drx .schedule-doctor-time{font-size:.68rem}
+  html.rn-drx .schedule-result{border-radius:22px;padding:18px 12px}
+}
+/* ── 의료진 카드: 사진 위에 이름, 대표원장 3인은 크게 ── */
+html.rn-drx #doctors-section .section-header{text-align:left}
+html.rn-drx #doctors-section .section-subtitle{margin-left:0}
+html.rn-drx .doctor-filter{justify-content:flex-start}
+html.rn-drx .doctors-grid{grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:clamp(12px,1.4vw,22px)}
+html.rn-drx .doctors-grid .doctor-card-v2{display:block!important;grid-column:span 3;border:0;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(23,17,12,.08)}
+html.rn-drx .doctors-grid .doctor-card-v2.rn-lead{grid-column:span 4}
+html.rn-drx .doctors-grid .doctor-card-v2:hover{transform:translateY(-6px);box-shadow:0 0 0 2px #C8A97E}
+html.rn-drx .doctor-card-photo{position:relative;width:100%!important;min-width:0!important;height:auto!important;aspect-ratio:3/4!important;background:#EFE7DA}
+html.rn-drx .rn-lead .doctor-card-photo{aspect-ratio:4/5!important}
+html.rn-drx .doctor-card-photo img{object-position:50% 6%}
+html.rn-drx .doctor-card-photo::after{content:"";position:absolute;inset:52% 0 0;background:linear-gradient(180deg,transparent,rgba(16,12,8,.82));pointer-events:none}
+html.rn-drx .doctor-card-v2 .treatment-card-arrow{top:14px;right:14px;width:34px;height:34px;background:rgba(255,255,255,.92);color:#17110C}
+html.rn-drx .doctor-card-v2:hover .treatment-card-arrow{background:#C8A97E;color:#17110C}
+html.rn-drx .doctor-card-body{position:relative;z-index:1;display:block!important;margin-top:-84px;padding:0 18px 18px!important}
+html.rn-drx .doctor-card-body .treatment-tag{display:inline-flex;align-items:center;height:24px;margin:0 0 8px!important;padding:0 10px!important;border-radius:999px;background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.34);color:#fff!important;font-family:var(--rn-mono,'DM Mono',monospace);font-size:.66rem!important;font-weight:500;letter-spacing:.04em;backdrop-filter:blur(6px)}
+html.rn-drx .doctor-card-body h3{display:block;height:38px;margin:0!important;color:#fff!important;font-size:clamp(1.4rem,1.9vw,1.9rem)!important;font-weight:800!important;letter-spacing:-.045em;line-height:38px!important;white-space:nowrap}
+html.rn-drx .rn-lead .doctor-card-body h3{font-size:clamp(1.6rem,2.4vw,2.4rem)!important}
+html.rn-drx .doctor-card-body .doctor-tagline{margin:28px 0 10px!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;font-style:normal;font-size:.92rem!important;font-weight:700;line-height:1.45;letter-spacing:-.03em;color:#17110C!important}
+html.rn-drx .doctor-card-body .doctor-tagline::before,html.rn-drx .doctor-card-body .doctor-tagline::after{content:none}
+html.rn-drx .doctor-card-creds li{font-size:.76rem;color:#6B5E50}
+@media(max-width:1099px){
+  html.rn-drx .doctors-grid .doctor-card-v2,html.rn-drx .doctors-grid .doctor-card-v2.rn-lead{grid-column:span 4}
+}
+@media(max-width:760px){
+  html.rn-drx .doctors-grid{gap:10px}
+  html.rn-drx .doctors-grid .doctor-card-v2,html.rn-drx .doctors-grid .doctor-card-v2.rn-lead{grid-column:span 6;border-radius:16px;flex-direction:column!important}
+  html.rn-drx .rn-lead .doctor-card-photo{aspect-ratio:3/4!important}
+  html.rn-drx .doctor-card-v2 .treatment-card-arrow{display:none}
+  html.rn-drx .doctor-card-body{margin-top:-66px;padding:0 11px 12px!important}
+  html.rn-drx .doctor-card-body .treatment-tag{height:20px;padding:0 8px!important;font-size:.58rem!important;margin-bottom:5px!important}
+  html.rn-drx .doctor-card-body h3,html.rn-drx .rn-lead .doctor-card-body h3{height:30px;line-height:30px!important;font-size:1.25rem!important}
+  html.rn-drx .doctor-card-body .doctor-tagline{margin:21px 0 7px!important;font-size:.78rem!important}
+  html.rn-drx .doctor-card-creds li{font-size:.66rem;padding-left:9px}
+}
+/* 분야 고르기로 숨긴 카드는 계속 숨긴다(위의 display 지정보다 우선) */
+html.rn-drx .doctors-grid .doctor-card-v2[style*="display: none"],html.rn-drx .doctors-grid .doctor-card-v2[style*="display:none"]{display:none!important}
