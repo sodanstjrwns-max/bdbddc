@@ -249,12 +249,28 @@ html.bx .tm{clip-path:inset(100% 0 0 0 round 14px)}
   html.bx .team-now{margin-top:2px;min-height:0;grid-auto-flow:column;justify-content:start;align-items:baseline;gap:10px}
   html.bx .team-now strong{font-size:1.25rem}
   html.bx .team-all{display:none}
-  .team-grid{grid-template-columns:repeat(4,1fr)}
-  html.bx .team-grid{max-width:min(100%,calc((100svh - var(--hd) - 292px) * .71))}
+  /* RN-TMBIG-1201: 낮은 화면(인앱 브라우저 등)에서는 4칸 4줄이 높이에 눌려 카드가 작아진다 → 5칸 3줄로 폭을 다 쓰고, 키 큰 화면만 4칸 */
+  .team-grid{grid-template-columns:repeat(5,1fr);gap:5px}
+  html.bx .team-grid{max-width:min(100%,calc((100svh - var(--hd) - 222px) * 1.19))}
+  html.bx .team .eyebrow{display:none}
+  html.bx .team .h-xl{font-size:clamp(1.6rem,6.6vw,2.4rem)}
+  html.bx .team-n b{font-size:2.2rem}
+  .tm-end b{display:none}
+  .tm-end a{padding:4px}
+  .tm-end span{font-size:.58rem}
   .tm-cap small{display:none}
   .tm-cap{padding:16px 6px 5px}
   .tm-cap b{font-size:.68rem}
   .tm-no{font-size:.6rem;left:4px;top:4px;padding:0 5px 1px}
+}
+@media(max-width:999px) and (min-height:780px){
+  .team-grid{grid-template-columns:repeat(4,1fr);gap:6px}
+  html.bx .team-grid{max-width:min(100%,calc((100svh - var(--hd) - 282px) * .71))}
+  html.bx .team .eyebrow{display:flex}
+  .tm-end b{display:block}
+  .tm-end span{font-size:.66rem}
+  html.bx .team-n b{font-size:2.8rem}
+  .tm-cap b{font-size:.8rem}
 }
 
 /* ── 방식 ── */
@@ -303,6 +319,8 @@ html.bx .fl-list li.on p{max-height:3em;opacity:1}
 .fl-big{position:absolute;right:0;top:4%;transition:opacity .4s;z-index:2;font-family:var(--serif);font-size:clamp(3.4rem,8vw,7.5rem);line-height:1;color:var(--ink);letter-spacing:-.03em}
 .fl-big:empty{opacity:0}
 .fl-note{position:absolute;left:0;right:0;bottom:0;text-align:center;color:var(--ink-4);font-size:.62rem}
+/* RN-FLGO-1201: 3D 걸어 보기를 글자 링크에서 버튼으로, 휴대폰에서는 도면 오른쪽 아래에 겹쳐 보인다 */
+.fl-go{height:52px;padding:0 24px;display:flex;width:max-content;margin-left:auto}
 @media(min-width:1000px){
   .fl-in{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}
   html.bx .fl-stage{height:calc(100svh - var(--hd) - 48px);width:auto;max-width:100%}
@@ -315,8 +333,10 @@ html.bx .fl-list li.on p{max-height:3em;opacity:1}
   html.bx .fl-l{display:contents}
   html.bx .fl-l>.eyebrow,html.bx .fl-l>.h-xl{order:0}
   html.bx .fl-stage{order:1;height:36svh;aspect-ratio:auto;max-width:none}
-  html.bx .fl-list{order:2;margin:0}
-  html.bx .fl-l>.lnk{display:none}
+  html.bx .fl-list{order:3;margin:0}
+  html.bx .fl-stage{order:1}
+  html.bx .fl-l>.fl-go{order:2;justify-self:end;height:38px;padding:0 14px;gap:6px;font-size:.8rem;margin:-46px 0 0;z-index:3;box-shadow:0 6px 18px rgba(23,17,12,.18)}
+  html.bx .fl-go svg{width:14px;height:14px}
   html.bx .fl-list li{padding:7px 6px;grid-template-columns:46px 1fr}
   html.bx .fl-list b{font-size:1.25rem}
   html.bx .fl-list h3{font-size:.95rem}
