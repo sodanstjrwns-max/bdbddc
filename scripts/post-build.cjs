@@ -298,6 +298,7 @@ console.log(
   const naver = require('./renew-naver.cjs');
   const drx = require('./renew-doctors.cjs');
   const prx = require('./renew-pricing.cjs');
+  const dix = require('./renew-directions.cjs');
   const ALONE_VER = h('css/renew-alone.css');
   let nAlone = 0;
   let baked = 0, bakeFail = [];
@@ -320,6 +321,8 @@ console.log(
       if (path.relative('dist', full).split(path.sep).join('/') === 'doctors/index.html') html = drx.apply(html, h('css/renew-drx.css'));
       // RN-PRX-1201: 비용 안내 새 배치(표를 첫 화면 아래로, 줄 단위 표)
       if (path.relative('dist', full).split(path.sep).join('/') === 'pricing.html') html = prx.apply(html, h('css/renew-prx.css'));
+      // RN-DIX-1201: 오시는 길 새 배치(큰 지도·밤색 주소 카드, 휴대폰은 주소→지도 앱 버튼→지도 순)
+      if (path.relative('dist', full).split(path.sep).join('/') === 'directions.html') html = dix.apply(html, h('css/renew-dix.css'));
       const i = html.search(/<\/head>/i);
       if (i === -1) { skipped++; continue; }
       // 진료 페이지(tg 틀)에는 유형 전용 층을 더한다

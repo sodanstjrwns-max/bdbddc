@@ -1,0 +1,103 @@
+/* 서울비디치과 — 오시는 길 새 배치 (RN-DIX-1201). scripts/renew-directions.cjs 가 dist 의 /directions 에만 붙인다. 문구·주소·시간은 그대로. */
+/* ── 위치: 큰 지도 + 주소(밤색)·진료 시간·연락처 ── */
+html.rn-dix section[aria-label="위치 정보"]{padding-top:clamp(28px,4vw,64px)}
+html.rn-dix .location-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(16px,2vw,28px);align-items:stretch}
+html.rn-dix .map-container{display:flex;flex-direction:column;border-radius:0;overflow:visible}
+html.rn-dix .google-map-wrapper{flex:1;min-height:520px;border-radius:26px;overflow:hidden;background:#EFE7DA}
+html.rn-dix .google-map-wrapper iframe{display:block;width:100%;height:100%!important;min-height:520px;border-radius:0!important}
+html.rn-dix .map-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+html.rn-dix .map-actions .btn{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;padding:0 10px!important;border-radius:999px!important;font-size:.98rem;font-weight:700;white-space:nowrap;background:#fff!important;color:#17110C!important;border:1px solid rgba(23,17,12,.18)!important;box-shadow:none!important;transform:none!important}
+html.rn-dix .map-actions .btn:hover{border-color:#17110C!important;background:#F6ECDB!important}
+/* 지도 버튼 순서: 네이버 → 카카오 → 구글 (네이버를 강조) */
+html.rn-dix .map-actions .btn:nth-child(2){order:1;background:#17110C!important;color:#fff!important;border-color:#17110C!important}
+html.rn-dix .map-actions .btn:nth-child(2):hover{background:#2A211A!important}
+html.rn-dix .map-actions .btn:nth-child(3){order:2}
+html.rn-dix .map-actions .btn:nth-child(1){order:3}
+html.rn-dix .location-info{gap:clamp(10px,1.2vw,16px)}
+html.rn-dix .dir-info-card{border:0;border-radius:24px;padding:clamp(20px,2.2vw,30px);background:#F4EEE3}
+html.rn-dix .dir-info-icon{display:none}
+html.rn-dix .dir-info-content h2{margin:0 0 12px;font-family:var(--rn-mono,'DM Mono',monospace);font-size:.72rem;font-weight:500;letter-spacing:.14em;color:#8A6630}
+/* 주소 카드 */
+html.rn-dix .dir-info-card:nth-child(1){background:#17110C;color:#F5EFE4}
+html.rn-dix .dir-info-card:nth-child(1) h2{color:#C8A97E}
+html.rn-dix .address-main{font-size:clamp(1.25rem,1.8vw,1.7rem);font-weight:800;letter-spacing:-.04em;line-height:1.3;color:#fff}
+html.rn-dix .address-detail,html.rn-dix .postal-code{color:#B9AB98;font-size:.9rem;margin-top:4px}
+html.rn-dix .copy-btn{margin-top:16px;height:44px;padding:0 18px;border-radius:999px;border:0;background:#C8A97E;color:#17110C;font-weight:700;font-size:.9rem}
+html.rn-dix .copy-btn:hover{background:#fff;color:#17110C}
+/* 진료 시간 카드를 연락처보다 먼저 */
+html.rn-dix .dir-info-card:nth-child(3){order:2}
+html.rn-dix .dir-info-card:nth-child(2){order:3}
+html.rn-dix .hours-table td{padding:9px 0;font-size:.98rem;border-bottom:1px solid rgba(23,17,12,.1)}
+html.rn-dix .hours-table td:last-child{text-align:right;font-family:var(--rn-mono,'DM Mono',monospace);font-size:.92rem;letter-spacing:-.01em;white-space:nowrap}
+html.rn-dix .hours-table tr:last-child td{border-bottom:0;color:#6B5E50}
+html.rn-dix .hours-note{margin-top:12px;padding:10px 14px;border-radius:14px;background:#fff;font-size:.86rem}
+html.rn-dix .contact-tel a{font-family:'Bodoni Moda',serif;font-optical-sizing:none;font-variation-settings:"opsz" 12;font-weight:500;font-size:clamp(1.7rem,2.4vw,2.3rem);letter-spacing:-.01em;color:#17110C}
+html.rn-dix .contact-sub{color:#6B5E50}
+/* ── 교통 안내 ── */
+html.rn-dix section[aria-label="교통 안내"] .section-header,html.rn-dix section[aria-label="주변 랜드마크"] .section-header,html.rn-dix section[aria-label="편의 시설"] .section-header,html.rn-dix #area-directions .section-header{text-align:left}
+html.rn-dix .section-subtitle{margin-left:0}
+html.rn-dix .transport-grid{gap:clamp(10px,1.4vw,20px)}
+html.rn-dix .transport-card{border:0;border-radius:24px;padding:clamp(22px,2.4vw,34px);background:#fff}
+html.rn-dix .transport-card.highlight{background:#17110C;color:#F5EFE4}
+html.rn-dix .transport-card.highlight h3,html.rn-dix .transport-card.highlight strong{color:#fff}
+html.rn-dix .transport-card.highlight .transport-content h3{color:#C8A97E}
+html.rn-dix .transport-card.highlight li,html.rn-dix .transport-card.highlight p{color:#D9CDBB}
+html.rn-dix .transport-card.highlight a{color:#E3C898}
+html.rn-dix .transport-badge{top:18px;right:18px;background:#C8A97E;color:#17110C;font-family:var(--rn-mono,'DM Mono',monospace);font-size:.68rem;font-weight:500;letter-spacing:.06em}
+html.rn-dix .transport-icon{width:46px;height:46px;background:#F4EEE3;color:#17110C;font-size:1.1rem}
+html.rn-dix .transport-card.highlight .transport-icon{background:rgba(255,255,255,.1);color:#C8A97E}
+html.rn-dix .transport-card>h3{font-size:1.5rem;font-weight:800;letter-spacing:-.04em}
+html.rn-dix .transport-content h3{margin:18px 0 8px;font-family:var(--rn-mono,'DM Mono',monospace);font-size:.72rem;font-weight:500;letter-spacing:.12em;color:#8A6630}
+/* ── 랜드마크: 가는 띠 ── */
+html.rn-dix section[aria-label="주변 랜드마크"]{padding:clamp(40px,5vw,72px) 0}
+html.rn-dix .landmarks-grid{gap:10px}
+html.rn-dix .landmarks-grid .landmark-item{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;text-align:left;padding:16px 18px;border:0;border-radius:18px;background:#F4EEE3}
+html.rn-dix .landmarks-grid .landmark-item i{margin:0;font-size:1.05rem;color:#8A6630}
+html.rn-dix .landmarks-grid .landmark-item span{font-weight:700;letter-spacing:-.03em}
+html.rn-dix .landmarks-grid .landmark-item small{margin:0;font-family:var(--rn-mono,'DM Mono',monospace);font-size:.72rem;color:#44392F;white-space:nowrap}
+/* ── 편의 시설: 여섯 칸 한 줄 ── */
+html.rn-dix .amenities-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+html.rn-dix .amenity-item{padding:22px 12px;border-radius:20px;background:#fff}
+html.rn-dix .amenity-icon{width:44px;height:44px;margin-bottom:12px;background:#F4EEE3;color:#17110C;font-size:1rem}
+html.rn-dix .amenity-item h3{font-size:.98rem;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
+html.rn-dix .amenity-item p{font-size:.8rem;line-height:1.45}
+/* ── 지역별: 작은 칩 ── */
+html.rn-dix #area-directions .area-group>div{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))!important;gap:8px!important}
+html.rn-dix #area-directions .landmark-item{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i n" "i t";align-items:center;column-gap:10px;text-align:left;padding:12px 14px;border-radius:16px;border:1px solid rgba(23,17,12,.1)}
+html.rn-dix #area-directions .landmark-item:hover{border-color:#C8A97E;background:#F6ECDB}
+html.rn-dix #area-directions .landmark-item i{grid-area:i;margin:0;font-size:.95rem;color:#8A6630}
+html.rn-dix #area-directions .landmark-item span{grid-area:n;font-weight:700;font-size:.92rem}
+html.rn-dix #area-directions .landmark-item small{grid-area:t;margin:0;font-size:.72rem}
+@media(max-width:999px){
+  html.rn-dix .location-grid{grid-template-columns:1fr}
+  html.rn-dix .amenities-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  html.rn-dix .landmarks-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:768px){
+  /* 휴대폰: 주소 → 지도 앱 버튼 → 지도 → 진료 시간 → 연락처 */
+  html.rn-dix .location-grid{display:flex;flex-direction:column;gap:10px}
+  html.rn-dix .map-container,html.rn-dix .location-info{display:contents}
+  html.rn-dix .dir-info-card:nth-child(1){order:1}
+  html.rn-dix .map-actions{order:2;margin:0;gap:6px}
+  html.rn-dix .map-actions{grid-template-columns:1fr 1fr 1.5fr}
+  html.rn-dix .map-actions .btn{height:50px;font-size:.82rem;gap:5px;letter-spacing:-.03em;padding:0 6px!important}
+  html.rn-dix .map-actions .btn i{display:none}
+  html.rn-dix .google-map-wrapper{order:3;flex:none;min-height:0;height:300px;border-radius:20px}
+  html.rn-dix .google-map-wrapper iframe{min-height:0}
+  html.rn-dix .dir-info-card:nth-child(3){order:4}
+  html.rn-dix .dir-info-card:nth-child(2){order:5}
+  html.rn-dix .dir-info-card{border-radius:20px}
+  html.rn-dix .transport-card{border-radius:20px}
+  html.rn-dix .landmarks-grid .landmark-item{grid-template-columns:auto 1fr;padding:12px 14px}
+  html.rn-dix .landmarks-grid .landmark-item small{grid-column:2}
+  html.rn-dix .amenities-grid{gap:8px}
+  html.rn-dix .amenity-item{padding:16px 6px;border-radius:16px}
+  html.rn-dix .amenity-icon{width:38px;height:38px;margin-bottom:8px}
+  html.rn-dix .amenity-item h3{font-size:.86rem}
+  html.rn-dix .amenity-item p{font-size:.7rem}
+  html.rn-dix #area-directions .area-group>div{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+  html.rn-dix #area-directions .landmark-item{grid-template-columns:1fr;grid-template-areas:"n" "t";padding:10px 10px;border-radius:12px}
+  html.rn-dix #area-directions .landmark-item i{display:none}
+  html.rn-dix #area-directions .landmark-item span{font-size:.86rem}
+  html.rn-dix #area-directions .landmark-item small{font-size:.66rem}
+}
