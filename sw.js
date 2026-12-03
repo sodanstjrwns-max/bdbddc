@@ -10,8 +10,9 @@
 // 2026-07-02: v1.2.0 — analytics.js 전환추적 복구(v5.6) 반영 캐시 청소 +
 // /gsc-report 캐시 제외(민감 데이터)
 // 2026-11-30: v1.3.0 — 2026-11 리뉴얼(새 로고·아이콘·공유 그림이 같은 주소로 바뀜) 반영 캐시 청소
+// 2026-12-03: v1.3.1 — 파비콘을 리뉴얼 전 대표원장 얼굴로 되돌림(대표 지시) 반영 캐시 청소
 
-const CACHE_VERSION = 'seoul-bd-v1.3.0';
+const CACHE_VERSION = 'seoul-bd-v1.3.1';
 const STATIC_CACHE = `static-${CACHE_VERSION}`;
 const IMAGE_CACHE = `images-${CACHE_VERSION}`;
 const FONT_CACHE = `fonts-${CACHE_VERSION}`;
@@ -24,8 +25,8 @@ const PRECACHE_ASSETS = [
   '/js/main.js',
   '/js/micro.js',
   '/js/gnb-v2.js',
-  '/images/icons/favicon-48.png?v=fav20261130',
-  '/manifest.json?v=fav20261130'
+  '/images/icons/favicon-48.png?v=fav20261203',
+  '/manifest.json?v=fav20261203'
 ];
 
 // Install: Pre-cache critical assets

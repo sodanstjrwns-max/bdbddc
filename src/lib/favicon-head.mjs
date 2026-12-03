@@ -1,6 +1,6 @@
 // Shared by Worker HTML responses and the static post-build pass.
 // Supplied, approved artwork is copied verbatim; clinic logo/schema are separate.
-export const FAVICON_VERSION = 'fav20261130';
+export const FAVICON_VERSION = 'fav20261203';
 export const FAVICON_HEAD = `<!-- BD-FAVICON:START -->
 <link rel="icon" href="/favicon.ico?v=${FAVICON_VERSION}" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/images/icons/favicon-48.png?v=${FAVICON_VERSION}">
