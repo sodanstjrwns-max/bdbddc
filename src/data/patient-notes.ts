@@ -18884,6 +18884,318 @@ export const patientNotes: PatientNote[] = [
   ],
   "updated": "2026-12-03",
   "publishedAt": "2026-12-03T09:00:00+09:00"
+},
+{
+  "slug": "oral-lichenoid-lesion-restoration-replacement-choice",
+  "title": "금속 보철물 옆에 하얀 병변이 생겼어요. 알레르기 검사를 하고 보철을 바꿔야 하나요?",
+  "region": "천안",
+  "areaPath": "/area/cheonan",
+  "topic": "보철물 접촉 부위의 구강 태선양 병변",
+  "concern": "입안이 따갑지만 멀쩡한 보철물을 모두 뜯어내야 할까 봐 검사부터 망설여져요",
+  "description": "특정 보철물에 닿는 입안 점막의 하얀 병변이 있을 때 접촉 반응의 평가, 패치검사의 한계, 필요한 범위의 교체와 추적 관찰을 구분하는 고민 노트입니다.",
+  "situation": "천안에서 치과를 다니다 볼 안쪽 하얀 자국이 오래된 금속 보철물과 닿는다는 말을 들었습니다. 맵게 먹으면 따갑지만 치아 자체는 아프지 않습니다. 알레르기 검사를 하면 입안의 금속을 전부 바꿔야 할까 봐 비용과 치료 기간부터 걱정되고, 그대로 두었다가 병변이 나빠지지는 않을지 마음이 놓이지 않을 수 있습니다.",
+  "answer": "보철물 옆 병변은 위치와 모양, 생긴 시기, 복용약 등 여러 단서를 함께 평가해야 합니다. 필요하면 조직검사나 접촉 알레르기 검사를 검토하지만 패치검사 양성 하나가 원인을 확정하거나 모든 금속의 제거를 뜻하지 않습니다. 관련성이 확인되는 재료의 교체 범위와 기대 효과, 남는 병변의 추적 계획을 따로 상의하세요.",
+  "checks": [
+    "병변이 어느 재료와 실제로 닿는지, 다른 부위에도 있는지와 표면 변화가 기록됐는지 확인합니다.",
+    "패치검사나 조직검사가 각각 어떤 질문에 답하는지, 결과에 따라 계획이 어떻게 달라지는지 듣습니다.",
+    "교체할 특정 치아와 재료, 남은 치아에 대한 부담, 교체 뒤에도 진료를 이어갈 기준을 확인합니다."
+  ],
+  "choices": [
+    {
+      "condition": "특정 보철물과 병변의 연관성이 아직 불분명한 경우",
+      "option": "입안 진찰과 병력 확인을 먼저 하고 필요에 따라 구강내과·피부과 등에서 추가 평가를 받습니다.",
+      "limit": "금속 옆에 있다는 사실이나 피부검사 결과 하나만으로 입안의 모든 재료를 원인으로 묶지 않습니다."
+    },
+    {
+      "condition": "담당팀이 특정 재료와의 접촉 반응을 의심하거나 관련 근거를 확인한 경우",
+      "option": "문제가 의심되는 범위의 교체 필요성과 대체 재료, 치아를 보존할 방법을 함께 논의합니다.",
+      "limit": "교체하면 병변이 반드시 없어지는 것은 아닙니다. 다른 위치의 온전한 보철물을 일괄 제거하는 결정과 구분합니다."
+    },
+    {
+      "condition": "병변이 변하거나 낫지 않는 궤양·덩이가 함께 있는 경우",
+      "option": "알레르기 검사 예약과 별개로 치과나 관련 진료과에 변화를 알리고 재평가 시점을 상의합니다.",
+      "limit": "보철물 탓이라고 추정해 필요한 병변 검사와 진료를 미루지 않습니다."
+    }
+  ],
+  "unknown": "사진이나 이 글만으로 편평태선, 접촉성 반응, 다른 구강 병변을 구분할 수 없습니다. 교체할 재료와 범위, 추가 검사의 필요성은 현재 진찰과 기존 검사 결과를 종합해야 정할 수 있습니다.",
+  "prepare": [
+    "보철 치료 시기와 병변을 처음 알게 된 때, 따가움을 느끼는 음식과 부위를 적습니다.",
+    "복용약·구강용품 목록과 과거 알레르기 검사 결과, 알고 있는 보철 재료 정보를 준비합니다.",
+    "교체 비용 중 가장 부담되는 부분과 가능한 방문 일정을 정리해 검사·치료·추적을 나누어 문의합니다."
+  ],
+  "localHeading": "천안에서 병변 평가와 보철 상담을 함께 준비하는 방법",
+  "localAdvice": "천안 불당동의 서울비디치과로 방문하실 때는 보철물 접촉 부위의 구강 태선양 병변을 의심한다는 설명을 들었는지 알려주세요. 병변 검사와 보철 상태 평가, 필요한 진료 연계는 서로 다른 과정일 수 있습니다. 가져갈 자료와 먼저 받을 평가를 문의하고, 방문 당일 패치검사나 보철 교체가 모두 가능하다고 가정하지 말고 이후 일정을 함께 상의하세요.",
+  "related": [
+    {
+      "title": "구강내과 진료 가이드",
+      "href": "/guide/inside-out/oral-medicine"
+    },
+    {
+      "title": "입안 편평태선이라는 설명을 처음 들었다면",
+      "href": "/concerns/white-lacy-mouth-patches-oral-lichen-planus"
+    },
+    {
+      "title": "아말감을 예방 목적으로 전부 바꿀지 고민한다면",
+      "href": "/concerns/old-amalgam-filling-mercury-removal-worry"
+    }
+  ],
+  "sources": [
+    {
+      "title": "미국구강내과학회 AAOM — 구강 접촉 알레르기의 평가와 재료 교체 입장문",
+      "href": "https://www.aaom.com/index.php?option=com_content&view=article&id=183:clinical-practice-statements-oral-contact-allergy&catid=24:clinical-practice-statement&Itemid=180"
+    },
+    {
+      "title": "FDI 유럽지역기구 ERO — 구강 태선양 병변의 검사와 근거 한계",
+      "href": "https://www.erodental.org/assets/documents/publications/ero-publications/Oral-Cancer-Prevention.pdf"
+    },
+    {
+      "title": "Leicester NHS — 구강 편평태선과 유사 반응, 2026 검토",
+      "href": "https://yourhealth.leicestershospitals.nhs.uk/library/musculoskeletal-specialist-surgery-mss/maxillofacial/984-lichen-planus-in-the-mouth/file"
+    },
+    {
+      "title": "NHS — 지속되는 구강 병변과 진료가 필요한 변화, 2026 검토",
+      "href": "https://www.nhs.uk/conditions/mouth-cancer/symptoms/"
+    },
+    {
+      "title": "미국 FDA — 치과용 아말감과 의학적 필요 없는 제거의 위험",
+      "href": "https://www.fda.gov/medical-devices/dental-devices/dental-amalgam-fillings"
+    }
+  ],
+  "updated": "2026-12-04",
+  "publishedAt": "2026-12-04T09:00:00+09:00"
+},
+{
+  "slug": "dental-crown-material-metal-or-tooth-coloured-choice",
+  "title": "같은 어금니인데 치과마다 크라운 재료를 다르게 권해요. 무엇을 기준으로 골라야 하나요?",
+  "region": "아산",
+  "areaPath": "/area/asan",
+  "topic": "어금니 크라운 재료 선택",
+  "concern": "보기 좋은 치아색을 고르자니 깨질까 걱정되고, 금속으로 하면 웃을 때 신경 쓰일 것 같아요",
+  "description": "어금니 크라운 재료에 대해 서로 다른 설명을 들었을 때 심미성·남은 치아·물림 공간·수복 설계와 관리 부담을 함께 비교해 결정하도록 돕는 고민 노트입니다.",
+  "situation": "아산에서 어금니 크라운 치료를 준비하며 금속과 치아색 재료를 비교하고 있습니다. 오래 쓰려면 금속이 낫다는 말과 요즘 치아색 재료도 튼튼하다는 말을 모두 들으니 무엇을 믿고 골라야 할지 어렵습니다. 웃을 때 보이는 것이 신경 쓰이지만, 비용을 들여 예쁜 재료를 골랐다가 일찍 깨지면 자신의 선택을 후회할까 걱정될 수 있습니다.",
+  "answer": "재료가 단단하다는 사실만으로 크라운과 그 안의 치아를 오래 쓸 수 있다고 보장하지는 않습니다. 남은 치아와 물림 공간, 씹는 힘, 재료의 구체적인 종류와 설계, 맞음새·관리 조건을 함께 봐야 합니다. 가능한 선택지마다 내 치아에서 얻는 이점과 감수할 부담이 무엇인지 설명받고, 외관과 비용에 대한 우선순위도 함께 전하세요.",
+  "checks": [
+    "치아 전체를 덮을 필요성이 확인됐는지, 재료별로 확보할 공간과 남길 수 있는 치아가 어떻게 다른지 묻습니다.",
+    "치아색 재료의 정확한 종류와 구조, 맞은편 치아와 접촉면의 관리가 어떻게 계획되는지 확인합니다.",
+    "제작 전 선택할 항목과 최종 접착 전 확인할 항목, 파손·탈락이나 통증이 생겼을 때 점검 절차를 알아둡니다."
+  ],
+  "choices": [
+    {
+      "condition": "금속이 보이는 부담보다 기능과 치아 보존 조건을 우선하고 싶은 경우",
+      "option": "금속 크라운이 현재 치아와 물림에 적합한 이유, 실제 보이는 범위와 필요한 치아 삭제를 비교해 듣습니다.",
+      "limit": "금속이라고 모두 같은 합금이나 설계가 아니고 충치·탈락·치아 자체의 문제를 없애지는 않습니다."
+    },
+    {
+      "condition": "웃거나 말할 때 보이는 치아색이 중요한 경우",
+      "option": "적용 가능한 세라믹 또는 금속-세라믹의 종류를 확인하고 색과 두께·물림 조건을 함께 상담합니다.",
+      "limit": "치아색이라는 이름만으로 성질이 같지 않습니다. 심미성이 높은 선택이 모든 치아에서 가장 유리한 것은 아닙니다."
+    },
+    {
+      "condition": "가격 차이가 부담돼 재료를 결정하지 못한 경우",
+      "option": "추천 이유와 포함된 치료·관리 항목을 같은 기준으로 확인하고, 감당 가능한 선택지와 결정 시점을 상의합니다.",
+      "limit": "비싼 재료가 개인의 수명을 보장하거나 낮은 가격이 곧 부적절한 치료를 뜻하지 않습니다."
+    }
+  ],
+  "unknown": "이 글만으로 특정 재료나 제품을 권할 수 없습니다. 치아가 남아 있는 양과 위치, 기존 수복·신경치료 상태, 씹는 습관과 반대편 치아를 확인해야 개인에게 가능한 선택 범위를 정할 수 있습니다.",
+  "prepare": [
+    "추천받은 재료 이름과 설명, 같은 치아에 대한 치료계획서를 가능한 범위에서 준비합니다.",
+    "웃거나 말할 때 얼마나 보이는지가 걱정되는지, 이전 보철이 깨지거나 빠진 경험과 이갈이 여부를 알립니다.",
+    "치료비 상한만이 아니라 통원과 이후 관리에 쓸 수 있는 시간, 꼭 지키고 싶은 외관 조건을 정리합니다."
+  ],
+  "localHeading": "아산에서 크라운 상담을 오실 때는 같은 조건을 비교해 주세요.",
+  "localAdvice": "아산에서 천안 불당동의 서울비디치과로 방문을 준비하신다면 어금니 크라운 재료 선택 중이라는 점과 서로 다르게 들은 설명을 알려주세요. 기존 자료를 가져갈 방법과 첫날 평가할 범위를 확인하면 상담이 구체적이 됩니다. 재료만 바꿔 당일 끝낼 수 있다고 가정하지 말고, 치아 준비·제작·맞음새 확인과 이후 점검에 필요한 일정을 상의하세요.",
+  "related": [
+    {
+      "title": "크라운 치료 전 확인할 고민 가이드",
+      "href": "/guide/regret/crown"
+    },
+    {
+      "title": "전체 크라운보다 일부만 덮을 수 있는지 고민한다면",
+      "href": "/concerns/onlay-or-full-crown-for-damaged-molar"
+    },
+    {
+      "title": "크라운을 씌운 치아의 경계에 충치가 생겼다면",
+      "href": "/concerns/crown-recurrent-decay-under-margin"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Leeds NHS — 크라운 재료·치아 보존과 관리, 2025 검토",
+      "href": "https://www.leedsth.nhs.uk/patients/resources/crowns/"
+    },
+    {
+      "title": "미국치과의사협회 ADA — 간접 수복 재료의 특성과 장기 결과의 한계",
+      "href": "https://www.ada.org/resources/ada-library/oral-health-topics/materials-for-indirect-restorations"
+    },
+    {
+      "title": "Bristol Dental School — 크라운 제작·시적·위험과 후속 관리",
+      "href": "https://www.bristol.ac.uk/media-library/sites/dental/patient-leaflets/dental-crowns-patient-information.pdf"
+    },
+    {
+      "title": "호주 공공보건 healthdirect — 크라운 재료 선택과 합병증·상담 질문, 2025 검토",
+      "href": "https://www.healthdirect.gov.au/procedures/dental-procedures-and-appliances/dental-crown-procedure"
+    }
+  ],
+  "updated": "2026-12-04",
+  "publishedAt": "2026-12-04T09:00:00+09:00"
+},
+{
+  "slug": "teen-vaping-dry-mouth-dental-disclosure",
+  "title": "전자담배를 쓰는 청소년 아이가 입이 마르대요. 치과에서 혼날까 봐 말을 안 해요.",
+  "region": "홍성",
+  "areaPath": "/area/hongseong",
+  "topic": "청소년 전자담배·입마름",
+  "concern": "말하면 혼날까 봐 진료를 피합니다",
+  "description": "홍성에서 전자담배를 사용하는 청소년의 입마름 때문에 걱정될 때, 원인을 단정하지 않고 구강 검사와 중단 지원을 연결하며 아이가 진료에서 말할 수 있도록 준비하는 방법을 살펴봅니다.",
+  "situation": "홍성에서 중고등학생 아이를 키우고 있습니다. 아이가 전자담배를 사용한다는 사실을 알게 된 뒤 입이 끈적하고 마르다는 말도 들었습니다. 치과에 가자고 하면 사용 사실이 알려져 혼날까 봐 싫다고 하니, 잇몸과 충치가 걱정되면서도 대화를 어떻게 시작할지 막막합니다.",
+  "answer": "입마름이 전자담배 때문이라고 바로 확정하지 말고, 사용 이력과 복용약·증상을 함께 알린 뒤 치아와 잇몸을 검사받으세요. 전자담배는 청소년에게 안전한 제품이 아니며 중단을 위한 도움이 필요합니다. 구강 문제를 치료하는 일과 니코틴 사용을 멈추도록 지원하는 일은 함께 진행할 수 있습니다. 혼내겠다는 예고보다 진료에서 어떤 내용을 누구와 나눌지 먼저 설명받도록 돕는 것이 출발점입니다.",
+  "checks": [
+    "입마름이 시작된 때와 식사·대화·수면에서 불편한 순간, 통증이나 잇몸 변화를 정리합니다.",
+    "전자담배 사용과 다른 담배·니코틴 제품, 처방약·일반약을 아는 범위에서 의료진에게 알립니다.",
+    "청소년이 직접 이야기할 시간, 보호자가 도울 부분, 추가 의료 상담이 필요한 범위를 확인합니다."
+  ],
+  "choices": [
+    {
+      "condition": "입마름이나 구강 불편이 지속된다면",
+      "option": "치과에서 원인과 현재 손상 여부를 살피고 예방·치료·다음 점검 계획을 나누어 받습니다.",
+      "limit": "전자담배 사용 사실만으로 모든 충치나 잇몸 문제의 원인을 정하지 않습니다."
+    },
+    {
+      "condition": "중단하고 싶지만 자꾸 다시 사용한다면",
+      "option": "청소년 진료 담당자와 금연 지원을 상의하며 어려운 상황과 필요한 도움을 구체적으로 정합니다.",
+      "limit": "성인용 금연약이나 니코틴 대체제를 스스로 고르거나 다른 사람의 제품을 나누어 쓰지 않습니다."
+    },
+    {
+      "condition": "아이와 부모가 이 문제를 꺼낼 때마다 다툰다면",
+      "option": "구강 불편의 평가를 우선 연결하고, 의료진과 대화의 순서와 설명 범위를 먼저 의논합니다.",
+      "limit": "사용 사실을 숨기라고 하거나 모든 상담 내용이 반드시 비밀이라고 약속하지 않습니다."
+    }
+  ],
+  "unknown": "입이 마르는 느낌이나 치아의 색만으로 전자담배 사용, 니코틴 의존의 정도, 특정 질병을 진단할 수 없습니다. 알려진 사용 사실이 있어도 다른 원인과 현재 구강 상태를 확인하는 과정이 필요합니다.",
+  "prepare": [
+    "현재 먹는 약과 자주 사용하는 구강 제품의 이름 또는 사진",
+    "사용 제품에서 알고 있는 정보와 대략적인 사용 경과, 중단을 시도했을 때 어려웠던 점",
+    "아이와 보호자가 각각 묻고 싶은 질문, 등하교와 이동 때문에 가능한 방문 시간"
+  ],
+  "localHeading": "홍성에서 아이와 첫 상담을 준비한다면",
+  "localAdvice": "홍성에서 청소년 전자담배·입마름 상담을 위해 이동한다면 접수 때 구강 불편과 아이의 대화 부담을 간단히 알려 주세요. 서울비디치과의 실제 진료 장소는 천안 불당동입니다. 치과 검사 범위와 별도 청소년·금연 상담 연결 필요를 문의하고, 모든 평가나 중단 지원이 한 번의 방문에 끝난다고 가정하지 마세요.",
+  "related": [
+    {
+      "title": "소아·청소년 치과 상담 준비",
+      "href": "/guide/inside-out/pediatric"
+    },
+    {
+      "title": "입마름과 반복 충치를 함께 살펴볼 때",
+      "href": "/concerns/dry-mouth-after-medication-new-cavities"
+    },
+    {
+      "title": "입냄새 때문에 사람들과 말하기가 어려울 때",
+      "href": "/concerns/bad-breath-despite-brushing-afraid-to-talk"
+    }
+  ],
+  "sources": [
+    {
+      "title": "미국소아치과학회 AAPD · 전자 니코틴 전달 제품 정책, 2024 개정",
+      "href": "https://www.aapd.org/globalassets/media/policies_guidelines/p_electroniccig.pdf"
+    },
+    {
+      "title": "미국 질병통제예방센터 CDC · 청소년 전자담배 사용과 니코틴",
+      "href": "https://www.cdc.gov/tobacco/e-cigarettes/youth.html"
+    },
+    {
+      "title": "미국소아과학회 AAP · 청소년 구강건강과 전자담배, 2026",
+      "href": "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/teen-dental-health-risks-parents-should-know.aspx"
+    },
+    {
+      "title": "미국 국립치과두개안면연구소 NIDCR · 입마름의 원인·검사·관리",
+      "href": "https://www.nidcr.nih.gov/health-info/dry-mouth"
+    },
+    {
+      "title": "미국소아과학회 AAP · 청소년 전자담배 상담과 중단 지원 도구, 2026",
+      "href": "https://www.aap.org/en/patient-care/tobacco-control-and-prevention/youth-tobacco-cessation-toolkits/e-cigarettes-and-vaping-toolkit/"
+    },
+    {
+      "title": "미국 질병통제예방센터 CDC · 전자담배 중단과 의료인 도움",
+      "href": "https://www.cdc.gov/tobacco/e-cigarettes/quitting.html"
+    }
+  ],
+  "updated": "2026-12-04",
+  "publishedAt": "2026-12-04T09:00:00+09:00"
+},
+{
+  "slug": "teen-periodontitis-bone-loss-before-braces",
+  "title": "충치 없는 중학생인데 잇몸뼈가 줄었대요. 양치 문제일까요, 다른 검사도 필요할까요?",
+  "region": "예산",
+  "areaPath": "/area/yesan",
+  "topic": "청소년 치주질환",
+  "concern": "어린 나이에 잇몸뼈가 줄었다니 이유를 모르겠어요",
+  "description": "예산에서 중학생 자녀의 잇몸뼈 손실을 들었을 때, 성장기 변화와 실제 지지조직 손실을 구분하고 가족력·건강 이력에 따른 추가 검사와 치료 순서를 이해하는 고민노트입니다.",
+  "situation": "예산에서 중학생 아이의 교정 상담을 받다가 충치는 없지만 일부 잇몸뼈가 줄어 보인다는 말을 들었습니다. 양치할 때 피가 조금 난다는 말은 들었어도 아직 어린데 풍치일 거라고는 생각하지 못했습니다. 더 잘 닦게 하면 되는지, 몸에 다른 문제가 있는지 걱정되고 검사부터 어디서 받아야 할지 모르겠습니다.",
+  "answer": "청소년에게도 치주질환이 생길 수 있지만, 성장 중인 치아 주변의 변화와 실제 지지조직 손실을 구분하는 검사가 필요합니다. 충치 유무나 엑스레이 한 장만으로 원인과 예후를 정하지 않습니다. 치아가 난 정도, 잇몸 검사와 영상, 과거 변화·가족력·건강 이력을 함께 살펴 추가 검사나 소아·치주 진료의 연결이 필요한지 판단합니다. 양치 탓이나 전신질환 탓으로 먼저 결론 내리지 않는 것이 중요합니다.",
+  "checks": [
+    "어느 치아에서 잇몸뼈 또는 치아를 붙잡는 조직의 손실을 의심했는지, 검사 근거를 확인합니다.",
+    "치아가 난 정도와 잇몸 출혈·주머니 깊이·흔들림을 함께 기록하고 이전 자료와 비교할 수 있는지 묻습니다.",
+    "가족의 이른 치아 상실, 아이의 병력·복용약과 다른 몸의 변화에 따라 추가 평가가 필요한지 상담합니다."
+  ],
+  "choices": [
+    {
+      "condition": "성장기 변화와 잇몸 염증의 구분이 먼저 필요하다면",
+      "option": "소아·청소년의 발육 상태를 고려한 치주 검사를 받고 진단에 필요한 자료를 모읍니다.",
+      "limit": "검사 수치 하나를 인터넷의 성인 기준에 대입해 집에서 병의 단계를 정하지 않습니다."
+    },
+    {
+      "condition": "실제 치주 지지조직 손실이 확인된다면",
+      "option": "질환의 범위와 위험 요인을 평가하고 필요한 잇몸 치료와 추적 계획을 세웁니다.",
+      "limit": "어리니 저절로 회복한다거나 모든 치아를 잃게 된다고 단정하지 않습니다."
+    },
+    {
+      "condition": "병력이나 다른 소견 때문에 전신 평가가 필요하다면",
+      "option": "치과 자료를 소아청소년 진료 담당자와 공유하고 필요한 검사와 치료를 연결합니다.",
+      "limit": "모든 아이에게 같은 혈액·유전자 검사를 일괄 시행한다는 뜻은 아닙니다."
+    }
+  ],
+  "unknown": "얼마나 빨리 변했는지와 원인은 한 번의 사진만으로 모두 알 수 없습니다. 가족 중 비슷한 일이 있어도 같은 병이 확정되는 것은 아니고, 가족력이 없다고 치주질환을 배제할 수도 없습니다. 치료 후의 반응을 보며 판단을 갱신해야 할 수 있습니다.",
+  "prepare": [
+    "보유한 최근·이전 치과 영상과 잇몸 검사, 교정 상담에서 받은 설명",
+    "출혈·흔들림·씹기 불편이 시작된 때와 유치가 빠진 경과 중 특이했던 점",
+    "진단받은 질환·복용약, 가족의 이른 치아 상실이나 잇몸 치료 이력을 아는 범위에서 정리"
+  ],
+  "localHeading": "예산에서 청소년의 잇몸 검사를 준비한다면",
+  "localAdvice": "예산에서 청소년 치주질환 상담을 위해 천안으로 이동한다면 교정 가격 상담만이 아니라 잇몸뼈 손실 소견을 확인하려는 방문임을 먼저 알려 주세요. 서울비디치과의 실제 진료 장소는 천안 불당동입니다. 소아·치주 평가와 필요시 다른 의료기관의 진료가 어떻게 연결되는지 문의하고, 한 번의 방문으로 모든 원인이 확정될 것이라 기대하지 마세요.",
+  "related": [
+    {
+      "title": "소아·청소년 치과 진료 준비",
+      "href": "/guide/inside-out/pediatric"
+    },
+    {
+      "title": "치아교정 전 검사와 목표 이해하기",
+      "href": "/guide/orthodontics"
+    },
+    {
+      "title": "스케일링 뒤 잇몸 속 치료를 더 권유받았을 때",
+      "href": "/concerns/deep-gum-treatment-after-recent-scaling"
+    }
+  ],
+  "sources": [
+    {
+      "title": "미국소아치과학회 AAPD · 소아 치주질환 평가와 협진, 2024 개정",
+      "href": "https://www.aapd.org/globalassets/media/policies_guidelines/bp_periotherapy26.pdf"
+    },
+    {
+      "title": "유럽치주학회 EFP·유럽소아치과학회 EAPD · 소아·청소년 치주질환 합의, 2026",
+      "href": "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.70033"
+    },
+    {
+      "title": "영국치주학회 BSP·영국소아치과학회 BSPD · 18세 미만 치주검사 지침, 2021",
+      "href": "https://www.bsperio.org.uk/assets/downloads/Updated_BSP_BSPD_Perio_Guidelines_for_the_Under_18s_2021_FINAL_270921_vc_PDF_version.pdf"
+    },
+    {
+      "title": "미국 국립치과두개안면연구소 NIDCR · 치주질환 검사와 치료의 기본",
+      "href": "https://www.nidcr.nih.gov/health-info/gum-disease"
+    }
+  ],
+  "updated": "2026-12-04",
+  "publishedAt": "2026-12-04T09:00:00+09:00"
 }
 ]
 
