@@ -19196,6 +19196,318 @@ export const patientNotes: PatientNote[] = [
   ],
   "updated": "2026-12-04",
   "publishedAt": "2026-12-04T09:00:00+09:00"
+},
+{
+  "slug": "root-canal-single-or-multiple-visits-work-burden",
+  "title": "신경치료를 한 번에 끝낼 수는 없나요? 여러 번 휴가를 내기가 어려워요.",
+  "region": "당진",
+  "areaPath": "/area/dangjin",
+  "topic": "신경치료의 단회·분할 진료 선택",
+  "concern": "치아는 살리고 싶은데 반복해서 일을 비우기 어려워 치료 시작부터 망설여져요",
+  "description": "신경치료가 필요한 성인이 반복 내원과 긴 진료 사이에서 고민할 때, 단회·분할 치료의 조건과 근관치료 이후 수복, 실제로 지킬 수 있는 일정을 함께 확인하는 노트입니다.",
+  "situation": "당진에서 일을 하며 신경치료를 권유받았습니다. 치과를 한 번 다녀오려면 근무를 바꾸거나 휴가를 내야 하는데, 몇 번 더 와야 한다는 말을 듣고 시작할 엄두가 나지 않을 수 있습니다. 한 번에 끝낸다는 안내도 보여서 지금 계획이 꼭 필요한지 궁금하고, 횟수를 줄여 달라고 하면 치아를 대충 치료해 달라는 뜻으로 들릴까 말하기 조심스럽습니다.",
+  "answer": "신경치료를 한 번에 하느냐 나누어 하느냐는 방문 횟수만으로 좋고 나쁨을 정할 문제가 아닙니다. 진단과 근관의 복잡도, 필요한 처치, 충분한 진료 시간과 환자분이 감당할 수 있는 조건을 함께 봅니다. 단회 근관치료가 가능해도 최종 수복과 추적 방문이 모두 끝나는 것은 아니므로, 각 방문의 목적과 계획이 바뀌는 기준까지 확인하세요.",
+  "checks": [
+    "내 치아에서 방문을 나누려는 이유가 감염·복잡도·진료 시간 중 무엇인지 설명을 듣습니다.",
+    "말하는 방문 횟수에 첫 검사, 근관 충전, 최종 수복과 경과 확인이 각각 포함되는지 확인합니다.",
+    "긴 한 번과 짧은 여러 번 중 실제로 감당할 수 있는 일정, 중간에 문제가 생겼을 때 연락할 경로를 상의합니다."
+  ],
+  "choices": [
+    {
+      "condition": "필요한 근관 처치를 한 번의 충분한 진료에서 마칠 수 있는 경우",
+      "option": "담당자가 적합성을 평가한 뒤 단회 접근의 가능성과 그날 마치는 범위를 논의합니다.",
+      "limit": "예약 횟수를 먼저 확정해 소독·밀봉이나 안전을 위한 필요한 단계를 줄이지는 않습니다."
+    },
+    {
+      "condition": "복잡한 근관이나 현재 상태 때문에 처치를 나누는 것이 필요한 경우",
+      "option": "이번에 하는 일과 다음 방문 전에 확인할 조건을 나누고, 지킬 수 있는 간격을 함께 정합니다.",
+      "limit": "여러 번 온다는 이유만으로 치료가 실패했거나, 반대로 더 꼼꼼하다고 단정할 수 없습니다."
+    },
+    {
+      "condition": "통증이나 부기 때문에 우선 처치가 필요한 경우",
+      "option": "응급 증상 평가와 이후 계획된 근관치료·수복 일정을 구분해 안내받습니다.",
+      "limit": "증상이 가라앉은 첫 방문을 치료 전체의 완료로 이해하거나 휴가가 날 때까지 임의로 미루지 않습니다."
+    }
+  ],
+  "unknown": "영상만 보거나 다른 사람의 진료 횟수와 비교해 내 치아의 횟수를 정할 수는 없습니다. 진찰과 실제 처치 중 확인되는 상태에 따라 계획이 달라질 수 있고, 단회·분할 어느 쪽도 치아의 장기 결과를 보장하지 않습니다.",
+  "prepare": [
+    "이미 받은 영상과 치료 계획이 있다면 준비하고, 처음 치료인지 재치료인지 알려주세요.",
+    "가능한 요일과 한 번에 머물 수 있는 시간, 앞으로 출장이 예정된 기간을 적습니다.",
+    "오래 입을 벌릴 때의 턱 불편, 이전 마취 경험과 건강·복용약 정보를 함께 전달합니다."
+  ],
+  "localHeading": "당진에서 반복 이동을 줄일 계획을 상담할 때",
+  "localAdvice": "당진에서 천안 불당동 서울비디치과로 이동하신다면 신경치료의 단회·분할 진료 선택을 상담하고 싶다고 알려주세요. 가능한 방문 시간과 치료할 치아의 기록을 먼저 전달하고, 검사와 본 치료를 같은 날 진행할 수 있는지는 예약 단계에서 확인하세요. 방문 횟수나 당일 완료를 가정하지 말고 최종 수복까지 이어갈 일정과 예상 밖 증상에 연락할 방법을 함께 정리하는 것이 좋습니다.",
+  "related": [
+    {
+      "title": "신경치료 단계와 치아 보호 가이드",
+      "href": "/guide/root-canal"
+    },
+    {
+      "title": "이사 때문에 중단한 신경치료를 이어가려면",
+      "href": "/concerns/unfinished-root-canal-after-moving"
+    },
+    {
+      "title": "신경치료 뒤 크라운 비용과 시기가 걱정될 때",
+      "href": "/concerns/root-canal-finished-crown-cost-delay"
+    }
+  ],
+  "sources": [
+    {
+      "title": "유럽근관치료학회 ESE — 2023 S3 진료지침, R3.4",
+      "href": "https://onlinelibrary.wiley.com/doi/full/10.1111/iej.13974"
+    },
+    {
+      "title": "미국근관치료학회 AAE — 신경치료 단계와 최종 수복",
+      "href": "https://www.aae.org/patients/root-canal-treatment/what-is-a-root-canal/root-canal-explained/"
+    },
+    {
+      "title": "Leeds NHS — 신경치료의 복잡도와 방문 계획",
+      "href": "https://www.leedsth.nhs.uk/patients/resources/understanding-your-endodontic-root-canal-treatment/"
+    },
+    {
+      "title": "NHS — 신경치료 과정과 방문 사이 임시 충전",
+      "href": "https://www.nhs.uk/tests-and-treatments/root-canal-treatment/"
+    },
+    {
+      "title": "NHS — 치성 농양의 신속 진료와 응급 기준",
+      "href": "https://www.nhs.uk/conditions/dental-abscess/"
+    }
+  ],
+  "updated": "2026-12-05",
+  "publishedAt": "2026-12-05T09:00:00+09:00"
+},
+{
+  "slug": "benign-parotid-tumour-surgery-facial-nerve-worry",
+  "title": "귀밑 침샘에 생긴 혹이 양성이라는데, 꼭 수술해야 하나요? 얼굴 신경이 다칠까 무서워요.",
+  "region": "서산",
+  "areaPath": "/area/seosan",
+  "topic": "양성 추정 이하선 종양의 관찰·수술 결정",
+  "concern": "암은 아니라는데 수술을 권하니 이유가 헷갈리고, 웃는 모습이 달라질까 두려워요",
+  "description": "귀밑 이하선 종괴가 양성으로 추정된다는 설명을 들었을 때 검사로 확인된 범위, 종양 종류별 관찰과 수술, 안면신경 위험과 전문 진료에서 물어볼 내용을 구분하는 고민 노트입니다.",
+  "situation": "서산에서 귀밑의 통증 없는 혹을 검사받고 양성 쪽으로 보인다는 말을 들었습니다. 안심하려던 순간 수술과 얼굴 신경에 대한 설명이 이어져 마음이 복잡할 수 있습니다. 아프지 않은데 위험을 감수해야 하는지, 수술을 미루면 나중에 더 어려워지는지 궁금합니다. 일과 가족 돌봄을 비워야 하는 부담도 있어 어느 질문부터 꺼낼지 막막할 수 있습니다.",
+  "answer": "이하선 혹의 결정은 양성이라는 한 단어만으로 끝나지 않습니다. 진찰·영상·바늘검사에서 무엇이 확인됐는지와 추정되는 종양 종류, 위치·변화, 몸 상태를 함께 봅니다. 일부는 전문 진료에서 관찰을 논의할 수 있지만 모두에게 적용되는 선택은 아닙니다. 수술을 권하면 제거 목적과 범위, 안면신경 위험과 회복의 불확실성을 구체적으로 설명받으세요.",
+  "checks": [
+    "양성 추정이 어떤 검사 결과인지, 종양 이름까지 확인됐는지와 남은 불확실성을 물어봅니다.",
+    "관찰하거나 수술할 때 기대하는 이점, 계획을 바꿀 변화와 추적 책임을 확인합니다.",
+    "얼굴 움직임과 귀 주변 감각의 위험을 구분하고, 수술 기관의 마취·회복·연락 계획을 듣습니다."
+  ],
+  "choices": [
+    {
+      "condition": "종괴의 종류와 검사 결과가 아직 충분히 정리되지 않은 경우",
+      "option": "침샘을 진료하는 이비인후과·구강악안면외과 등에서 기록을 모아 추가 평가 필요성을 상담합니다.",
+      "limit": "아프지 않거나 초음파에서 양성처럼 보인다는 이유만으로 집에서 장기 관찰을 시작하지 않습니다."
+    },
+    {
+      "condition": "진단 신뢰성과 증상·몸 상태를 검토해 관찰이 적절한 경우",
+      "option": "담당 전문의와 검사·진찰 일정, 변화를 알릴 기준과 수술을 다시 논의할 조건을 정합니다.",
+      "limit": "관찰은 진료를 끝낸다는 뜻이 아니며, 한 종류의 종양에 대한 선택을 다른 종류에도 적용하지 않습니다."
+    },
+    {
+      "condition": "종양의 특성이나 변화 때문에 절제를 권유받은 경우",
+      "option": "어느 부분을 왜 제거하는지, 안면신경과의 관계 및 수술 전후에 남을 수 있는 문제를 듣고 결정합니다.",
+      "limit": "작은 혹이라는 사실이나 신경을 보존하려는 계획이 위험이 없거나 회복을 보장한다는 뜻은 아닙니다."
+    }
+  ],
+  "unknown": "이 글과 겉모습만으로 종괴가 침샘 종양인지, 어떤 종류인지, 관찰 가능한지 알 수 없습니다. 수술 범위와 신경 위험, 회복 일정은 실제 검사와 수술 전문팀의 평가에 따라 달라지며, 여기서 특정 수술의 시행 가능성을 안내하는 것은 아닙니다.",
+  "prepare": [
+    "처음 만져진 때와 커진 느낌, 통증·피부 변화·얼굴 움직임 변화가 있었는지 적습니다.",
+    "초음파·MRI 등 영상과 바늘검사 결과지, 복용약과 다른 질환 정보를 준비합니다.",
+    "얼굴 움직임·감각·흉터 중 특히 두려운 점, 일을 비울 수 있는 기간과 동행 가능 여부를 정리합니다."
+  ],
+  "localHeading": "서산에서 침샘 전문 평가로 이어갈 상담을 준비할 때",
+  "localAdvice": "서산에서 천안 불당동 서울비디치과에 구강 증상 상담을 오신다면 양성 추정 이하선 종양의 관찰·수술 결정을 고민 중이라는 점과 이미 받은 검사 결과를 알려주세요. 이하선 종양의 치료 계획은 해당 질환을 다루는 전문 진료과의 평가가 필요합니다. 치과 상담에서 확인할 범위와 이비인후과·구강악안면외과 등으로 의뢰할 자료를 문의하고, 이하선 절제술이나 신경보존수술을 이곳에서 바로 받는 일정으로 가정하지 마세요.",
+  "related": [
+    {
+      "title": "구강내과 진료 범위와 진료 연계 이해하기",
+      "href": "/guide/inside-out/oral-medicine"
+    },
+    {
+      "title": "식사 때 붓다 가라앉는 침샘 증상이라면",
+      "href": "/concerns/swelling-under-jaw-during-meals"
+    },
+    {
+      "title": "침샘돌 치료와 침샘 절제의 차이가 궁금하다면",
+      "href": "/concerns/salivary-stone-sialendoscopy-or-gland-removal"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Royal United Hospitals Bath NHS — 이하선 종괴의 검사와 수술 상담",
+      "href": "https://www.ruh.nhs.uk/For_Clinicians/departments_ruh/ENT/documents/ENT021_Parotidectomy.pdf"
+    },
+    {
+      "title": "Cambridge University Hospitals NHS — 이하선 절제와 안면신경",
+      "href": "https://www.cuh.nhs.uk/patient-information/removal-of-parotid-salivary-gland/"
+    },
+    {
+      "title": "네덜란드 다학제 학회 지침 — 와르틴종양의 관찰과 수술 선택",
+      "href": "https://richtlijnendatabase.nl/richtlijn/leidraad_benigne_speekselkliertumoren/behandeling_bij_ld_benigne_speekselkliertumoren/behandelstrategie_bij_ld_benigne_speekselkliertumoren/wat_is_de_behandelstrategie_bij_een_warthin_tumor.html"
+    },
+    {
+      "title": "NHS England GIRFT·ENT UK — 2025 이하선 종괴 진료 경로",
+      "href": "https://gettingitrightfirsttime.co.uk/wp-content/uploads/2025/04/Parotidectomy-Pathway-April-2025-FINAL.pdf"
+    }
+  ],
+  "updated": "2026-12-05",
+  "publishedAt": "2026-12-05T09:00:00+09:00"
+},
+{
+  "slug": "teen-tooth-whitening-mixed-dentition-self-image",
+  "title": "아이가 앞니 색 때문에 웃지 않으려 해요. 청소년도 지금 미백을 해도 될까요?",
+  "region": "천안",
+  "areaPath": "/area/cheonan",
+  "topic": "청소년 미백·치아 색",
+  "concern": "색 때문에 위축된 아이를 어떻게 도울지 막막합니다",
+  "description": "천안에서 청소년 자녀의 치아 색과 미백을 고민할 때, 유치와 영구치의 색 차이·단일 치아의 변색·본인의 의사를 구분하고 검사와 치료 시기를 함께 결정하는 방법을 살펴봅니다.",
+  "situation": "천안에서 아이를 키우는데, 새로 난 앞니가 옆 유치보다 누렇게 보인다며 사진을 찍을 때 입을 다뭅니다. 친구가 색을 지적한 뒤 인터넷 미백 제품을 찾아 달라고 합니다. 너무 이른 치료일까 걱정되지만, 그냥 신경 쓰지 말라고 하면 아이 마음을 외면하는 것 같아 망설여집니다.",
+  "answer": "먼저 색 차이가 생긴 이유와 현재 치아 발육 상태를 확인하세요. 유치와 영구치가 섞인 시기에는 서로 다른 색이 두드러질 수 있고, AAPD는 이 시기의 치아 전체를 대상으로 하는 미용 미백을 권장하지 않습니다. 그렇다고 한 치아의 새로운 변색이나 아이의 어려움까지 무조건 성장 뒤로 미루지는 않습니다. 필요한 검사와 치료, 지금 지켜볼 부분을 나누고 아이가 이해한 상태에서 선택하도록 돕습니다.",
+  "checks": [
+    "유치와 영구치 중 어느 치아가 다른지, 처음부터 그랬는지 최근 바뀌었는지 살펴봅니다.",
+    "다친 적, 시림·통증, 기존 앞니 치료와 사용한 미백 제품을 의료진에게 알립니다.",
+    "아이가 원하는 변화와 친구 관계에서 힘든 점을 따로 듣고, 보호자의 목표와 구분합니다."
+  ],
+  "choices": [
+    {
+      "condition": "유치와 영구치의 색 차이가 중심이라면",
+      "option": "치아 상태를 확인한 뒤 발육에 따른 차이를 설명받고, 미백을 서두르지 않으며 다시 평가할 시점을 정합니다.",
+      "limit": "모든 누런 치아가 정상이라는 뜻은 아니며, 한 치아의 변화나 불편이 있으면 별도로 확인합니다."
+    },
+    {
+      "condition": "한 치아만 새로 어두워졌거나 표면 이상이 있다면",
+      "option": "외상 이력과 치아 상태를 먼저 검사하고, 원인을 확인한 다음 해당 치아에 필요한 치료를 비교합니다.",
+      "limit": "눈에 보이는 색을 바꾸는 것만으로 치아 속의 문제까지 해결되지는 않습니다."
+    },
+    {
+      "condition": "영구치열에서 본인도 개선을 원한다면",
+      "option": "충치·잇몸·시림과 기대를 평가한 뒤 적절한 치료 여부, 범위, 관리 부담을 개별적으로 상의합니다.",
+      "limit": "특정 나이가 됐거나 영구치가 났다는 사실만으로 누구에게나 바로 미백이 적합한 것은 아닙니다."
+    }
+  ],
+  "unknown": "사진의 밝기나 친구 치아와의 비교만으로 정상 색, 착색, 발육성 변화, 외상 뒤 변색을 구분할 수 없습니다. 미백으로 어느 정도 달라질지와 다시 치료할 가능성도 진찰 없이 정할 수 없습니다.",
+  "prepare": [
+    "이전에 다친 기록이나 치과 치료 내용, 색이 달라진 시기를 알 수 있는 평소 사진",
+    "이미 사용했거나 구매하려던 제품의 이름과 설명서, 사용 뒤 불편 여부",
+    "아이가 직접 묻고 싶은 질문과 학교생활에서 특히 부담되는 상황"
+  ],
+  "localHeading": "천안에서 아이의 치아 색 상담을 준비한다면",
+  "localAdvice": "천안에서 청소년 미백·치아 색 상담을 준비한다면 처음부터 시술 날짜만 정하기보다 발육 상태와 변색 원인을 확인하는 진료를 문의하세요. 서울비디치과의 실제 진료 장소는 천안 불당동입니다. 등하교와 보호자 일정, 아이가 직접 설명을 들을 시간을 함께 고려하고, 첫 방문에 미백 여부와 모든 치료가 확정된다고 가정하지 마세요.",
+  "related": [
+    {
+      "title": "소아·청소년 치과 상담 준비",
+      "href": "/guide/inside-out/pediatric"
+    },
+    {
+      "title": "다친 뒤 앞니 하나가 어두워졌을 때",
+      "href": "/concerns/front-tooth-turning-dark-after-injury"
+    },
+    {
+      "title": "어릴 때부터 앞니에 흰 얼룩이 있을 때",
+      "href": "/concerns/mottled-front-teeth-fluorosis-cosmetic-options"
+    }
+  ],
+  "sources": [
+    {
+      "title": "미국소아치과학회 AAPD · 소아·청소년 미백 정책, 2023 개정·현행 2026판",
+      "href": "https://www.aapd.org/globalassets/media/policies_guidelines/p_bleaching26.pdf"
+    },
+    {
+      "title": "미국치과의사협회 ADA · 치아 변색 평가와 미백의 한계",
+      "href": "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+    },
+    {
+      "title": "미국소아치과학회 AAPD · 설명과 동의, 청소년의 진료 참여",
+      "href": "https://www.aapd.org/research/oral-health-policies--recommendations/informed-consent/"
+    },
+    {
+      "title": "미국소아과학회 AAP · 외모 관련 괴롭힘과 보호자의 지원",
+      "href": "https://www.healthychildren.org/english/safety-prevention/at-play/pages/bullying-its-not-ok.aspx"
+    },
+    {
+      "title": "미국소아과학회 AAP · 아이의 치아 색과 미백 전 평가, 2026",
+      "href": "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/Consider-Childs-Age-Before-Trying-Tooth-Whitening-Products.aspx"
+    }
+  ],
+  "updated": "2026-12-05",
+  "publishedAt": "2026-12-05T09:00:00+09:00"
+},
+{
+  "slug": "online-aligners-before-in-person-dental-assessment",
+  "title": "온라인으로 받은 투명교정 장치를 바로 껴도 될까요? 사진 상담만으로 충분한지 걱정돼요.",
+  "region": "아산",
+  "areaPath": "/area/asan",
+  "topic": "온라인 투명교정·시작 전 검사",
+  "concern": "편하게 시작하고 싶었는데 검사와 담당자가 분명하지 않습니다",
+  "description": "아산에서 온라인 투명교정 장치를 받은 뒤 시작을 망설일 때, 대면 구강 평가·필요 영상·책임 담당자·치료 중 연락 경로를 확인하고 진료 계획을 판단하는 방법을 살펴봅니다.",
+  "situation": "아산에서 일하며 잦은 치과 방문이 어려워 온라인 투명교정을 알아봤습니다. 사진을 보내고 장치를 받으니 이제 시작만 하면 될 것 같은데, 실제로 입안을 본 치과의사가 없다는 점이 마음에 걸립니다. 이미 돈과 시간을 썼고 가족에게도 한다고 말해, 지금 검사를 더 받자니 괜히 일을 복잡하게 만드는 것 같아 고민됩니다.",
+  "answer": "장치를 받았다는 사실만으로 치아를 움직여도 되는 상태가 확인된 것은 아닙니다. 시작 전 대면 구강 평가를 통해 치아와 잇몸, 물림을 살피고 필요한 검사와 치료 계획을 확인하세요. 누가 진단과 처방을 책임지고, 문제가 생기면 어떻게 직접 연락하고 진찰받는지도 알아야 합니다. 원격 상담이 치료 과정의 일부가 될 수는 있지만 사진 전송만으로 모든 진단과 추적을 대신한다고 가정하지 않습니다.",
+  "checks": [
+    "입안을 직접 검사한 의료진과 날짜, 충치·잇몸·물림 평가 결과가 있는지 확인합니다.",
+    "장치 처방을 책임지는 치과의사와 직접 연락할 방법, 대면 점검 장소를 확인합니다.",
+    "처음 상태의 기록과 설명받은 목표, 대안·위험·종료 뒤 유지 계획을 확보합니다."
+  ],
+  "choices": [
+    {
+      "condition": "대면 검사 없이 장치만 받은 상태라면",
+      "option": "착용을 시작하기 전에 장치와 받은 자료를 가지고 치과에서 현재 구강 상태와 치료 적합성을 평가받습니다.",
+      "limit": "집에서 잘 끼워진다는 느낌이나 화면 속 예상 결과만으로 시작 여부를 결정하지 않습니다."
+    },
+    {
+      "condition": "진찰과 처방은 받았고 일부 점검을 원격으로 한다면",
+      "option": "원격으로 확인할 내용과 대면 진찰이 필요한 시기, 증상 발생 때 전환 경로를 담당자에게 구체적으로 묻습니다.",
+      "limit": "원격 관리를 포함했다는 이유만으로 잘못된 치료라고 단정하지 않으며 계획의 실제 내용을 봅니다."
+    },
+    {
+      "condition": "이미 착용한 뒤 새 통증이나 물림 문제가 생겼다면",
+      "option": "담당 치과에 현재 상태를 알리고 다음 단계 진행과 진찰 시점을 확인합니다.",
+      "limit": "상담 답변이 늦다고 장치를 임의로 바꾸거나 깎아 문제를 해결하려 하지 않습니다."
+    }
+  ],
+  "unknown": "사진이나 장치 모양만으로 치아 뿌리와 지지 조직의 상태, 움직일 수 있는 범위, 치료 중 발생한 문제를 모두 판단할 수 없습니다. 다른 치과가 받은 장치를 그대로 이어서 관리할 수 있는지도 평가 전에 약속할 수 없습니다.",
+  "prepare": [
+    "받은 장치와 포장, 치료 계획·예상 화면·처방자 정보 및 설명 자료",
+    "이전 치과 검사·영상과 교정 이력, 복용약, 통증·출혈·흔들림 등의 경과",
+    "근무와 이동 때문에 어려운 방문 조건, 담당자에게 보낸 질문과 아직 답을 받지 못한 내용"
+  ],
+  "localHeading": "아산에서 교정 시작 전 확인을 준비한다면",
+  "localAdvice": "아산에서 온라인 투명교정·시작 전 검사 때문에 이동한다면 예약 문의 때 외부에서 받은 장치가 있고 아직 어떤 평가를 받았는지 알려 주세요. 서울비디치과의 실제 진료 장소는 천안 불당동입니다. 현재 상태를 확인하는 진료와 기존 장치를 이어 사용하는 결정은 나눠 문의하며, 인수 가능 여부나 방문 횟수는 진찰 전에 확정하지 않습니다.",
+  "related": [
+    {
+      "title": "교정 상담에서 확인할 기준",
+      "href": "/guide/orthodontics"
+    },
+    {
+      "title": "앞니만 교정할 때 남는 물림 문제",
+      "href": "/concerns/limited-front-teeth-orthodontics-bite-tradeoffs"
+    },
+    {
+      "title": "투명교정 착용 시간과 근무 일정을 함께 비교할 때",
+      "href": "/concerns/clear-aligner-daily-wear-work-schedule-choice"
+    }
+  ],
+  "sources": [
+    {
+      "title": "미국 식품의약국 FDA · 투명교정의 진단·대면 확인·원격 추적",
+      "href": "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners"
+    },
+    {
+      "title": "영국 치과규제기관 GDC · 직접 소비자 교정의 진찰과 담당자 책임",
+      "href": "https://www.gdc-uk.org/standards-guidance/standards-and-guidance/gdc-guidance-for-dental-professionals/direct-to-consumer-orthodontics"
+    },
+    {
+      "title": "영국 의료질관리위원회 CQC · 투명교정의 검사·설명·관리 경로",
+      "href": "https://www.cqc.org.uk/guidance-regulation/dentists/mythbusters-tips-dentists/dental-mythbuster-39-direct-consumer-orthodontics"
+    },
+    {
+      "title": "미국치과의사협회 ADA · 감독 없는 직접 소비자 치과 서비스",
+      "href": "https://www.ada.org/about/governance/current-policies/direct-to-consumer-dental-services"
+    },
+    {
+      "title": "미국치과의사협회 ADA · 개별 진찰에 따른 치과 영상 선택",
+      "href": "https://www.ada.org/resources/ada-library/oral-health-topics/x-rays-radiographs"
+    }
+  ],
+  "updated": "2026-12-05",
+  "publishedAt": "2026-12-05T09:00:00+09:00"
 }
 ]
 
