@@ -49,3 +49,6 @@ html.rn-prx section[aria-label="가격 정책"] .section-subtitle{margin-left:0}
   html.rn-prx section[aria-label="가격 정책"] .container>div:not(.section-header)>*{padding:16px 14px!important;border-radius:18px!important}
   html.rn-prx section[aria-label="가격 정책"] .container>div:not(.section-header)>* p{font-size:.82rem!important;line-height:1.5!important}
 }
+/* 글자로 된 값(포함·무상·보증 비율·포함 안내)은 줄바꿈되는 작은 글씨로 (2026-12-04 수가표 교체 때 추가) */
+html.rn-prx #main-content .pricing-table .price-text{display:inline-block;max-width:17em;font-size:1rem;font-weight:700;line-height:1.45;letter-spacing:-.02em;color:#17110C;white-space:normal;text-align:right}
+@media(max-width:760px){html.rn-prx #main-content .pricing-table .price-text{max-width:10.5em;font-size:.86rem}}
