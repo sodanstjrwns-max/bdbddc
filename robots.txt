@@ -15,6 +15,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -38,6 +39,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -81,6 +83,7 @@ Allow: /treatments/
 Disallow: /admin/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 
 User-agent: Googlebot-Video
 Disallow: /auth/
@@ -103,12 +106,14 @@ Allow: /video/
 Disallow: /admin/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 
 # ===== Google News 봇 =====
 User-agent: Googlebot-News
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -135,6 +140,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -161,6 +167,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -186,6 +193,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -229,6 +237,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Crawl-delay: 3
 
 # ===== Yahoo Japan 봇 (일본 검색엔진 — JP 랜딩페이지용) =====
@@ -237,6 +246,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -260,6 +270,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -305,12 +316,14 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 
 User-agent: ChatGPT-User
 Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -333,6 +346,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -356,6 +370,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -378,6 +393,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -400,6 +416,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -422,6 +439,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -461,12 +479,14 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 
 User-agent: anthropic-ai
 Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -506,6 +526,7 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 
 # --- Meta AI ---
 User-agent: FacebookBot
@@ -513,6 +534,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -535,6 +557,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -557,6 +580,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -580,6 +604,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -602,6 +627,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -625,6 +651,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -664,6 +691,7 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 
 # --- DeepSeek ---
 User-agent: Deepseek
@@ -671,6 +699,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -694,6 +723,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -733,6 +763,7 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Crawl-delay: 5
 
 # --- Baidu AI (ERNIE Bot / Wenxin) ---
@@ -757,6 +788,7 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 
 # --- Sogou (중국 검색엔진) ---
 User-agent: Sogou
@@ -781,6 +813,7 @@ Allow: /cn/
 Disallow: /admin/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Crawl-delay: 5
 
 # --- Amazon Alexa ---
@@ -789,6 +822,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -812,6 +846,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -835,6 +870,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -858,6 +894,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -881,6 +918,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -904,6 +942,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -927,6 +966,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
@@ -950,6 +990,7 @@ Disallow: /admin/
 Disallow: /auth/
 Disallow: /api/
 Allow: /api/images/cases/
+Allow: /api/images/column-thumbs/
 Disallow: /blog/category/
 Disallow: /blog/rss
 Disallow: /components/
