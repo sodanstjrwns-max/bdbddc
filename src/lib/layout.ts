@@ -4,7 +4,13 @@
 // (v5.7 모듈 분리 2단계: index.tsx에서 추출)
 // ============================================
 
-export const TRACKING_HEAD = `<!-- Google Tag Manager -->
+export const TRACKING_HEAD = `<script>/* bdNaverUtm (2026-12-05): 네이버 광고 클릭(n_media·n_query·n_keyword·NaPm)에 utm 이 없으면 주소에 utm 을 붙여 GA4 가 유료 검색(Paid Search)으로 집계하게 한다. GTM·gtag 보다 먼저 실행돼야 한다. 화면·주소 이동은 없다. */
+(function(){try{var u=new URL(location.href),q=u.searchParams;if(q.has('utm_source')||q.has('utm_medium')||q.has('gclid'))return;
+var nk=q.get('n_keyword')||q.get('n_query'),np=q.get('NaPm');if(!q.has('n_media')&&!nk&&!np)return;
+var tr=np&&(np.match(/(?:^|\\|)tr=([a-z0-9_]+)/i)||[])[1],ct=q.get('n_campaign_type');
+q.set('utm_source','naver');q.set('utm_medium','cpc');q.set('utm_campaign',ct?'naver_sa_'+ct:(tr?'naver_'+tr:'naver_sa'));if(nk)q.set('utm_term',nk);
+history.replaceState(history.state,'',u.pathname+'?'+q.toString()+u.hash)}catch(e){}})();</script>
+<!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KKVMVZHK');</script>
 <!-- End Google Tag Manager -->
 <!-- GA4 2개 속성(G-3NQP355YQM 백업 / G-LM9VKJSB9F 메인) 설정. 두 속성 전송은 의도된 구성이므로 제거 금지.
