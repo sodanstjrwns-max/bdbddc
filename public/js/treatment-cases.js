@@ -87,7 +87,7 @@
           '<p style="font-size:.88rem;color:rgba(255,255,255,.85);margin:0;">' + (IS_JP ? 'ソウル大学出身の専門医が直接確認します · 過剰診療のない誠実なカウンセリング' : IS_EN ? 'Reviewed directly by SNU-trained specialists · Honest consultations, no overtreatment' : '서울대 출신 전문의가 직접 확인해드립니다 · 과잉진료 없는 정직한 상담') + '</p>' +
         '</div>' +
         '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
-          '<a href="' + rsvPath + '?ref_category=' + encodeURIComponent(catName) + '" style="display:inline-flex;align-items:center;gap:8px;padding:13px 26px;background:#fff;color:#6B4226;border-radius:50px;text-decoration:none;font-weight:700;font-size:.95rem;white-space:nowrap;"><i class="fas fa-calendar-check"></i> ' + (IS_JP ? '相談を予約する' : IS_EN ? 'Book a Consultation' : '상담 예약하기') + '</a>' +
+          '<a href="' + rsvPath + '?ref_category=' + encodeURIComponent(catName) + '" rel="nofollow" style="display:inline-flex;align-items:center;gap:8px;padding:13px 26px;background:#fff;color:#6B4226;border-radius:50px;text-decoration:none;font-weight:700;font-size:.95rem;white-space:nowrap;"><i class="fas fa-calendar-check"></i> ' + (IS_JP ? '相談を予約する' : IS_EN ? 'Book a Consultation' : '상담 예약하기') + '</a>' +
           '<a href="tel:041-415-2892" style="display:inline-flex;align-items:center;gap:8px;padding:13px 22px;background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.5);border-radius:50px;text-decoration:none;font-weight:600;font-size:.95rem;white-space:nowrap;"><i class="fas fa-phone"></i> 041-415-2892</a>' +
         '</div>' +
       '</div>' +
@@ -229,7 +229,7 @@
       var modal = document.getElementById('loginPromptModal');
       var loginBtn = document.getElementById('loginModalLoginBtn');
       if (loginBtn && redirectPath) {
-        loginBtn.href = '/auth/login?redirect=' + encodeURIComponent(redirectPath);
+        loginBtn.href = '/auth/login?redirect=' + encodeURIComponent(redirectPath); loginBtn.rel = 'nofollow';
       }
       modal.style.display = 'flex';
       document.body.style.overflow = 'hidden';

@@ -183,7 +183,7 @@
       createLoginModal();
       var modal = document.getElementById('loginPromptModal');
       var btn = document.getElementById('loginModalLoginBtn');
-      if (btn && redirectPath) btn.href = '/auth/login?redirect=' + encodeURIComponent(redirectPath);
+      if (btn && redirectPath) { btn.href = '/auth/login?redirect=' + encodeURIComponent(redirectPath); btn.rel = 'nofollow'; }
       modal.style.display = 'flex';
       document.body.style.overflow = 'hidden';
     }

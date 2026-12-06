@@ -127,7 +127,7 @@
     // v5.17 SEO: 카드를 실제 <a href> 링크로 렌더 → 838개 SSR 용어 페이지로 내부링크 형성
     // (크롤러는 href를 따라가고, 사용자는 JS가 preventDefault 후 모달로 빠른 열람)
     grid.innerHTML = items.map(item => `
-      <a class="enc-card" href="/encyclopedia/${encodeURIComponent(item.term)}" data-id="${item.id}" aria-label="${item.term} 상세 보기" style="text-decoration:none;color:inherit;">
+      <a class="enc-card" href="/encyclopedia/${encodeURIComponent(item.term.replace(/\//g, "-"))}" data-id="${item.id}" aria-label="${item.term} 상세 보기" style="text-decoration:none;color:inherit;">
         <div class="enc-card-header">
           <span class="enc-card-chosung">${item.chosung}</span>
           <div>
@@ -262,12 +262,12 @@
     document.body.style.overflow = 'hidden';
 
     // v5.17: 해시 대신 실제 경로 URL로 표기 (새로고침/공유 시 SSR 용어 페이지로 연결 → 색인 가능)
-    history.replaceState(null, '', `/encyclopedia/${encodeURIComponent(item.term)}`);
+    history.replaceState(null, '', `/encyclopedia/${encodeURIComponent(item.term.replace(/\//g, "-"))}`);
 
     // 모달 하단에 전용 페이지 링크 노출
     var footEl = document.getElementById('modalPermalink');
     if (footEl) {
-      footEl.href = `/encyclopedia/${encodeURIComponent(item.term)}`;
+      footEl.href = `/encyclopedia/${encodeURIComponent(item.term.replace(/\//g, "-"))}`;
       footEl.style.display = '';
     }
 

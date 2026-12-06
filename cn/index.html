@@ -80,7 +80,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => { anchor.addEventLis
 }); // Navbar scroll effect
 window.addEventListener('scroll', () => { const nav = document.querySelector('.gn-topnav'); if (window.scrollY > 50) { nav.style.background = 'rgba(15,15,26,0.98)'; } else { nav.style.background = 'rgba(15,15,26,0.95)'; }
 }); // Magazine video play/pause toggle
-function toggleMagVid(el) { const v = el.querySelector('video'); if (!v) return; if (v.paused) { // Pause all other videos first document.querySelectorAll('.mag-vid video').forEach(ov => { if (ov !== v) { ov.pause(); ov.closest('.mag-vid').classList.remove('playing'); } }); v.play(); el.classList.add('playing'); } else { v.pause(); el.classList.remove('playing'); }
+function toggleMagVid(el) { const v = el.querySelector('video'); if (!v) return; if (v.paused) { /* Pause all other videos first */ document.querySelectorAll('.mag-vid video').forEach(ov => { if (ov !== v) { ov.pause(); ov.closest('.mag-vid').classList.remove('playing'); } }); v.play(); el.classList.add('playing'); } else { v.pause(); el.classList.remove('playing'); }
 }
 </script> <script src="/js/lang-switcher.js?v=20260813v2" defer></script>
 </body>

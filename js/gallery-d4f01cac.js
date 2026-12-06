@@ -498,7 +498,7 @@
             '<div style="text-align:center;color:#fff;padding:48px 24px;">' +
               '<i class="fas fa-lock" style="font-size:2rem;color:#C8A97E;margin-bottom:14px;display:block;"></i>' +
               '<p style="font-size:0.92rem;opacity:0.7;margin-bottom:18px;line-height:1.6;">애프터 사진은 로그인 후<br>확인 가능합니다</p>' +
-              '<a href="/auth/login?redirect=/cases/' + (caseItem.slug || caseItem.id) + '" class="lb-lock-btn"><i class="fas fa-sign-in-alt"></i> 로그인</a>' +
+              '<a href="/auth/login?redirect=/cases/' + (caseItem.slug || caseItem.id) + '" rel="nofollow" class="lb-lock-btn"><i class="fas fa-sign-in-alt"></i> 로그인</a>' +
             '</div>';
         } else {
           imageWrap.innerHTML =
@@ -649,7 +649,7 @@
 
     // 로그인 redirect
     var loginBtn = document.getElementById('lbLoginBtn');
-    if (loginBtn) loginBtn.href = '/auth/login?redirect=/cases/' + (caseItem.slug || caseItem.id);
+    if (loginBtn) { loginBtn.href = '/auth/login?redirect=/cases/' + (caseItem.slug || caseItem.id); loginBtn.rel = 'nofollow'; }
 
     var lb = document.getElementById('photoLightbox');
     lb.classList.add('active');
@@ -720,7 +720,7 @@
     var modal = document.getElementById('loginPromptModal');
     var loginBtn = document.getElementById('loginModalLoginBtn');
     if (loginBtn && redirectPath) {
-      loginBtn.href = '/auth/login?redirect=' + encodeURIComponent(redirectPath);
+      loginBtn.href = '/auth/login?redirect=' + encodeURIComponent(redirectPath); loginBtn.rel = 'nofollow';
     }
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';

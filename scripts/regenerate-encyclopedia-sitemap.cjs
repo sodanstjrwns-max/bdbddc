@@ -93,7 +93,7 @@ items.sort((a, b) => (b.detail || '').length - (a.detail || '').length);
 for (const item of items) {
   const { priority, changefreq } = computePriority(item);
   urls.push({
-    loc: `https://bdbddc.com/encyclopedia/${encodeURIComponent(item.term)}`,
+    loc: `https://bdbddc.com/encyclopedia/${encodeURIComponent(item.term.replace(/\//g, "-"))}`,
     lastmod: itemLastmod(item), // v6.04: 항목별 실제 수정일
     changefreq,
     priority

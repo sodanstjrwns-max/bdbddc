@@ -21,7 +21,7 @@ import { registerWidgetEmbeds, WIDGET_BY_TERM, embedBoxHtml } from './routes/wid
 import { registerGameApis } from './routes/game-api'
 import { registerCareerApis } from './routes/career-api'
 import { getBlogEnrichment } from './routes/blog-enrich'
-import { ENC_MERGE_301, ENC_TO_GUIDE_301, encFinalPath } from './lib/enc-href'
+import { ENC_MERGE_301, ENC_TO_GUIDE_301, encFinalPath, encSlug } from './lib/enc-href'
 import { ENC_SUPER } from './routes/enc-super'
 import { registerColumnAutoApi } from './routes/column-auto-api'
 import { ENC_SUPER_V534 } from './routes/enc-super-v534'
@@ -247,11 +247,14 @@ const strictStatic = () => {
 }
 
 // 관리자 로그인 페이지 HTML
+// 관리자 화면 전용 머리말: Microsoft Clarity 를 빼서 상담·예약 화면이 녹화되지 않게(2026-12-06)
+const ADMIN_TRACKING_HEAD = TRACKING_HEAD.replace(/<!-- Microsoft Clarity -->\s*<script[^>]*>[\s\S]*?<\/script>/, '')
+
 function adminLoginPage(error?: string): string {
   return `<!DOCTYPE html>
 <html lang="ko">
 <head>
-${TRACKING_HEAD}
+${ADMIN_TRACKING_HEAD}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>관리자 로그인 | 서울비디치과</title>
@@ -306,7 +309,7 @@ function renderPricingAdminPage(): string {
   return `<!DOCTYPE html>
 <html lang="ko">
 <head>
-${TRACKING_HEAD}
+${ADMIN_TRACKING_HEAD}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>비급여 수가표 관리 | 서울비디치과</title>
@@ -7068,8 +7071,15 @@ app.get('/encyclopedia/:term', async (c) => {
     return c.redirect(`/encyclopedia/${encodeURIComponent(ENC_MERGE_301[termParam])}`, 301)
   }
 
-  // 용어 찾기 (정확 매치 → 동의어 매치)
+  // 2026-12-06: 슬래시 든 용어(CAD/CAM 등)의 옛 %2F 주소 → '-' 주소로 301
+  if (termParam.includes('/') && encItems.some(i => i.term === termParam)) {
+    return c.redirect(`/encyclopedia/${encSlug(termParam)}`, 301)
+  }
+
+  // 용어 찾기 (정확 매치 → '-' 로 바꾼 슬래시 용어 → 동의어 매치)
   let item = encItems.find(i => i.term === termParam)
+    || encItems.find(i => i.term.includes('/') && i.term.replace(/\//g, '-') === termParam)
+  if (item && item.term !== termParam) termParam = item.term
   if (!item) {
     // ★ v5.8 GSC 색인 개선: 동의어 URL은 200 렌더 대신 대표어로 301
     //   (동의어마다 canonical만 걸어둔 200 페이지가 '대체 페이지' 1,057건의 원인 →
@@ -7103,7 +7113,7 @@ app.get('/encyclopedia/:term', async (c) => {
   }
 
   const term = item.term
-  const encodedTerm = encodeURIComponent(term)
+  const encodedTerm = encSlug(term)
   const canonicalUrl = `https://bdbddc.com/encyclopedia/${encodedTerm}`
   const synonymsText = item.synonyms && item.synonyms.length ? item.synonyms.join(', ') : ''
 
@@ -7527,7 +7537,7 @@ app.get('/encyclopedia/category/:name', async (c) => {
 
   // ItemList 스키마 (상위 10개)
   const itemListEntries = sortedItems.slice(0, 10).map((item, idx) =>
-    `{"@type":"ListItem","position":${idx + 1},"url":"https://bdbddc.com/encyclopedia/${encodeURIComponent(item.term)}","name":"${item.term}"}`
+    `{"@type":"ListItem","position":${idx + 1},"url":"https://bdbddc.com/encyclopedia/${encSlug(item.term)}","name":"${item.term}"}`
   ).join(',')
 
   // 카테고리별 FAQ (3개)
@@ -7695,7 +7705,14 @@ app.get('/encyclopedia/:term/', async (c) => {
   if (resolved) return c.redirect(encFinalPath(resolved), 301)
   return goneResponse(c, '용어를 찾을 수 없습니다', '/encyclopedia/', '백과사전에서 검색하기')
 })
-app.get('/encyclopedia/:term/:sub', (c) => c.redirect('/encyclopedia/', 301))
+app.get('/encyclopedia/:term/:sub', async (c) => {
+  // 2026-12-06: /encyclopedia/CAD/CAM 처럼 슬래시 든 용어 → '-' 주소로 301, 그 밖의 2-depth 는 백과 메인
+  let joined = ''
+  try { joined = decodeURIComponent(c.req.param('term')) + '/' + decodeURIComponent(c.req.param('sub')) } catch { return c.redirect('/encyclopedia/', 301) }
+  const encItems = await getEncItems(c)
+  if (encItems.some((i: any) => i.term === joined)) return c.redirect(`/encyclopedia/${encSlug(joined)}`, 301)
+  return c.redirect('/encyclopedia/', 301)
+})
 app.get('/encyclopedia/:term/:sub/*', (c) => c.redirect('/encyclopedia/', 301))
 
 // Area directory (지역 페이지)
@@ -8005,6 +8022,26 @@ function mapDeadGuideSlug(slug: string): string {
   // 키워드 기반 매핑 (구체적 → 일반 순서)
   const has = (...kw: string[]) => kw.some((k) => s.includes(k))
 
+  // 2026-12-06 정정: 턱관절·외상·보톡스 등이 엉뚱한 가이드(후회 가이드·사랑니)로 가던 것을 같은 주제 진료 쪽으로
+  if (has('tmj', 'disc-displacement', 'tmj-disc', 'occlusal-splint', 'splint', '턱관절')) return '/treatments/tmj'
+  if (has('botox', 'botulinum', 'masseter', 'bruxism')) return '/treatments/bruxism'
+  if (has('trauma', 'luxation', 'extrusion', 'intrusion', 'replantation', 'lip-laceration', 'dental-emergency', 'emergency')) return '/treatments/emergency'
+  if (has('dry-socket')) return '/guide/wisdom-tooth'
+  if (has('digital-dentistry')) return '/treatments/implant-navigation'
+  if (has('prf')) return '/treatments/implant-advanced'
+  if (has('composite')) return '/treatments/resin'
+  if (has('ceramic', '세라믹')) return '/guide/laminate'
+  if (has('cracked')) return '/treatments/root-canal'
+  if (has('facial-asymmetry', 'orthognathic')) return '/treatments/orthodontics'
+  if (has('delayed-eruption', '소아치과')) return '/treatments/pediatric'
+  if (has('loose-tooth')) return '/treatments/periodontitis'
+  if (has('gold-crown', 'pfm', 'zirconia', 'crown')) return '/treatments/crown'
+  if (has('national-checkup')) return '/checkup'
+  if (has('caries-risk', 'saliva', 'regular-checkup', 'dental-xray', 'tooth-anatomy', 'cavity-stages')) return '/treatments/prevention'
+  if (has('임플란트')) return '/guide/implant'
+  if (has('잇몸')) return '/guide/scaling'
+  if (has('교정')) return '/guide/invisalign'
+  if (has('구강암', '구강-활렵')) return '/treatments/oral-medicine'
   if (has('implant', 'gbr', 'bone-graft', 'sinus', 'digital-implant', 'all-on')) return '/guide/implant'
   if (has('ortho', 'aligner', 'invisalign', 'elastics', 'orthognathic', 'midline', 'spacing', 'diastema')) return '/guide/invisalign'
   if (has('laminate', 'glownate', 'veneer', 'aesthetic', 'smile', 'gummy')) return '/guide/laminate'
@@ -8013,7 +8050,7 @@ function mapDeadGuideSlug(slug: string): string {
   if (has('wisdom', 'extraction', 'extrusion', 'intrusion', 'luxation', 'trauma', 'replantation', 'surgical')) return '/guide/wisdom-tooth'
   if (has('denture', 'prosthet', 'crown', 'pfm', 'zirconia', 'bridge')) return '/guide/denture'
   if (has('root-canal', 'endo', 'pulp', 'perforation', 'file-separation', 'microscope', 'apico')) return '/guide/root-canal'
-  if (has('tmj', 'disc', 'headache', 'botox', 'masseter')) return '/guide/regret'
+  if (has('headache')) return '/treatments/tmj'
   // 체인 제거: /guide/overtreatment 는 그 자체가 301 이므로 최종 목적지로 직접 보낸다
   if (has('overtreat', 'second-opinion', 'informed-consent', 'treatment-plan', 'estimate', 'itemized')) return '/blog/dental-over-treatment-guide'
   if (has('insurance', 'cost', 'checkup', 'national', 'caries-risk', 'saliva')) return '/guide/insurance'

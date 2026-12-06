@@ -29,11 +29,16 @@ export const ENC_TO_GUIDE_301: Record<string, string> = {
   '실비보험 청구': '/guide/insurance',
 }
 
+// 슬래시가 든 용어(CAD/CAM 등)는 주소에서 '-' 로 바꾼다(2026-12-06). 옛 %2F 주소는 라우트에서 301.
+export function encSlug(term: string): string {
+  return encodeURIComponent(term.replace(/\//g, '-'))
+}
+
 export function encFinalPath(term: string): string {
   if (ENC_TO_GUIDE_301[term]) return ENC_TO_GUIDE_301[term]
   const merged = ENC_MERGE_301[term] || term
   if (ENC_TO_GUIDE_301[merged]) return ENC_TO_GUIDE_301[merged]
   const legacy = gscLegacyRedirects[`/encyclopedia/${merged}`]
-  if (legacy) return legacy.startsWith('/encyclopedia/') ? `/encyclopedia/${encodeURIComponent(legacy.slice(14))}` : legacy
-  return `/encyclopedia/${encodeURIComponent(merged)}`
+  if (legacy) return legacy.startsWith('/encyclopedia/') ? `/encyclopedia/${encSlug(legacy.slice(14))}` : legacy
+  return `/encyclopedia/${encSlug(merged)}`
 }
