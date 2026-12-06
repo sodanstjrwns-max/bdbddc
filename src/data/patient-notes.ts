@@ -14018,7 +14018,7 @@ export const patientNotes: PatientNote[] = [
   "related": [
     {
       "title": "발치와 치아 보존을 고민할 때",
-      "href": "/guide/regret/extraction"
+      "href": "/guide/regret"
     },
     {
       "title": "치과 상담 준비와 선택",

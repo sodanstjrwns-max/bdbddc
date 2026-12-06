@@ -5,7 +5,7 @@
  * 2. description 누락 페이지 수정 (-2점)
  * 3. hreflang 하부 27페이지 적용 (-2점)
  * 4. canonical 누락 페이지 수정 (-1점)
- * 5. /doctors 링크 trailing slash 통일 (-1점) → 사이트 전체 href="/doctors" → href="/doctors/"
+ * 5. /doctors 링크 trailing slash 통일 (-1점) → 사이트 전체 href="/doctors/" → href="/doctors/"
  */
 
 const fs = require('fs');
@@ -300,7 +300,7 @@ function fixDoctorsLinks() {
   
   for (const filePath of allHtml) {
     let html = fs.readFileSync(filePath, 'utf8');
-    // href="/doctors" (without trailing slash, not already /doctors/) → href="/doctors/"
+    // href="/doctors/" (without trailing slash, not already /doctors/) → href="/doctors/"
     // But NOT /doctors/orthodontics etc.
     const regex = /href="\/doctors"(?!\/)/g;
     if (regex.test(html)) {

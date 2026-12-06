@@ -6,6 +6,7 @@
 // 팩트 소스: pricing.html 공식 수가 = 챗봇 KB = llms.txt (4소스 정합 유지)
 // ============================================================
 
+import { encFinalPath } from '../lib/enc-href'
 export type SuperContent = { detail: string; faqs: { q: string; a: string }[] }
 
 const TH = 'border:1px solid #e0d4c0;padding:8px 10px;background:#f5f0eb;color:#6B4226;font-size:0.83rem;'
@@ -13,7 +14,7 @@ const TD = 'border:1px solid #e0d4c0;padding:8px 10px;font-size:0.86rem;'
 const TDC = TD + 'text-align:center;'
 const BOX = 'background:#faf7f3;border-left:4px solid #c9a96e;padding:14px 18px;border-radius:0 12px 12px 0;margin:16px 0;'
 const WARN = 'background:#fff8ec;border:1px solid #ecd9b4;border-radius:12px;padding:14px 18px;margin:16px 0;'
-const enc = (t: string) => `/encyclopedia/${encodeURIComponent(t)}`
+const enc = (t: string) => encFinalPath(t)
 const A = (t: string, label?: string) => `<a href="${enc(t)}" style="color:#6B4226;text-decoration:underline;text-decoration-style:dotted;font-weight:600;">${label || t}</a>`
 
 // ============================================================

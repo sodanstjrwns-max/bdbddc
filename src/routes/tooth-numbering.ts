@@ -126,7 +126,7 @@ export function renderToothNumberingPage(deps: { trackingHead: string; header: s
 
   const faqSchema = TOOTH_FAQS.map(f => `{"@type":"Question","name":${JSON.stringify(f.q)},"acceptedAnswer":{"@type":"Answer","text":${JSON.stringify(f.a)}}}`).join(',')
 
-  const relatedTerms = ['치식', '치아 번호 체계', '중절치', '측절치', '견치', '소구치', '대구치', '사랑니', '유치', '영구치', '맹출', '실란트', '매복치']
+  const relatedTerms = ['중절치', '측절치', '견치', '소구치', '대구치', '사랑니', '유치', '영구치', '맹출', '실란트', '매복치']
   const relatedHtml = relatedTerms.map(t => `<a href="/encyclopedia/${encodeURIComponent(t)}" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:#fff;border:1px solid #e8e0d8;border-radius:50px;text-decoration:none;color:#555;font-size:0.85rem;"><i class="fas fa-book-medical" style="color:#c9a96e;font-size:0.7rem;"></i>${t}</a>`).join('')
 
   return `<!DOCTYPE html>

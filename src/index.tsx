@@ -21,6 +21,7 @@ import { registerWidgetEmbeds, WIDGET_BY_TERM, embedBoxHtml } from './routes/wid
 import { registerGameApis } from './routes/game-api'
 import { registerCareerApis } from './routes/career-api'
 import { getBlogEnrichment } from './routes/blog-enrich'
+import { ENC_MERGE_301, ENC_TO_GUIDE_301, encFinalPath } from './lib/enc-href'
 import { ENC_SUPER } from './routes/enc-super'
 import { registerColumnAutoApi } from './routes/column-auto-api'
 import { ENC_SUPER_V534 } from './routes/enc-super-v534'
@@ -2221,7 +2222,7 @@ export function autolinkColumnBody(
     const t = it && it.term
     if (!t || t.length < 3 || COL_LINK_STOP.has(t) || seenT.has(t)) continue
     seenT.add(t)
-    cands.push({ term: t, href: `/encyclopedia/${encodeURIComponent(t)}`, money: false })
+    cands.push({ term: t, href: encFinalPath(t), money: false })
   }
   // 진료 페이지 우선 → 긴 용어 우선(부분 매칭 방지)
   cands.sort((a, b) => (a.money === b.money ? b.term.length - a.term.length : (a.money ? -1 : 1)))
@@ -3623,6 +3624,17 @@ async function injectBlogIndexLinks(html: string): Promise<string> {
   return html + nav
 }
 
+// 인블로그 본문이 아직 가리키는 지워진 글 주소(2026-12-06 크롤에서 404 또는 /blog/ 로 301)
+const DEAD_BLOG_SLUGS = new Set([
+  'allergy-dry-mouth-pain-gongju-2026', 'allergy-dry-mouth-pain-side-effects-boryeong', 'choosing-good-dental-clinic-cheongju-2026',
+  'dental-braces-cost-guide-2026', 'dental-cavity-treatment-process-guide', 'front-tooth-implant-process-daejeon-2026',
+  'implant-cost-guide-2026', 'implant-insurance-pain-seosan-2026', 'implant-lifespan-maintenance-guide-2026',
+  'implant-post-surgery-care-guide-2026', 'implant-process-step-by-step-guide-2026', 'nerve-treatment-process-step-by-step-guide',
+  'orthodontic-pain-fear-eumseong-2026', 'root-canal-treatment-process-guide-2026', 'seasonal-mouth-ulcer-pain-recovery-nonsan',
+  'tooth-pain-treatment-side-effects-cheonan-2026', 'toothache-pain-side-effects-asan-2026', 'wisdom-tooth-extraction-aftercare-guide-2026',
+  'wisdom-tooth-extraction-complete-guide', 'wisdom-tooth-swelling-recovery-jincheon-2026',
+])
+
 function cleanInblogHtml(html: string, reqPath?: string): string {
   html = rewriteInblogCopy(html)
   // Technical author archives repeat the same clinic listing; individual posts remain indexable.
@@ -3631,10 +3643,30 @@ function cleanInblogHtml(html: string, reqPath?: string): string {
     html = html.replace('</head>', '<meta name="robots" content="noindex,follow"></head>')
   }
 
+  // 0) 2026-12-06 서치어드바이저: 인블로그 본문 이미지 중 alt 가 비었거나 없는 것에 글 제목 기반 alt 를 채운다.
+  //    (원본은 인블로그 편집기에 있어 여기서 보정 — 이미 alt 가 있는 이미지는 그대로)
+  {
+    const tm = html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i) || html.match(/<title>([^<]+)<\/title>/i)
+    const baseAlt = (tm ? tm[1] : '서울비디치과 블로그').replace(/\s+\|\s*서울비디치과\s*$/, '').replace(/\s+-\s+[^-]*$/, '').replace(/"/g, '&quot;').trim()
+    let n = 0
+    html = html.replace(/<img\b[^>]*>/gi, (tag) => {
+      if (/\balt\s*=\s*"[^"]*[^"\s][^"]*"/i.test(tag) || /\balt\s*=\s*'[^']*[^'\s][^']*'/i.test(tag)) return tag
+      n++
+      const alt = `${baseAlt} 사진 ${n}`
+      if (/\balt\s*=\s*("|')\s*\1/i.test(tag)) return tag.replace(/\balt\s*=\s*("|')\s*\1/i, `alt="${alt}"`)
+      return tag.replace(/^<img\b/i, `<img alt="${alt}"`)
+    })
+  }
+
   // 1) 인블로그 내부 링크를 /blog로 변환
   html = html.replace(/href="\/(?!blog)/g, 'href="/blog/')
   html = html.replace(/href="https:\/\/bdbddc\.inblog\.ai\//g, 'href="/blog/')
   
+  // 1-b) 2026-12-06 서치어드바이저: 인블로그 본문 속 지워진 글(404·목록으로 301)과 /blog/stepN.jpg 같은
+  //      파일 주소를 가리키는 링크는 글자만 남기고 링크를 벗긴다(원본 본문은 인블로그에 있음).
+  html = html.replace(/<a\b[^>]*href="\/blog\/([^"#?]+)"[^>]*>([\s\S]*?)<\/a>/gi, (tag, slug, inner) =>
+    (DEAD_BLOG_SLUGS.has(slug.replace(/\/$/, '')) || /\.(?:jpe?g|png|gif|webp)$/i.test(slug)) ? inner : tag)
+
   // 2) 카테고리 태그 바 HTML 통째로 제거 (See All + 수백개 키워드 링크)
   // 컨테이너: <div class="flex flex-row justify-start flex-wrap ... cursor-pointer ...">...(a태그들)...</div>
   html = html.replace(/<div[^>]*class="[^"]*flex-row[^"]*justify-start[^"]*flex-wrap[^"]*cursor-pointer[^"]*"[^>]*>[\s\S]*?<\/div>/gi, '')
@@ -5857,6 +5889,18 @@ app.get('/cases/:param', async (c) => {
     return c.redirect(`/cases/${cs.slug}`, 301)
   }
   const id = cs.id  // 내부 로직용 (조회수 등)
+  // 2026-12-06 서치어드바이저: 같은 제목 사례(전문가미백 1회 4건 등)의 제목·설명 중복 해소.
+  //   연령·성별·치료기간을 붙이고, 그래도 같은 사례끼리는 등록 순서대로 '사례 N' 을 붙인다.
+  const caseFacts = (x: any) => [
+    x.patientAge || '',
+    x.patientGender === 'male' ? '남성' : x.patientGender === 'female' ? '여성' : '',
+  ].filter(Boolean).join(' ')
+  const caseSeoBase = (x: any) => [x.title, caseFacts(x), x.treatmentPeriod ? '치료기간 ' + x.treatmentPeriod : ''].filter(Boolean).join(' · ')
+  const caseSeoTwins = allCases
+    .filter((x: any) => x.status === 'published' && x.title === cs.title && caseSeoBase(x) === caseSeoBase(cs))
+    .sort((a: any, b: any) => new Date(a.createdAt || 0).getTime() - new Date(b.createdAt || 0).getTime())
+  const caseSeoTitle = caseSeoBase(cs) + (caseSeoTwins.length > 1 ? ` · 사례 ${Math.max(1, caseSeoTwins.findIndex((x: any) => x.id === cs.id) + 1)}` : '')
+  const caseSeoFacts = caseFacts(cs)
   
   // 로그인 체크
   const secret = getSessionSecret(c.env)
@@ -5958,11 +6002,11 @@ ${[...caseTreatLinks, ...caseDefaultLinks].map(link => `<a href="${link.href}" s
 <head>
 ${TRACKING_HEAD}
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${cs.title}${cs.region ? ' | ' + cs.region : ''} | Before/After — 서울비디치과</title>
-<meta name="description" content="${cs.title} — ${cs.doctorName || '서울비디치과'} ${catLabel} 치료 전후 사진.${cs.region ? ' ' + cs.region + '에서 내원.' : ''} ${cs.treatmentPeriod ? '치료기간 ' + cs.treatmentPeriod + '.' : ''} 서울비디치과 비포/애프터.">
+<title>${caseSeoTitle}${cs.region ? ' | ' + cs.region : ''} | Before/After — 서울비디치과</title>
+<meta name="description" content="${caseSeoTitle} — ${caseSeoFacts ? caseSeoFacts + ' 환자, ' : ''}${cs.doctorName || '서울비디치과'} ${catLabel} 치료 전후 사진.${cs.region ? ' ' + cs.region + '에서 내원.' : ''} ${cs.treatmentPeriod ? '치료기간 ' + cs.treatmentPeriod + '.' : ''} 서울비디치과 비포/애프터.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://bdbddc.com/cases/${caseSlug(cs)}">
-<meta property="og:title" content="${cs.title} | Before/After — 서울비디치과">
+<meta property="og:title" content="${caseSeoTitle} | Before/After — 서울비디치과">
 <meta property="og:description" content="${catLabel} 치료 전후 사진 — ${cs.doctorName || '서울비디치과'}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://bdbddc.com/cases/${caseSlug(cs)}">
@@ -6329,7 +6373,7 @@ function interlinkText(text: string, currentTerm: string, allItems: EncItem[]): 
     if (lastOpenA > lastCloseA) continue  // <a> 태그 내부이므로 스킵
     
     // 첫 번째 매칭만 링크로 변환
-    const linkHtml = `<a href="/encyclopedia/${encodeURIComponent(item.term)}" style="color:#6B4226;text-decoration:underline;text-decoration-style:dotted;font-weight:600;">${item.term}</a>`
+    const linkHtml = `<a href="${encFinalPath(item.term)}" style="color:#6B4226;text-decoration:underline;text-decoration-style:dotted;font-weight:600;">${item.term}</a>`
     result = result.slice(0, idx) + linkHtml + result.slice(idx + item.term.length)
     linkCount++
     linked.add(item.term)
@@ -6897,40 +6941,7 @@ const ENC_SEO_OVERRIDES: Record<string, { title: string; desc: string }> = {
 //   → 같은 질의에 세 URL이 서로 순위를 나눠 갖고 합산 CTR 0.47%로 주저앉아 있었다.
 //   대표 1개로 301 통합하고, 은퇴 용어는 대표 항목의 synonyms로 흡수(사이트 내 검색 유지).
 //   의미 중복 7쌍 + 띄어쓰기 변형 9쌍 = 18개 URL 정리 (백과 838 → 820항목)
-const ENC_MERGE_301: Record<string, string> = {
-  '치아 번호 체계': '치아 번호',
-  '치식': '치아 번호',
-  'GBR (골유도재생술)': 'GBR',
-  '골유도 재생술(GBR)': 'GBR',
-  'e.max (이맥스)': 'e.max',
-  '복합 레진': '복합레진',
-  '글라스 아이오노머': '글래스 아이오노머',
-  'PRF (혈소판 풍부 섬유소)': 'PRF',
-  '치주낭': '치주 포켓',
-  '에어 샤워': '에어샤워',
-  '정기 검진': '정기검진',
-  '노인 구강 관리': '노인 구강관리',
-  '전달 마취': '전달마취',
-  '침윤 마취': '침윤마취',
-  '소아 진정치료': '소아 진정 치료',
-  '점액낭종': '점액 낭종',
-  '치주 판막 수술': '치주판막수술',
-  '행동 조절': '행동조절',
-}
-
-const ENC_TO_GUIDE_301: Record<string, string> = {
-  '실비보험 치과 적용': '/guide/insurance',
-  '실손 보험 치과': '/guide/insurance',
-  '실비보험 청구': '/guide/insurance',
-}
-
 // 대표어 → 최종 목적지 경로 (가이드 통합·병합 301 을 한 번에 반영해 리다이렉트 체인 방지)
-function encFinalPath(term: string): string {
-  if (ENC_TO_GUIDE_301[term]) return ENC_TO_GUIDE_301[term]
-  const merged = ENC_MERGE_301[term] || term
-  if (ENC_TO_GUIDE_301[merged]) return ENC_TO_GUIDE_301[merged]
-  return `/encyclopedia/${encodeURIComponent(merged)}`
-}
 
 // v5.40: 존치하는 대표 백과 항목 → 전용 가이드 유도 배너 (301 대신 2️⃣ 방식)
 const ENC_GUIDE_NUDGE: Record<string, { href: string; title: string; desc: string }> = {
@@ -7220,7 +7231,7 @@ app.get('/encyclopedia/:term', async (c) => {
   const relatedItems = encItems.filter(i => i.category === item!.category && i.id !== item!.id).slice(0, 8)
   const relatedHtml = relatedItems.map(r => {
     const hasLink = r.link ? `<span style="font-size:0.7rem;color:#c9a96e;float:right;"><i class="fas fa-stethoscope"></i></span>` : ''
-    return `<a href="/encyclopedia/${encodeURIComponent(r.term)}" style="display:block;padding:12px 16px;background:#fff;border:1px solid #e8e0d8;border-radius:12px;text-decoration:none;color:#333;transition:all 0.2s;"><strong style="color:#6B4226;">${r.term}</strong>${hasLink}<br><span style="font-size:0.85rem;color:#888;">${r.short.slice(0, 40)}...</span></a>`
+    return `<a href="${encFinalPath(r.term)}" style="display:block;padding:12px 16px;background:#fff;border:1px solid #e8e0d8;border-radius:12px;text-decoration:none;color:#333;transition:all 0.2s;"><strong style="color:#6B4226;">${r.term}</strong>${hasLink}<br><span style="font-size:0.85rem;color:#888;">${r.short.slice(0, 40)}...</span></a>`
   }).join('')
 
   // ★ v5.61 ⑨ 백과사전 → 원장 컬럼 역방향 링크
@@ -7274,7 +7285,7 @@ ${v.col.excerpt ? `<span style="font-size:.8rem;color:#8a7a63;line-height:1.55;d
     .slice(0, 6)
 
   const crossCatHtml = crossCatItems.length > 0 ? crossCatItems.map(r =>
-    `<a href="/encyclopedia/${encodeURIComponent(r.term)}" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:#fff;border:1px solid #e8e0d8;border-radius:50px;text-decoration:none;color:#555;font-size:0.85rem;transition:all 0.2s;"><span style="color:#c9a96e;font-size:0.7rem;"><i class="fas fa-link"></i></span>${r.term}<span style="font-size:0.7rem;color:#aaa;">${r.category}</span></a>`
+    `<a href="${encFinalPath(r.term)}" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:#fff;border:1px solid #e8e0d8;border-radius:50px;text-decoration:none;color:#555;font-size:0.85rem;transition:all 0.2s;"><span style="color:#c9a96e;font-size:0.7rem;"><i class="fas fa-link"></i></span>${r.term}<span style="font-size:0.7rem;color:#aaa;">${r.category}</span></a>`
   ).join('') : ''
 
   const html = `<!DOCTYPE html>
@@ -7427,9 +7438,9 @@ ${relatedHtml}
 ` : ''}
 
 <div style="display:flex;justify-content:space-between;align-items:center;padding-top:20px;border-top:1px solid #e8e0d8;flex-wrap:wrap;gap:10px;">
-${prevItem ? `<a href="/encyclopedia/${encodeURIComponent(prevItem.term)}" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;background:#f5f0eb;color:#6B4226;border-radius:50px;text-decoration:none;font-weight:600;font-size:0.85rem;"><i class="fas fa-chevron-left"></i> ${prevItem.term}</a>` : '<span></span>'}
+${prevItem ? `<a href="${encFinalPath(prevItem.term)}" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;background:#f5f0eb;color:#6B4226;border-radius:50px;text-decoration:none;font-weight:600;font-size:0.85rem;"><i class="fas fa-chevron-left"></i> ${prevItem.term}</a>` : '<span></span>'}
 <a href="/encyclopedia/" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;background:#6B4226;color:#fff;border-radius:50px;text-decoration:none;font-weight:600;font-size:0.85rem;"><i class="fas fa-th"></i> 전체 보기</a>
-${nextItem ? `<a href="/encyclopedia/${encodeURIComponent(nextItem.term)}" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;background:#f5f0eb;color:#6B4226;border-radius:50px;text-decoration:none;font-weight:600;font-size:0.85rem;">${nextItem.term} <i class="fas fa-chevron-right"></i></a>` : '<span></span>'}
+${nextItem ? `<a href="${encFinalPath(nextItem.term)}" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;background:#f5f0eb;color:#6B4226;border-radius:50px;text-decoration:none;font-weight:600;font-size:0.85rem;">${nextItem.term} <i class="fas fa-chevron-right"></i></a>` : '<span></span>'}
 </div>
 </article>
 
@@ -7501,7 +7512,7 @@ app.get('/encyclopedia/category/:name', async (c) => {
   
   const itemCards = sortedItems.map(item => {
     const linkBadge = item.link ? `<span style="font-size:0.7rem;color:#c9a96e;float:right;" title="진료 안내 연결"><i class="fas fa-stethoscope"></i></span>` : ''
-    return `<a href="/encyclopedia/${encodeURIComponent(item.term)}" style="display:block;padding:14px 16px;background:#fff;border:1px solid #e8e0d8;border-radius:12px;text-decoration:none;color:#333;transition:all 0.2s;">
+    return `<a href="${encFinalPath(item.term)}" style="display:block;padding:14px 16px;background:#fff;border:1px solid #e8e0d8;border-radius:12px;text-decoration:none;color:#333;transition:all 0.2s;">
       <strong style="color:#6B4226;">${item.term}</strong>${linkBadge}
       ${item.synonyms && item.synonyms.length ? `<span style="font-size:0.75rem;color:#aaa;margin-left:4px;">(${item.synonyms[0]})</span>` : ''}
       <span style="display:block;font-size:0.85rem;color:#888;margin-top:4px;">${item.short.slice(0, 60)}${item.short.length > 60 ? '...' : ''}</span>

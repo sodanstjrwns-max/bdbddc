@@ -10,13 +10,14 @@
 // ============================================================
 
 import type { SuperContent } from './enc-super'
+import { encFinalPath } from '../lib/enc-href'
 
 const TH = 'border:1px solid #e0d4c0;padding:8px 10px;background:#f5f0eb;color:#6B4226;font-size:0.83rem;'
 const TD = 'border:1px solid #e0d4c0;padding:8px 10px;font-size:0.86rem;'
 const TDC = TD + 'text-align:center;'
 const BOX = 'background:#faf7f3;border-left:4px solid #c9a96e;padding:14px 18px;border-radius:0 12px 12px 0;margin:16px 0;'
 const WARN = 'background:#fff8ec;border:1px solid #ecd9b4;border-radius:12px;padding:14px 18px;margin:16px 0;'
-const enc = (t: string) => `/encyclopedia/${encodeURIComponent(t)}`
+const enc = (t: string) => encFinalPath(t)
 const A = (t: string, label?: string) => `<a href="${enc(t)}" style="color:#6B4226;text-decoration:underline;text-decoration-style:dotted;font-weight:600;">${label || t}</a>`
 
 const WBOX = 'background:linear-gradient(135deg,#faf7f3,#f5efe6);border:1px solid #e5d7c0;border-radius:16px;padding:20px;margin:22px 0;'

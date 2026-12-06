@@ -166,7 +166,7 @@ EN_TERMS.push({
 
 <h3>Why it matters beyond your mouth</h3>
 <p>Periodontitis is a chronic inflammatory condition with a large surface area of infected tissue. Established associations exist with cardiovascular disease, poorly controlled diabetes, and adverse pregnancy outcomes. The relationship with diabetes runs both ways: uncontrolled blood sugar worsens gum disease, and active gum inflammation makes blood sugar harder to control.</p>
-<p>If tooth loss has already occurred, replacement options and their costs are listed on our ${L('/en/pricing', 'English price page')}, and ${L('/en/implant', 'implant treatment is explained here')}. Note that implants placed in previously periodontal sites require the gum disease to be controlled first — otherwise the same bacteria attack the implant.</p>
+<p>If tooth loss has already occurred, replacement options and their costs are listed on our ${L('/en/pricing', 'English price page')}, and ${L('/en/treatments/implant', 'implant treatment is explained here')}. Note that implants placed in previously periodontal sites require the gum disease to be controlled first — otherwise the same bacteria attack the implant.</p>
 `,
   faqs: [
     { q: 'Can periodontitis be cured?', a: 'It can be controlled but not reversed. Treatment removes the infection and halts bone loss, and treated patients can keep their teeth for decades. However, the bone already destroyed does not regenerate, and the susceptibility remains — which is why maintenance visits every three to four months are part of the treatment rather than an add-on.' },
@@ -672,7 +672,7 @@ EN_TERMS.push({
 <ol>
 <li><strong>Crack confined to enamel and dentin, pulp still healthy.</strong> A crown or onlay that wraps the tooth and stops the segments flexing. Caught here, the prognosis is good and the pulp is usually preserved.</li>
 <li><strong>Crack reaching the pulp.</strong> ${D('pulpitis', 'Pulpitis')} is already established, so root canal treatment is needed before the crown.</li>
-<li><strong>Crack extending below the gum into the root.</strong> This is the outcome nobody wants. A vertical root fracture is generally not restorable and the tooth is extracted, after which ${L('/en/implant', 'implant treatment')} becomes the replacement discussion.</li>
+<li><strong>Crack extending below the gum into the root.</strong> This is the outcome nobody wants. A vertical root fracture is generally not restorable and the tooth is extracted, after which ${L('/en/treatments/implant', 'implant treatment')} becomes the replacement discussion.</li>
 </ol>
 <div style="${WARN}"><strong>Time genuinely matters with this diagnosis.</strong> Cracks do not heal and they do not stay the same length. Every chewing cycle drives the crack a little deeper. The gap between "crown it and keep it" and "extract it" can be a matter of months, which is why vague bite pain deserves an appointment rather than a wait-and-see approach.</div>
 
@@ -834,7 +834,7 @@ EN_TERMS.push({
 <li><strong>Monitor.</strong> Reasonable for a deeply buried, asymptomatic tooth with no cyst and no effect on neighbours, especially in older adults, with periodic imaging.</li>
 <li><strong>Surgical exposure and traction.</strong> The gum is opened, an attachment bonded to the crown, and light orthodontic force guides the tooth into the arch over months. This is the preferred route for upper canines and is part of a broader ${L('/en/invisalign', 'orthodontic plan')}.</li>
 <li><strong>Uprighting.</strong> For a tilted lower second molar, moving it into an upright position rather than removing it.</li>
-<li><strong>Removal.</strong> Indicated when the tooth is damaging a neighbour, has a cyst, is causing recurring infection, or cannot realistically be brought into function. ${L('/en/implant', 'Implant replacement')} is discussed when the lost tooth is functionally important.</li>
+<li><strong>Removal.</strong> Indicated when the tooth is damaging a neighbour, has a cyst, is causing recurring infection, or cannot realistically be brought into function. ${L('/en/treatments/implant', 'Implant replacement')} is discussed when the lost tooth is functionally important.</li>
 </ol>
 
 <h3>Why CBCT imaging changed this diagnosis</h3>
@@ -1678,7 +1678,7 @@ EN_TERMS.push({
   body: `
 <h3>Tooth-dependent bone — the concept that explains the rest</h3>
 <p>Unlike the rest of the skeleton, alveolar bone is functionally tied to the presence of teeth. It forms as teeth erupt, remodels continuously in response to the forces transmitted through the ${D('periodontal-ligament', 'periodontal ligament')}, and atrophies once that stimulus disappears. Remove a tooth and the socket does not simply fill in level — the surrounding ridge narrows and reduces in height, most rapidly in the first several months and continuing slowly for years.</p>
-<div style="${BOX}"><strong>This is the practical argument behind not leaving gaps indefinitely.</strong> Bone volume determines what replacement options remain available. A site restored while the ridge is still substantial is straightforward; the same site years later may require grafting first, adding cost, time, and complexity. It is also why an extraction plan should include a conversation about what comes next, rather than treating removal as a finished episode. See ${L('/en/implant', 'implant treatment')} for how ridge volume affects planning.</div>
+<div style="${BOX}"><strong>This is the practical argument behind not leaving gaps indefinitely.</strong> Bone volume determines what replacement options remain available. A site restored while the ridge is still substantial is straightforward; the same site years later may require grafting first, adding cost, time, and complexity. It is also why an extraction plan should include a conversation about what comes next, rather than treating removal as a finished episode. See ${L('/en/treatments/implant', 'implant treatment')} for how ridge volume affects planning.</div>
 
 <h3>How bone is lost</h3>
 <table style="${TBL}">
@@ -1742,7 +1742,7 @@ EN_TERMS.push({
 <tr><td style="${TD}">Nutrient supply</td><td style="${TD}">Feeds the cementum and adjacent bone</td></tr>
 <tr><td style="${TD}">Protective reflex</td><td style="${TD}">Triggers jaw opening when you bite something unexpectedly hard</td></tr>
 </table>
-<div style="${BOX}"><strong>Proprioception is the function patients only appreciate once it is gone.</strong> The ligament's nerve endings are extraordinarily sensitive to pressure and direction, which is why you immediately notice a new filling that sits a fraction too high and why you can feel a poppy seed. An ${L('/en/implant', 'implant')} integrates directly with bone and has no ligament, so it has no proprioception — patients typically adapt well, but the sensory feedback genuinely differs from a natural tooth, and this is worth understanding before treatment rather than discovering afterwards.</div>
+<div style="${BOX}"><strong>Proprioception is the function patients only appreciate once it is gone.</strong> The ligament's nerve endings are extraordinarily sensitive to pressure and direction, which is why you immediately notice a new filling that sits a fraction too high and why you can feel a poppy seed. An ${L('/en/treatments/implant', 'implant')} integrates directly with bone and has no ligament, so it has no proprioception — patients typically adapt well, but the sensory feedback genuinely differs from a natural tooth, and this is worth understanding before treatment rather than discovering afterwards.</div>
 
 <h3>Why orthodontics works at all</h3>
 <p>Apply sustained gentle force to a tooth and the ligament responds asymmetrically: bone is resorbed on the side being compressed and deposited on the side under tension, so the tooth migrates through bone while remaining attached. Two consequences follow directly. First, force must be light and continuous — heavy force crushes the ligament's blood supply, causing pain, cell death, and in some cases root resorption. Second, the remodelled tissue takes far longer to stabilise than the movement took, which is the biological reason ${D('malocclusion', 'orthodontic')} retention is a permanent commitment rather than an optional aftercare phase.</p>
@@ -1830,7 +1830,7 @@ const hreflangs = (enHref: string, koHref: string) => `
 <link rel="alternate" hreflang="ru" href="${SITE}/ru/">
 <link rel="alternate" hreflang="x-default" href="${enHref}">`
 
-const NAV = `<nav class="iv2-nav"><div class="iv2-nav__inner"><a href="/en/" class="iv2-nav__logo"><span class="tooth">🦷</span><span class="txt">Seoul BD Dental</span></a><div class="iv2-nav__links"><a href="/en/">Home</a><a href="/en/implant">Implants</a><a href="/en/invisalign">Invisalign</a><a href="/en/laminate">Veneers</a><a href="/en/pricing">Pricing</a><a href="/en/dictionary" class="active">Dictionary</a><a href="/en/directions">Directions</a><a href="/en/reservation">Book</a></div><a href="tel:${TEL}" class="iv2-nav__tel"><i class="fas fa-phone"></i><span>041-415-2892</span></a></div></nav>`
+const NAV = `<nav class="iv2-nav"><div class="iv2-nav__inner"><a href="/en/" class="iv2-nav__logo"><span class="tooth">🦷</span><span class="txt">Seoul BD Dental</span></a><div class="iv2-nav__links"><a href="/en/">Home</a><a href="/en/treatments/implant">Implants</a><a href="/en/treatments/invisalign">Invisalign</a><a href="/en/treatments/glownate">Veneers</a><a href="/en/pricing">Pricing</a><a href="/en/dictionary" class="active">Dictionary</a><a href="/en/directions">Directions</a><a href="/en/reservation">Book</a></div><a href="tel:${TEL}" class="iv2-nav__tel"><i class="fas fa-phone"></i><span>041-415-2892</span></a></div></nav>`
 
 const FOOTER = `<footer class="ed-foot"><div class="ed-wrap">
 <p class="ed-foot__name">Seoul BD Dental · 서울비디치과</p>

@@ -73,7 +73,7 @@ ${siblingLinks}
             <a href="/area/cheonan" style="display:inline-block;padding:9px 18px;background:#fff;color:#6B4226;border:1.5px solid #6B4226;border-radius:24px;text-decoration:none;font-size:0.85rem;font-weight:700;transition:all .2s;"><i class="fas fa-map-marker-alt"></i> 천안치과 안내</a>
             <a href="/area/asan" style="display:inline-block;padding:9px 18px;background:#fff;color:#6B4226;border:1.5px solid #6B4226;border-radius:24px;text-decoration:none;font-size:0.85rem;font-weight:700;transition:all .2s;"><i class="fas fa-map-marker-alt"></i> 아산치과 안내</a>
             <a href="/pricing" style="display:inline-block;padding:9px 18px;background:#fff;color:#6B4226;border:1.5px solid #6B4226;border-radius:24px;text-decoration:none;font-size:0.85rem;font-weight:700;transition:all .2s;"><i class="fas fa-won-sign"></i> 비용 안내</a>
-            <a href="/doctors" style="display:inline-block;padding:9px 18px;background:#fff;color:#6B4226;border:1.5px solid #6B4226;border-radius:24px;text-decoration:none;font-size:0.85rem;font-weight:700;transition:all .2s;"><i class="fas fa-user-md"></i> 의료진 소개</a>
+            <a href="/doctors/" style="display:inline-block;padding:9px 18px;background:#fff;color:#6B4226;border:1.5px solid #6B4226;border-radius:24px;text-decoration:none;font-size:0.85rem;font-weight:700;transition:all .2s;"><i class="fas fa-user-md"></i> 의료진 소개</a>
           </div>
         </div>
       </div>
@@ -107,7 +107,7 @@ ${siblingLinks}
             <a href="/area/cheonan" style="display:inline-block;padding:9px 18px;background:#fff;color:#2E6B4F;border:1.5px solid #2E6B4F;border-radius:24px;text-decoration:none;font-size:0.85rem;font-weight:700;transition:all .2s;"><i class="fas fa-map-marker-alt"></i> 천안치과 안내</a>
             <a href="/area/asan" style="display:inline-block;padding:9px 18px;background:#fff;color:#2E6B4F;border:1.5px solid #2E6B4F;border-radius:24px;text-decoration:none;font-size:0.85rem;font-weight:700;transition:all .2s;"><i class="fas fa-map-marker-alt"></i> 아산치과 안내</a>
             <a href="/pricing" style="display:inline-block;padding:9px 18px;background:#fff;color:#2E6B4F;border:1.5px solid #2E6B4F;border-radius:24px;text-decoration:none;font-size:0.85rem;font-weight:700;transition:all .2s;"><i class="fas fa-won-sign"></i> 비용 안내</a>
-            <a href="/doctors" style="display:inline-block;padding:9px 18px;background:#fff;color:#2E6B4F;border:1.5px solid #2E6B4F;border-radius:24px;text-decoration:none;font-size:0.85rem;font-weight:700;transition:all .2s;"><i class="fas fa-user-md"></i> 의료진 소개</a>
+            <a href="/doctors/" style="display:inline-block;padding:9px 18px;background:#fff;color:#2E6B4F;border:1.5px solid #2E6B4F;border-radius:24px;text-decoration:none;font-size:0.85rem;font-weight:700;transition:all .2s;"><i class="fas fa-user-md"></i> 의료진 소개</a>
           </div>
         </div>
       </div>

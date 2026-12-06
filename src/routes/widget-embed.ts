@@ -344,7 +344,7 @@ body{font-family:'Pretendard',-apple-system,sans-serif;margin:0;background:#fff;
 <p style="margin:0;">• 문의: 서울비디치과 <a href="tel:0414152892" style="color:#17110C;font-weight:700;">041-415-2892</a></p>
 </section>
 <p style="text-align:center;margin-top:28px;font-size:0.82rem;color:#a8997f;">
-<a href="/encyclopedia" style="color:#17110C;font-weight:700;text-decoration:underline;text-decoration-color:#C8A97E;text-decoration-thickness:2px;text-underline-offset:4px;">← 치과 백과사전 838개 용어 보러 가기</a>
+<a href="/encyclopedia/" style="color:#17110C;font-weight:700;text-decoration:underline;text-decoration-color:#C8A97E;text-decoration-thickness:2px;text-underline-offset:4px;">← 치과 백과사전 838개 용어 보러 가기</a>
 </p>
 </div>
 <div id="toast">📋 코드가 복사되었습니다!</div>
