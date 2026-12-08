@@ -125,10 +125,10 @@ const LANGS = {
         ]
       },
       laminate: {
-        title: 'Cheonan Laminate Veneer & Glownate | Minimal-Prep · 10-Year Warranty — Seoul BD Dental',
+        title: 'Cheonan Laminate Veneer & Glownate | Minimal-Prep · 5-Year Warranty — Seoul BD Dental',
         desc: 'Premium laminate veneer and Glownate (exclusive brand) at Seoul BD Dental, Cheonan. Minimal tooth preparation, 5-year warranty, ₩800,000/tooth. No broker fees for foreigners. SNU cosmetic dentist. ☎+82-41-415-2892',
         h1: 'Laminate Veneer & Glownate',
-        subtitle: 'Korea\'s Premium Veneer Brand · Minimal Prep · 10-Year Warranty',
+        subtitle: 'Korea\'s Premium Veneer Brand · Minimal Prep · 5-Year Warranty',
         badge: '💎 Glownate — Seoul BD Exclusive',
         sections: {
           why: { title: 'Why Glownate?', items: [

@@ -222,7 +222,7 @@ PAGES.append({
    {'icon':'fas fa-feather','t':'Barely Touch the Tooth','d':'Typical prep is 0.3–0.5mm — sometimes none at all (no-prep). Your natural tooth structure stays intact under the veneer.'},
    {'icon':'fas fa-clock','t':'2–3 Days, Start to Finish','d':'Day 1: consult + design + prep + temporaries. Day 2–3: final bonding. Perfect for leave periods and short trips.'},
    {'icon':'fas fa-user-doctor','t':'Designed by the Founder','d':'Dr. Hyun Jung-min (Seoul National University) developed the Glownate technique after years in Gangnam\'s top aesthetic clinics.'},
-   {'icon':'fas fa-shield-heart','t':'10-Year Warranty Program','d':'Structured warranty and remote aftercare — chips and debonds are covered per program terms.'},
+   {'icon':'fas fa-shield-heart','t':'5-Year Warranty Program','d':'Structured warranty and remote aftercare — chips and debonds are covered per program terms.'},
   ]},
  {'type':'steps','label':'Process','h2':'The 2–3 Day Glownate Schedule',
   'steps':[
