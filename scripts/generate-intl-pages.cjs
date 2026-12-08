@@ -119,7 +119,7 @@ const LANGS = {
           ]}
         },
         faq: [
-          { q: 'How much does Invisalign cost?', a: 'Invisalign treatment at Seoul BD Dental ranges from ₩3,000,000 to ₩6,000,000 depending on complexity. Foreigners pay the same price as Korean patients.' },
+          { q: 'How much does Invisalign cost?', a: 'Invisalign treatment at Seoul BD Dental ranges from ₩3,000,000 to ₩7,000,000 depending on complexity. Foreigners pay the same price as Korean patients.' },
           { q: 'How long does Invisalign treatment take?', a: 'Typical treatment takes 12-18 months. Simple cases may be completed in 6 months.' },
           { q: 'Can I visit from another city?', a: 'Yes! Many patients visit from Seoul, Daejeon, and other cities. Follow-up visits are typically once every 6-8 weeks.' }
         ]
@@ -244,7 +244,7 @@ const LANGS = {
           ]}
         },
         faq: [
-          { q: 'Chi phí Invisalign là bao nhiêu?', a: 'Invisalign tại Nha khoa Seoul BD từ 3.000.000₩ đến 6.000.000₩ tùy độ phức tạp. Người nước ngoài trả cùng giá.' },
+          { q: 'Chi phí Invisalign là bao nhiêu?', a: 'Invisalign tại Nha khoa Seoul BD từ 3.000.000₩ đến 7.000.000₩ tùy độ phức tạp. Người nước ngoài trả cùng giá.' },
           { q: 'Thời gian niềng răng mất bao lâu?', a: 'Trung bình 12-18 tháng. Trường hợp đơn giản có thể hoàn thành trong 6 tháng.' }
         ]
       },
@@ -366,7 +366,7 @@ const LANGS = {
           ]}
         },
         faq: [
-          { q: 'インビザラインの費用は？', a: '300万～600万ウォン（約33万～65万円）。症例により異なります。外国人も韓国人と同一料金。' },
+          { q: 'インビザラインの費用は？', a: '300万～700万ウォン（約33万～76万円）。症例により異なります。外国人も韓国人と同一料金。' },
           { q: '矯正期間はどのくらい？', a: '通常12～18ヶ月。簡単な症例は6ヶ月で完了。' }
         ]
       }
@@ -463,7 +463,7 @@ const LANGS = {
           ]}
         },
         faq: [
-          { q: '隐适美费用是多少？', a: '300万～600万韩元（约15,800～31,600元人民币）。视复杂程度而定。外国人与韩国患者同价。' },
+          { q: '隐适美费用是多少？', a: '300万～700万韩元（约15,800～36,900元人民币）。视复杂程度而定。外国人与韩国患者同价。' },
           { q: '矫正需要多长时间？', a: '通常12-18个月。简单病例可在6个月内完成。' }
         ]
       }

@@ -20,7 +20,7 @@ EXTRA['/en/'] = [
   ]},
  {'type':'cards','alt':True,'label':'For the Whole Family','h2':'Care for Every Age — Kids to Grandparents',
   'cards':[
-   {'icon':'fas fa-baby','t':'3 Pediatric Specialists On Staff','d':'Board-certified pediatric dentists, a dedicated kids\' play zone, and laughing-gas / sedation options for anxious children. Pediatric resin fillings ₩30K–100K.'},
+   {'icon':'fas fa-baby','t':'3 Pediatric Specialists On Staff','d':'Board-certified pediatric dentists, a dedicated kids\' play zone, and laughing-gas / sedation options for anxious children. Primary-tooth resin fillings ₩60K / ₩80K / ₩100K (1 / 2 / 3 surfaces).'},
    {'icon':'fas fa-bed','t':'Sedation Dentistry','d':'Nitrous oxide and IV sedation for dental phobia — sleep through implants, wisdom-tooth extraction, or long procedures safely with monitoring.'},
    {'icon':'fas fa-tooth','t':'Wisdom Teeth & Difficult Extractions','d':'Impacted and complex wisdom-tooth cases handled in-house by our surgical team — no referral to another hospital needed.'},
    {'icon':'fas fa-user-group','t':'Senior & Denture Care','d':'Full and partial dentures (₩1.5M/arch), implant-supported dentures (₩2M/arch), and gentle care protocols for elderly patients.'},
@@ -39,11 +39,11 @@ EXTRA['/en/implant'] = [
   ]},
  {'type':'cards','alt':True,'label':'Advanced Options','h2':'Advanced Implant Solutions We Handle In-House',
   'cards':[
-   {'icon':'fas fa-crosshairs','t':'Navigation-Guided Surgery','d':'3D-planned guided placement (+₩100K–300K) — minimal incision, precise positioning near nerves and sinuses.'},
+   {'icon':'fas fa-crosshairs','t':'Navigation-Guided Surgery','d':'3D-planned guided placement (included in the implant fee) — minimal incision, precise positioning near nerves and sinuses.'},
    {'icon':'fas fa-bolt','t':'Immediate Loading','d':'For suitable cases: extraction, implant and temporary tooth in one day — walk out with a tooth, not a gap.'},
    {'icon':'fas fa-teeth-open','t':'Full-Arch Restoration','d':'Lost most or all teeth? Fixed full-arch implant bridges or implant-supported overdentures (₩2M/arch + fixtures).'},
    {'icon':'fas fa-rotate','t':'Implant Revision (Redo)','d':'Failed or infected implants placed elsewhere — removal, bone rebuilding, and replacement by our surgical team.'},
-   {'icon':'fas fa-moon','t':'Sedation Implant Surgery','d':'IV sedation (₩200K) with vital-sign monitoring — most patients remember nothing of the surgery.'},
+   {'icon':'fas fa-moon','t':'Sedation Implant Surgery','d':'IV sedation (included in the implant fee) with vital-sign monitoring — most patients remember nothing of the surgery.'},
    {'icon':'fas fa-calendar-check','t':'Holiday Implant Program','d':'We operate 365 days — weekend and holiday surgery slots for patients who can\'t take weekday leave.'},
   ]},
  {'type':'steps','label':'Aftercare','h2':'Long-Term Care After Your Implant',
@@ -83,7 +83,7 @@ EXTRA['/en/laminate'] = [
    [('Best for',''),'Shape + color + minor gaps','Broken / root-canaled teeth','Color only'],
    [('Tooth reduction',''),('0.3–0.5mm (minimal)','good'),('Full-circumference prep','bad'),('None','good')],
    [('Durability',''),'10–15+ yrs','10–15+ yrs',('Touch-up every 1–2 yrs','bad')],
-   [('Price / tooth',''),'₩800K','₩550K–700K',('₩300K (whole mouth)','good')],
+   [('Price / tooth',''),'₩800K','₩550K–700K',('Event ₩49K / ₩80K (regular ₩300K / ₩600K)','good')],
    [('Time',''),('2–3 days','good'),'3–5 days','1 visit'],
   ]},
  {'type':'cards','alt':True,'label':'Caring for Veneers','h2':'Make Your Glownate Last 15 Years',
@@ -154,7 +154,7 @@ EXTRA['/jp/dental'] = [
   ]},
  {'type':'cards','alt':True,'label':'ご家族全員に','h2':'お子様からご高齢の方まで — 全世代対応',
   'cards':[
-   {'icon':'fas fa-baby','t':'小児歯科専門医3名常駐','d':'小児歯科専門医による診療、キッズプレイゾーン、怖がりなお子様への笑気ガス・鎮静オプション。小児レジン充填3万〜10万₩。'},
+   {'icon':'fas fa-baby','t':'小児歯科専門医3名常駐','d':'小児歯科専門医による診療、キッズプレイゾーン、怖がりなお子様への笑気ガス・鎮静オプション。小児（乳歯）レジン充填 1面6万・2面8万・3面10万₩。'},
    {'icon':'fas fa-bed','t':'鎮静(睡眠)歯科','d':'笑気ガスと静脈内鎮静で歯科恐怖症の方も安心。インプラントや親知らず抜歯もモニタリング下で眠ったまま。'},
    {'icon':'fas fa-tooth','t':'親知らず・難抜歯','d':'埋伏歯や複雑な親知らずも院内の外科チームが対応 — 他院への紹介不要。'},
    {'icon':'fas fa-user-group','t':'シニア&入れ歯ケア','d':'総義歯・部分義歯(片顎150万₩)、インプラントオーバーデンチャー(片顎200万₩)、高齢の方に優しい診療プロトコル。'},
@@ -173,11 +173,11 @@ EXTRA['/jp/implant'] = [
   ]},
  {'type':'cards','alt':True,'label':'高度なオプション','h2':'院内で完結する高度インプラント治療',
   'cards':[
-   {'icon':'fas fa-crosshairs','t':'ナビゲーション手術','d':'3D計画によるガイド手術(+10万〜30万₩) — 最小切開で、神経や上顎洞近くも精密に埋入。'},
+   {'icon':'fas fa-crosshairs','t':'ナビゲーション手術','d':'3D計画によるガイド手術(インプラント費用に含む) — 最小切開で、神経や上顎洞近くも精密に埋入。'},
    {'icon':'fas fa-bolt','t':'即時荷重(抜歯即時)','d':'適応症例なら抜歯・埋入・仮歯装着まで1日で完了 — 歯のない期間なしで帰国日程にも対応。'},
    {'icon':'fas fa-teeth-open','t':'全顎(フルアーチ)再建','d':'歯をほとんど失った方へ:固定式フルアーチブリッジ、またはインプラントオーバーデンチャー(片顎200万₩+フィクスチャー)。'},
    {'icon':'fas fa-rotate','t':'インプラント再治療','d':'他院で失敗・感染したインプラントの除去、骨再建、再埋入まで当院外科チームが対応。'},
-   {'icon':'fas fa-moon','t':'鎮静下インプラント手術','d':'静脈内鎮静(20万₩)+バイタルモニタリング — ほとんどの患者様は手術の記憶がありません。'},
+   {'icon':'fas fa-moon','t':'鎮静下インプラント手術','d':'静脈内鎮静(インプラント費用に含む)+バイタルモニタリング — ほとんどの患者様は手術の記憶がありません。'},
    {'icon':'fas fa-calendar-check','t':'年中無休インプラント','d':'365日診療 — 土日・祝日の手術枠あり。短期滞在の日程にも柔軟に対応します。'},
   ]},
  {'type':'steps','label':'アフターケア','h2':'インプラント後の長期ケア',
@@ -265,7 +265,7 @@ EXTRA['/cn/dental'] = [
   ]},
  {'type':'cards','alt':True,'label':'全家适用','h2':'从孩子到老人 — 全年龄段照护',
   'cards':[
-   {'icon':'fas fa-baby','t':'3名儿童牙科专科医师','d':'儿牙专科医师诊疗、儿童游乐区、针对怕牙医的孩子提供笑气/镇静选项。儿童树脂补牙3万–10万₩。'},
+   {'icon':'fas fa-baby','t':'3名儿童牙科专科医师','d':'儿牙专科医师诊疗、儿童游乐区、针对怕牙医的孩子提供笑气/镇静选项。儿童（乳牙）树脂补牙 1面6万·2面8万·3面10万₩。'},
    {'icon':'fas fa-bed','t':'镇静(睡眠)牙科','d':'笑气 + 静脉镇静,牙科恐惧症患者也能安心 — 种植、拔智齿全程监护下"睡着"完成。'},
    {'icon':'fas fa-tooth','t':'智齿&疑难拔牙','d':'阻生智齿、复杂病例由院内外科团队直接处理 — 无需转诊其他医院。'},
    {'icon':'fas fa-user-group','t':'老年&义齿照护','d':'全口/局部活动义齿(单颌150万₩)、种植覆盖义齿(单颌200万₩),针对老年患者的温和诊疗流程。'},
@@ -284,11 +284,11 @@ EXTRA['/cn/implant'] = [
   ]},
  {'type':'cards','alt':True,'label':'高端方案','h2':'院内即可完成的高端种植方案',
   'cards':[
-   {'icon':'fas fa-crosshairs','t':'导航种植手术','d':'3D数字化导板种植(+10万–30万₩) — 微创切口,神经与上颌窦附近也能精准植入。'},
+   {'icon':'fas fa-crosshairs','t':'导航种植手术','d':'3D数字化导板种植(含在种植费用内) — 微创切口,神经与上颌窦附近也能精准植入。'},
    {'icon':'fas fa-bolt','t':'即刻负重(即拔即种)','d':'符合条件的病例:拔牙、植入、临时牙一天完成 — 不留缺牙期,适合行程紧张的患者。'},
    {'icon':'fas fa-teeth-open','t':'全口重建','d':'牙齿大量缺失?固定式全口种植桥,或种植覆盖义齿(单颌200万₩+植体)。'},
    {'icon':'fas fa-rotate','t':'种植失败再手术','d':'其他医院种植失败或感染 — 由本院外科团队取出、植骨重建、重新种植。'},
-   {'icon':'fas fa-moon','t':'镇静种植手术','d':'静脉镇静(20万₩)+ 生命体征监护 — 大多数患者对手术过程毫无记忆。'},
+   {'icon':'fas fa-moon','t':'镇静种植手术','d':'静脉镇静(含在种植费用内)+ 生命体征监护 — 大多数患者对手术过程毫无记忆。'},
    {'icon':'fas fa-calendar-check','t':'全年无休种植','d':'365天开诊 — 周末、节假日也有手术档期,不用请假也能种牙。'},
   ]},
  {'type':'steps','label':'术后护理','h2':'种植后的长期护理',
@@ -376,7 +376,7 @@ EXTRA['/vi/'] = [
   ]},
  {'type':'cards','alt':True,'label':'Cho cả gia đình','h2':'Chăm sóc mọi lứa tuổi — từ trẻ em đến ông bà',
   'cards':[
-   {'icon':'fas fa-baby','t':'3 bác sĩ chuyên khoa nhi','d':'Bác sĩ nha khoa trẻ em có chứng chỉ chuyên khoa, khu vui chơi riêng, khí cười/an thần cho bé sợ nha sĩ. Trám răng trẻ em 30.000–100.000₩.'},
+   {'icon':'fas fa-baby','t':'3 bác sĩ chuyên khoa nhi','d':'Bác sĩ nha khoa trẻ em có chứng chỉ chuyên khoa, khu vui chơi riêng, khí cười/an thần cho bé sợ nha sĩ. Trám răng sữa trẻ em 60.000 / 80.000 / 100.000₩ (1 / 2 / 3 mặt).'},
    {'icon':'fas fa-bed','t':'Nha khoa an thần (ngủ)','d':'Khí cười và an thần tĩnh mạch cho người sợ nha sĩ — cấy implant, nhổ răng khôn trong lúc "ngủ", có theo dõi sinh hiệu.'},
    {'icon':'fas fa-tooth','t':'Răng khôn & nhổ răng khó','d':'Răng khôn mọc ngầm, ca phức tạp đều do đội ngũ phẫu thuật của bệnh viện xử lý — không cần chuyển viện.'},
    {'icon':'fas fa-user-group','t':'Người cao tuổi & răng giả','d':'Hàm giả toàn phần/bán phần (1,5 triệu₩/hàm), hàm phủ trên implant (2 triệu₩/hàm), quy trình nhẹ nhàng cho người lớn tuổi.'},
@@ -395,11 +395,11 @@ EXTRA['/vi/implant'] = [
   ]},
  {'type':'cards','alt':True,'label':'Kỹ thuật cao','h2':'Các giải pháp implant cao cấp làm ngay tại viện',
   'cards':[
-   {'icon':'fas fa-crosshairs','t':'Phẫu thuật định vị 3D','d':'Cấy ghép theo máng hướng dẫn 3D (+100.000–300.000₩) — vết mổ nhỏ, chính xác gần dây thần kinh và xoang hàm.'},
+   {'icon':'fas fa-crosshairs','t':'Phẫu thuật định vị 3D','d':'Cấy ghép theo máng hướng dẫn 3D (đã gồm trong chi phí implant) — vết mổ nhỏ, chính xác gần dây thần kinh và xoang hàm.'},
    {'icon':'fas fa-bolt','t':'Tải lực tức thì','d':'Ca phù hợp: nhổ răng, cấy trụ, gắn răng tạm trong 1 ngày — không phải chịu cảnh mất răng.'},
    {'icon':'fas fa-teeth-open','t':'Phục hình toàn hàm','d':'Mất gần hết răng? Cầu răng cố định toàn hàm trên implant, hoặc hàm phủ implant (2 triệu₩/hàm + trụ).'},
    {'icon':'fas fa-rotate','t':'Làm lại implant hỏng','d':'Implant thất bại hoặc nhiễm trùng ở nơi khác — tháo trụ, ghép xương, cấy lại bởi đội phẫu thuật của viện.'},
-   {'icon':'fas fa-moon','t':'Cấy implant khi ngủ','d':'An thần tĩnh mạch (200.000₩) + theo dõi sinh hiệu — đa số bệnh nhân không nhớ gì về ca mổ.'},
+   {'icon':'fas fa-moon','t':'Cấy implant khi ngủ','d':'An thần tĩnh mạch (đã gồm trong chi phí implant) + theo dõi sinh hiệu — đa số bệnh nhân không nhớ gì về ca mổ.'},
    {'icon':'fas fa-calendar-check','t':'Cấy implant cuối tuần & ngày lễ','d':'Mở cửa 365 ngày — có lịch mổ thứ 7, chủ nhật, ngày lễ. Không cần xin nghỉ làm vẫn trồng được răng.'},
   ]},
  {'type':'steps','label':'Chăm sóc sau cấy','h2':'Chăm sóc lâu dài sau khi cấy implant',
@@ -438,7 +438,7 @@ EXTRA['/vi/laminate'] = [
    [('Mài răng',''),('Rất ít (0,3–0,5mm mặt ngoài)','good'),('Mài toàn bộ quanh răng','bad'),('Không mài','good')],
    [('Khắc phục',''),'Màu, hình dáng, khe hở nhỏ','Răng vỡ lớn, đã điều trị tủy','Chỉ thay đổi màu răng'],
    [('Độ bền',''),'10–15 năm','10–15+ năm','1–3 năm (cần duy trì)'],
-   [('Chi phí / răng',''),'Glownate 800.000₩','Zirconia 550.000–700.000₩','300.000₩ (+VAT, trọn liệu trình)'],
+   [('Chi phí / răng',''),'Glownate 800.000₩','Zirconia 550.000–700.000₩','Giá ưu đãi 49.000₩ / 80.000₩ (giá gốc 300.000₩ / 600.000₩, +VAT)'],
    [('Phù hợp khi',''),'Muốn đẹp răng cửa, đổi màu-dáng','Răng hư tổn nặng cần bảo vệ','Răng đều đẹp, chỉ muốn trắng hơn'],
   ]},
  {'type':'cards','alt':True,'label':'Giữ veneer bền lâu','h2':'4 thói quen giúp mặt dán sứ bền 15 năm',
@@ -511,7 +511,7 @@ EXTRA['/th/'] = [
   ]},
  {'type':'cards','alt':True,'label':'สำหรับทั้งครอบครัว','h2':'ดูแลทุกวัย — ตั้งแต่เด็กถึงผู้สูงอายุ',
   'cards':[
-   {'icon':'fas fa-baby','t':'ทันตแพทย์เด็กเฉพาะทาง 3 ท่าน','d':'หมอฟันเด็กเฉพาะทาง โซนเด็กเล่น และแก๊สหัวเราะ/ยาระงับความรู้สึกสำหรับเด็กกลัวหมอฟัน อุดฟันเด็ก 30,000–100,000₩'},
+   {'icon':'fas fa-baby','t':'ทันตแพทย์เด็กเฉพาะทาง 3 ท่าน','d':'หมอฟันเด็กเฉพาะทาง โซนเด็กเล่น และแก๊สหัวเราะ/ยาระงับความรู้สึกสำหรับเด็กกลัวหมอฟัน อุดฟันน้ำนมเด็ก 60,000 / 80,000 / 100,000₩ (1 / 2 / 3 ด้าน)'},
    {'icon':'fas fa-bed','t':'ทันตกรรมแบบหลับ (Sedation)','d':'แก๊สหัวเราะและยานอนหลับทางหลอดเลือด สำหรับคนกลัวหมอฟัน — ฝังรากเทียม ถอนฟันคุดแบบ "หลับ" พร้อมเครื่องมอนิเตอร์ชีพจร'},
    {'icon':'fas fa-tooth','t':'ฟันคุด & การถอนฟันยาก','d':'ฟันคุดฝังลึก เคสซับซ้อน ทีมศัลยกรรมของโรงพยาบาลจัดการเองทั้งหมด — ไม่ต้องส่งตัวไปที่อื่น'},
    {'icon':'fas fa-user-group','t':'ผู้สูงอายุ & ฟันปลอม','d':'ฟันปลอมทั้งปาก/บางส่วน (1.5 ล้าน₩/ขากรรไกร) ฟันปลอมบนรากเทียม (2 ล้าน₩/ขากรรไกร) พร้อมขั้นตอนที่อ่อนโยนสำหรับผู้สูงวัย'},
@@ -530,11 +530,11 @@ EXTRA['/th/implant'] = [
   ]},
  {'type':'cards','alt':True,'label':'เทคนิคขั้นสูง','h2':'การรักษารากเทียมขั้นสูง ทำได้ครบในโรงพยาบาล',
   'cards':[
-   {'icon':'fas fa-crosshairs','t':'ผ่าตัดนำวิถี 3D','d':'ฝังรากเทียมด้วยไกด์ 3 มิติ (+100,000–300,000₩) — แผลเล็ก แม่นยำแม้ใกล้เส้นประสาทและโพรงไซนัส'},
+   {'icon':'fas fa-crosshairs','t':'ผ่าตัดนำวิถี 3D','d':'ฝังรากเทียมด้วยไกด์ 3 มิติ (รวมในค่ารากเทียม) — แผลเล็ก แม่นยำแม้ใกล้เส้นประสาทและโพรงไซนัส'},
    {'icon':'fas fa-bolt','t':'ใส่ฟันทันที (Immediate Loading)','d':'เคสที่เหมาะสม: ถอนฟัน ฝังราก ใส่ฟันชั่วคราว จบใน 1 วัน — ไม่ต้องเดินยิ้มแบบฟันหลอ'},
    {'icon':'fas fa-teeth-open','t':'บูรณะทั้งขากรรไกร','d':'ฟันหายเกือบหมด? สะพานฟันติดแน่นทั้งปากบนรากเทียม หรือฟันปลอมคร่อมรากเทียม (2 ล้าน₩/ขากรรไกร + ราก)'},
    {'icon':'fas fa-rotate','t':'แก้รากเทียมที่ล้มเหลว','d':'รากเทียมที่ทำที่อื่นแล้วหลุดหรือติดเชื้อ — ทีมศัลยกรรมถอดออก ปลูกกระดูกใหม่ และฝังใหม่ให้'},
-   {'icon':'fas fa-moon','t':'ฝังรากเทียมแบบหลับ','d':'ยาระงับความรู้สึกทางหลอดเลือด (200,000₩) + มอนิเตอร์ชีพจร — คนไข้ส่วนใหญ่จำอะไรไม่ได้เลย'},
+   {'icon':'fas fa-moon','t':'ฝังรากเทียมแบบหลับ','d':'ยาระงับความรู้สึกทางหลอดเลือด (รวมในค่ารากเทียม) + มอนิเตอร์ชีพจร — คนไข้ส่วนใหญ่จำอะไรไม่ได้เลย'},
    {'icon':'fas fa-calendar-check','t':'ฝังรากเทียมวันหยุดได้','d':'เปิด 365 วัน — มีคิวผ่าตัดเสาร์ อาทิตย์ วันหยุดนักขัตฤกษ์ ไม่ต้องลางานก็ทำฟันได้'},
   ]},
  {'type':'steps','label':'การดูแลหลังฝัง','h2':'ดูแลระยะยาวหลังฝังรากเทียม',
@@ -595,7 +595,7 @@ EXTRA['/ru/'] = [
   ]},
  {'type':'cards','alt':True,'label':'Для всей семьи','h2':'Забота о каждом возрасте — от детей до бабушек и дедушек',
   'cards':[
-   {'icon':'fas fa-baby','t':'3 детских стоматолога-специалиста','d':'Сертифицированные детские врачи, игровая зона и закись азота / седация для тревожных детей. Детские пломбы 30 000–100 000₩.'},
+   {'icon':'fas fa-baby','t':'3 детских стоматолога-специалиста','d':'Сертифицированные детские врачи, игровая зона и закись азота / седация для тревожных детей. Детские пломбы (молочные зубы) 60 000 / 80 000 / 100 000₩ (1 / 2 / 3 поверхности).'},
    {'icon':'fas fa-bed','t':'Лечение во сне (седация)','d':'Закись азота и внутривенная седация при страхе перед стоматологом — имплантация и удаление зубов мудрости «во сне» под мониторингом.'},
    {'icon':'fas fa-tooth','t':'Зубы мудрости и сложные удаления','d':'Ретинированные и сложные зубы мудрости удаляет наша хирургическая команда — направление в другую больницу не требуется.'},
    {'icon':'fas fa-user-group','t':'Пожилые пациенты и протезы','d':'Полные и частичные съёмные протезы (1,5 млн₩/челюсть), протезы на имплантатах (2 млн₩/челюсть), бережный подход к пожилым.'},
@@ -614,11 +614,11 @@ EXTRA['/ru/implant'] = [
   ]},
  {'type':'cards','alt':True,'label':'Продвинутые методики','h2':'Сложная имплантация — всё делаем у себя',
   'cards':[
-   {'icon':'fas fa-crosshairs','t':'Навигационная хирургия','d':'Имплантация по 3D-шаблону (+100 000–300 000₩) — минимальный разрез, точность рядом с нервами и гайморовой пазухой.'},
+   {'icon':'fas fa-crosshairs','t':'Навигационная хирургия','d':'Имплантация по 3D-шаблону (входит в стоимость имплантации) — минимальный разрез, точность рядом с нервами и гайморовой пазухой.'},
    {'icon':'fas fa-bolt','t':'Немедленная нагрузка','d':'В подходящих случаях: удаление, имплантат и временная коронка за один день — уходите с зубом, а не с дыркой.'},
    {'icon':'fas fa-teeth-open','t':'Полное восстановление челюсти','d':'Потеряли большинство зубов? Несъёмные мосты на имплантатах или условно-съёмные протезы (2 млн₩/челюсть + имплантаты).'},
    {'icon':'fas fa-rotate','t':'Переделка неудачных имплантатов','d':'Имплантат, установленный в другом месте, не прижился или воспалился — удалим, восстановим кость и установим заново.'},
-   {'icon':'fas fa-moon','t':'Имплантация под седацией','d':'Внутривенная седация (200 000₩) с мониторингом показателей — большинство пациентов не помнят операцию.'},
+   {'icon':'fas fa-moon','t':'Имплантация под седацией','d':'Внутривенная седация (входит в стоимость имплантации) с мониторингом показателей — большинство пациентов не помнят операцию.'},
    {'icon':'fas fa-calendar-check','t':'Имплантация в выходные','d':'Работаем 365 дней в году — операции в субботу, воскресенье и праздники. Не нужно отпрашиваться с работы.'},
   ]},
  {'type':'steps','label':'Уход после операции','h2':'Долгосрочный уход после имплантации',
@@ -679,7 +679,7 @@ QA['/en/invisalign'] = {'q':'How much is Invisalign in Korea?',
 QA['/en/laminate'] = {'q':'How much do porcelain veneers cost in Korea?',
  'a':'Porcelain veneers at Seoul BD Dental cost <b>₩800,000 per tooth</b> (Glownate, single flat price) — vs $1,500–2,500 in the US. Thanks to the in-house digital lab, a full smile makeover is completed in <b>2–3 visits over 2–3 days</b>, fitting a normal leave schedule.'}
 QA['/en/pricing'] = {'q':'How much does dental treatment cost in Korea for foreigners?',
- 'a':'Foreigners pay the <b>same published prices as Koreans</b> at Seoul BD Dental: implants ₩800K–1.6M, Invisalign ₩3–7M, veneers ₩800K, zirconia crown ₩550–700K, fillings ₩50–250K, scaling ₩60K (or ~₩15–20K once a year with Korean NHIS). Every plan is itemized in English before treatment starts — no hidden fees.'}
+ 'a':'Foreigners pay the <b>same published prices as Koreans</b> at Seoul BD Dental: implants ₩800K–1.6M, Invisalign ₩3–7M, veneers ₩800K, zirconia crown ₩550–700K, fillings ₩50–350K, scaling ₩60K (or ~₩15–20K once a year with Korean NHIS). Every plan is itemized in English before treatment starts — no hidden fees.'}
 QA['/en/directions'] = {'q':'How do I get to Seoul BD Dental from Camp Humphreys or Seoul?',
  'a':'From <b>Camp Humphreys: about 25–30 min by car</b> (navigate to "서울비디치과" or 14 Buldang 34-gil, Cheonan). From Seoul: <b>KTX to Cheonan-Asan (~35 min)</b>, then a 10-min taxi. Free underground parking on site; the clinic is open 365 days a year.'}
 QA['/en/reservation'] = {'q':'How do I book a dental appointment in English in Korea?',
@@ -719,7 +719,7 @@ QA['/vi/invisalign'] = {'q':'Niềng răng trong suốt Invisalign ở Hàn Qu�
 QA['/vi/laminate'] = {'q':'Dán sứ veneer ở Hàn Quốc giá bao nhiêu?',
  'a':'Mặt dán sứ Glownate tại Seoul BD Dental giá <b>800.000₩/răng (giá duy nhất)</b>, hoàn thành trong <b>2–3 lần hẹn (2–3 ngày)</b> nhờ labo kỹ thuật số ngay trong viện. Mài răng tối thiểu 0,3–0,5mm, bảo hành rõ ràng, giá niêm yết không phát sinh.'}
 QA['/vi/pricing'] = {'q':'Chi phí làm răng ở Hàn Quốc cho người nước ngoài là bao nhiêu?',
- 'a':'Người nước ngoài trả <b>đúng giá niêm yết như người Hàn</b>: implant 800.000₩–1,6 triệu₩, niềng Invisalign 3–7 triệu₩, dán sứ Glownate 800.000₩, mão zirconia 550.000–700.000₩, trám răng 50.000–250.000₩. Có <b>NHIS</b>: lấy cao răng chỉ ~15.000–20.000₩/năm, nhổ răng và điều trị nha chu cũng được giá bảo hiểm.'}
+ 'a':'Người nước ngoài trả <b>đúng giá niêm yết như người Hàn</b>: implant 800.000₩–1,6 triệu₩, niềng Invisalign 3–7 triệu₩, dán sứ Glownate 800.000₩, mão zirconia 550.000–700.000₩, trám răng 50.000–350.000₩. Có <b>NHIS</b>: lấy cao răng chỉ ~15.000–20.000₩/năm, nhổ răng và điều trị nha chu cũng được giá bảo hiểm.'}
 QA['/vi/directions'] = {'q':'Đường đi đến Seoul BD Dental Cheonan như thế nào?',
  'a':'Địa chỉ: <b>14 Buldang 34-gil, Seobuk-gu, Cheonan</b> (tìm "서울비디치과" trên Naver Map/Kakao Map). Từ ga KTX Cheonan-Asan: taxi 10 phút. Từ KCN Asan/Tangjeong: lái xe 15–25 phút. Trạm buýt "불당주공5단지" cách 1 phút đi bộ. Đỗ xe ngầm miễn phí.'}
 QA['/vi/faq'] = {'q':'Người Việt đi khám răng ở Hàn Quốc cần biết gì?',
@@ -731,7 +731,7 @@ QA['/th/'] = {'q':'ที่ชอนันมีคลินิกทำฟั�
 QA['/th/implant'] = {'q':'รากฟันเทียมที่เกาหลีราคาเท่าไหร่?',
  'a':'ที่ Seoul BD Dental รากฟันเทียมซี่ละ <b>800,000₩–1,600,000₩</b>: Osstem CA 800,000₩, Osstem SOI 1 ล้าน₩, Megagen BlueDiamond 1.3 ล้าน₩, Straumann BLX 1.6 ล้าน₩ — รวมรากเทียม ข้อต่อ และแผนครอบฟันแล้ว ปลูกกระดูก (ถ้าจำเป็น) เพิ่ม 300,000–500,000₩ มีคิวผ่าตัด<b>เสาร์ อาทิตย์ วันหยุด</b> — ไม่ต้องลางาน'}
 QA['/th/pricing'] = {'q':'ทำฟันที่เกาหลีแพงไหมสำหรับคนต่างชาติ?',
- 'a':'ไม่แพงกว่าคนเกาหลี — คนต่างชาติจ่าย<b>ราคาเดียวกับคนเกาหลีตามป้ายราคา</b>: รากฟันเทียม 800,000₩–1.6 ล้าน₩, จัดฟันใส 3–7 ล้าน₩, วีเนียร์ 800,000₩, ครอบเซอร์โคเนีย 550,000–700,000₩, อุดฟัน 50,000–250,000₩ มี <b>NHIS</b>: ขูดหินปูนปีละครั้งแค่ ~15,000–20,000₩'}
+ 'a':'ไม่แพงกว่าคนเกาหลี — คนต่างชาติจ่าย<b>ราคาเดียวกับคนเกาหลีตามป้ายราคา</b>: รากฟันเทียม 800,000₩–1.6 ล้าน₩, จัดฟันใส 3–7 ล้าน₩, วีเนียร์ 800,000₩, ครอบเซอร์โคเนีย 550,000–700,000₩, อุดฟัน 50,000–350,000₩ มี <b>NHIS</b>: ขูดหินปูนปีละครั้งแค่ ~15,000–20,000₩'}
 QA['/th/directions'] = {'q':'ไป Seoul BD Dental ชอนันยังไง?',
  'a':'ที่อยู่: <b>14 Buldang 34-gil, Seobuk-gu, Cheonan</b> (ค้นหา "서울비디치과" ใน Naver Map/Kakao Map) จากสถานี KTX ชอนัน-อาซาน: แท็กซี่ 10 นาที จากนิคมอาซาน/ทังจอง: ขับรถ 15–25 นาที ป้ายรถเมล์ "불당주공5단지" เดิน 1 นาที มีที่จอดรถใต้ดินฟรี'}
 
@@ -741,7 +741,7 @@ QA['/ru/'] = {'q':'Есть ли в Чхонане стоматология дл
 QA['/ru/implant'] = {'q':'Сколько стоит имплант зуба в Корее?',
  'a':'В Seoul BD Dental имплантация стоит <b>800 000–1 600 000₩ за зуб</b>: Osstem CA 800 000₩, Osstem SOI 1 млн₩, Megagen BlueDiamond 1,3 млн₩, Straumann BLX 1,6 млн₩ — включая имплантат, абатмент и план коронки. Костная пластика (при необходимости) +300 000–500 000₩. Операции проводятся и <b>в субботу, воскресенье, праздники</b> — не нужно отпрашиваться с работы.'}
 QA['/ru/pricing'] = {'q':'Дорого ли лечить зубы в Корее иностранцу?',
- 'a':'Не дороже, чем корейцам — иностранцы платят <b>по единому опубликованному прейскуранту</b>: импланты 800 000₩–1,6 млн₩, Invisalign 3–7 млн₩, виниры 800 000₩, циркониевая коронка 550 000–700 000₩, пломбы 50 000–250 000₩. Со страховкой <b>NHIS</b> чистка камня раз в год — всего ~15 000–20 000₩.'}
+ 'a':'Не дороже, чем корейцам — иностранцы платят <b>по единому опубликованному прейскуранту</b>: импланты 800 000₩–1,6 млн₩, Invisalign 3–7 млн₩, виниры 800 000₩, циркониевая коронка 550 000–700 000₩, пломбы 50 000–350 000₩. Со страховкой <b>NHIS</b> чистка камня раз в год — всего ~15 000–20 000₩.'}
 QA['/ru/directions'] = {'q':'Как добраться до Seoul BD Dental в Чхонане?',
  'a':'Адрес: <b>14 Buldang 34-gil, Seobuk-gu, Cheonan</b> (ищите "서울비디치과" в Naver Map / Kakao Map). От вокзала KTX Чхонан-Асан: 10 минут на такси. От промзоны Асан/Танчжон: 15–25 минут на машине. Остановка «Пульдан Чжугон 5-данчжи» — 1 минута пешком. Бесплатная подземная парковка.'}
 
@@ -754,7 +754,7 @@ EXTRA['/jp/travel-guide'] += [
   'desc':'日本からの患者様に最も多い「インプラント2回訪韓プラン」の実際の流れです。ベニア・ジルコニアクラウンなら2泊3日×1回で完了します。',
   'steps':[
    {'t':'【1回目】1日目:来韓・精密検査','time':'Day 1','d':'午前便で仁川着 → KTXで天安牙山駅へ(約1時間) → 午後に3D CT撮影・精密診断・治療計画確定・日本語での費用最終見積もり。ホテルチェックイン後は不当洞グルメ街で夕食。'},
-   {'t':'【1回目】2日目:インプラント埋入手術','time':'Day 2','d':'4Fインプラントセンター(独立手術室・エアシャワー完備)で埋入手術。静脈内鎮静(20万₩)選択可 — 眠っている間に終わります。術後はホテルで安静に。'},
+   {'t':'【1回目】2日目:インプラント埋入手術','time':'Day 2','d':'4Fインプラントセンター(独立手術室・エアシャワー完備)で埋入手術。静脈内鎮静(インプラント費用に含む)選択可 — 眠っている間に終わります。術後はホテルで安静に。'},
    {'t':'【1回目】3日目:術後チェック・帰国','time':'Day 3','d':'午前に消毒・経過確認 → 英文診断書・処置記録をお渡し → 午後便で帰国。抜糸は日本のかかりつけ医でも、写真での遠隔確認でもOK。'},
    {'t':'〜骨結合期間(日本で待機)〜','time':'2〜4ヶ月','d':'日本で通常どおり生活。経過はLINE・メールで写真を送るだけの遠隔フォロー。'},
    {'t':'【2回目】1〜3日目:型取り・上部構造装着','time':'Day 1–3','d':'2回目の訪韓で型取り → 院内技工所が最短翌日にクラウン製作 → 装着・咬合調整して完了。保証書と英文治療記録をお持ち帰りいただきます。'},
@@ -779,7 +779,7 @@ EXTRA['/cn/travel-guide'] += [
   'desc':'中国患者最常见的"种植牙两次访韩方案"实际流程。贴面/全瓷冠只需1次3天即可完成。',
   'steps':[
    {'t':'【第1次】第1天:抵韩·精密检查','time':'Day 1','d':'上午航班抵仁川 → KTX到天安牙山站(约1小时) → 下午3D CT拍摄、精密诊断、确定治疗方案、出具中文最终报价。入住酒店后可在佛堂洞美食街用餐。'},
-   {'t':'【第1次】第2天:种植体植入手术','time':'Day 2','d':'4楼种植中心(独立手术室+风淋感染管理)进行植入手术。可选静脉镇静(20万₩) — 睡一觉手术就结束了。术后回酒店静养。'},
+   {'t':'【第1次】第2天:种植体植入手术','time':'Day 2','d':'4楼种植中心(独立手术室+风淋感染管理)进行植入手术。可选静脉镇静(含在种植费用内) — 睡一觉手术就结束了。术后回酒店静养。'},
    {'t':'【第1次】第3天:术后复查·回国','time':'Day 3','d':'上午消毒·确认恢复情况 → 领取英文诊断书·手术记录 → 下午航班回国。拆线可在国内牙科完成,或微信发照片远程确认。'},
    {'t':'〜骨结合期(在国内等待)〜','time':'2–4个月','d':'在国内正常生活工作,恢复情况通过微信发照片远程跟进即可。'},
    {'t':'【第2次】第1–3天:取模·戴牙冠','time':'Day 1–3','d':'第2次访韩取模 → 院内技工所最快次日完成牙冠制作 → 戴牙·调咬合,治疗完成。质保卡与英文病历一并带回。'},

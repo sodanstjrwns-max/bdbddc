@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 전 지역(area) 페이지에 '치아미백 할인' 키워드 + 본문 섹션 추가
-- 가격: 소프트 블리칭 4.9만원 / 하드 블리칭 8만원 (부가세 별도)
+- 가격: 소프트 블리칭 이벤트가 4.9만원(정가 30만원) / 하드 블리칭 이벤트가 8만원(정가 60만원) (부가세 10% 별도, 기간·조건은 데스크 확인)
 - 대상: area/*.html 88개
 """
 import os
@@ -48,7 +48,7 @@ def update_description(html, region):
         content = m.group(1)
         if "치아미백" in content:
             return m.group(0)
-        add = f" {region} 치아미백 할인 — 소프트 블리칭 4.9만원·하드 블리칭 8만원(부가세 별도)."
+        add = f" {region} 치아미백 할인 — 소프트 블리칭 이벤트가 4.9만원(정가 30만원)·하드 블리칭 이벤트가 8만원(정가 60만원)(부가세 별도)."
         # 전화번호 앞에 끼워넣기
         if "☎" in content:
             idx = content.rfind("☎")
@@ -77,7 +77,7 @@ def whitening_card(region):
           <span class="treatment-card-arrow"><i class="fas fa-arrow-right"></i></span>
           <div class="treatment-card-icon"><i class="fas fa-star"></i></div>
           <h3>{region} 치아미백</h3>
-          <p>소프트 블리칭 4.9만원 · 하드 블리칭 8만원<br>전문 치과위생사 직접 시술 · 30분</p>
+          <p>소프트 블리칭 이벤트가 4.9만원(정가 30만원) · 하드 블리칭 이벤트가 8만원(정가 60만원)<br>전문 치과위생사 직접 시술 · 30분</p>
           <span class="treatment-tag hot">할인중</span>
         </a>
 '''
@@ -111,13 +111,13 @@ def whitening_section(region):
         <div class="treatment-card reveal delay-1" style="text-align:center;">
           <div class="treatment-card-icon"><i class="fas fa-tooth"></i></div>
           <h3>소프트 블리칭</h3>
-          <p style="font-size:1.8rem;font-weight:800;color:#059669;margin:8px 0;">4.9만원<span style="font-size:0.8rem;font-weight:500;color:#64748b;"> /부가세 별도</span></p>
+          <p style="font-size:1.8rem;font-weight:800;color:#059669;margin:8px 0;">4.9만원<span style="font-size:0.8rem;font-weight:500;color:#64748b;"> 이벤트가 · 정가 30만원 · 부가세 별도</span></p>
           <p>1회 30분 · 처음 미백하거나<br>가벼운 착색 개선에 추천</p>
         </div>
         <div class="treatment-card reveal delay-2" style="text-align:center;">
           <div class="treatment-card-icon"><i class="fas fa-star"></i></div>
           <h3>하드 블리칭</h3>
-          <p style="font-size:1.8rem;font-weight:800;color:#b45309;margin:8px 0;">8만원<span style="font-size:0.8rem;font-weight:500;color:#64748b;"> /부가세 별도</span></p>
+          <p style="font-size:1.8rem;font-weight:800;color:#b45309;margin:8px 0;">8만원<span style="font-size:0.8rem;font-weight:500;color:#64748b;"> 이벤트가 · 정가 60만원 · 부가세 별도</span></p>
           <p>2회 60분 · 진한 색조 개선이<br>필요할 때 추천</p>
         </div>
       </div>
