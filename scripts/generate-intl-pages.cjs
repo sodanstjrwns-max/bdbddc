@@ -44,7 +44,7 @@ const LANGS = {
           treatments: { title: 'Our Treatments', items: [
             { icon: 'fa-tooth', t: 'Dental Implant', d: '6 dedicated surgery rooms · Navigation-guided · Same-day loading available', link: '/en/implant' },
             { icon: 'fa-teeth', t: 'Invisalign', d: 'Diamond Provider · SNU orthodontic specialist · 3D ClinCheck simulation', link: '/en/invisalign' },
-            { icon: 'fa-sparkles', t: 'Laminate Veneer / Glownate', d: 'Minimal-prep premium veneer · 10-year warranty · From ₩500,000/tooth', link: '/en/laminate' },
+            { icon: 'fa-sparkles', t: 'Laminate Veneer / Glownate', d: 'Minimal-prep premium veneer · 5-year warranty · ₩800,000/tooth', link: '/en/laminate' },
             { icon: 'fa-teeth-open', t: 'General Dentistry', d: 'Cavity treatment, wisdom tooth extraction, scaling, gum treatment, crown/bridge' }
           ]},
           access: { title: 'How to Get Here', items: [
@@ -61,7 +61,7 @@ const LANGS = {
         },
         faq: [
           { q: 'Do you have English-speaking staff?', a: 'Our dentists can communicate in basic English. For complex consultations, we provide translation support. You can also use translation apps during your visit.' },
-          { q: 'How much does a dental implant cost?', a: 'Dental implant costs vary by case (₩800,000~₩1,500,000 per tooth). Foreigners pay the same price as Korean patients — no broker fees or markup.' },
+          { q: 'How much does a dental implant cost?', a: 'Dental implant costs vary by case (₩800,000~₩1,600,000 per tooth). Foreigners pay the same price as Korean patients — no broker fees or markup.' },
           { q: 'Do I need an appointment?', a: 'Walk-ins are welcome, but we recommend booking in advance for shorter wait times. Call +82-41-415-2892 or visit bdbddc.com/reservation.' },
           { q: 'Can I get treatment in one visit?', a: 'Simple treatments (cleaning, fillings) can be done in one visit. Implants typically require 2-3 visits over 3-6 months. Laminate veneers can be completed in 2-3 days.' }
         ]
@@ -93,7 +93,7 @@ const LANGS = {
           ]}
         },
         faq: [
-          { q: 'How much does a dental implant cost at Seoul BD Dental?', a: 'Implant costs range from ₩800,000 to ₩1,500,000 per tooth depending on the fixture brand and bone condition. Foreigners pay the same price as Korean patients.' },
+          { q: 'How much does a dental implant cost at Seoul BD Dental?', a: 'Implant costs range from ₩800,000 to ₩1,600,000 per tooth depending on the fixture brand and bone condition. Foreigners pay the same price as Korean patients.' },
           { q: 'How long does implant treatment take?', a: 'Standard implants take 3-6 months total (2-3 visits). Same-day implants are available for eligible cases.' },
           { q: 'Is the surgery painful?', a: 'Modern implant surgery is minimally invasive. Local anesthesia is standard, and IV sedation is available for anxious patients.' }
         ]
@@ -126,7 +126,7 @@ const LANGS = {
       },
       laminate: {
         title: 'Cheonan Laminate Veneer & Glownate | Minimal-Prep · 10-Year Warranty — Seoul BD Dental',
-        desc: 'Premium laminate veneer and Glownate (exclusive brand) at Seoul BD Dental, Cheonan. Minimal tooth preparation, 10-year warranty, from ₩500,000/tooth. No broker fees for foreigners. SNU cosmetic dentist. ☎+82-41-415-2892',
+        desc: 'Premium laminate veneer and Glownate (exclusive brand) at Seoul BD Dental, Cheonan. Minimal tooth preparation, 5-year warranty, ₩800,000/tooth. No broker fees for foreigners. SNU cosmetic dentist. ☎+82-41-415-2892',
         h1: 'Laminate Veneer & Glownate',
         subtitle: 'Korea\'s Premium Veneer Brand · Minimal Prep · 10-Year Warranty',
         badge: '💎 Glownate — Seoul BD Exclusive',
@@ -134,8 +134,8 @@ const LANGS = {
           why: { title: 'Why Glownate?', items: [
             { icon: 'fa-gem', t: 'Exclusive Premium Brand', d: 'Glownate is Seoul BD Dental\'s proprietary veneer technique — available ONLY here worldwide.' },
             { icon: 'fa-shield-halved', t: 'Minimal Tooth Preparation', d: 'Preserves maximum natural tooth structure. Ultra-thin porcelain for natural aesthetics.' },
-            { icon: 'fa-certificate', t: '10-Year Warranty', d: 'Industry-leading warranty backed by our in-house dental lab.' },
-            { icon: 'fa-won-sign', t: 'From ₩500,000/Tooth', d: 'Premium quality at fair price. No broker markup for international patients.' }
+            { icon: 'fa-certificate', t: '5-Year Warranty', d: 'Warranty backed by our in-house dental lab.' },
+            { icon: 'fa-won-sign', t: '₩800,000/Tooth', d: 'Premium quality at fair price. No broker markup for international patients.' }
           ]},
           access: { title: 'Location', items: [
             '🚄 KTX Cheonan-Asan Station → 10 min by taxi',
@@ -146,7 +146,7 @@ const LANGS = {
         },
         faq: [
           { q: 'What is Glownate?', a: 'Glownate is Seoul BD Dental\'s exclusive premium laminate veneer brand, developed by Dr. Hyun Jeong-min. It uses minimal tooth preparation for natural, beautiful results.' },
-          { q: 'How much do laminate veneers cost?', a: 'Laminate veneers start from ₩500,000 per tooth. Glownate premium veneers are ₩800,000 per tooth. Same price for all patients — no broker fees.' },
+          { q: 'How much do laminate veneers cost?', a: 'Glownate laminate veneers are ₩800,000 per tooth (single flat price). Same price for all patients — no broker fees.' },
           { q: 'How long does the procedure take?', a: 'Laminate veneers can be completed in 2-3 visits over 5-7 days. For international patients, we offer a condensed schedule.' }
         ]
       }
@@ -176,7 +176,7 @@ const LANGS = {
           treatments: { title: 'Dịch Vụ Điều Trị', items: [
             { icon: 'fa-tooth', t: 'Cấy Ghép Implant', d: '6 phòng phẫu thuật chuyên dụng · Phẫu thuật dẫn đường · Có thể gắn răng ngay', link: '/vi/implant' },
             { icon: 'fa-teeth', t: 'Invisalign', d: 'Diamond Provider · Bác sĩ chỉnh nha chuyên khoa · Mô phỏng 3D ClinCheck', link: '/vi/invisalign' },
-            { icon: 'fa-sparkles', t: 'Dán Sứ Laminate / Glownate', d: 'Mài răng tối thiểu · Bảo hành 10 năm · Từ 500.000₩/răng', link: '/vi/laminate' },
+            { icon: 'fa-sparkles', t: 'Dán Sứ Laminate / Glownate', d: 'Mài răng tối thiểu · Bảo hành 5 năm · 800.000₩/răng', link: '/vi/laminate' },
             { icon: 'fa-teeth-open', t: 'Nha Khoa Tổng Quát', d: 'Trám răng, nhổ răng khôn, lấy cao răng, điều trị nướu, bọc răng sứ' }
           ]},
           access: { title: 'Cách Đến', items: [
@@ -193,7 +193,7 @@ const LANGS = {
         },
         faq: [
           { q: 'Nha khoa có nhân viên nói tiếng Việt không?', a: 'Hiện tại chúng tôi hỗ trợ giao tiếp bằng tiếng Anh cơ bản và ứng dụng dịch thuật. Bạn có thể sử dụng app dịch trong quá trình khám.' },
-          { q: 'Chi phí cấy ghép implant là bao nhiêu?', a: 'Chi phí implant từ 800.000₩ đến 1.500.000₩/răng tùy loại. Người nước ngoài trả cùng giá với người Hàn Quốc.' },
+          { q: 'Chi phí cấy ghép implant là bao nhiêu?', a: 'Chi phí implant từ 800.000₩ đến 1.600.000₩/răng tùy loại. Người nước ngoài trả cùng giá với người Hàn Quốc.' },
           { q: 'Tôi có cần đặt lịch hẹn không?', a: 'Khuyến nghị đặt lịch trước để giảm thời gian chờ. Gọi +82-41-415-2892 hoặc đặt online tại bdbddc.com/reservation.' }
         ]
       },
@@ -218,7 +218,7 @@ const LANGS = {
           ]}
         },
         faq: [
-          { q: 'Chi phí cấy ghép implant là bao nhiêu?', a: 'Chi phí từ 800.000₩ đến 1.500.000₩/răng tùy loại trụ và tình trạng xương. Người nước ngoài trả cùng giá với người Hàn Quốc.' },
+          { q: 'Chi phí cấy ghép implant là bao nhiêu?', a: 'Chi phí từ 800.000₩ đến 1.600.000₩/răng tùy loại trụ và tình trạng xương. Người nước ngoài trả cùng giá với người Hàn Quốc.' },
           { q: 'Thời gian điều trị implant mất bao lâu?', a: 'Implant tiêu chuẩn mất 3-6 tháng (2-3 lần khám). Implant ngay trong ngày có sẵn cho các trường hợp phù hợp.' },
           { q: 'Phẫu thuật có đau không?', a: 'Phẫu thuật implant hiện đại xâm lấn tối thiểu. Gây tê tại chỗ là tiêu chuẩn, gây mê tĩnh mạch có sẵn.' }
         ]
@@ -249,17 +249,17 @@ const LANGS = {
         ]
       },
       laminate: {
-        title: 'Dán Sứ Laminate & Glownate Cheonan | Mài Răng Tối Thiểu · Bảo Hành 10 Năm — Nha Khoa Seoul BD',
-        desc: 'Dán sứ laminate cao cấp và Glownate (thương hiệu độc quyền) tại Nha khoa Seoul BD, Cheonan. Mài răng tối thiểu, bảo hành 10 năm, từ 500.000₩/răng. Không phí môi giới. ☎+82-41-415-2892',
+        title: 'Dán Sứ Laminate & Glownate Cheonan | Mài Răng Tối Thiểu · Bảo Hành 5 Năm — Nha Khoa Seoul BD',
+        desc: 'Dán sứ laminate cao cấp và Glownate (thương hiệu độc quyền) tại Nha khoa Seoul BD, Cheonan. Mài răng tối thiểu, bảo hành 5 năm, 800.000₩/răng. Không phí môi giới. ☎+82-41-415-2892',
         h1: 'Dán Sứ Laminate & Glownate',
-        subtitle: 'Thương Hiệu Veneer Cao Cấp Hàn Quốc · Mài Tối Thiểu · Bảo Hành 10 Năm',
+        subtitle: 'Thương Hiệu Veneer Cao Cấp Hàn Quốc · Mài Tối Thiểu · Bảo Hành 5 Năm',
         badge: '💎 Glownate — Độc Quyền Seoul BD',
         sections: {
           why: { title: 'Tại Sao Chọn Glownate?', items: [
             { icon: 'fa-gem', t: 'Thương Hiệu Cao Cấp Độc Quyền', d: 'Glownate là kỹ thuật veneer độc quyền của Nha khoa Seoul BD — CHỈ có ở đây trên toàn thế giới.' },
             { icon: 'fa-shield-halved', t: 'Mài Răng Tối Thiểu', d: 'Bảo tồn tối đa cấu trúc răng tự nhiên. Sứ siêu mỏng cho vẻ đẹp tự nhiên.' },
-            { icon: 'fa-certificate', t: 'Bảo Hành 10 Năm', d: 'Bảo hành hàng đầu ngành được hỗ trợ bởi phòng lab nha khoa tại chỗ.' },
-            { icon: 'fa-won-sign', t: 'Từ 500.000₩/Răng', d: 'Chất lượng cao cấp với giá hợp lý. Không phụ phí cho bệnh nhân quốc tế.' }
+            { icon: 'fa-certificate', t: 'Bảo Hành 5 Năm', d: 'Bảo hành được hỗ trợ bởi phòng lab nha khoa tại chỗ.' },
+            { icon: 'fa-won-sign', t: '800.000₩/Răng', d: 'Chất lượng cao cấp với giá hợp lý. Không phụ phí cho bệnh nhân quốc tế.' }
           ]},
           access: { title: 'Địa Điểm', items: [
             '🚄 Ga KTX Cheonan-Asan → 10 phút taxi',
@@ -270,7 +270,7 @@ const LANGS = {
         },
         faq: [
           { q: 'Glownate là gì?', a: 'Glownate là thương hiệu dán sứ veneer cao cấp độc quyền của Nha khoa Seoul BD, được phát triển bởi BS. Hyun Jeong-min.' },
-          { q: 'Chi phí dán sứ laminate là bao nhiêu?', a: 'Laminate từ 500.000₩/răng. Glownate cao cấp 800.000₩/răng. Cùng giá cho tất cả bệnh nhân.' }
+          { q: 'Chi phí dán sứ laminate là bao nhiêu?', a: 'Glownate 800.000₩/răng (giá duy nhất). Cùng giá cho tất cả bệnh nhân.' }
         ]
       }
     }
@@ -299,7 +299,7 @@ const LANGS = {
           treatments: { title: '診療内容', items: [
             { icon: 'fa-tooth', t: 'インプラント', d: '6つの専用手術室 · ナビゲーション手術 · 即日荷重可能', link: '/jp/implant' },
             { icon: 'fa-teeth', t: 'インビザライン', d: 'ダイヤモンドプロバイダー · ソウル大矯正専門医 · 3Dシミュレーション', link: '/jp/invisalign' },
-            { icon: 'fa-sparkles', t: 'ラミネートベニア / グロウネイト', d: '最小限の削り · 10年保証 · 1本50万ウォン～', link: '/jp/' },
+            { icon: 'fa-sparkles', t: 'ラミネートベニア / グロウネイト', d: '最小限の削り · 5年保証 · 1本80万ウォン', link: '/jp/' },
             { icon: 'fa-teeth-open', t: '一般歯科', d: '虫歯治療、親知らず抜歯、スケーリング、歯周治療、クラウン' }
           ]},
           access: { title: 'アクセス', items: [
@@ -316,7 +316,7 @@ const LANGS = {
         },
         faq: [
           { q: '日本語対応のスタッフはいますか？', a: '基本的な英語でのコミュニケーションが可能です。翻訳アプリのサポートもご利用いただけます。' },
-          { q: 'インプラントの費用はいくらですか？', a: 'インプラントは1本80万～150万ウォン（約87,000～163,000円）です。外国人も韓国人と同じ料金です。' },
+          { q: 'インプラントの費用はいくらですか？', a: 'インプラントは1本80万～160万ウォン（約87,000～174,000円）です。外国人も韓国人と同じ料金です。' },
           { q: '予約は必要ですか？', a: '予約なしでも対応可能ですが、事前予約をおすすめします。☎+82-41-415-2892' }
         ]
       },
@@ -341,7 +341,7 @@ const LANGS = {
           ]}
         },
         faq: [
-          { q: 'インプラントの費用は？', a: '1本80万～150万ウォン（約87,000～163,000円）。フィクスチャーの種類と骨の状態により異なります。外国人も韓国人と同一料金。' },
+          { q: 'インプラントの費用は？', a: '1本80万～160万ウォン（約87,000～174,000円）。フィクスチャーの種類と骨の状態により異なります。外国人も韓国人と同一料金。' },
           { q: '治療期間はどのくらい？', a: '通常3～6ヶ月（2～3回の通院）。即日インプラントも対応可能。' }
         ]
       },
@@ -396,7 +396,7 @@ const LANGS = {
           treatments: { title: '诊疗项目', items: [
             { icon: 'fa-tooth', t: '种植牙', d: '6间专用手术室 · 导航手术 · 即刻负重', link: '/cn/implant' },
             { icon: 'fa-teeth', t: '隐适美', d: '钻石供应商 · 首尔大学正畸专家 · 3D ClinCheck模拟', link: '/cn/invisalign' },
-            { icon: 'fa-sparkles', t: '瓷贴面 / 格洛内特', d: '微创备牙 · 10年质保 · 每颗50万韩元起', link: '/cn/' },
+            { icon: 'fa-sparkles', t: '瓷贴面 / 格洛内特', d: '微创备牙 · 5年质保 · 每颗80万韩元', link: '/cn/' },
             { icon: 'fa-teeth-open', t: '综合牙科', d: '龋齿治疗、智齿拔除、洁牙、牙周治疗、牙冠' }
           ]},
           access: { title: '交通指南', items: [
@@ -413,7 +413,7 @@ const LANGS = {
         },
         faq: [
           { q: '有会说中文的工作人员吗？', a: '我们提供基本英语沟通，也支持翻译应用。您可以在就诊时使用翻译APP。' },
-          { q: '种植牙费用是多少？', a: '种植牙每颗80万～150万韩元（约4,200～7,900元人民币）。外国人与韩国患者同价。' },
+          { q: '种植牙费用是多少？', a: '种植牙每颗80万～160万韩元（约4,200～8,300元人民币）。外国人与韩国患者同价。' },
           { q: '需要预约吗？', a: '建议提前预约以减少等待时间。☎+82-41-415-2892 或访问 bdbddc.com/reservation' }
         ]
       },
@@ -438,7 +438,7 @@ const LANGS = {
           ]}
         },
         faq: [
-          { q: '种植牙费用是多少？', a: '每颗80万～150万韩元（约4,200～7,900元人民币），视种植体品牌和骨骼状况而定。外国人与韩国患者同价。' },
+          { q: '种植牙费用是多少？', a: '每颗80万～160万韩元（约4,200～8,300元人民币），视种植体品牌和骨骼状况而定。外国人与韩国患者同价。' },
           { q: '治疗需要多长时间？', a: '标准种植牙需3-6个月（2-3次就诊）。即刻种植适用于符合条件的病例。' }
         ]
       },
@@ -493,7 +493,7 @@ const LANGS = {
           treatments: { title: 'การรักษาของเรา', items: [
             { icon: 'fa-tooth', t: 'รากฟันเทียม', d: 'ห้องผ่าตัดเฉพาะทาง 6 ห้อง · การผ่าตัดนำทาง · สามารถใส่ฟันได้ทันที' },
             { icon: 'fa-teeth', t: 'Invisalign', d: 'Diamond Provider · ทันตแพทย์จัดฟันเฉพาะทาง · จำลอง 3D ClinCheck' },
-            { icon: 'fa-sparkles', t: 'วีเนียร์ลามิเนต / Glownate', d: 'เตรียมฟันน้อยที่สุด · รับประกัน 10 ปี · เริ่มต้น ₩500,000/ซี่' },
+            { icon: 'fa-sparkles', t: 'วีเนียร์ลามิเนต / Glownate', d: 'เตรียมฟันน้อยที่สุด · รับประกัน 5 ปี · ₩800,000/ซี่' },
             { icon: 'fa-teeth-open', t: 'ทันตกรรมทั่วไป', d: 'อุดฟัน ถอนฟันคุด ขูดหินปูน รักษาเหงือก ครอบฟัน' }
           ]},
           access: { title: 'วิธีเดินทาง', items: [
@@ -505,7 +505,7 @@ const LANGS = {
         },
         faq: [
           { q: 'มีพนักงานพูดภาษาไทยไหม?', a: 'เราสื่อสารภาษาอังกฤษพื้นฐานได้ และสนับสนุนแอปแปลภาษา คุณสามารถใช้แอปแปลภาษาได้ระหว่างการรักษา' },
-          { q: 'ค่ารากฟันเทียมเท่าไหร่?', a: 'รากฟันเทียมราคา 800,000₩ ถึง 1,500,000₩ ต่อซี่ ชาวต่างชาติจ่ายราคาเดียวกับคนเกาหลี' }
+          { q: 'ค่ารากฟันเทียมเท่าไหร่?', a: 'รากฟันเทียมราคา 800,000₩ ถึง 1,600,000₩ ต่อซี่ ชาวต่างชาติจ่ายราคาเดียวกับคนเกาหลี' }
         ]
       }
     }
@@ -534,7 +534,7 @@ const LANGS = {
           treatments: { title: 'Наши услуги', items: [
             { icon: 'fa-tooth', t: 'Имплантация', d: '6 операционных · Навигационная хирургия · Возможна немедленная нагрузка' },
             { icon: 'fa-teeth', t: 'Invisalign', d: 'Diamond Provider · Ортодонт из SNU · 3D-моделирование ClinCheck' },
-            { icon: 'fa-sparkles', t: 'Виниры / Glownate', d: 'Минимальная обточка · Гарантия 10 лет · От ₩500 000/зуб' },
+            { icon: 'fa-sparkles', t: 'Виниры / Glownate', d: 'Минимальная обточка · Гарантия 5 лет · ₩800 000/зуб' },
             { icon: 'fa-teeth-open', t: 'Общая стоматология', d: 'Лечение кариеса, удаление зубов мудрости, чистка, лечение дёсен' }
           ]},
           access: { title: 'Как добраться', items: [
@@ -546,7 +546,7 @@ const LANGS = {
         },
         faq: [
           { q: 'Есть русскоговорящий персонал?', a: 'Мы общаемся на базовом английском и поддерживаем приложения-переводчики. Вы можете использовать переводчик во время визита.' },
-          { q: 'Сколько стоит имплантация?', a: 'Имплантация — от 800 000₩ до 1 500 000₩ за зуб. Иностранцы платят так же, как корейские пациенты.' }
+          { q: 'Сколько стоит имплантация?', a: 'Имплантация — от 800 000₩ до 1 600 000₩ за зуб. Иностранцы платят так же, как корейские пациенты.' }
         ]
       }
     }

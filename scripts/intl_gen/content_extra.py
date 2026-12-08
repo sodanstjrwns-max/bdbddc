@@ -83,7 +83,7 @@ EXTRA['/en/laminate'] = [
    [('Best for',''),'Shape + color + minor gaps','Broken / root-canaled teeth','Color only'],
    [('Tooth reduction',''),('0.3–0.5mm (minimal)','good'),('Full-circumference prep','bad'),('None','good')],
    [('Durability',''),'10–15+ yrs','10–15+ yrs',('Touch-up every 1–2 yrs','bad')],
-   [('Price / tooth',''),'₩600K–800K','₩550K',('₩300K (whole mouth)','good')],
+   [('Price / tooth',''),'₩800K','₩550K–700K',('₩300K (whole mouth)','good')],
    [('Time',''),('2–3 days','good'),'3–5 days','1 visit'],
   ]},
  {'type':'cards','alt':True,'label':'Caring for Veneers','h2':'Make Your Glownate Last 15 Years',
@@ -212,13 +212,13 @@ EXTRA['/jp/invisalign'] = [
 EXTRA['/jp/pricing'] = [
  {'type':'cards','label':'なぜこの価格?','h2':'品質を落とさずに価格を抑えられる3つの理由',
   'cards':[
-   {'icon':'fas fa-gears','t':'院内デジタル技工所','d':'クラウン・補綴物を2Fの自社技工所で製作 — 外注技工所のマージンがゼロ。ジルコニアクラウン55万₩(約6万円)が可能な理由です。'},
+   {'icon':'fas fa-gears','t':'院内デジタル技工所','d':'クラウン・補綴物を2Fの自社技工所で製作 — 外注技工所のマージンがゼロ。ジルコニアクラウン55万₩(約6万円)〜が可能な理由です。'},
    {'icon':'fas fa-chart-line','t':'症例数によるスケールメリット','d':'年間120億₩規模・400坪の大型医院 — 材料の大量仕入れと専門分業で1件あたりのコストを削減。'},
    {'icon':'fas fa-handshake-slash','t':'ブローカー・仲介手数料なし','d':'医療ツーリズム仲介業者を通さない直接予約 — 仲介手数料(通常20〜30%)分がそのまま患者様の節約に。'},
   ]},
  {'type':'faq','alt':True,'label':'お支払いのヒント','h2':'賢く治療費を抑えるQ&A',
   'faqs':[
-   ('日本の歯科と比べてどのくらい安いですか?','例えばインプラント:日本の自由診療は1本40〜60万円が相場ですが、当院はオステムCA 80万₩(約8.7万円)〜ストローマンBLX 160万₩(約17.4万円)。ジルコニアクラウンは日本の10〜15万円に対し55万₩(約6万円)です。'),
+   ('日本の歯科と比べてどのくらい安いですか?','例えばインプラント:日本の自由診療は1本40〜60万円が相場ですが、当院はオステムCA 80万₩(約8.7万円)〜ストローマンBLX 160万₩(約17.4万円)。ジルコニアクラウンは日本の10〜15万円に対し55万〜70万₩(約6万〜7.6万円)です。'),
    ('支払い方法は?','現金(ウォン)、クレジットカード(VISA/Master/JCB/AMEX)がご利用いただけます。カードなら両替不要でレートも良好です。'),
    ('見積もりは事前にもらえますか?','はい。パノラマX線データやお口の写真をお送りいただければ、来韓前に日本語の概算見積もりをお出しします。来院後の検査で確定見積もりとなります。'),
    ('追加費用が発生することは?','骨移植(30万〜50万₩)や上顎洞挙上(50万〜100万₩)が必要な場合のみ。必要性と費用は手術前に必ずご説明し、同意なしに進めることはありません。'),
@@ -323,13 +323,13 @@ EXTRA['/cn/invisalign'] = [
 EXTRA['/cn/pricing'] = [
  {'type':'cards','label':'为什么这个价格?','h2':'不降品质也能降价格的3个理由',
   'cards':[
-   {'icon':'fas fa-gears','t':'院内数字技工所','d':'牙冠、修复体在2楼自有技工所制作 — 零外包加价。全锆冠55万₩(约2,900元)就是这么来的。'},
+   {'icon':'fas fa-gears','t':'院内数字技工所','d':'牙冠、修复体在2楼自有技工所制作 — 零外包加价。全锆冠55万₩(约2,900元)起就是这么来的。'},
    {'icon':'fas fa-chart-line','t':'规模效应','d':'年营收120亿₩、1,300㎡的大型医院 — 材料批量采购 + 专科分工,摊薄每例成本。'},
    {'icon':'fas fa-handshake-slash','t':'无中介、无回扣','d':'不经医疗旅游中介直接预约 — 省下的中介费(通常20–30%)直接让利给患者。'},
   ]},
  {'type':'faq','alt':True,'label':'省钱攻略','h2':'聪明省下治疗费的Q&A',
   'faqs':[
-   ('比国内便宜多少?','以种植牙为例:国内一线城市士卓曼植体普遍1.5万–2.5万元/颗,本院士卓曼BLX 160万₩(约8,300元);奥齿泰CA仅80万₩(约4,200元)。全锆冠国内3,000–8,000元,本院55万₩(约2,900元)。'),
+   ('比国内便宜多少?','以种植牙为例:国内一线城市士卓曼植体普遍1.5万–2.5万元/颗,本院士卓曼BLX 160万₩(约8,300元);奥齿泰CA仅80万₩(约4,200元)。全锆冠国内3,000–8,000元,本院55万—70万₩(约2,900–3,600元)。'),
    ('支持哪些付款方式?','支持微信支付、支付宝、银联卡、VISA/Master信用卡及现金(韩元) — 中国患者付款零障碍。'),
    ('能提前拿到报价吗?','可以。通过微信发送全景X光片或口腔照片,来韩前即可收到中文预估报价,到院检查后出具最终报价。'),
    ('会有隐藏费用吗?','只有需要植骨(30万–50万₩)或上颌窦提升(50万–100万₩)时才产生附加费,且术前一定说明并征得同意后才进行。'),
@@ -438,7 +438,7 @@ EXTRA['/vi/laminate'] = [
    [('Mài răng',''),('Rất ít (0,3–0,5mm mặt ngoài)','good'),('Mài toàn bộ quanh răng','bad'),('Không mài','good')],
    [('Khắc phục',''),'Màu, hình dáng, khe hở nhỏ','Răng vỡ lớn, đã điều trị tủy','Chỉ thay đổi màu răng'],
    [('Độ bền',''),'10–15 năm','10–15+ năm','1–3 năm (cần duy trì)'],
-   [('Chi phí / răng',''),'Ceramic 350.000₩~','Zirconia 550.000₩','300.000₩ (+VAT, trọn liệu trình)'],
+   [('Chi phí / răng',''),'Glownate 800.000₩','Zirconia 550.000–700.000₩','300.000₩ (+VAT, trọn liệu trình)'],
    [('Phù hợp khi',''),'Muốn đẹp răng cửa, đổi màu-dáng','Răng hư tổn nặng cần bảo vệ','Răng đều đẹp, chỉ muốn trắng hơn'],
   ]},
  {'type':'cards','alt':True,'label':'Giữ veneer bền lâu','h2':'4 thói quen giúp mặt dán sứ bền 15 năm',
@@ -453,7 +453,7 @@ EXTRA['/vi/laminate'] = [
 EXTRA['/vi/pricing'] = [
  {'type':'cards','label':'Vì sao giá tốt?','h2':'3 lý do giá hợp lý mà chất lượng không đổi',
   'cards':[
-   {'icon':'fas fa-gears','t':'Labo kỹ thuật số trong viện','d':'Răng sứ được chế tác ngay tại labo tầng 2 — không mất phí trung gian labo ngoài. Đó là lý do răng sứ zirconia chỉ 550.000₩.'},
+   {'icon':'fas fa-gears','t':'Labo kỹ thuật số trong viện','d':'Răng sứ được chế tác ngay tại labo tầng 2 — không mất phí trung gian labo ngoài. Đó là lý do răng sứ zirconia chỉ từ 550.000₩.'},
    {'icon':'fas fa-chart-line','t':'Quy mô lớn','d':'Bệnh viện 1.300㎡, doanh thu 12 tỷ₩/năm — mua vật liệu số lượng lớn + phân công chuyên khoa giúp giảm chi phí mỗi ca.'},
    {'icon':'fas fa-handshake-slash','t':'Không qua môi giới','d':'Đặt lịch trực tiếp, không qua trung gian — khoản hoa hồng môi giới (thường 20–30%) được trả lại cho bệnh nhân.'},
   ]},
@@ -549,7 +549,7 @@ EXTRA['/th/implant'] = [
 EXTRA['/th/pricing'] = [
  {'type':'cards','label':'ทำไมราคานี้?','h2':'3 เหตุผลที่ราคาดีโดยคุณภาพไม่ลด',
   'cards':[
-   {'icon':'fas fa-gears','t':'แล็บดิจิทัลในโรงพยาบาล','d':'ครอบฟันและฟันปลอมผลิตที่แล็บชั้น 2 ของเราเอง — ไม่มีค่าคนกลางแล็บนอก ครอบเซอร์โคเนีย 550,000₩ จึงเป็นไปได้'},
+   {'icon':'fas fa-gears','t':'แล็บดิจิทัลในโรงพยาบาล','d':'ครอบฟันและฟันปลอมผลิตที่แล็บชั้น 2 ของเราเอง — ไม่มีค่าคนกลางแล็บนอก ครอบเซอร์โคเนีย 550,000–700,000₩ จึงเป็นไปได้'},
    {'icon':'fas fa-chart-line','t':'ขนาดใหญ่ = ต้นทุนต่อเคสต่ำ','d':'โรงพยาบาล 1,300㎡ รายได้ 12,000 ล้าน₩/ปี — ซื้อวัสดุจำนวนมาก + แบ่งงานเฉพาะทาง ทำให้ต้นทุนต่อเคสถูกลง'},
    {'icon':'fas fa-handshake-slash','t':'ไม่มีนายหน้า','d':'จองตรงกับโรงพยาบาล ไม่ผ่านเอเจนซี่ — ค่าคอมมิชชั่น (ปกติ 20–30%) กลายเป็นส่วนลดให้คนไข้แทน'},
   ]},
@@ -633,7 +633,7 @@ EXTRA['/ru/implant'] = [
 EXTRA['/ru/pricing'] = [
  {'type':'cards','label':'Почему такие цены?','h2':'3 причины низких цен без потери качества',
   'cards':[
-   {'icon':'fas fa-gears','t':'Собственная цифровая лаборатория','d':'Коронки и протезы изготавливаются в нашей лаборатории на 2 этаже — ноль наценки сторонних лабораторий. Поэтому циркониевая коронка стоит 550 000₩.'},
+   {'icon':'fas fa-gears','t':'Собственная цифровая лаборатория','d':'Коронки и протезы изготавливаются в нашей лаборатории на 2 этаже — ноль наценки сторонних лабораторий. Поэтому циркониевая коронка стоит от 550 000₩.'},
    {'icon':'fas fa-chart-line','t':'Эффект масштаба','d':'Клиника площадью 1 300 м² с оборотом 12 млрд₩ в год — оптовые закупки материалов и разделение труда снижают себестоимость каждого случая.'},
    {'icon':'fas fa-handshake-slash','t':'Без посредников','d':'Запись напрямую, без медицинских агентств — комиссия посредников (обычно 20–30%) остаётся в вашем кармане.'},
   ]},
@@ -673,13 +673,13 @@ QA = {}
 QA['/en/'] = {'q':'Is there an English-speaking dentist near Camp Humphreys and Cheonan?',
  'a':'Yes — <b>Seoul BD Dental</b> in Cheonan (25 min from Camp Humphreys, 10 min from KTX Cheonan-Asan) has <b>15 Seoul National University-trained dentists</b>, English-speaking coordinators, and is open <b>365 days a year</b>. Foreigners pay exactly the same published prices as Korean patients — no "foreigner markup," no broker fees.'}
 QA['/en/implant'] = {'q':'How much does a dental implant cost in Korea?',
- 'a':'At Seoul BD Dental in Cheonan, a dental implant costs <b>₩800,000–1,600,000 per tooth</b> (about $600–1,200): Osstem CA ₩800K, Osstem SOI ₩1.0M, Straumann BLX ₩1.6M — fixture, abutment and zirconia-line crown included in the quoted plan. Bone graft, if needed, adds ₩300–500K. That is roughly <b>60–75% less than typical US prices</b> ($3,000–5,000).'}
+ 'a':'At Seoul BD Dental in Cheonan, a dental implant costs <b>₩800,000–1,600,000 per tooth</b> (about $600–1,200): Osstem CA ₩800K, Osstem SOI ₩1.0M, Megagen BlueDiamond ₩1.3M, Straumann BLX ₩1.6M — fixture, abutment and zirconia-line crown included in the quoted plan. Bone graft, if needed, adds ₩300–500K. That is roughly <b>60–75% less than typical US prices</b> ($3,000–5,000).'}
 QA['/en/invisalign'] = {'q':'How much is Invisalign in Korea?',
  'a':'Invisalign at Seoul BD Dental starts at <b>₩3,000,000 (Express)</b> and runs to <b>₩7,000,000 (Comprehensive)</b> — roughly half typical US pricing. Treatment is led by SNU-trained orthodontists with 3D ClinCheck simulation, and remote monitoring cuts in-person visits to every 6–10 weeks.'}
 QA['/en/laminate'] = {'q':'How much do porcelain veneers cost in Korea?',
- 'a':'Porcelain veneers at Seoul BD Dental cost <b>₩600,000–800,000 per tooth</b> (Glownate Light/Premium) — vs $1,500–2,500 in the US. Thanks to the in-house digital lab, a full smile makeover is completed in <b>2–3 visits over 2–3 days</b>, fitting a normal leave schedule.'}
+ 'a':'Porcelain veneers at Seoul BD Dental cost <b>₩800,000 per tooth</b> (Glownate, single flat price) — vs $1,500–2,500 in the US. Thanks to the in-house digital lab, a full smile makeover is completed in <b>2–3 visits over 2–3 days</b>, fitting a normal leave schedule.'}
 QA['/en/pricing'] = {'q':'How much does dental treatment cost in Korea for foreigners?',
- 'a':'Foreigners pay the <b>same published prices as Koreans</b> at Seoul BD Dental: implants ₩800K–1.6M, Invisalign ₩3–7M, veneers ₩600–800K, zirconia crown ₩550K, fillings ₩50–250K, scaling ₩60K (or ~₩15–20K once a year with Korean NHIS). Every plan is itemized in English before treatment starts — no hidden fees.'}
+ 'a':'Foreigners pay the <b>same published prices as Koreans</b> at Seoul BD Dental: implants ₩800K–1.6M, Invisalign ₩3–7M, veneers ₩800K, zirconia crown ₩550–700K, fillings ₩50–250K, scaling ₩60K (or ~₩15–20K once a year with Korean NHIS). Every plan is itemized in English before treatment starts — no hidden fees.'}
 QA['/en/directions'] = {'q':'How do I get to Seoul BD Dental from Camp Humphreys or Seoul?',
  'a':'From <b>Camp Humphreys: about 25–30 min by car</b> (navigate to "서울비디치과" or 14 Buldang 34-gil, Cheonan). From Seoul: <b>KTX to Cheonan-Asan (~35 min)</b>, then a 10-min taxi. Free underground parking on site; the clinic is open 365 days a year.'}
 QA['/en/reservation'] = {'q':'How do I book a dental appointment in English in Korea?',
@@ -687,9 +687,9 @@ QA['/en/reservation'] = {'q':'How do I book a dental appointment in English in K
 
 # ── JP (해외 거주: 의료관광) ──
 QA['/jp/dental'] = {'q':'韓国の歯科は日本よりどのくらい安いですか?',
- 'a':'ソウルBD歯科(天安)では、インプラント1本<b>80万〜160万₩(約8.7万〜17.4万円)</b>、ジルコニアクラウン55万₩(約6万円)、セラミックベニア60万〜80万₩ — 日本の自由診療の<b>3分の1〜半額程度</b>です。ソウル大出身の歯科医15名、365日診療、日本人価格の上乗せは一切ありません。ソウル駅からKTXで約35分+タクシー10分です。'}
+ 'a':'ソウルBD歯科(天安)では、インプラント1本<b>80万〜160万₩(約8.7万〜17.4万円)</b>、ジルコニアクラウン55万〜70万₩(約6万〜7.6万円)、グロウネイト(セラミックベニア)80万₩ — 日本の自由診療の<b>3分の1〜半額程度</b>です。ソウル大出身の歯科医15名、365日診療、日本人価格の上乗せは一切ありません。ソウル駅からKTXで約35分+タクシー10分です。'}
 QA['/jp/implant'] = {'q':'韓国でインプラントを受けるといくらかかりますか?',
- 'a':'ソウルBD歯科のインプラントは1本<b>80万₩(約8.7万円)〜160万₩(約17.4万円)</b> — オステムCA 80万₩、オステムSOI 100万₩、ストローマンBLX 160万₩。日本の相場(1本40〜60万円)の<b>約3分の1</b>です。手術は独立手術室6室・エアシャワー完備の4Fインプラントセンターで行い、最短2回の訪韓で完了するプランもあります。'}
+ 'a':'ソウルBD歯科のインプラントは1本<b>80万₩(約8.7万円)〜160万₩(約17.4万円)</b> — オステムCA 80万₩、オステムSOI 100万₩、メガジェン ブルーダイヤモンド 130万₩、ストローマンBLX 160万₩。日本の相場(1本40〜60万円)の<b>約3分の1</b>です。手術は独立手術室6室・エアシャワー完備の4Fインプラントセンターで行い、最短2回の訪韓で完了するプランもあります。'}
 QA['/jp/invisalign'] = {'q':'韓国でインビザライン矯正は安いですか?',
  'a':'はい。ソウルBD歯科のインビザラインは<b>300万₩(約33万円)〜700万₩(約76万円)</b> — 日本の相場(80〜120万円)より大幅に抑えられます。ソウル大出身の矯正医が3D ClinCheckで治療計画を立て、遠隔モニタリング併用なら来韓は数ヶ月に1回で済みます。'}
 QA['/jp/pricing'] = {'q':'韓国の歯科治療費はなぜ安いのですか?',
@@ -699,9 +699,9 @@ QA['/jp/travel-guide'] = {'q':'日本から韓国の歯科に通院するには�
 
 # ── CN (해외 거주 + 재한 중국인) ──
 QA['/cn/dental'] = {'q':'韩国看牙比中国便宜吗?质量怎么样?',
- 'a':'首尔BD牙科(天安)种植牙<b>80万–160万₩(约4,200–8,300元)</b>,全锆冠55万₩(约2,900元) — 与国内一线城市私立诊所相比约省30–50%,且全部由<b>15名首尔大学出身的牙医</b>诊疗,感染管理达大学医院级别。365天开诊,外国人与韩国人同价,无中介加价。'}
+ 'a':'首尔BD牙科(天安)种植牙<b>80万–160万₩(约4,200–8,300元)</b>,全锆冠55万—70万₩(约2,900–3,600元) — 与国内一线城市私立诊所相比约省30–50%,且全部由<b>15名首尔大学出身的牙医</b>诊疗,感染管理达大学医院级别。365天开诊,外国人与韩国人同价,无中介加价。'}
 QA['/cn/implant'] = {'q':'在韩国种一颗牙多少钱?',
- 'a':'首尔BD牙科种植牙每颗<b>80万₩(约4,200元)–160万₩(约8,300元)</b>:奥齿泰CA 80万₩、奥齿泰SOI 100万₩、士卓曼BLX 160万₩。手术在4楼种植中心(6间独立手术室+风淋感染管理)进行,符合条件可<b>即拔即种当天戴牙</b>,最短2次访韩完成全程。'}
+ 'a':'首尔BD牙科种植牙每颗<b>80万₩(约4,200元)–160万₩(约8,300元)</b>:奥齿泰CA 80万₩、奥齿泰SOI 100万₩、美格真BlueDiamond 130万₩(约6,800元)、士卓曼BLX 160万₩。手术在4楼种植中心(6间独立手术室+风淋感染管理)进行,符合条件可<b>即拔即种当天戴牙</b>,最短2次访韩完成全程。'}
 QA['/cn/invisalign'] = {'q':'韩国隐适美多少钱?比国内便宜吗?',
  'a':'首尔BD牙科隐适美<b>300万₩(约1.6万元)–700万₩(约3.6万元)</b>,由首尔大学出身正畸医师全程负责,3D ClinCheck方案先看效果再开始。支持远程监控+一次领取多副牙套,在中国也能继续矫正,几个月来韩一次即可。'}
 QA['/cn/pricing'] = {'q':'韩国牙科为什么能这么便宜?',
@@ -713,13 +713,13 @@ QA['/cn/travel-guide'] = {'q':'从中国来韩国看牙怎么安排行程?',
 QA['/vi/'] = {'q':'Ở Cheonan có nha khoa nào tốt cho người Việt không?',
  'a':'Có — <b>Seoul BD Dental</b> ở Buldang-dong, Cheonan (15–25 phút từ KCN Asan/Tangjeong) có <b>15 bác sĩ tốt nghiệp ĐH Quốc gia Seoul</b>, mở cửa <b>365 ngày kể cả cuối tuần</b> — phù hợp người làm ca. Người Việt trả đúng giá niêm yết như người Hàn, dùng được bảo hiểm NHIS, hỗ trợ app phiên dịch.'}
 QA['/vi/implant'] = {'q':'Trồng răng implant ở Hàn Quốc giá bao nhiêu?',
- 'a':'Tại Seoul BD Dental, implant giá <b>800.000₩–1.600.000₩/răng</b>: Osstem CA 800.000₩, Osstem SOI 1 triệu₩, Straumann BLX 1,6 triệu₩ — đã gồm trụ, khớp nối và kế hoạch mão răng. Ghép xương (nếu cần) thêm 300.000–500.000₩. Có lịch mổ <b>thứ 7, chủ nhật, ngày lễ</b> — không cần xin nghỉ làm.'}
+ 'a':'Tại Seoul BD Dental, implant giá <b>800.000₩–1.600.000₩/răng</b>: Osstem CA 800.000₩, Osstem SOI 1 triệu₩, Megagen BlueDiamond 1,3 triệu₩, Straumann BLX 1,6 triệu₩ — đã gồm trụ, khớp nối và kế hoạch mão răng. Ghép xương (nếu cần) thêm 300.000–500.000₩. Có lịch mổ <b>thứ 7, chủ nhật, ngày lễ</b> — không cần xin nghỉ làm.'}
 QA['/vi/invisalign'] = {'q':'Niềng răng trong suốt Invisalign ở Hàn Quốc bao nhiêu tiền?',
  'a':'Invisalign tại Seoul BD Dental từ <b>3 triệu₩ (Express) đến 7 triệu₩ (Comprehensive)</b>, do bác sĩ chỉnh nha tốt nghiệp SNU phụ trách với mô phỏng 3D ClinCheck. Theo dõi từ xa qua ảnh điện thoại — chỉ cần đến viện 6–10 tuần/lần, hợp với người đi làm ca.'}
 QA['/vi/laminate'] = {'q':'Dán sứ veneer ở Hàn Quốc giá bao nhiêu?',
- 'a':'Mặt dán sứ Glownate tại Seoul BD Dental giá <b>600.000–800.000₩/răng</b>, hoàn thành trong <b>2–3 lần hẹn (2–3 ngày)</b> nhờ labo kỹ thuật số ngay trong viện. Mài răng tối thiểu 0,3–0,5mm, bảo hành rõ ràng, giá niêm yết không phát sinh.'}
+ 'a':'Mặt dán sứ Glownate tại Seoul BD Dental giá <b>800.000₩/răng (giá duy nhất)</b>, hoàn thành trong <b>2–3 lần hẹn (2–3 ngày)</b> nhờ labo kỹ thuật số ngay trong viện. Mài răng tối thiểu 0,3–0,5mm, bảo hành rõ ràng, giá niêm yết không phát sinh.'}
 QA['/vi/pricing'] = {'q':'Chi phí làm răng ở Hàn Quốc cho người nước ngoài là bao nhiêu?',
- 'a':'Người nước ngoài trả <b>đúng giá niêm yết như người Hàn</b>: implant 800.000₩–1,6 triệu₩, niềng Invisalign 3–7 triệu₩, dán sứ 600–800.000₩, mão zirconia 550.000₩, trám răng 50.000–250.000₩. Có <b>NHIS</b>: lấy cao răng chỉ ~15.000–20.000₩/năm, nhổ răng và điều trị nha chu cũng được giá bảo hiểm.'}
+ 'a':'Người nước ngoài trả <b>đúng giá niêm yết như người Hàn</b>: implant 800.000₩–1,6 triệu₩, niềng Invisalign 3–7 triệu₩, dán sứ Glownate 800.000₩, mão zirconia 550.000–700.000₩, trám răng 50.000–250.000₩. Có <b>NHIS</b>: lấy cao răng chỉ ~15.000–20.000₩/năm, nhổ răng và điều trị nha chu cũng được giá bảo hiểm.'}
 QA['/vi/directions'] = {'q':'Đường đi đến Seoul BD Dental Cheonan như thế nào?',
  'a':'Địa chỉ: <b>14 Buldang 34-gil, Seobuk-gu, Cheonan</b> (tìm "서울비디치과" trên Naver Map/Kakao Map). Từ ga KTX Cheonan-Asan: taxi 10 phút. Từ KCN Asan/Tangjeong: lái xe 15–25 phút. Trạm buýt "불당주공5단지" cách 1 phút đi bộ. Đỗ xe ngầm miễn phí.'}
 QA['/vi/faq'] = {'q':'Người Việt đi khám răng ở Hàn Quốc cần biết gì?',
@@ -729,9 +729,9 @@ QA['/vi/faq'] = {'q':'Người Việt đi khám răng ở Hàn Quốc cần bi�
 QA['/th/'] = {'q':'ที่ชอนันมีคลินิกทำฟันที่เหมาะกับคนไทยไหม?',
  'a':'มี — <b>Seoul BD Dental</b> ที่พุลดัง-ดง ชอนัน (15–25 นาทีจากนิคมอาซาน/ทังจอง) มี<b>ทันตแพทย์จบมหาวิทยาลัยแห่งชาติโซล 15 คน</b> เปิด <b>365 วันรวมเสาร์-อาทิตย์</b> เหมาะกับคนทำงานกะ คนไทยจ่ายราคาเดียวกับคนเกาหลีตามป้ายราคา ใช้ประกัน NHIS ได้ มีแอปแปลภาษาช่วย'}
 QA['/th/implant'] = {'q':'รากฟันเทียมที่เกาหลีราคาเท่าไหร่?',
- 'a':'ที่ Seoul BD Dental รากฟันเทียมซี่ละ <b>800,000₩–1,600,000₩</b>: Osstem CA 800,000₩, Osstem SOI 1 ล้าน₩, Straumann BLX 1.6 ล้าน₩ — รวมรากเทียม ข้อต่อ และแผนครอบฟันแล้ว ปลูกกระดูก (ถ้าจำเป็น) เพิ่ม 300,000–500,000₩ มีคิวผ่าตัด<b>เสาร์ อาทิตย์ วันหยุด</b> — ไม่ต้องลางาน'}
+ 'a':'ที่ Seoul BD Dental รากฟันเทียมซี่ละ <b>800,000₩–1,600,000₩</b>: Osstem CA 800,000₩, Osstem SOI 1 ล้าน₩, Megagen BlueDiamond 1.3 ล้าน₩, Straumann BLX 1.6 ล้าน₩ — รวมรากเทียม ข้อต่อ และแผนครอบฟันแล้ว ปลูกกระดูก (ถ้าจำเป็น) เพิ่ม 300,000–500,000₩ มีคิวผ่าตัด<b>เสาร์ อาทิตย์ วันหยุด</b> — ไม่ต้องลางาน'}
 QA['/th/pricing'] = {'q':'ทำฟันที่เกาหลีแพงไหมสำหรับคนต่างชาติ?',
- 'a':'ไม่แพงกว่าคนเกาหลี — คนต่างชาติจ่าย<b>ราคาเดียวกับคนเกาหลีตามป้ายราคา</b>: รากฟันเทียม 800,000₩–1.6 ล้าน₩, จัดฟันใส 3–7 ล้าน₩, วีเนียร์ 600,000–800,000₩, ครอบเซอร์โคเนีย 550,000₩, อุดฟัน 50,000–250,000₩ มี <b>NHIS</b>: ขูดหินปูนปีละครั้งแค่ ~15,000–20,000₩'}
+ 'a':'ไม่แพงกว่าคนเกาหลี — คนต่างชาติจ่าย<b>ราคาเดียวกับคนเกาหลีตามป้ายราคา</b>: รากฟันเทียม 800,000₩–1.6 ล้าน₩, จัดฟันใส 3–7 ล้าน₩, วีเนียร์ 800,000₩, ครอบเซอร์โคเนีย 550,000–700,000₩, อุดฟัน 50,000–250,000₩ มี <b>NHIS</b>: ขูดหินปูนปีละครั้งแค่ ~15,000–20,000₩'}
 QA['/th/directions'] = {'q':'ไป Seoul BD Dental ชอนันยังไง?',
  'a':'ที่อยู่: <b>14 Buldang 34-gil, Seobuk-gu, Cheonan</b> (ค้นหา "서울비디치과" ใน Naver Map/Kakao Map) จากสถานี KTX ชอนัน-อาซาน: แท็กซี่ 10 นาที จากนิคมอาซาน/ทังจอง: ขับรถ 15–25 นาที ป้ายรถเมล์ "불당주공5단지" เดิน 1 นาที มีที่จอดรถใต้ดินฟรี'}
 
@@ -739,9 +739,9 @@ QA['/th/directions'] = {'q':'ไป Seoul BD Dental ชอนันยังไ�
 QA['/ru/'] = {'q':'Есть ли в Чхонане стоматология для русскоязычных?',
  'a':'Да — <b>Seoul BD Dental</b> в районе Пульдан-дон, Чхонан (15–25 минут от промзоны Асан/Танчжон) с <b>15 врачами из Сеульского национального университета</b>, открыта <b>365 дней в году, включая выходные</b> — удобно для сменной работы. Иностранцы платят по тому же прейскуранту, что и корейцы, принимается страховка NHIS, помогает приложение-переводчик.'}
 QA['/ru/implant'] = {'q':'Сколько стоит имплант зуба в Корее?',
- 'a':'В Seoul BD Dental имплантация стоит <b>800 000–1 600 000₩ за зуб</b>: Osstem CA 800 000₩, Osstem SOI 1 млн₩, Straumann BLX 1,6 млн₩ — включая имплантат, абатмент и план коронки. Костная пластика (при необходимости) +300 000–500 000₩. Операции проводятся и <b>в субботу, воскресенье, праздники</b> — не нужно отпрашиваться с работы.'}
+ 'a':'В Seoul BD Dental имплантация стоит <b>800 000–1 600 000₩ за зуб</b>: Osstem CA 800 000₩, Osstem SOI 1 млн₩, Megagen BlueDiamond 1,3 млн₩, Straumann BLX 1,6 млн₩ — включая имплантат, абатмент и план коронки. Костная пластика (при необходимости) +300 000–500 000₩. Операции проводятся и <b>в субботу, воскресенье, праздники</b> — не нужно отпрашиваться с работы.'}
 QA['/ru/pricing'] = {'q':'Дорого ли лечить зубы в Корее иностранцу?',
- 'a':'Не дороже, чем корейцам — иностранцы платят <b>по единому опубликованному прейскуранту</b>: импланты 800 000₩–1,6 млн₩, Invisalign 3–7 млн₩, виниры 600 000–800 000₩, циркониевая коронка 550 000₩, пломбы 50 000–250 000₩. Со страховкой <b>NHIS</b> чистка камня раз в год — всего ~15 000–20 000₩.'}
+ 'a':'Не дороже, чем корейцам — иностранцы платят <b>по единому опубликованному прейскуранту</b>: импланты 800 000₩–1,6 млн₩, Invisalign 3–7 млн₩, виниры 800 000₩, циркониевая коронка 550 000–700 000₩, пломбы 50 000–250 000₩. Со страховкой <b>NHIS</b> чистка камня раз в год — всего ~15 000–20 000₩.'}
 QA['/ru/directions'] = {'q':'Как добраться до Seoul BD Dental в Чхонане?',
  'a':'Адрес: <b>14 Buldang 34-gil, Seobuk-gu, Cheonan</b> (ищите "서울비디치과" в Naver Map / Kakao Map). От вокзала KTX Чхонан-Асан: 10 минут на такси. От промзоны Асан/Танчжон: 15–25 минут на машине. Остановка «Пульдан Чжугон 5-данчжи» — 1 минута пешком. Бесплатная подземная парковка.'}
 
