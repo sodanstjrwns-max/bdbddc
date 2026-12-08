@@ -94,7 +94,7 @@ REGION_DATA = {
         'population': '약 10만', 'demographic': '백제 고도이자 대학도시',
         'whyChoose': '공주에서 천안까지 고속도로로 40분이면 도착합니다. 공주대학교 학생분들과 시민분들이 인비절라인, 라미네이트, 임플란트 상담으로 꾸준히 방문하고 계십니다.',
         'localContext': '공주대 학생분들의 인비절라인·심미치료 상담이 특히 많습니다.',
-        'extraReview': {'name': '문', 'text': '공주대 다니는데 친구들이랑 같이 교정 시작했어요. 학생 할인 상담도 친절해요.', 'tag': '공주대 학생', 'source': 'google'},
+        'extraReview': {'name': '문', 'text': '공주대 다니는데 친구들이랑 같이 교정 시작했어요.', 'tag': '공주대 학생', 'source': 'google'},
     },
     'cheongyang': {
         'name': '청양', 'distKm': 60, 'driveMin': 50, 'busMin': 75,

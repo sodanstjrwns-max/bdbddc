@@ -2142,7 +2142,7 @@ export function registerEnDictionary(app: Hono<any>) {
 <div class="ed-cats">${groups}</div>
 <section class="ed-cta">
 <h2>Not sure what you're dealing with?</h2>
-<p>Consultation in English, panoramic X-ray and 3D CT included. About 30 minutes from Camp Humphreys, open 365 days a year.</p>
+<p>Consultation in English. About 30 minutes from Camp Humphreys, open 365 days a year.</p>
 <div class="ed-btns">
 <a class="ed-btn ed-btn--gold" href="tel:${TEL}"><i class="fas fa-phone"></i> Call ${TEL}</a>
 <a class="ed-btn ed-btn--ghost" href="/en/reservation">Book online</a>
@@ -2252,7 +2252,7 @@ ${t.aka && t.aka.length ? `<p class="ed-aka">Also called: ${t.aka.map(esc).join(
 ${relHtml}
 <section class="ed-cta">
 <h2>Have this checked in English</h2>
-<p>Consultation with panoramic X-ray and 3D CT included, explained in English before anything starts. About 30 minutes from Camp Humphreys · open 365 days a year.</p>
+<p>Costs are explained in English before anything starts. About 30 minutes from Camp Humphreys · open 365 days a year.</p>
 <div class="ed-btns">
 <a class="ed-btn ed-btn--gold" href="tel:${TEL}"><i class="fas fa-phone"></i> Call ${TEL}</a>
 <a class="ed-btn ed-btn--ghost" href="/en/reservation">Book online</a>
