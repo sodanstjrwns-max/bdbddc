@@ -556,7 +556,7 @@ body>.case-detail{max-width:1320px;padding:clamp(24px,4vh,56px) clamp(20px,4.4vw
 .case-detail>section[style]>div[style*="grid"]{gap:clamp(12px,1.6vw,22px)!important}
 .case-detail>section[style]>div[style*="grid"]>a{border:1px solid var(--rn-line);border-radius:22px!important;box-shadow:none!important}
 .case-detail>section[style]>div[style*="grid"]>a>div:first-child{background:var(--rn-cream)!important}
-.case-detail>section[style]>div[style*="grid"]>a :is(h3,h4){font-size:1rem!important;font-weight:800!important;letter-spacing:-.035em;color:var(--rn-ink)!important}
+.case-detail>section[style]>div[style*="grid"]>a :is(h3,h4){font-size:1rem!important;font-weight:800!important;letter-spacing:-.035em;color:var(--rn-ink)!important;text-wrap:wrap}
 .case-detail>section[style]>div[style*="grid"]>a>div:last-child{padding:14px 16px 16px!important}
 .case-detail>section[style]>div[style*="flex-wrap:wrap"]>a{min-height:42px;padding:0 16px!important;border:1px solid var(--rn-line-2);box-shadow:none!important;color:var(--rn-ink);font-weight:700!important}
 @media(max-width:639px){
