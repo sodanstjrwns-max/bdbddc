@@ -4564,7 +4564,7 @@ app.get('/column/', async (c) => {
     return `<a href="/column/${colSlug(col)}" class="cc-card">
 ${thumbHtml}
 <div class="cc-body">
-<h3 class="cc-title">${col.title}</h3>
+<h2 class="cc-title">${col.title}</h2>
 <p class="cc-excerpt">${excerpt}</p>
 <div class="cc-footer">
 <div class="cc-author">
@@ -5530,7 +5530,7 @@ app.get('/jp/column/', async (c) => {
     return `<a href="/jp/column/${col.slug}" class="cc-card">
 ${thumbHtml}
 <div class="cc-body">
-<h3 class="cc-title">${col.title}</h3>
+<h2 class="cc-title">${col.title}</h2>
 <p class="cc-excerpt">${excerpt}</p>
 <div class="cc-footer"><div class="cc-author"><div class="cc-avatar">${avatarHtml}</div>
 <div class="cc-author-info"><span class="cc-author-name">${drName}</span><span class="cc-author-meta">${drSpec} · ${date}</span></div>
@@ -5963,15 +5963,15 @@ app.get('/cases/:param', async (c) => {
   const relatedCasesHtml = relatedCases.length > 0 ? `
 <!-- 관련 케이스 (같은 카테고리 — SEO 내부 링크) -->
 <section style="margin-top:36px;">
-<h3 style="font-size:1.05rem;font-weight:700;color:#333;margin-bottom:16px;display:flex;align-items:center;gap:8px;">
+<h2 style="font-size:1.05rem;font-weight:700;color:#333;margin-bottom:16px;display:flex;align-items:center;gap:8px;">
 <i class="fas fa-images" style="color:#c9a96e;"></i> ${catLabel} 관련 다른 사례
-</h3>
+</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;">
 ${relatedCases.map((rc: any) => {
   const rcThumb = safeImg(rc.beforeImage || rc.panBeforeImage || '')
   return `<a href="/cases/${caseSlug(rc)}" style="text-decoration:none;color:inherit;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);transition:transform .2s,box-shadow .2s;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 6px 20px rgba(107,66,38,.12)'" onmouseout="this.style.transform='';this.style.boxShadow='0 2px 8px rgba(0,0,0,.06)'">
   <div style="aspect-ratio:16/9;background:#f0ebe4;overflow:hidden;">${rcThumb ? `<img src="${rcThumb}" alt="${rc.title}" style="width:100%;height:100%;object-fit:cover;" loading="lazy">` : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"><i class="fas fa-tooth" style="font-size:1.5rem;color:#d4c5b3;"></i></div>'}</div>
-  <div style="padding:10px 12px;"><h4 style="font-size:.85rem;font-weight:600;color:#333;margin:0 0 4px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${rc.title}</h4>
+  <div style="padding:10px 12px;"><h3 class="heading-from-h4" style="font-size:.85rem;font-weight:600;color:#333;margin:0 0 4px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${rc.title}</h3>
   <span style="font-size:.75rem;color:#888;">${rc.doctorName || ''}</span></div>
 </a>`
 }).join('\n')}
@@ -5992,9 +5992,9 @@ ${relatedCases.map((rc: any) => {
   const caseRelatedTreatmentsHtml = `
 <!-- 관련 치료 + 네비게이션 내부 링크 (SEO 양방향 링크) -->
 <section style="margin-top:36px;padding:24px;background:#faf7f3;border-radius:16px;">
-<h3 style="font-size:1rem;font-weight:700;color:#333;margin-bottom:16px;display:flex;align-items:center;gap:8px;">
+<h2 style="font-size:1rem;font-weight:700;color:#333;margin-bottom:16px;display:flex;align-items:center;gap:8px;">
 <i class="fas fa-link" style="color:#c9a96e;"></i> 관련 진료 안내
-</h3>
+</h2>
 <div style="display:flex;flex-wrap:wrap;gap:10px;">
 ${[...caseTreatLinks, ...caseDefaultLinks].map(link => `<a href="${link.href}" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:#fff;color:#6B4226;border-radius:50px;text-decoration:none;font-size:.85rem;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.06);transition:all .2s;" onmouseover="this.style.background='#6B4226';this.style.color='#fff'" onmouseout="this.style.background='#fff';this.style.color='#6B4226'"><i class="${link.icon}"></i> ${link.label}</a>`).join('\n')}
 </div>
@@ -6113,7 +6113,7 @@ ${cs.panBeforeImage ? `<div class="case-img-box" onclick="openCaseLB(this)" data
 ${cs.panAfterImage ? `<div class="case-img-box" onclick="openCaseLB(this)" data-src="${safeImg(cs.panAfterImage)}" data-label="파노라마 After"><img src="${safeImg(cs.panAfterImage)}" alt="${cs.title} 파노라마 After — ${cs.doctorName}" loading="lazy"><span class="case-img-label after">After</span><span class="case-img-zoom"><i class="fas fa-search-plus"></i></span></div>` : ''}
 </div>
 </div>` : ''}
-${cs.description ? `<div class="case-desc"><h3 style="font-size:1rem;font-weight:700;color:#333;margin-bottom:8px;"><i class="fas fa-stethoscope" style="color:#c9a96e;margin-right:6px;"></i> 치료 설명</h3><p>${descText}</p></div>` : ''}
+${cs.description ? `<div class="case-desc"><h2 style="font-size:1rem;font-weight:700;color:#333;margin-bottom:8px;"><i class="fas fa-stethoscope" style="color:#c9a96e;margin-right:6px;"></i> 치료 설명</h2><p>${descText}</p></div>` : ''}
 <div class="case-cta">
 <p style="font-size:1.05rem;font-weight:600;margin-bottom:14px;">나도 이런 결과를 원한다면?</p>
 <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
