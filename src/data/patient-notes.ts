@@ -19824,6 +19824,318 @@ export const patientNotes: PatientNote[] = [
   ],
   "updated": "2026-12-11",
   "publishedAt": "2026-12-11T09:23:09+09:00"
+},
+{
+  "slug": "root-canal-retreatment-old-post-removal-risk",
+  "title": "재신경치료를 하려면 오래된 기둥을 빼야 한대요. 빼다가 뿌리가 부러질까 무서워요.",
+  "region": "천안",
+  "areaPath": "/area/cheonan",
+  "topic": "재신경치료의 포스트 제거",
+  "concern": "살리려고 시작한 치료 때문에 오히려 이를 잃을까 망설여집니다",
+  "description": "천안에서 오래된 포스트를 제거한 뒤 재신경치료를 권유받았을 때, 제거의 목적과 남은 치질, 의뢰·중단 기준, 근단수술 대안과 이후 수복 계획을 나누어 확인합니다.",
+  "situation": "천안에서 오래전에 씌운 치아를 다시 검사했더니, 안쪽 기둥을 빼고 재신경치료를 해야 한다는 말을 들었습니다. 기둥이 단단하게 붙어 있어 제거 중 뿌리가 다칠 수 있다니, 아픈 이를 살리고 싶은 마음과 건드리지 않고 싶은 마음 사이에서 결정을 못 하겠습니다.",
+  "answer": "포스트가 근관으로 들어가는 길을 막으면 재신경치료를 위해 제거가 필요할 수 있습니다. 하지만 제거 자체가 목표는 아닙니다. 남은 치아를 보존하면서 원인을 치료하고 다시 수복할 수 있는지를 함께 평가합니다. 제거 난도가 높다면 추가 평가나 의뢰, 적합한 경우 근단수술을 비교하되, 어떤 방법도 치아 보존을 미리 보장할 수는 없습니다.",
+  "checks": [
+    "재치료가 필요한 근거와 기둥을 제거하려는 목적을 구분해 듣습니다.",
+    "포스트의 형태·고정 방식과 남은 치아 중 확인된 부분, 아직 가려진 부분을 묻습니다.",
+    "제거를 멈추거나 다른 진료팀에 의뢰할 조건, 임시 보호와 최종 수복 계획을 확인합니다."
+  ],
+  "choices": [
+    {
+      "condition": "포스트 제거 뒤 근관 접근과 재수복이 가능하다고 평가된다면",
+      "option": "예상되는 위험과 치료 범위를 설명받고 비수술 재신경치료를 검토합니다.",
+      "limit": "기둥이 빠졌다는 사실만으로 감염 해결이나 최종 크라운의 유지가 보장되지는 않습니다."
+    },
+    {
+      "condition": "제거가 남은 치아에 큰 부담을 줄 수 있다면",
+      "option": "근관치료 분야의 추가 평가와 근단수술 가능성을 함께 상담합니다.",
+      "limit": "수술로 접근하기 어려운 위치나 보철 자체의 문제가 있으면 같은 대안을 적용하기 어렵습니다."
+    },
+    {
+      "condition": "제거 후에도 기능을 회복하기 어려운 손상이 확인된다면",
+      "option": "보존 시도의 한계와 발치가 필요한 근거, 이후 빠진 치아의 대안을 설명받습니다.",
+      "limit": "포스트가 있다는 이유만으로 처음부터 발치를 확정하는 뜻은 아닙니다."
+    }
+  ],
+  "unknown": "기둥이 얼마나 쉽게 제거될지와 내부의 실제 상태는 사전 검사만으로 모두 알 수 없습니다. 치료 중 새로 확인되는 소견에 따라 계획이 달라질 수 있으므로, 변경 전에 어떤 설명과 결정을 다시 나눌지 정하는 것이 필요합니다.",
+  "prepare": [
+    "예전 신경치료·포스트·크라운 기록과 가능한 이전 영상",
+    "통증·붓기·씹는 불편이 시작된 시점과 최근 변화",
+    "이동과 휴가, 임시 치아로 지내는 기간, 비용에서 가장 부담되는 조건"
+  ],
+  "localHeading": "천안에서 재치료 상담을 준비한다면",
+  "localAdvice": "천안에서 재신경치료의 포스트 제거 상담을 받는다면, 이전 치료 자료를 준비하고 첫 방문의 평가 범위를 확인하세요. 서울비디치과의 실제 진료 장소는 천안 불당동입니다. 같은 천안 안에서도 출퇴근과 돌봄 때문에 재방문이 어려울 수 있으니 가능한 일정을 알리고, 제거·재치료·최종 수복을 어떤 순서로 나눌지 문의하세요.",
+  "related": [
+    {
+      "title": "신경치료 진료 가이드",
+      "href": "/guide/root-canal"
+    },
+    {
+      "title": "뿌리 끝 수술과 재신경치료를 비교한다면",
+      "href": "/concerns/apicoectomy-after-root-canal-save-tooth"
+    },
+    {
+      "title": "기존 크라운을 통해 치료할 수 있는지 궁금하다면",
+      "href": "/concerns/root-canal-through-existing-crown-choice"
+    }
+  ],
+  "sources": [
+    {
+      "title": "미국근관치료학회 AAE · 재신경치료 과정과 대안",
+      "href": "https://www.aae.org/patients/root-canal-treatment/endodontic-treatment-options/endodontic-retreatment/endodontic-retreatment-explained/"
+    },
+    {
+      "title": "미국근관치료학회 AAE · 손상 치아 치료 선택 지침, 포스트 제거",
+      "href": "https://www.aae.org/specialty/wp-content/uploads/sites/2/2017/06/2014treatmentoptionsguidefinalweb.pdf"
+    },
+    {
+      "title": "미국근관치료학회 AAE · 치료 표준, 재치료와 최종 수복",
+      "href": "https://www.aae.org/specialty/wp-content/uploads/sites/2/2018/04/TreatmentStandards_WhitePaper_v1.pdf"
+    },
+    {
+      "title": "미국근관치료학회 AAE · 근단수술 설명",
+      "href": "https://www.aae.org/patients/root-canal-treatment/endodontic-treatment-options/endodontic-surgery/endodontic-surgery-explained/"
+    },
+    {
+      "title": "AAE · 근단수술 전 재치료가 항상 필요한가, Adham A. Azim 기고",
+      "href": "https://www.aae.org/specialty/is-retreatment-always-necessary-before-endodontic-surgery/"
+    },
+    {
+      "title": "영국 NHS · 치과 농양과 긴급 평가 신호",
+      "href": "https://www.nhs.uk/conditions/dental-abscess/"
+    }
+  ],
+  "updated": "2026-12-12",
+  "publishedAt": "2026-12-12T09:00:00+09:00"
+},
+{
+  "slug": "digital-scan-or-conventional-impression-for-crown",
+  "title": "크라운을 만들 때 본을 뜨지 않고 입안을 스캔한대요. 정확하게 맞을까요?",
+  "region": "아산",
+  "areaPath": "/area/asan",
+  "topic": "크라운 디지털 인상",
+  "concern": "본뜨기는 덜 힘들 것 같지만, 잘못 맞아 다시 치료할까 걱정돼요",
+  "description": "아산에서 크라운 제작을 위한 구강 스캔을 제안받았을 때, 디지털 인상과 기존 본뜨기의 선택 기준, 확인해야 할 기록과 최종 맞음새, 재방문 계획을 정리합니다.",
+  "situation": "아산에서 어금니 크라운 치료를 준비하면서 이번에는 본뜨는 재료 대신 작은 기계로 입안을 스캔한다는 설명을 들었습니다. 예전의 답답한 본뜨기를 피할 수 있다니 반갑지만, 화면만 보고 만든 치아가 잘 맞을지, 오히려 여러 번 고치러 다녀야 할지 걱정됩니다.",
+  "answer": "구강 스캔은 치아와 잇몸의 형태를 디지털 기록으로 얻어 보철 제작에 활용하는 방법입니다. 크라운 제작에 사용할 수 있지만, 모든 상황에서 기존 인상보다 우수하거나 검사와 완성품 확인을 대신하는 것은 아닙니다. 이번 치아에 적합한 방법인지, 필요한 기록이 충분한지, 완성된 크라운이 실제로 잘 맞는지를 차례로 확인해야 합니다.",
+  "checks": [
+    "이번 치료가 치아 한 개의 크라운인지 다른 보철까지 포함하는지 확인합니다.",
+    "치아 형태뿐 아니라 물림·가장자리·색과 기공 지시를 어떻게 확인하는지 묻습니다.",
+    "기록이 부족하거나 완성품이 잘 맞지 않을 때 추가 확인과 재방문 절차를 듣습니다."
+  ],
+  "choices": [
+    {
+      "condition": "이번 크라운에 필요한 형태와 물림을 디지털로 기록할 수 있다면",
+      "option": "구강 스캔을 활용하는 제작 계획을 설명받습니다.",
+      "limit": "빠르게 화면이 완성됐다는 사실만으로 모든 치료가 끝나거나 맞음새가 보장되지는 않습니다."
+    },
+    {
+      "condition": "현재 상태에서 다른 인상 방식이 더 적합하다고 판단된다면",
+      "option": "기존 인상 또는 추가 기록이 필요한 이유와 불편을 줄일 방법을 상의합니다.",
+      "limit": "디지털을 쓰지 않는다는 이유만으로 치료가 뒤처졌다고 판단하지 않습니다."
+    },
+    {
+      "condition": "완성된 크라운에서 맞음새나 색에 확인할 문제가 있다면",
+      "option": "장착 전 필요한 평가·조정과 기공 단계의 재확인을 논의합니다.",
+      "limit": "스캔 자료가 있다는 이유만으로 어색함을 모두 적응 문제로 넘기지 않습니다."
+    }
+  ],
+  "unknown": "스캔 소요 시간, 방문 횟수, 재촬영이나 기존 인상의 필요성은 치아와 치료 범위, 제작 계획에 따라 달라집니다. 디지털이라는 명칭만으로 당일 완성이나 일정한 수명, 더 낮은 비용을 예상할 수는 없습니다.",
+  "prepare": [
+    "치료할 치아와 크라운을 권유받은 이유, 기존 치료 자료",
+    "본뜨기·입 벌리기에서 힘들었던 경험과 쉬고 싶은 신호",
+    "원하는 색·모양과 현재 씹는 불편, 아산에서 가능한 방문 일정"
+  ],
+  "localHeading": "아산에서 크라운 제작 상담을 받으러 간다면",
+  "localAdvice": "아산에서 크라운 디지털 인상 상담을 위해 이동한다면, 내원 전 현재 치아의 단계와 구역감·입 벌리기의 어려움을 알려 주세요. 서울비디치과의 실제 진료 장소는 천안 불당동입니다. 스캔 예약이 곧 당일 완성을 뜻한다고 전제하지 말고, 치아 준비와 기록·임시 수복·완성품 확인을 어떤 방문에 나누는지 문의하세요.",
+  "related": [
+    {
+      "title": "크라운 치료 전 확인할 점",
+      "href": "/guide/regret/crown"
+    },
+    {
+      "title": "크라운 재료를 고르는 기준",
+      "href": "/concerns/dental-crown-material-metal-or-tooth-coloured-choice"
+    },
+    {
+      "title": "구역감 때문에 진료가 어렵다면",
+      "href": "/concerns/gag-reflex-keeps-delaying-dental-care"
+    }
+  ],
+  "sources": [
+    {
+      "title": "미국치과의사협회 ADA · 디지털 치과 기술과 구강 스캐너",
+      "href": "https://adanews.ada.org/ada-news/2022/june/digital-dentistry-what-to-know-about-a-few-popular-technologies/"
+    },
+    {
+      "title": "미국치과의사협회 ADA · 현행 정책, 치과와 기공소의 제작 정보 확인",
+      "href": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/about/governance/current_policies.pdf"
+    },
+    {
+      "title": "호주 공공 건강정보 Healthdirect · 크라운 제작과 장착 확인",
+      "href": "https://www.healthdirect.gov.au/procedures/dental-procedures-and-appliances/dental-crown-procedure"
+    },
+    {
+      "title": "영국 UCLH NHS · 구강 스캔과 디지털 모형 활용",
+      "href": "https://www.uclh.nhs.uk/news/analogue-digital-dentistry-uks-first-epic-integration"
+    }
+  ],
+  "updated": "2026-12-12",
+  "publishedAt": "2026-12-12T09:00:00+09:00"
+},
+{
+  "slug": "child-cavity-interim-restoration-staged-treatment",
+  "title": "아이 충치를 임시로 메우고 나중에 다시 치료한대요. 지금 끝내지 않아도 괜찮을까요?",
+  "region": "홍성",
+  "areaPath": "/area/hongseong",
+  "topic": "소아 충치",
+  "concern": "또 치료해야 한다니 아이가 힘든 시간을 두 번 겪는 것 같아 미안합니다",
+  "description": "홍성에서 아이 충치의 임시 치료와 단계적 치료를 제안받았을 때, ITR의 목적과 한계, 다시 평가할 조건과 최종 치료 계획을 함께 확인합니다.",
+  "situation": "홍성에서 아이와 치과에 갔는데 입을 오래 벌리기 어려워 충치를 우선 임시로 메우고 나중에 다시 치료하자고 합니다. 겨우 한 번 달래서 왔는데 또 와야 한다니 막막하고, 임시 재료 아래에서 충치가 더 커지면 내 선택 탓이 될까 걱정됩니다.",
+  "answer": "아이가 지금 감당하기 어려운 치료를 앞두고 충치를 관리하기 위한 임시 수복인 ITR을 검토할 수 있습니다. 아무것도 하지 않고 기다리는 것과는 다르지만 모든 충치에 가능한 방법도, 최종 치료가 끝났다는 뜻도 아닙니다. 어떤 치아를 왜 임시로 메우는지, 이후 재평가와 최종 치료를 무엇에 따라 정할지 설명받으세요.",
+  "checks": [
+    "이번 처치가 충치 관리를 위한 임시 수복인지, 최종 수복인지 확인합니다.",
+    "치아별 통증·감염 여부와 임시 수복을 선택한 이유를 듣습니다.",
+    "다음 검사 날짜와 계획을 앞당길 증상, 이후 치료의 조건을 적어 둡니다."
+  ],
+  "choices": [
+    {
+      "condition": "치아 상태를 평가한 뒤 지금 최종 치료가 어렵다고 판단한 경우",
+      "option": "충치를 관리하는 임시 수복과 아이의 진료 적응을 함께 계획할 수 있습니다.",
+      "limit": "짧게 메울 수 있다는 이유만으로 모든 치아에 적용하지 않습니다."
+    },
+    {
+      "condition": "임시 수복 뒤 안정적으로 경과를 확인할 수 있는 경우",
+      "option": "재료와 치아 상태를 재평가하며 최종 수복의 시기·방식을 정합니다.",
+      "limit": "통증이 없다고 보호자가 임의로 다음 검진을 취소하지 않습니다."
+    },
+    {
+      "condition": "통증·감염이 있거나 상태가 빠르게 나빠지는 경우",
+      "option": "기다리는 계획을 다시 평가하고 필요한 치료 방법과 진료 환경을 상의합니다.",
+      "limit": "아이의 나이가 더 들 때까지 무조건 미룰 수 있다는 뜻은 아닙니다."
+    }
+  ],
+  "unknown": "임시 수복이 얼마나 유지될지, 다음 방문에 어떤 치료까지 가능할지는 치아의 크기·위치·상태와 아이의 반응에 따라 달라집니다. 모든 아이에게 같은 대기 기간이나 방문 횟수를 약속할 수는 없습니다.",
+  "prepare": [
+    "치료받은 치아와 사용한 재료·처치 내용이 적힌 이전 기록",
+    "통증·식사·수면의 변화와 아이가 어려워했던 진료 단계",
+    "동행 가능한 날짜와 재방문이 어려운 사정, 가족이 가장 걱정하는 점"
+  ],
+  "localHeading": "홍성에서 아이 충치의 단계적 치료를 준비한다면",
+  "localAdvice": "홍성에서 소아 충치 치료를 위해 이동한다면 임시 수복을 한 치아와 다음 확인일, 최종 치료 후보를 한 번에 설명받을 수 있는지 문의하세요. 서울비디치과의 실제 진료 장소는 천안 불당동입니다. 아이의 피로와 보호자 일정, 돌아온 뒤 문제가 생겼을 때 연락할 곳을 함께 정리하되 첫 방문의 처치 범위는 검사 후 판단합니다.",
+  "related": [
+    {
+      "title": "소아치과 진료를 준비할 때",
+      "href": "/guide/inside-out/pediatric"
+    },
+    {
+      "title": "충치에 바르는 약과 검은 변색이 걱정된다면",
+      "href": "/concerns/child-cavity-silver-fluoride-black-stain"
+    },
+    {
+      "title": "여러 충치 때문에 전신마취를 제안받았다면",
+      "href": "/concerns/child-extensive-cavities-general-anesthesia-decision"
+    }
+  ],
+  "sources": [
+    {
+      "title": "미국소아치과학회 AAPD · 충치 관리를 위한 임시 수복 정책",
+      "href": "https://www.aapd.org/globalassets/media/policies_guidelines/p_itr.pdf"
+    },
+    {
+      "title": "AAPD · 소아 수복치료의 선택과 재료",
+      "href": "https://www.aapd.org/globalassets/media/policies_guidelines/bp_restorativedent26.pdf"
+    },
+    {
+      "title": "AAPD · 소아 진료 행동 유도와 치료 연기",
+      "href": "https://www.aapd.org/globalassets/media/policies_guidelines/bp_behavguide26.pdf"
+    },
+    {
+      "title": "영국 NHS · 치과 감염과 긴급 평가 신호",
+      "href": "https://www.nhs.uk/conditions/dental-abscess/"
+    }
+  ],
+  "updated": "2026-12-12",
+  "publishedAt": "2026-12-12T09:00:00+09:00"
+},
+{
+  "slug": "immune-thrombocytopenia-dental-extraction-plan",
+  "title": "혈소판이 낮은데 이를 빼야 한대요. 수치가 오를 때까지 기다려야 하나요?",
+  "region": "예산",
+  "areaPath": "/area/yesan",
+  "topic": "ITP와 발치",
+  "concern": "검사표의 낮은 숫자를 보면 작은 발치도 큰 출혈로 이어질까 두렵습니다",
+  "description": "예산에서 면역혈소판감소증 ITP 진단 후 발치를 고민할 때, 정상 수치만 기다리기보다 출혈 이력·현재 검사·처치 범위를 연결한 개별 준비와 연락 계획을 확인합니다.",
+  "situation": "면역혈소판감소증으로 혈액내과를 다니는데 예산에서 받은 치과 검진에서 이를 빼야 한다는 설명을 들었습니다. 평소에는 관찰해도 된다던 수치가 발치 앞에서는 위험한 것 같고, 약을 늘려 수치를 올려야 할지 치료를 계속 미뤄야 할지 혼자 판단하기 어렵습니다.",
+  "answer": "진단된 성인 면역혈소판감소증 ITP에서는 평소 관리 목표와 발치 전 준비를 구분합니다. 혈소판 수치만으로 가능 여부를 정하지 않고 출혈 증상과 이력, 현재 치료, 발치·마취 범위와 시급성을 함께 평가합니다. 치과와 혈액내과가 이번 처치에 맞는 검사와 지혈 계획을 확인하도록 연결하고, 약을 스스로 늘리거나 끊지 마세요.",
+  "checks": [
+    "혈소판 검사 날짜·결과와 최근 변화, 현재 ITP 치료를 확인합니다.",
+    "과거 발치·수술 출혈과 최근 잇몸·코피 등 증상을 전달합니다.",
+    "예정된 발치 범위에 맞춰 검사·지혈 준비·시술 장소·귀가 후 연락 경로를 정합니다."
+  ],
+  "choices": [
+    {
+      "condition": "현재 출혈 상태와 처치 범위를 확인해 계획을 세울 수 있는 경우",
+      "option": "담당팀이 정한 준비와 국소 지혈 계획 아래 필요한 치과 치료를 검토합니다.",
+      "limit": "예전 수치나 다른 사람의 발치 경험을 그대로 적용하지 않습니다."
+    },
+    {
+      "condition": "발치 전 추가 평가나 ITP 치료 조정이 필요하다고 판단한 경우",
+      "option": "혈액내과가 준비와 확인 시점을 정하고 치과가 그 일정에 맞춰 계획합니다.",
+      "limit": "정상 수치를 만들겠다고 약을 임의로 늘리는 방식은 아닙니다."
+    },
+    {
+      "condition": "새 출혈이나 치과 감염 증상이 생긴 경우",
+      "option": "예정된 발치일과 별개로 담당팀에 연락해 우선 평가가 필요한지 확인합니다.",
+      "limit": "수치가 낮다는 이유로 모든 증상을 집에서 참으며 기다리지 않습니다."
+    }
+  ],
+  "unknown": "이번 발치에 필요한 혈소판 목표, 검사 시점, 추가 치료와 시술 장소는 현재 상태와 처치에 따라 달라집니다. 이 글은 성인 ITP의 상담 준비를 다루며 다른 원인의 혈소판 감소나 소아 환자에게 그대로 적용하는 기준이 아닙니다.",
+  "prepare": [
+    "진단명과 혈액내과 연락처, 날짜가 표시된 최근 혈액검사와 경과 자료",
+    "현재 처방약·주사와 마지막 사용 시점, 일반약·영양제 목록",
+    "이전 출혈의 정도와 도움받은 내용, 최근 증상과 귀가·동행 사정"
+  ],
+  "localHeading": "예산에서 ITP와 발치 상담을 준비한다면",
+  "localAdvice": "예산에서 ITP와 발치 상담을 위해 이동한다면 검사 결과와 처방 정보를 사전에 어떻게 전달할지 문의하세요. 서울비디치과의 실제 진료 장소는 천안 불당동입니다. 첫 방문이 검사·계획 상담인지 시술까지 가능한지, 혈액내과 협의와 의뢰가 필요한지를 먼저 확인하면 좋습니다. 당일 발치나 특정 기관에서의 시술 가능성을 검사 전에 확정하지 않습니다.",
+  "related": [
+    {
+      "title": "치아 보존과 발치 후 치료를 비교할 때",
+      "href": "/guide/compare/root-canal-vs-implant"
+    },
+    {
+      "title": "발치 뒤 집에서 출혈이 걱정된다면",
+      "href": "/concerns/extraction-bleeding-at-home-when-to-call"
+    },
+    {
+      "title": "혈우병의 발치 계획은 별도로 확인합니다",
+      "href": "/concerns/hemophilia-tooth-extraction-bleeding-plan"
+    }
+  ],
+  "sources": [
+    {
+      "title": "국제 ITP 합의 보고서(2019) · 성인 치료 목표와 처치별 고려",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6880896/"
+    },
+    {
+      "title": "영국 NNUH NHS · 성인 ITP 치료와 치과 처치·출혈 상담",
+      "href": "https://www.nnuh.nhs.uk/departments/haematology-department/non-malignant-haematology/immune-thrombocytopenia/"
+    },
+    {
+      "title": "미국 펜실베이니아대 치과대학 · 출혈 질환의 치과 진료",
+      "href": "https://mss.apps.dental.upenn.edu/oral-health-care-considerations/bleeding-disorders/"
+    },
+    {
+      "title": "NHS England · 면역글로불린 사용 정책, ITP 절 2025",
+      "href": "https://www.england.nhs.uk/wp-content/uploads/2021/12/ccp-for-the-use-of-therapeutic-immunoglobulin-england-2025.pdf"
+    },
+    {
+      "title": "영국 NHS · 치과 감염과 긴급 평가 신호",
+      "href": "https://www.nhs.uk/conditions/dental-abscess/"
+    }
+  ],
+  "updated": "2026-12-12",
+  "publishedAt": "2026-12-12T09:00:00+09:00"
 }
 ]
 
