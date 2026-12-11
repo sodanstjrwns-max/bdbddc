@@ -19508,6 +19508,322 @@ export const patientNotes: PatientNote[] = [
   ],
   "updated": "2026-12-05",
   "publishedAt": "2026-12-05T09:00:00+09:00"
+},
+{
+  "slug": "periodontal-laser-treatment-or-conventional-care",
+  "title": "잇몸 치료를 레이저로 하면 덜 아프고 수술도 피할 수 있나요?",
+  "region": "홍성",
+  "areaPath": "/area/hongseong",
+  "topic": "레이저 치주치료",
+  "concern": "아픈 잇몸 치료를 피하고 싶은데 장비를 기준으로 골라도 될지 걱정됩니다",
+  "description": "홍성에서 레이저 치주치료를 고민할 때, 잇몸 속 기구치료와 추가 레이저의 역할, 통증 조절 계획, 재평가와 수술 결정의 기준을 구분해 살펴봅니다.",
+  "situation": "홍성에서 잇몸 치료를 권유받았습니다. 예전에 스케일링을 아프게 받은 기억이 있어 더 깊이 치료한다는 말부터 겁이 납니다. 레이저라면 덜 아프고 수술도 피할 수 있다는 설명이 눈에 들어오지만, 추가 비용을 쓰고도 결국 수술해야 할까 봐 선뜻 결정하기 어렵습니다.",
+  "answer": "먼저 어느 치아에 어떤 치주 문제가 있고 잇몸 속 기구치료가 필요한지 확인하세요. 레이저라는 이름만으로 통증이 없거나 수술을 피한다고 예측할 수 없습니다. 추가 레이저로 기대하는 이득의 근거, 마취와 치료 중 불편 조절, 치료 뒤 재평가 기준을 각각 설명받는 것이 좋습니다.",
+  "checks": [
+    "잇몸 검사와 영상에서 치료가 필요한 치아·부위, 출혈과 지지 조직 상태를 확인합니다.",
+    "레이저가 기본 기구치료를 대신하는지 추가되는지, 무엇을 개선하려는지 묻습니다.",
+    "마취·중간 휴식·재평가·추가 치료와 비용 설명이 구체적인지 살펴봅니다."
+  ],
+  "choices": [
+    {
+      "condition": "통증이 두려워 기본 치료도 미루고 있다면",
+      "option": "이전에 힘들었던 자극과 상황을 말하고 마취, 치료 범위와 휴식 계획부터 상담합니다.",
+      "limit": "특정 장비를 쓰면 아프지 않다고 보장받는 방식으로 결정하지 않습니다."
+    },
+    {
+      "condition": "기구치료에 레이저 추가를 권유받았다면",
+      "option": "내 상태에서 기대하는 추가 이득과 근거, 추가하지 않을 때의 치료 계획을 비교합니다.",
+      "limit": "모든 레이저의 용도와 근거가 같다고 묶거나 장비 이름만으로 우열을 정하지 않습니다."
+    },
+    {
+      "condition": "치료 뒤에도 깊은 치주낭이나 염증이 남았다면",
+      "option": "남은 문제와 재평가 결과를 바탕으로 추가 비수술 치료·수술 등의 선택을 설명받습니다.",
+      "limit": "처음 레이저를 선택했다는 이유로 이후 필요한 평가를 생략하지 않습니다."
+    }
+  ],
+  "unknown": "진찰 없이 레이저의 적합성, 수술 필요성, 통증 정도나 치아의 장기 예후를 확정할 수 없습니다. 치아마다 상태와 치료 반응이 달라 같은 입안에서도 계획이 다를 수 있습니다.",
+  "prepare": [
+    "기존 잇몸 검사·영상과 치료 설명서, 제안받은 치료 명칭과 비용 항목",
+    "복용약·질환·흡연 여부와 이전 마취 또는 치료에서 불편했던 점",
+    "다음 방문이 어려운 일정과 진료 중 쉬고 싶을 때 사용할 신호"
+  ],
+  "localHeading": "홍성에서 잇몸 치료 방법을 비교한다면",
+  "localAdvice": "홍성에서 레이저 치주치료를 알아본다면 이동 횟수와 통증 걱정을 함께 전해 주세요. 서울비디치과의 실제 진료 장소는 천안 불당동입니다. 예약 때 현재 검사 자료와 원하는 상담 내용을 알리고, 장비 사용 여부·치료 가능 범위·방문 횟수는 실제 진찰과 운영 상황을 확인해 안내받습니다.",
+  "related": [
+    {
+      "title": "스케일링과 잇몸 치료를 구분하는 기준",
+      "href": "/guide/compare/scaling-vs-gum-treatment"
+    },
+    {
+      "title": "잇몸 수술을 결정하기 전 살필 내용",
+      "href": "/guide/inside-out/gum-surgery"
+    },
+    {
+      "title": "최근 스케일링 뒤 깊은 잇몸 치료를 권유받았다면",
+      "href": "/concerns/deep-gum-treatment-after-recent-scaling"
+    }
+  ],
+  "sources": [
+    {
+      "title": "유럽치주학회 EFP · 단계 I–III 치주염 S3 진료지침의 레이저 추가 치료 권고",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7891343/"
+    },
+    {
+      "title": "미국치주학회 AAP · 비수술 치주치료와 레이저의 근거",
+      "href": "https://www.perio.org/for-patients/periodontal-treatments-and-procedures/non-surgical-treatments/"
+    },
+    {
+      "title": "스코틀랜드 치과진료효과성프로그램 SDCEP · 잇몸 속 기구 선택",
+      "href": "https://periodontalcare.sdcep.org.uk/guidance/treatment-components/pmpr/instrument-choice/"
+    },
+    {
+      "title": "미국 국립치의학연구소 NIDCR · 잇몸 질환의 검사·치료·관리",
+      "href": "https://www.nidcr.nih.gov/health-info/gum-disease"
+    },
+    {
+      "title": "SDCEP · 치주 기구치료 중 마취와 불편 조절",
+      "href": "https://www.periodontalcare.sdcep.org.uk/guidance/treatment-components/pmpr/anaesthesia/"
+    }
+  ],
+  "updated": "2026-12-11",
+  "publishedAt": "2026-12-11T09:23:09+09:00"
+},
+{
+  "slug": "tmj-mri-before-treatment-claustrophobia-worry",
+  "title": "턱관절 MRI를 찍자는데 꼭 필요한가요? 좁은 검사실도 무서워요.",
+  "region": "예산",
+  "areaPath": "/area/yesan",
+  "topic": "턱관절 MRI 검사",
+  "concern": "검사가 꼭 필요한지 모르겠고 좁은 장비 안에서 버틸 자신도 없습니다",
+  "description": "예산에서 턱관절 MRI 검사를 권유받았을 때, 검사로 확인할 문제와 치료 계획의 관계, CT와의 차이, 폐소불안과 검사 전 준비를 차근차근 살펴봅니다.",
+  "situation": "예산에서 턱 통증과 입 벌리기 불편으로 진료받다가 MRI 검사를 권유받았습니다. 이미 치과 엑스레이를 찍었는데 또 검사해야 하는 이유가 궁금합니다. 좁은 공간에 들어가면 숨이 막힐 것 같아 예약도 망설여지고, 못 찍으면 치료를 받을 수 없을까 봐 걱정됩니다.",
+  "answer": "MRI는 모든 턱관절 불편에 일률적으로 필요한 검사는 아닙니다. 지금 확인하려는 문제가 무엇이며 결과가 치료 계획을 어떻게 바꾸는지 먼저 물어보세요. 검사가 필요하다면 폐소불안을 의뢰한 의료진과 검사팀에 미리 알려 도움과 준비 방법을 논의합니다. 검사 필요성 판단과 편안하게 진행할 계획을 함께 세울 수 있습니다.",
+  "checks": [
+    "MRI로 확인하려는 소견과 지금 촬영해야 하는 이유, 기존 영상으로 부족한 내용을 묻습니다.",
+    "검사 결과를 설명할 담당자와 치료 계획을 다시 논의할 경로를 확인합니다.",
+    "폐소불안·삽입 기기·수술 이력·복용약 등 사전 확인 사항을 검사팀에 전달합니다."
+  ],
+  "choices": [
+    {
+      "condition": "검사 목적을 아직 설명받지 못했다면",
+      "option": "진찰에서 의심하는 문제와 촬영 결과에 따라 달라질 결정을 구체적으로 질문합니다.",
+      "limit": "턱에서 소리가 난다는 이유만으로 모두 MRI를 찍거나, 반대로 불필요하다고 단정하지 않습니다."
+    },
+    {
+      "condition": "검사는 필요한데 좁은 공간이 두렵다면",
+      "option": "예약 전에 불안이 생기는 상황과 과거 검사 경험을 알려 지원 방법을 협의합니다.",
+      "limit": "다른 규격 장비나 약물 사용은 검사 목적·기관·상태에 따라 달라지며 미리 보장되지 않습니다."
+    },
+    {
+      "condition": "MRI에서 관절 원판의 위치 변화가 보였다면",
+      "option": "통증·입 벌림·기존 치료 반응과 함께 결과를 설명받고 다음 계획을 정합니다.",
+      "limit": "영상의 한 표현만으로 수술이 필요하거나 통증 원인이 모두 확인됐다고 해석하지 않습니다."
+    }
+  ],
+  "unknown": "검사 필요성, 조영제 사용, 적합한 촬영 방식과 치료 계획은 진찰 및 안전 확인 뒤 결정합니다. 이 글만으로 MRI를 취소하거나 다른 검사로 바꿔도 된다고 판단할 수 없습니다.",
+  "prepare": [
+    "통증 시작 시기, 입이 걸리는 상황과 식사 불편, 지금까지 받은 치료의 경과",
+    "기존 영상·판독 자료, 의뢰 내용, 몸속 의료기기와 수술·복용약 정보",
+    "이전 MRI 중단 경험과 불안 요인, 동행·귀가·결과 상담이 가능한 일정"
+  ],
+  "localHeading": "예산에서 검사와 결과 상담을 준비한다면",
+  "localAdvice": "예산에서 턱관절 MRI 검사 상담을 준비한다면 검사 목적과 필요한 자료를 먼저 문의해 이동을 계획하세요. 서울비디치과의 실제 진료 장소는 천안 불당동입니다. MRI의 촬영 장소와 의뢰 경로, 이후 결과 상담은 확인이 필요하며, 원내 촬영이나 당일 검사·전원을 미리 약속하지 않습니다.",
+  "related": [
+    {
+      "title": "턱관절 진료에서 확인할 내용",
+      "href": "/guide/inside-out/tmj"
+    },
+    {
+      "title": "구강내과 진료를 알아볼 때",
+      "href": "/guide/inside-out/oral-medicine"
+    },
+    {
+      "title": "통증 없이 턱에서 소리만 날 때",
+      "href": "/concerns/jaw-clicking-without-pain"
+    }
+  ],
+  "sources": [
+    {
+      "title": "미국치과의사협회·구강악안면방사선학회 · 2026 영상 선택 권고, 턱관절 항목",
+      "href": "https://health.ri.gov/sites/g/files/xkgbur1006/files/2026-01/ADA-AAOMR-patient-selection.pdf"
+    },
+    {
+      "title": "AAOMR·AAOP · 턱관절 영상 검사 공동 입장문",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12539345/"
+    },
+    {
+      "title": "미국 국립치의학연구소 NIDCR · 턱관절 질환의 진단과 치료",
+      "href": "https://www.nidcr.nih.gov/health-info/tmd"
+    },
+    {
+      "title": "영국 NHS · MRI 검사와 불안·안전 준비",
+      "href": "https://www.nhs.uk/tests-and-treatments/mri-scan/"
+    },
+    {
+      "title": "UCLH NHS · MRI 검사 전 폐소불안 상담과 검사 중 의사소통",
+      "href": "https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/having-mri-scan-imaging-department"
+    }
+  ],
+  "updated": "2026-12-11",
+  "publishedAt": "2026-12-11T09:23:09+09:00"
+},
+{
+  "slug": "peri-implantitis-surgery-or-implant-removal-decision",
+  "title": "임플란트 주변 뼈가 줄어 수술을 권해요. 염증 치료로 살릴까요, 제거할까요?",
+  "region": "당진",
+  "areaPath": "/area/dangjin",
+  "topic": "임플란트주위염",
+  "concern": "다시 수술하고도 결국 제거할까 봐 걱정됩니다",
+  "description": "당진에서 임플란트주위염 수술을 고민할 때, 비수술 치료의 반응과 뼈 손상·보철 상태를 바탕으로 보존 치료와 제거의 판단 근거, 이후 관리 계획을 확인합니다.",
+  "situation": "임플란트 주변 염증을 치료받았지만 깊은 부위에 피와 고름이 남고 뼈가 줄었다는 설명을 들었습니다. 당진에서 천안까지 다시 다니며 수술을 받아도 결국 제거하게 될까 봐 걱정됩니다. 처음 수술할 때 들인 돈과 시간이 떠올라, 살리겠다는 말도 다시 심자는 말도 쉽게 믿기 어렵습니다.",
+  "answer": "임플란트주위염은 주변 염증과 지지 뼈의 소실을 함께 평가하는 질환입니다. 유지할 만한 임플란트라면 비수술적 염증 조절 후 반응을 평가하고, 깊은 염증 부위가 남으면 수술을 검토할 수 있습니다. 손상이 심하거나 반복적으로 악화되고 임플란트 몸체까지 움직이는 경우에는 제거도 검토합니다. 뼈 사진 한 장이나 출혈 유무만으로 어느 방법이 맞는지 정하지 않습니다.",
+  "checks": [
+    "처음 영상과 현재 영상을 비교해 어느 부분의 뼈가 얼마나 변했는지 설명받습니다.",
+    "비수술 치료 전후의 깊이·출혈·고름, 청소 가능성이 어떻게 달라졌는지 확인합니다.",
+    "움직임이 나사나 보철 문제인지, 뼈 속 임플란트 몸체의 문제인지 구분합니다."
+  ],
+  "choices": [
+    {
+      "condition": "청소·염증 조절 후 상태가 안정되고 유지 가능한 경우",
+      "option": "집에서의 관리 방법과 전문적인 유지관리 간격을 정해 추적합니다.",
+      "limit": "통증이 없어졌다는 느낌만으로 치료가 끝났다고 판단하지 않습니다."
+    },
+    {
+      "condition": "비수술 치료 후에도 깊은 염증 부위가 남는 경우",
+      "option": "임플란트 표면에 접근해 청소하는 수술과 필요한 추가 처치의 목적을 설명받습니다.",
+      "limit": "뼈이식을 포함한 모든 수술이 모든 결손에 적합하거나 소실된 뼈를 전부 되돌리는 것은 아닙니다."
+    },
+    {
+      "condition": "지지 손상이 심하거나 재발·몸체 움직임 등으로 유지 전망이 좋지 않은 경우",
+      "option": "보존 시도와 제거 후 재활의 부담·한계·기대 결과를 비교합니다.",
+      "limit": "제거를 선택해도 같은 날 같은 자리에 다시 심을 수 있다고 전제하지 않습니다."
+    }
+  ],
+  "unknown": "남길 수 있는 기간, 수술 뒤 뼈가 회복될 범위, 보철 재사용과 재식립 가능성은 개별 평가 사항입니다. 뼈가 줄었다는 설명만으로 모두 제거하거나, 비싼 임플란트이므로 반드시 살려야 한다고 정하지 않습니다.",
+  "prepare": [
+    "임플란트 제품 정보와 처음·최근 영상, 이전 주위염 치료 내용",
+    "출혈·고름·붓기·통증의 변화와 실제 사용하는 청소 도구",
+    "복용약·당뇨 등 건강 상태·흡연 여부, 방문과 비용에서 어려운 조건"
+  ],
+  "localHeading": "당진에서 임플란트주위염 수술 상담을 준비한다면",
+  "localAdvice": "당진에서 임플란트주위염 상담을 위해 이동하기 전 이전 치료 자료를 받을 수 있는지 확인하고, 첫날에는 현재 상태 평가와 수술 계획 설명 중 어디까지 가능한지 문의하세요. 서울비디치과의 실제 진료 장소는 천안 불당동입니다. 수술 뒤 점검 일정과 급히 불편해졌을 때 연락할 경로를 함께 정하되 방문 횟수나 당일 재식립을 미리 확정하지 않습니다.",
+  "related": [
+    {
+      "title": "임플란트 치료에서 확인할 기준",
+      "href": "/guide/implant"
+    },
+    {
+      "title": "임플란트 잇몸에 처음 출혈이 보일 때",
+      "href": "/concerns/implant-gums-bleed-without-pain"
+    },
+    {
+      "title": "수리와 재식립 설명이 다를 때",
+      "href": "/concerns/implant-repair-or-replace"
+    }
+  ],
+  "sources": [
+    {
+      "title": "유럽치주학회 EFP · 임플란트주위질환 S3 진료지침",
+      "href": "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823"
+    },
+    {
+      "title": "미국 임플란트학회·치주학회 AO/AAP · 2025 임플란트주위질환 합의문",
+      "href": "https://aap.onlinelibrary.wiley.com/doi/full/10.1002/JPER.25-0270"
+    },
+    {
+      "title": "미국치주학회 AAP · 임플란트주위질환 안내",
+      "href": "https://www.perio.org/for-patients/periodontal-treatments-and-procedures/dental-implant-procedures/peri-implant-diseases/"
+    },
+    {
+      "title": "미국 FDA · 임플란트의 관리와 합병증",
+      "href": "https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know"
+    },
+    {
+      "title": "영국 NHS · 치과 감염과 긴급 평가 신호",
+      "href": "https://www.nhs.uk/conditions/dental-abscess/"
+    }
+  ],
+  "updated": "2026-12-11",
+  "publishedAt": "2026-12-11T09:23:09+09:00"
+},
+{
+  "slug": "remaining-teeth-extraction-before-full-arch-implants",
+  "title": "몇 개 남은 치아도 모두 뽑고 전체 임플란트를 하자는데, 살릴 수 있는 이는 없을까요?",
+  "region": "서산",
+  "areaPath": "/area/seosan",
+  "topic": "전체 재활",
+  "concern": "한 번 뽑으면 돌아오지 않을 치아를 포기하는 것 같아 망설여집니다",
+  "description": "서산에서 남은 치아를 모두 발치하고 전체 임플란트를 할지 고민할 때, 치아별 보존 가능성과 전체 재활 대안, 임시 생활과 유지관리 부담을 나누어 확인합니다.",
+  "situation": "여러 치아를 잃었지만 남아 있는 이로 아직 조금씩 씹고 있습니다. 서산에서 큰마음 먹고 상담을 갔더니 남은 치아도 모두 뽑고 전체 임플란트를 하자는 설명을 들었습니다. 가족은 한 번에 편해지자고 하지만, 정말 살릴 이가 없는지 모른 채 되돌릴 수 없는 결정을 할까 봐 마음이 무겁습니다.",
+  "answer": "전체 재활이 필요하다는 말과 남은 치아를 모두 빼야 한다는 말은 같은 뜻이 아닙니다. 치아마다 남은 지지, 충치와 수복 가능성, 치료 반응, 전체 씹는 기능에서 맡을 역할을 평가합니다. 유지 가능한 치아의 보존을 우선 검토하되, 회복하기 어렵거나 치료에도 감염이 지속되는 치아는 발치가 필요할 수 있습니다. 치아별 근거와 보존·발치 각각의 재활 계획을 함께 설명받으세요.",
+  "checks": [
+    "치아별 진단과 보존 전망, 발치를 권하는 이유를 그림에 표시해 달라고 합니다.",
+    "먼저 치료하고 반응을 볼 치아와 지금 발치가 필요한 치아를 구분합니다.",
+    "일부 치아를 남기는 계획과 모두 발치하는 계획의 기능·관리·한계를 비교합니다."
+  ],
+  "choices": [
+    {
+      "condition": "남은 치아가 치료 후 유지 가능하고 전체 계획에서 역할을 할 수 있는 경우",
+      "option": "치주·충치 등의 치료와 필요한 보철을 조합하는 계획을 검토합니다.",
+      "limit": "남은 개수만으로 좋은 지지 치아인지 판단할 수는 없습니다."
+    },
+    {
+      "condition": "초기 검사만으로 장기 보존 전망이 불확실한 경우",
+      "option": "가능한 초기 치료와 재평가 시점, 이후 계획을 바꿀 기준을 정합니다.",
+      "limit": "확인 없이 무작정 기다리거나 감염 증상을 참고 버티는 뜻은 아닙니다."
+    },
+    {
+      "condition": "보존하기 어렵다는 근거가 확인되고 발치가 필요한 경우",
+      "option": "고정성 임플란트 보철과 탈착식 보철 등 가능한 재활 대안을 설명받습니다.",
+      "limit": "모든 분에게 같은 개수·방식·당일 완성이 적용되는 것은 아닙니다."
+    }
+  ],
+  "unknown": "각 치아가 얼마나 오래 유지될지, 발치 뒤 어떤 방식으로 어느 시점에 씹게 될지는 검사와 치료 반응에 따라 달라집니다. 치아를 남겨도, 임플란트로 바꾸어도 이후 관리와 추가 치료 가능성이 사라지지는 않습니다.",
+  "prepare": [
+    "이전 영상과 치료 이력, 현재 발치를 권유받은 치아가 표시된 자료",
+    "먹기 어려운 음식·발음·틀니 경험 등 일상에서 가장 해결하고 싶은 불편",
+    "복용약과 건강 상태, 방문 횟수·식사 공백·비용에서 감당하기 어려운 조건"
+  ],
+  "localHeading": "서산에서 전체 재활 상담을 준비한다면",
+  "localAdvice": "서산에서 전체 재활 계획을 비교하러 이동한다면 이전 검사 자료와 현재 제안서를 준비하고, 첫 방문에 치아별 평가와 대안 설명을 받을 수 있는지 문의하세요. 서울비디치과의 실제 진료 장소는 천안 불당동입니다. 내원 전 식사와 이동의 어려움을 알려 상담 범위를 확인하되, 검사 전 발치 여부나 당일 보철 완성을 확정하지 마세요.",
+  "related": [
+    {
+      "title": "틀니와 임플란트를 비교할 때",
+      "href": "/guide/compare/denture-vs-implant"
+    },
+    {
+      "title": "자연치 뿌리를 남기는 틀니를 제안받았다면",
+      "href": "/concerns/natural-root-supported-overdenture-choice"
+    },
+    {
+      "title": "치주염 치료 뒤 임플란트를 고민한다면",
+      "href": "/concerns/dental-implants-after-periodontitis-treatment"
+    }
+  ],
+  "sources": [
+    {
+      "title": "유럽치주학회 EFP · 4기 치주염 치료와 전체 재활 S3 지침",
+      "href": "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13639"
+    },
+    {
+      "title": "영국 SDCEP · 치아별 보존 전망 평가",
+      "href": "https://periodontalcare.sdcep.org.uk/guidance/planning-treatment/assessing-tooth-prognosis/"
+    },
+    {
+      "title": "영국치주학회 BSP · 4기 치주염 지침의 영국 적용, 2026",
+      "href": "https://www.nature.com/articles/s41415-026-9887-0"
+    },
+    {
+      "title": "미국 FDA · 임플란트의 관리와 합병증",
+      "href": "https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know"
+    },
+    {
+      "title": "영국 NHS · 치과 감염과 긴급 평가 신호",
+      "href": "https://www.nhs.uk/conditions/dental-abscess/"
+    }
+  ],
+  "updated": "2026-12-11",
+  "publishedAt": "2026-12-11T09:23:09+09:00"
 }
 ]
 
