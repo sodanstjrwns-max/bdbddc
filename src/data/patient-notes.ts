@@ -20136,6 +20136,326 @@ export const patientNotes: PatientNote[] = [
   ],
   "updated": "2026-12-12",
   "publishedAt": "2026-12-12T09:00:00+09:00"
+},
+{
+  "slug": "periodontal-antibiotics-adjunct-after-deep-cleaning",
+  "title": "잇몸 속 치료를 했는데 항생제도 먹어야 하나요? 약을 안 먹으면 다시 나빠질까 걱정돼요.",
+  "region": "당진",
+  "areaPath": "/area/dangjin",
+  "topic": "치주염의 항생제 보조치료",
+  "concern": "처방이 없으면 덜 치료한 것 같고, 약을 더 먹자니 부작용이 걱정됩니다",
+  "description": "당진에서 잇몸 속 기구치료 뒤 항생제 처방을 고민할 때, 기본 치주치료와 선택적 약물 보조요법, 급성 감염의 구분 및 재평가에서 확인할 질문을 살펴봅니다.",
+  "situation": "당진에서 잇몸 속을 치료받고 나왔는데 약 처방이 없어 마음이 놓이지 않습니다. 예전 치과에서는 항생제를 받았고 지인도 약을 먹어야 균이 없어지는 것이라고 말합니다. 한편 다른 병원에서는 약을 추가하자고 해서, 먹지 않으면 이를 잃는 것은 아닌지와 또 속이 불편해질까 하는 걱정이 함께 듭니다.",
+  "answer": "치주염의 기본 치료는 치태와 치석을 다루고 집에서의 관리와 위험 요인을 함께 개선하는 것입니다. 먹는 항생제를 모든 치주염 환자에게 일률적으로 추가하는 것은 권장되지 않습니다. 일부 환자는 추가 이득을 기대해 전문적인 평가를 받을 수 있고, 급성 감염이나 별도의 예방 목적은 다르게 판단합니다. 처방 유무보다 이번 약의 목적과 근거, 치료 뒤 확인할 기준을 설명받으세요.",
+  "checks": [
+    "처방이 치주염 치료를 돕기 위한 것인지, 갑자기 퍼지는 감염이나 다른 질환과 관련된 목적이 있는지 확인합니다.",
+    "잇몸 검사 결과와 기존 치료 반응, 나의 전신질환·복용약·이전 항생제 부작용을 함께 전달합니다.",
+    "약을 추가했을 때 기대하는 이득과 위험, 추가하지 않을 때의 치료·재평가 계획을 비교합니다."
+  ],
+  "choices": [
+    {
+      "condition": "일반적인 치주염의 잇몸 속 기구치료를 받는 경우",
+      "option": "기구치료와 개인별 구강관리, 위험 요인 조절 및 재평가 계획을 먼저 확인합니다.",
+      "limit": "항생제가 없다는 사실만으로 치료가 불충분하다고 단정하지 않습니다."
+    },
+    {
+      "condition": "빠른 진행이 의심되거나 기본 치료 뒤 반응이 충분하지 않은 경우",
+      "option": "남아 있는 문제를 다시 평가하고 필요한 경우 치주 분야의 추가 상담에서 약물 보조요법을 검토합니다.",
+      "limit": "젊다는 이유나 한 곳이 깊다는 이유만으로 자동 처방하는 기준은 아닙니다."
+    },
+    {
+      "condition": "갑작스러운 부기·고름·발열 등 새로운 감염 증상이 있는 경우",
+      "option": "예정된 유지관리일까지 기다리지 말고 치과에 연락해 현재 상태와 필요한 처치를 평가받습니다.",
+      "limit": "만성 치주염의 일률적 항생제 사용 권고를 급성 감염에 그대로 적용하지 않습니다."
+    }
+  ],
+  "unknown": "검사 없이 항생제가 필요한 개인인지, 어떤 약과 기간이 적절한지 정할 수 없습니다. 이 글은 이미 받은 처방을 중단하거나 남은 약을 다시 먹으라는 지시가 아닙니다. 처방 목적이 불명확하거나 부작용이 있으면 처방한 진료팀·약사에게 확인해야 합니다.",
+  "prepare": [
+    "현재 약 봉투와 다른 진료과 복용약 목록, 과거 알레르기·심한 설사 등의 기록",
+    "이전 잇몸 검사·영상과 치료 날짜, 최근 부기·출혈 변화",
+    "교대근무·이동 등 복용과 재방문에서 실제로 어려운 조건"
+  ],
+  "localHeading": "당진에서 잇몸 치료와 약 처방을 함께 상담한다면",
+  "localAdvice": "치주염의 항생제 보조치료를 고민하며 당진에서 천안으로 오간다면, 약만 받고 끝내고 싶은 이유가 통원 부담 때문인지도 말해 주세요. 서울비디치과의 실제 진료 장소는 천안 불당동입니다. 첫 방문에는 기존 검사와 처방 자료를 비교하고, 기구치료·재평가·유지관리를 어떤 일정으로 나눌지 상담하세요. 약을 추가하면 방문이 줄어든다고 미리 가정하지 않는 것이 좋습니다.",
+  "related": [
+    {
+      "title": "스케일링과 잇몸 치료의 차이",
+      "href": "/guide/compare/scaling-vs-gum-treatment"
+    },
+    {
+      "title": "치주치료 뒤 정기 관리가 필요한 이유",
+      "href": "/concerns/periodontal-maintenance-every-three-months"
+    },
+    {
+      "title": "약을 먹으면 치통만 잠시 나아진다면",
+      "href": "/concerns/toothache-returns-after-antibiotics"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SDCEP · 치주염 항균제 보조요법의 권고와 예외",
+      "href": "https://periodontalcare.sdcep.org.uk/guidance/treatment-components/pmpr/antimicrobial-medication/"
+    },
+    {
+      "title": "SDCEP · 치주 기구치료의 역할",
+      "href": "https://periodontalcare.sdcep.org.uk/guidance/treatment-components/pmpr/"
+    },
+    {
+      "title": "SDCEP · 단계별 치주치료와 반응 평가",
+      "href": "https://periodontalcare.sdcep.org.uk/guidance/treatment-components/"
+    },
+    {
+      "title": "미국 NIDCR · 잇몸 질환의 검사와 치료",
+      "href": "https://www.nidcr.nih.gov/health-info/gum-disease"
+    },
+    {
+      "title": "영국 NHS · 항생제 복용과 이상반응",
+      "href": "https://www.nhs.uk/medicines/antibiotics/"
+    },
+    {
+      "title": "영국 NHS · 치과 농양의 신속한 진료 기준",
+      "href": "https://www.nhs.uk/conditions/dental-abscess/"
+    },
+    {
+      "title": "유럽치주학회 EFP · 급성 치주질환의 평가와 치료",
+      "href": "https://www.efp.org/publications-hub/acute-periodontal-conditions-from-emergency-management-to-definitive-care/"
+    },
+    {
+      "title": "미국치과의사협회 ADA · 치과 치료 전 항생제 예방요법",
+      "href": "https://www.ada.org/resources/ada-library/oral-health-topics/antibiotic-prophylaxis"
+    }
+  ],
+  "updated": "2026-12-13",
+  "publishedAt": "2026-12-13T09:00:00+09:00"
+},
+{
+  "slug": "partial-denture-acrylic-or-metal-framework-choice",
+  "title": "부분틀니를 플라스틱으로 할지 금속으로 할지, 얇고 튼튼하다는 말만으로 골라도 될까요?",
+  "region": "서산",
+  "areaPath": "/area/seosan",
+  "topic": "부분틀니 재료와 설계 선택",
+  "concern": "처음 만드는 부분틀니의 재료를 고르기 어렵고 나중에 다시 만들어야 할까 걱정돼요.",
+  "description": "부분틀니의 아크릴과 금속 틀을 비교할 때 두께와 강도만 보지 않고 사용 목적, 남은 치아, 적응과 향후 변경 계획을 확인하는 상담 노트입니다.",
+  "situation": "서산에서 처음 부분틀니를 맞추려고 설명을 들었는데 플라스틱과 금속 중 하나를 고르라고 하니 어렵습니다. 금속이 더 얇고 튼튼하다는 말은 알겠지만, 한 번 선택하면 불편해도 오래 참고 써야 할까 걱정됩니다.",
+  "answer": "재료의 특징과 내 입에 맞는 설계는 함께 살펴야 합니다. 금속 틀은 아크릴보다 얇고 강하게 만들 수 있지만 모든 사람에게 적합한 것은 아닙니다. 현재 치료 단계와 남은 치아, 어느 부위가 입안을 덮는지, 앞으로 상태가 달라질 때 어떻게 대응할지를 나누어 설명받으세요.",
+  "checks": [
+    "이번 틀니가 치료 중 사용할 장치인지, 어떤 상태를 확인한 뒤 오래 쓸 계획을 세우는지 확인합니다.",
+    "두 재료로 가능한 실제 설계와 덮는 범위, 지지하는 치아가 어떻게 다른지 봅니다.",
+    "향후 치아나 잇몸 상태가 달라졌을 때 조정·수리·재제작을 판단할 기준을 물어봅니다."
+  ],
+  "choices": [
+    {
+      "condition": "금속 틀을 제안받았다면",
+      "option": "내 입에서 두께와 강도상의 이점이 어떻게 나타나는지 모형이나 설계로 확인합니다.",
+      "limit": "재료가 강하다는 말이 깨지지 않거나 적응이 필요 없다는 보장은 아닙니다."
+    },
+    {
+      "condition": "아크릴 틀니를 제안받았다면",
+      "option": "선택 이유와 이번 장치를 쓰는 목적, 이후 다시 평가할 조건을 설명받습니다.",
+      "limit": "플라스틱이라는 이유만으로 모두 임시 장치이거나 낮은 품질이라고 판단하지 않습니다."
+    },
+    {
+      "condition": "두 방법 모두 가능하다고 들었다면",
+      "option": "사용감·관리·향후 변경과 비용 범위를 같은 항목으로 비교합니다.",
+      "limit": "재료 이름과 가격만으로 자신의 만족도나 사용 기간을 미리 정할 수 없습니다."
+    }
+  ],
+  "unknown": "치아가 빠진 위치, 남은 치아와 잇몸 상태, 실제 설계와 치료 단계를 보지 않고 어느 재료가 더 적합한지 결정할 수 없습니다.",
+  "prepare": [
+    "예전에 사용한 틀니와 불편했던 점을 가져오고 처음이라면 입안을 덮는 장치에 대한 걱정을 적어 옵니다.",
+    "손으로 작은 물건을 잡거나 장치를 빼고 끼울 때 어려움이 있는지 알려줍니다.",
+    "현재 치아 치료 계획과 가능한 방문 일정, 감당하기 어려운 비용 항목을 정리합니다."
+  ],
+  "localHeading": "서산에서 부분틀니 상담을 준비한다면",
+  "localAdvice": "서울비디치과의 실제 진료 장소는 천안 불당동입니다. 서산에서 부분틀니 재료와 설계 선택을 상담할 때 검사, 제작 과정, 완성 뒤 조정 방문을 구분해 문의하세요. 재료를 먼저 확정하기보다 내 상태에서 가능한 설계와 확인할 순서를 상담할 수 있습니다.",
+  "related": [
+    {
+      "title": "틀니 치료 가이드",
+      "href": "/guide/denture"
+    },
+    {
+      "title": "부분틀니와 전체틀니 비교",
+      "href": "/guide/compare/partial-vs-complete-denture"
+    },
+    {
+      "title": "부분틀니를 하려는데 멀쩡한 치아에 홈을 만든대요",
+      "href": "/concerns/partial-denture-rest-seat-healthy-tooth-preparation"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Leeds Teaching Hospitals NHS — Removable partial dentures",
+      "href": "https://www.leedsth.nhs.uk/patients/resources/removable-partial-dentures/"
+    },
+    {
+      "title": "NHS — Dentures",
+      "href": "https://www.nhs.uk/tests-and-treatments/dentures/"
+    },
+    {
+      "title": "American Dental Association·American College of Prosthodontists — Dentures: Partial",
+      "href": "https://www.mouthhealthy.org/all-topics-a-z/dentures-partial"
+    },
+    {
+      "title": "Leeds Teaching Hospitals NHS — Immediate dentures",
+      "href": "https://www.leedsth.nhs.uk/patients/resources/immediate-dentures/"
+    }
+  ],
+  "updated": "2026-12-13",
+  "publishedAt": "2026-12-13T09:00:00+09:00"
+},
+{
+  "slug": "child-crowding-primary-canine-extraction-plan",
+  "title": "아이 앞니가 빽빽하다며 유치 송곳니를 빼자는데, 뽑으면 공간이 생기나요?",
+  "region": "천안",
+  "areaPath": "/area/cheonan",
+  "topic": "소아 치열 발육",
+  "concern": "아프지도 않은 젖니를 뽑았다가 나중에 더 큰 교정이 필요해질까 걱정됩니다",
+  "description": "천안에서 아이의 아래 앞니 총생으로 유치 송곳니 발치를 권유받았을 때, 앞니 배열과 치열 전체 공간의 차이, 관찰 대안과 장기 교정 계획을 확인합니다.",
+  "situation": "천안에서 아이 교정 상담을 받다가 아래 앞니가 빽빽하니 양옆의 유치 송곳니를 먼저 빼자는 말을 들었습니다. 충치도 없는 치아라 망설여지고, 지금 뽑으면 영구치가 나올 자리가 넓어지는 건지 나중에 또 이를 빼야 하는 건지 헷갈립니다.",
+  "answer": "아래 앞니가 겹쳐 나는 혼합치열에서 유치 송곳니 발치를 검토할 수 있지만, 앞니가 펴질 공간을 얻는 것과 치열 전체의 공간 부족이 해결되는 것은 다릅니다. 발치 후 앞니 배열이 나아져도 치열 길이가 줄 수 있어 전체 공간 분석과 단기·장기 계획이 먼저 필요합니다. 어떤 유치를 왜 빼는지, 관찰이나 다른 방법의 한계와 후속 관리까지 설명받으세요.",
+  "checks": [
+    "현재 계획이 아래 유치 송곳니 발치인지, 다른 치아의 교환을 돕는 처치인지 구분합니다.",
+    "앞니뿐 아니라 앞으로 나올 영구치와 양쪽 치열 전체의 공간 분석을 확인합니다.",
+    "발치 후 관찰할 변화와 공간 관리, 다음 진료 시점 및 추가 치료 가능성을 묻습니다."
+  ],
+  "choices": [
+    {
+      "condition": "종합 검사에서 선택적 유치 발치의 목적이 분명한 경우",
+      "option": "앞니 배열에 기대하는 변화와 치열 전체에 남는 한계를 비교해 결정할 수 있습니다.",
+      "limit": "유치를 뺀 뒤 앞니가 펴져도 향후 교정이 끝났다는 뜻은 아닙니다."
+    },
+    {
+      "condition": "발육을 지켜보며 판단할 수 있는 경우",
+      "option": "지금 관찰하는 이유와 다시 판단할 시점·변화를 정합니다.",
+      "limit": "눈으로 보기 괜찮다는 이유만으로 이후 검진을 생략하지 않습니다."
+    },
+    {
+      "condition": "발치 범위나 장기 계획의 설명이 불분명한 경우",
+      "option": "기존 검사 자료로 공간 분석과 대안을 다시 설명받거나 다른 의견을 구할 수 있습니다.",
+      "limit": "여러 의견을 듣는 동안 필요한 확인을 무기한 미루거나 집에서 이를 뽑지 않습니다."
+    }
+  ],
+  "unknown": "앞니가 얼마나 가지런해질지, 나중에 영구치 발치나 장치 치료가 필요할지는 지금의 겉모습만으로 정할 수 없습니다. 같은 나이와 비슷한 겹침이라도 치아 크기·남은 공간·물림·발육 상태가 달라 계획이 달라질 수 있습니다.",
+  "prepare": [
+    "최근 검사 사진과 방사선영상, 제안받은 발치 치아 및 교정 계획",
+    "유치가 빠진 시기와 이전 치과 치료, 아이가 걱정하는 점",
+    "발치 뒤 검진에 동행할 사람과 가능한 일정, 추가 설명이 필요한 항목"
+  ],
+  "localHeading": "천안에서 아이의 계획적 유치 발치를 상담한다면",
+  "localAdvice": "천안에서 소아 치열 발육 상담을 위해 학교와 보호자 근무 시간을 맞춘다면 검사 설명을 듣는 날과 발치·후속 관찰 일정을 어떻게 나눌 수 있는지 문의하세요. 서울비디치과의 실제 진료 장소는 천안 불당동입니다. 첫 방문에 발치까지 할 수 있다고 예상하기보다 기존 기록을 전달하고 아이에게 필요한 평가와 진료 범위를 먼저 확인하는 편이 좋습니다.",
+  "related": [
+    {
+      "title": "교정치료와 비용 범위 살펴보기",
+      "href": "/guide/orthodontics"
+    },
+    {
+      "title": "소아치과 상담을 준비할 때",
+      "href": "/guide/inside-out/pediatric"
+    },
+    {
+      "title": "아이 유치를 일찍 잃은 뒤 공간 유지가 궁금할 때",
+      "href": "/concerns/child-early-baby-molar-loss-space-maintainer"
+    },
+    {
+      "title": "영구치 발치교정과 비발치교정의 차이",
+      "href": "/guide/compare/extraction-vs-nonextraction"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AAPD · 발육 중인 치열과 교합 관리, 공간 부족 평가",
+      "href": "https://www.aapd.org/globalassets/media/policies_guidelines/bp_developdentition26.pdf"
+    },
+    {
+      "title": "미국교정학회 AAO · 유치가 남아 있을 때의 교정 평가",
+      "href": "https://aaoinfo.org/whats-trending/does-my-child-need-to-wait-to-see-an-orthodontist/"
+    },
+    {
+      "title": "영국교정학회 BOS · 교정 목적 발치의 확인 절차",
+      "href": "https://bos.org.uk/wp-content/uploads/2024/12/ORTHODONTIC-EXTRACTIONS-RISK-MANAGEMENT-GUIDELINES-2024.pdf"
+    }
+  ],
+  "updated": "2026-12-13",
+  "publishedAt": "2026-12-13T09:00:00+09:00"
+},
+{
+  "slug": "parkinsons-drooling-salivary-botulinum-treatment",
+  "title": "파킨슨병으로 침을 자꾸 흘려요. 침샘 보톡스를 맞으면 입이 너무 마르지 않을까요?",
+  "region": "아산",
+  "areaPath": "/area/asan",
+  "topic": "파킨슨병과 침 흘림",
+  "concern": "사람을 만날 때마다 침이 신경 쓰이지만 삼키는 힘까지 나빠질까 치료를 망설입니다",
+  "description": "아산에서 파킨슨병의 침 흘림으로 침샘 보툴리눔 치료를 고민할 때, 삼킴 평가와 치료 대안, 입마름·연하장애 위험 및 치과 관리 역할을 함께 살펴봅니다.",
+  "situation": "아산에서 파킨슨병 치료를 받으며 손수건을 계속 챙기게 됐습니다. 침이 흘러 사람 만나기를 피하게 되는데 침샘 보톡스를 제안받았습니다. 이미 가끔 사레가 들고 입안이 끈적한 날도 있어, 침을 줄였다가 식사와 치아 관리가 더 어려워질까 걱정됩니다.",
+  "answer": "파킨슨병의 침 흘림은 침이 많이 만들어져서만 생기는 것이 아니라 침을 모으고 삼키는 기능의 변화와 관련될 수 있습니다. 침샘 보툴리눔 주사는 분비를 줄이는 선택이지만 삼킴 문제 자체를 해결하는 치료는 아니며, 입마름이나 삼킴 악화가 생길 수 있습니다. 기존 삼킴 상태와 비약물적 관리·약물 대안, 기대하는 생활 개선 및 구강 관리 계획을 담당 의료진과 함께 평가하세요.",
+  "checks": [
+    "침이 흐르는 시간과 정도뿐 아니라 식사 중 기침·사레·삼킴의 변화도 전합니다.",
+    "현재 복용약과 이전 침 흘림 치료, 입마름·충치·폐렴 경험을 공유합니다.",
+    "주사를 시행할 전문 진료와 추적 담당자, 치과에서 맡을 예방 관리를 구분합니다."
+  ],
+  "choices": [
+    {
+      "condition": "침 흘림과 함께 삼킴의 불편이 있는 경우",
+      "option": "신경과 등 담당 진료와 삼킴·언어 평가를 연결해 치료 목표를 정합니다.",
+      "limit": "침이 덜 보인다는 이유만으로 삼킴이 안전해졌다고 판단하지 않습니다."
+    },
+    {
+      "condition": "비약물적 관리만으로 불편이 충분히 줄지 않거나 적용이 어려운 경우",
+      "option": "약물과 침샘 주사 등 선택지를 전문 의료진과 비교할 수 있습니다.",
+      "limit": "국내에서 가능한 치료·약제·비용은 실제 진료기관에 확인해야 합니다."
+    },
+    {
+      "condition": "입마름이나 삼킴 악화 위험이 특히 걱정되는 경우",
+      "option": "현재 구강·삼킴 상태를 기준으로 이득과 위험, 추적 방법을 먼저 상의합니다.",
+      "limit": "보호자가 처방약을 끊거나 주사 일정·용량을 스스로 조정하지 않습니다."
+    }
+  ],
+  "unknown": "침 흘림이 얼마나 줄고 얼마나 유지될지, 건조감이나 삼킴의 변화가 생길지는 개인 상태와 치료에 따라 다릅니다. 한 번의 주사로 침 흘림과 삼킴 장애를 모두 없애거나 부작용 없이 반복할 수 있다고 약속할 수 없습니다.",
+  "prepare": [
+    "약 이름·복용 시간과 기존 삼킴 평가, 최근 신경과 진료 기록",
+    "침 흘림으로 포기한 활동과 식사·기침·체중 변화의 간단한 메모",
+    "입마름과 충치 치료 기록, 가족이 도울 수 있는 구강 관리 및 이동 조건"
+  ],
+  "localHeading": "아산에서 침 흘림과 구강 관리를 함께 상담한다면",
+  "localAdvice": "아산에서 파킨슨병과 침 흘림을 상담하며 신경과 진료와 치과 방문을 따로 준비한다면 최근 약과 삼킴 평가 내용을 공유할 방법부터 확인하세요. 서울비디치과의 실제 진료 장소는 천안 불당동이며, 이 글이 침샘 주사를 이곳에서 시행한다는 안내는 아닙니다. 주사 치료 가능 기관은 담당 의료진에게 확인하고, 치과에서는 현재 구강 상태와 예방·청소 도움을 어떻게 계획할지 상담할 수 있습니다.",
+  "related": [
+    {
+      "title": "구강내과에서 다루는 불편과 상담",
+      "href": "/guide/inside-out/oral-medicine"
+    },
+    {
+      "title": "파킨슨병으로 치과 진료 중 움직임이 걱정될 때",
+      "href": "/concerns/parkinsons-dental-treatment-movement"
+    },
+    {
+      "title": "약을 먹은 뒤 입마름과 충치가 늘었을 때",
+      "href": "/concerns/dry-mouth-after-medication-new-cavities"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NICE · 파킨슨병의 침 흘림 및 삼킴·언어 관리 권고",
+      "href": "https://www.nice.org.uk/guidance/ng71/chapter/Recommendations"
+    },
+    {
+      "title": "UCLH NHS · 침 흘림에 사용하는 침샘 보툴리눔 치료",
+      "href": "https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/xeominr-treatment-management-uncontrolled-saliva-sialorrhea"
+    },
+    {
+      "title": "Dudley NHS · 침샘 보툴리눔 주사의 위험과 추적",
+      "href": "https://www.dgft.nhs.uk/pil/ultrasound-guided-botulinum-toxin-injections-into-the-saliva-glands/"
+    },
+    {
+      "title": "APDA · 파킨슨병의 삼킴 문제와 침 흘림",
+      "href": "https://www.apdaparkinson.org/what-is-parkinsons/symptoms/swallowing-difficulties-and-drooling/"
+    },
+    {
+      "title": "미국 국립치과두개안면연구소 · 구강건조와 구강 건강",
+      "href": "https://www.nidcr.nih.gov/health-info/dry-mouth"
+    }
+  ],
+  "updated": "2026-12-13",
+  "publishedAt": "2026-12-13T09:00:00+09:00"
 }
 ]
 
