@@ -20456,6 +20456,312 @@ export const patientNotes: PatientNote[] = [
   ],
   "updated": "2026-12-13",
   "publishedAt": "2026-12-13T09:00:00+09:00"
+},
+{
+  "slug": "loose-tooth-before-general-anesthesia-operation",
+  "title": "큰 수술을 앞두고 앞니가 흔들려요. 전신마취 전에 이를 빼야 하나요?",
+  "region": "홍성",
+  "areaPath": "/area/hongseong",
+  "topic": "수술 전 치과 평가",
+  "concern": "이를 잃는 것도 두렵고 예정된 수술이 미뤄질까 봐 말하기 망설여집니다",
+  "description": "홍성에서 큰 수술 전 흔들리는 치아나 크라운 때문에 고민할 때, 치과 검사와 마취과 사전 평가를 연결하고 치료 순서·수술 일정을 확인할 질문을 정리합니다.",
+  "situation": "홍성에서 수술과 입원 준비를 하던 중 앞니가 움직이는 것을 느꼈습니다. 마취 동의서의 치아 손상 항목이 눈에 들어오자 수술 전에 이를 뽑아야 할까 걱정됩니다. 말을 꺼냈다가 어렵게 잡은 수술이 취소될까 봐 망설여집니다.",
+  "answer": "흔들리는 치아나 보철이 있다면 수술 전에 치과와 수술 병원의 마취 평가팀에 알리세요. 전신마취 중 호흡을 돕는 기구와 치아 상태를 함께 고려해야 하지만, 흔들린다는 이유만으로 해당 치아를 무조건 미리 발치하는 것은 아닙니다. 치과 처치의 필요성과 수술 전 가능한 시점을 두 진료팀이 확인하도록 연결하는 것이 우선입니다.",
+  "checks": [
+    "움직이는 것이 자연치아인지 크라운인지, 통증·부기와 최근 변화가 있는지 확인합니다.",
+    "수술 날짜·수술명·예정된 마취와 이전 마취 중 치아 손상 경험을 전달합니다.",
+    "치과 처치가 필요할 때 수술 일정과 복용약 계획을 누구에게 확인할지 정합니다."
+  ],
+  "choices": [
+    {
+      "condition": "수술 전에 치과 진료를 받을 여유가 있다면",
+      "option": "치아와 보철 상태를 평가받고 필요한 소견을 마취 평가팀에 전달합니다.",
+      "limit": "검사와 상담이 곧 발치 동의는 아닙니다."
+    },
+    {
+      "condition": "수술이 임박했거나 응급 수술이라면",
+      "option": "치과 예약을 잡기 전에라도 수술팀에 현재 문제를 바로 알립니다.",
+      "limit": "혼자 수술을 취소하거나 치아 문제를 숨겨서는 안 됩니다."
+    },
+    {
+      "condition": "부기·고름·발열 등 새 증상이 있다면",
+      "option": "치과와 수술팀에 신속히 연락해 평가와 일정 조정을 안내받습니다.",
+      "limit": "항생제만 임의로 먹고 예정일까지 기다리지 않습니다."
+    }
+  ],
+  "unknown": "치아를 남길 수 있는지, 보철을 어떻게 다룰지, 수술 일정을 바꿔야 하는지는 검사와 실제 수술·마취 계획 없이 정할 수 없습니다. 이 글은 발치나 수술 취소를 지시하는 내용이 아닙니다.",
+  "prepare": [
+    "수술 안내문·예약일과 연락 가능한 수술팀 정보",
+    "복용약 목록과 최근 치과 검사·보철 치료 기록",
+    "과거 마취 때 삽관이 어려웠거나 치아가 손상된 기록"
+  ],
+  "localHeading": "홍성에서 수술 전 치과 검사를 준비한다면",
+  "localAdvice": "수술 전 치과 평가를 위해 홍성에서 방문한다면, 수술 예정일과 현재 불편을 알려 필요한 자료와 시점을 상담하세요. 서울비디치과의 실제 진료 장소는 천안 불당동입니다. 치과 소견을 수술 병원에 전달하는 방법도 미리 확인하면 자료가 빠져 다시 이동하는 부담을 줄이는 데 도움이 됩니다.",
+  "related": [
+    {
+      "title": "치주염 치료를 고민할 때",
+      "href": "/guide/regret/periodontitis"
+    },
+    {
+      "title": "크라운 문제를 상담할 때",
+      "href": "/guide/regret/crown"
+    },
+    {
+      "title": "흔들리는 앞니를 남길 수 있을지 고민될 때",
+      "href": "/concerns/loose-front-tooth-can-it-be-saved"
+    }
+  ],
+  "sources": [
+    {
+      "title": "영국 RCoA · 전신마취 중 치아 손상과 사전 준비",
+      "href": "https://rcoa.ac.uk/patients/patient-information-resources/anaesthesia-risk/risks-associated-general-anaesthesia/damage-teeth-lips-tongue"
+    },
+    {
+      "title": "영국 NHS · 전신마취 전 평가와 준비",
+      "href": "https://www.nhs.uk/tests-and-treatments/general-anaesthesia/"
+    },
+    {
+      "title": "영국 RCoA · 마취 전 기도 평가와 공동 의사결정 (2026년판)",
+      "href": "https://rcoa.ac.uk/patients/patient-information-resources/patient-information-leaflets-video-resources/your-airway"
+    },
+    {
+      "title": "영국 NHS · 치과 감염의 신속한 진료와 응급 신호",
+      "href": "https://www.nhs.uk/conditions/dental-abscess/"
+    }
+  ],
+  "updated": "2026-12-14",
+  "publishedAt": "2026-12-14T09:00:00+09:00"
+},
+{
+  "slug": "jaw-surgery-plates-removal-without-symptoms",
+  "title": "턱 수술 뒤 금속판이 남아 있어요. 안 아파도 꼭 빼야 하나요?",
+  "region": "예산",
+  "areaPath": "/area/yesan",
+  "topic": "턱교정수술 후 무증상 고정판의 제거 결정",
+  "concern": "수술이 끝난 줄 알았는데 다시 수술하라는 말이 부담스럽습니다",
+  "description": "예산에서 턱교정수술 후 남아 있는 고정판 제거를 고민할 때, 무증상 유지와 감염·노출 등 문제의 구분, 재수술의 목적과 부담을 확인할 질문을 살펴봅니다.",
+  "situation": "턱교정수술 후 먹고 말하는 생활이 편해졌는데 금속판을 빼야 한다는 이야기를 들었습니다. 다른 곳에서는 그대로 두어도 된다고 합니다. 예산에서 다시 오가고 쉬어야 하는 부담도 커서 어느 설명을 따라야 할지 막막합니다.",
+  "answer": "턱교정수술에 쓰인 고정판과 나사는 문제가 없으면 그대로 두는 경우가 있습니다. 모든 환자에게 일률적인 제거가 필요한 것은 아니지만, 감염·노출·헐거워짐 등 문제가 있으면 별도 평가와 제거를 검토할 수 있습니다. 자신의 수술 기록과 현재 상태를 바탕으로 제거를 권하는 이유, 유지할 때의 관찰 계획, 다시 수술할 때의 부담을 비교하세요.",
+  "checks": [
+    "제거 권유가 현재 발견된 문제 때문인지, 수술 당시 정한 계획인지 확인합니다.",
+    "수술 부위·고정물·경과와 부기·통증·노출 등 새로운 변화를 함께 평가받습니다.",
+    "제거 범위와 마취·회복 계획, 유지할 경우 다시 연락할 기준을 비교합니다."
+  ],
+  "choices": [
+    {
+      "condition": "특별한 증상이 없고 검사에서 문제가 확인되지 않았다면",
+      "option": "담당 수술팀과 유지 또는 제거를 권하는 이유 및 추적 계획을 상담합니다.",
+      "limit": "안 아프다는 느낌만으로 검사와 추적을 끝내지는 않습니다."
+    },
+    {
+      "condition": "금속 노출·반복되는 부기·고름·헐거운 느낌이 있다면",
+      "option": "정기일을 기다리지 말고 수술팀에 연락해 원인과 치료 필요성을 평가받습니다.",
+      "limit": "증상만으로 어느 고정물이 문제인지 확정할 수 없습니다."
+    },
+    {
+      "condition": "병원마다 제거 권고가 다르다면",
+      "option": "같은 수술·영상 자료로 각 설명의 근거와 목표를 확인합니다.",
+      "limit": "일반적인 병원 방침과 본인에게 필요한 조치를 구분합니다."
+    }
+  ],
+  "unknown": "현재 증상과 수술 기록을 확인하지 않고 고정판을 제거할지, 어느 부위와 범위로 할지 결정할 수 없습니다. 뼈의 회복과 고정물 상태에 대한 담당 수술팀의 평가가 필요합니다.",
+  "prepare": [
+    "턱교정수술 날짜·부위와 수술 병원 정보",
+    "최근 영상·추적 진료 기록과 제거를 권유받은 이유",
+    "현재 불편의 위치·변화 및 통원·휴가·돌봄의 제약"
+  ],
+  "localHeading": "예산에서 고정판 제거 상담을 준비한다면",
+  "localAdvice": "턱교정수술 후 무증상 고정판의 제거 결정을 위해 예산에서 상담을 준비한다면, 일반 치과 검진과 원래 수술한 구강악안면외과의 평가를 구분해 일정을 상의하세요. 서울비디치과의 실제 진료 장소는 천안 불당동이며, 이 글이 해당 제거 수술의 시행을 안내하는 것은 아닙니다.",
+  "related": [
+    {
+      "title": "치아교정과 턱 관계를 살펴보는 가이드",
+      "href": "/guide/orthodontics"
+    },
+    {
+      "title": "부정교합 치료 전후 고민 가이드",
+      "href": "/guide/regret/malocclusion"
+    },
+    {
+      "title": "교정만 할지 턱 수술을 함께 할지 고민될 때",
+      "href": "/concerns/jaw-asymmetry-braces-or-jaw-surgery"
+    },
+    {
+      "title": "턱 수술 전 교정 중 물림 변화가 걱정될 때",
+      "href": "/concerns/presurgical-orthodontics-bite-worse-worry"
+    }
+  ],
+  "sources": [
+    {
+      "title": "영국 CUH · 턱교정수술 후 고정판 유지와 감염",
+      "href": "https://www.cuh.nhs.uk/patient-information/patient-information-and-consent-to-jaw-or-chin-corrective-surgery-orthognathic-surgery/"
+    },
+    {
+      "title": "싱가포르종합병원 SGH · 턱교정수술 고정판의 제거 사유",
+      "href": "https://www.sgh.com.sg/our-specialties/oral-and-maxillofacial/what-is-orthognathic-surgery"
+    },
+    {
+      "title": "영국 Dorset County Hospital · 턱교정수술과 추적 진료 (2021년 안내)",
+      "href": "https://dchft.nhs.uk/leaflets/orthognathic-surgery/"
+    },
+    {
+      "title": "영국 NHS · 구강 감염이 의심될 때의 응급 신호",
+      "href": "https://www.nhs.uk/conditions/dental-abscess/"
+    }
+  ],
+  "updated": "2026-12-14",
+  "publishedAt": "2026-12-14T09:00:00+09:00"
+},
+{
+  "slug": "pregnancy-during-orthodontic-treatment-continue",
+  "title": "교정 중 임신했어요. 장치를 빼거나 치료를 멈춰야 할까요?",
+  "region": "당진",
+  "areaPath": "/area/dangjin",
+  "topic": "치아교정",
+  "concern": "진행 중인 치료를 어떻게 이어갈지 걱정돼요",
+  "description": "당진에서 교정 중 임신을 알게 된 분이 장치 제거를 서두르기 전, 구역감·잇몸 상태와 다음 조정·방문 계획을 담당 의료진과 다시 정리하는 고민 노트입니다.",
+  "situation": "당진에서 임신 소식은 반갑지만 입안의 교정장치가 갑자기 걱정됩니다. 입덧 때문에 관리도 힘들어져, 아기를 위해 멈춰야 하는지 지금까지의 치료를 어떻게 이어갈지 막막합니다.",
+  "answer": "임신 사실만으로 장치를 스스로 빼거나 기존 계획을 그대로 진행하기로 결정하지 마세요. 현재 교정 단계와 잇몸 상태, 가능한 구강관리, 예정 처치를 담당팀에 알리고 다음 계획을 확인합니다. 필요한 일반 치과 진료가 임신 중 가능하다는 안내와 개인별 교정 계획의 판단은 구분해야 합니다.",
+  "checks": [
+    "임신 사실과 알고 있는 주수·산과 주의사항을 알립니다.",
+    "다음 예약에 예정된 처치와 관리 목적을 확인합니다.",
+    "구역감 때문에 어려운 동작·시간대를 구체적으로 말합니다.",
+    "계획을 조정한다면 재평가 날짜와 담당자를 정합니다."
+  ],
+  "choices": [
+    {
+      "condition": "현재 계획을 이어가는 설명을 받았다면",
+      "option": "확인한 구강 상태와 유지할 관리·방문 계획을 듣습니다.",
+      "limit": "모든 임신부에게 같은 장치나 일정이 적합하다는 뜻은 아닙니다."
+    },
+    {
+      "condition": "관리나 처치 일정의 조정이 필요하다면",
+      "option": "변경 목적과 그동안의 장치 관리, 다음 판단 시점을 정합니다.",
+      "limit": "제거·착용 시간 변경·고무줄 조절을 혼자 결정하지 않습니다."
+    }
+  ],
+  "unknown": "임신 중이라는 사실이나 장치 사진만으로 교정 지속·중단·제거 여부를 정할 수 없습니다. 산과 상태와 예정 처치에 따라 추가 협의가 필요할 수 있습니다.",
+  "prepare": [
+    "최근 조정일과 사용 중인 장치·고무줄 안내",
+    "임신 주수·예정일과 산과에서 받은 개별 주의사항",
+    "현재 복용약·영양제 목록",
+    "구역감·청소 어려움·이동 가능한 시간 메모"
+  ],
+  "localHeading": "당진에서 교정 진료와 임신 일정을 맞춘다면",
+  "localAdvice": "당진에서 천안 불당동 서울비디치과로 치아교정 상담을 위해 방문할 계획이면 임신 사실과 현재 교정 병원, 상담 목적을 먼저 알려 주세요. 기존 담당팀과 공유할 자료 및 가능한 진료 범위를 확인하고 이동 부담도 상의하세요.",
+  "related": [
+    {
+      "title": "치아교정 치료 가이드",
+      "href": "/guide/orthodontics"
+    },
+    {
+      "title": "교정 중 잇몸 출혈과 붓기가 반복될 때",
+      "href": "/concerns/braces-swollen-bleeding-gums-stop-treatment"
+    },
+    {
+      "title": "임신 중 치통과 엑스레이가 걱정될 때",
+      "href": "/concerns/toothache-early-pregnancy-xray-worry"
+    }
+  ],
+  "sources": [
+    {
+      "title": "미국치과의사협회 — 임신 중 구강 건강과 진료",
+      "href": "https://www.ada.org/resources/ada-library/oral-health-topics/pregnancy"
+    },
+    {
+      "title": "미국 보건자원서비스청 — 임신 중 구강관리",
+      "href": "https://www.hrsa.gov/oral-health/pregnancy"
+    },
+    {
+      "title": "미국교정학회 — 임신과 교정 시작에 관한 질문",
+      "href": "https://aaoinfo.org/resources/faqs/page/34/"
+    },
+    {
+      "title": "미국교정학회 — 교정 중 구강관리",
+      "href": "https://aaoinfo.org/resources/faqs/page/32/"
+    }
+  ],
+  "updated": "2026-12-14",
+  "publishedAt": "2026-12-14T09:00:00+09:00"
+},
+{
+  "slug": "reattached-front-tooth-fragment-detached-again",
+  "title": "붙였던 앞니 조각이 다시 떨어졌어요. 이제는 씌워야 할까요?",
+  "region": "서산",
+  "areaPath": "/area/seosan",
+  "topic": "앞니 파절",
+  "concern": "같은 치료를 다시 받아도 될지 걱정돼요",
+  "description": "서산에서 외상 후 붙였던 앞니 조각이 다시 떨어진 분이 재접착·레진·크라운을 비교하기 전, 달라진 손상과 치수 상태·재수복 조건을 확인하는 고민 노트입니다.",
+  "situation": "서산에서 부러진 앞니 조각을 붙이고 안심했는데 다시 떨어졌습니다. 조심하지 못한 탓인지, 또 붙여도 같은 일이 생길지, 이번에는 치아 전체를 씌워야 하는지 걱정됩니다.",
+  "answer": "한 번 탈락했다는 횟수만으로 재접착이나 크라운을 결정하지 않습니다. 남은 치아와 떨어진 조각, 새 손상·동반 외상과 치수 상태를 다시 평가한 뒤 가능한 수복을 비교합니다. 조각 재사용 여부, 다른 방법을 권하는 이유와 이후 점검 계획을 함께 설명받으세요.",
+  "checks": [
+    "처음 다친 날·붙인 날·다시 떨어진 날을 구분합니다.",
+    "새 충격과 당시 식사, 이후 통증·맞물림 변화를 알립니다.",
+    "조각과 남은 치아에서 다시 확인할 부분을 묻습니다.",
+    "오늘의 보호 처치와 최종 수복·추적 검사를 나누어 듣습니다."
+  ],
+  "choices": [
+    {
+      "condition": "조각과 남은 치아에 재사용할 조건이 있다면",
+      "option": "재접착을 고려할 이유와 이번에 달라지는 관리 계획을 듣습니다.",
+      "limit": "다시 붙일 수 있는지와 오래 유지될지는 진찰 없이 약속할 수 없습니다."
+    },
+    {
+      "condition": "조각 재사용이나 현재 수복 방식이 적합하지 않다면",
+      "option": "레진·크라운 등 대안의 범위와 보존할 치아를 비교합니다.",
+      "limit": "재탈락만으로 크라운이나 신경치료가 자동으로 필요한 것은 아닙니다."
+    }
+  ],
+  "unknown": "이 글은 재접착한 영구치 조각이 탈락한 뒤의 상담 안내입니다. 치아 전체가 빠진 상황, 빠진 크라운, 새 외상의 응급 처치는 다르게 판단해야 합니다.",
+  "prepare": [
+    "떨어진 조각과 보관 경과",
+    "이전 외상·재접착 진료기록과 촬영 자료",
+    "평소와 달라진 시림·통증·색·씹는 느낌",
+    "재진 이동 가능 일정과 비용 관련 질문"
+  ],
+  "localHeading": "서산에서 앞니 재수복 상담을 준비한다면",
+  "localAdvice": "서산에서 천안 불당동 서울비디치과에 앞니 파절 상담을 위해 방문하려면 처음 외상과 재접착 후 다시 탈락했다는 사실을 먼저 알려 주세요. 기존 치과 기록을 연결할 방법과 이번 평가 범위를 문의하고, 급한 증상은 자료 준비보다 먼저 상담하세요.",
+  "related": [
+    {
+      "title": "앞니 치료를 결정하기 전 남는 걱정",
+      "href": "/guide/regret/front-teeth"
+    },
+    {
+      "title": "레진과 라미네이트를 비교하기 전에",
+      "href": "/guide/compare/laminate-vs-resin"
+    },
+    {
+      "title": "앞니가 처음 부러졌는데 아프지 않을 때",
+      "href": "/concerns/chipped-front-tooth-without-pain"
+    },
+    {
+      "title": "외상 뒤 앞니 색이 달라졌다면",
+      "href": "/concerns/front-tooth-turning-dark-after-injury"
+    }
+  ],
+  "sources": [
+    {
+      "title": "국제치아외상학회 — 영구치 파절·탈구 지침 저자 공개본",
+      "href": "https://eprints.whiterose.ac.uk/id/eprint/161684/1/IADT%20guidelines%20-%20Fractures%20and%20luxations.pdf"
+    },
+    {
+      "title": "미국근관치료학회 — 외상 치아의 치료와 경과",
+      "href": "https://www.aae.org/patients/dental-symptoms/traumatic-dental-injuries/"
+    },
+    {
+      "title": "NHS — 깨지거나 금이 간 치아와 조각 보관",
+      "href": "https://www.nhs.uk/conditions/chipped-broken-or-cracked-tooth/"
+    },
+    {
+      "title": "미국치과의사협회 — 크라운의 역할",
+      "href": "https://www.mouthhealthy.org/all-topics-a-z/crowns"
+    },
+    {
+      "title": "미국치과의사협회 — 자가 치과 치료의 위험",
+      "href": "https://www.mouthhealthy.org/all-topics-a-z/diy-dentistry"
+    }
+  ],
+  "updated": "2026-12-14",
+  "publishedAt": "2026-12-14T09:00:00+09:00"
 }
 ]
 
