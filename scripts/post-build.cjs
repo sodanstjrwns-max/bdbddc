@@ -103,7 +103,11 @@ function injectTrackingFile(full, stats) {
   // 내원 환자 개인정보 안내(/privacy-visit) 링크를 한국어 바닥글의 '개인정보 처리방침' 바로 뒤에 붙인다(2026-12-14).
   //  원본 HTML·생성 스크립트 수백 곳을 따로 고치지 않기 위해 dist 에서 한 번에 넣는다. 이미 있으면 건너뛴다.
   html = html.replace(/(<a href="(?:\/privacy|(?:\.\.\/)+privacy\.html)">개인정보 ?처리방침<\/a>)(\s*<span>\|<\/span>| \| )(?!\s*<a href="\/privacy-visit")/g,
-    function (all, link, sep) { return link + sep + '<a href="/privacy-visit">내원 환자 개인정보 안내</a>' + sep; });
+    function (all, link, sep) { return link + sep + '<a href="/privacy-visit" style="white-space:nowrap">내원 환자 개인정보 안내</a>' + sep; });
+  // 링크가 하나 늘어 좁은 화면에서 글자 중간이 끊기므로, 링크가 들어간 바닥글 줄만 통째로 줄바꿈되게 한다.
+  if (html.indexOf('href="/privacy-visit" style="white-space:nowrap"') !== -1) {
+    html = html.replace(/<div class="legal-links">/g, '<div class="legal-links" style="flex-wrap:wrap;justify-content:center;row-gap:2px">');
+  }
   // gtag/js 직접 로더 제거(2026-11-22): GTM 보다 먼저 도착하면 그 페이지의 page_view 가 나가지 않았다.
   // 원본 HTML·생성 스크립트에 남아 있어도 dist 에서는 항상 지운다. 로더는 GTM 의 Google 태그가 불러온다.
   html = html.replace(/[ \t]*(?:<!-- Google 태그 로더 \(GA4\) -->\s*)?<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-[A-Z0-9]+"><\/script>[ \t]*\r?\n?/g, '');
