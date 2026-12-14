@@ -20762,6 +20762,298 @@ export const patientNotes: PatientNote[] = [
   ],
   "updated": "2026-12-14",
   "publishedAt": "2026-12-14T09:00:00+09:00"
+},
+{
+  "slug": "adult-molar-noncavitated-caries-sealant-choice",
+  "title": "어른 어금니의 초기 충치를 홈 메우기로 막자는데, 충치를 남겨도 괜찮을까요?",
+  "region": "천안",
+  "areaPath": "/area/cheonan",
+  "topic": "성인 초기 충치",
+  "concern": "덜 깎는 것은 좋지만 안에서 계속 썩을까 봐 걱정돼요",
+  "description": "천안에서 성인 어금니 씹는 면의 초기 충치에 실란트를 권유받았을 때, 구멍 유무·현재 위험·충전과의 차이·이후 확인을 바탕으로 선택하는 고민 노트입니다.",
+  "situation": "천안에서 검진을 받았는데 어금니 홈에 초기 충치가 있다고 합니다. 깎아 메우는 대신 실란트로 막자는데, 아이들 예방 치료를 어른에게 해도 되는지, 썩은 부분을 남기는 것은 아닌지 불안합니다.",
+  "answer": "성인의 영구치에서도 아직 표면에 구멍이 생기지 않은 씹는 면의 초기 병소에는 실란트를 검토할 수 있습니다. 손실된 치아 형태를 채우는 충전과 목적이 다르므로, 현재 병소의 단계와 적용 이유를 먼저 확인하세요. 밀봉 뒤의 점검과 충치 위험 관리까지 포함한 선택입니다.",
+  "checks": [
+    "어느 어금니의 씹는 면인지, 표면 결손은 없는지 설명받습니다.",
+    "실란트와 불소 관리, 충전 중 현재 방법을 권하는 이유를 묻습니다.",
+    "재료와 병소를 언제 다시 확인하고 어떤 때 계획을 바꿀지 정합니다."
+  ],
+  "choices": [
+    {
+      "condition": "구멍 없는 초기 교합면 병소에 밀봉이 적합하다면",
+      "option": "실란트 또는 필요한 불소 관리와 함께 진행 억제를 계획합니다.",
+      "limit": "나이만으로 적용하거나 모든 충치를 덮을 수 있다고 생각하지 않습니다."
+    },
+    {
+      "condition": "실란트의 적용 조건이 맞지 않거나 수복 평가가 필요하다면",
+      "option": "다른 비수복 관리나 충전 등 현재 상태에 맞는 대안을 비교합니다.",
+      "limit": "적게 깎고 싶다는 희망만으로 손상 범위의 확인을 생략하지 않습니다."
+    }
+  ],
+  "unknown": "사진의 색이나 통증 유무만으로 병소 단계를 확정할 수 없습니다. 이 글은 성인 영구치의 구멍 없는 씹는 면 병소에 관한 안내이며 깊은 충치나 이미 깨진 치아에 그대로 적용하지 않습니다.",
+  "prepare": [
+    "초기 충치라고 들은 치아 위치와 검사 기록",
+    "최근 시림과 식사 불편, 과거 충치 치료 이력",
+    "재진 가능 일정과 비용·처치 범위 질문"
+  ],
+  "localHeading": "천안에서 성인 초기 충치 상담을 준비한다면",
+  "localAdvice": "천안 불당동 서울비디치과에 문의할 때 성인 초기 충치로 어금니 홈 메우기를 권유받았다고 알려 주세요. 이번 검사와 처치 가능 범위, 이후 확인 일정을 함께 문의하면 됩니다.",
+  "related": [
+    {
+      "title": "충치 치료에서 후회를 줄이는 질문",
+      "href": "/guide/regret/cavity"
+    },
+    {
+      "title": "레진과 인레이를 비교하기 전에",
+      "href": "/guide/compare/resin-vs-inlay"
+    },
+    {
+      "title": "치아 사이 초기 충치의 레진 침투 치료",
+      "href": "/concerns/adult-proximal-caries-resin-infiltration"
+    },
+    {
+      "title": "성인에게도 불소 관리가 필요한 상황",
+      "href": "/concerns/adult-repeat-cavities-fluoride-treatment"
+    }
+  ],
+  "sources": [
+    {
+      "title": "미국치과의사협회 — 영구치 비수복 충치 치료 권고와 추적 확인",
+      "href": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/resources/research/chairside_guide_nonrestorative_treatments_for_carious_lesions_on_permanent_teeth.pdf"
+    },
+    {
+      "title": "미국치과의사협회 — 성인 실란트 적용과 유지 점검",
+      "href": "https://www.mouthhealthy.org/all-topics-a-z/sealants"
+    },
+    {
+      "title": "미국치과의사협회 — 충치 발견·분류·개별 위험 평가",
+      "href": "https://www.ada.org/resources/ada-library/oral-health-topics/caries-risk-assessment-and-management"
+    },
+    {
+      "title": "미국 국립치의학연구소 — 초기 충치와 구멍이 생긴 충치의 구분",
+      "href": "https://www.nidcr.nih.gov/health-info/tooth-decay"
+    }
+  ],
+  "updated": "2026-12-15",
+  "publishedAt": "2026-12-15T09:00:00+09:00"
+},
+{
+  "slug": "residual-periodontal-pockets-access-flap-surgery",
+  "title": "잇몸에서 피는 덜 나는데, 잇몸을 열어 청소하는 수술이 또 필요한가요?",
+  "region": "아산",
+  "areaPath": "/area/asan",
+  "topic": "잇몸 수술",
+  "concern": "나아졌다고 생각했는데 수술까지 해야 한다니 막막해요",
+  "description": "아산에서 비수술 잇몸 치료 뒤 접근판막 수술을 권유받았을 때, 남은 부위의 검사·재기구치료 대안·절제 및 재생술과의 차이·회복 부담을 나누어 확인하는 고민 노트입니다.",
+  "situation": "아산에서 잇몸 속 치료를 여러 번 받고 출혈도 줄었습니다. 이제 관리만 하면 된다고 생각했는데 일부 어금니의 잇몸을 열어 청소하자고 합니다. 앞선 치료가 잘못된 것인지, 잇몸을 잘라 치아가 더 길어질지 걱정됩니다.",
+  "answer": "출혈이 줄어든 느낌과 남은 치주낭의 상태는 함께 평가해야 합니다. 초기 치료 뒤 일부 부위가 충분히 좋아지지 않으면 재기구치료나 수술 등을 비교합니다. 접근판막 수술은 깊은 치근면에 접근하려는 방법이며, 절제술·재생술과 목적과 범위가 같지는 않습니다.",
+  "checks": [
+    "치료 전후 어느 부위가 좋아지고 어디에 문제가 남았는지 확인합니다.",
+    "접근판막·절제·재생 중 제안받은 수술의 목적과 범위를 구분합니다.",
+    "비수술 재치료와 비교한 이유, 수술 전 준비와 이후 방문을 묻습니다."
+  ],
+  "choices": [
+    {
+      "condition": "초기 치료의 재평가나 관리 조건을 더 살펴야 한다면",
+      "option": "남는 문제의 이유를 확인하고 재기구치료 등 가능한 계획을 상의합니다.",
+      "limit": "수술을 미룬다고 추가 관리와 확인까지 중단하지 않습니다."
+    },
+    {
+      "condition": "잔여 부위에서 수술의 이익을 기대할 조건이라면",
+      "option": "깊은 부위 접근과 필요한 조직 처치, 기대 효과·한계를 설명받습니다.",
+      "limit": "깊이 숫자 하나만으로 수술을 확정하거나 평생 유지를 보장하지 않습니다."
+    }
+  ],
+  "unknown": "수술 범위와 잇몸 모양 변화, 치아를 유지할 전망은 부위별 검사와 전신 상태를 확인해야 합니다. 깊은 치주낭이 있다는 말만으로 전부 같은 수술이나 발치가 필요한 것은 아닙니다.",
+  "prepare": [
+    "잇몸 속 치료 날짜와 재평가 기록·영상",
+    "흡연·혈당 관련 정보와 현재 복용약",
+    "가장 걱정되는 통증·외형 변화와 통원 일정"
+  ],
+  "localHeading": "아산에서 잇몸 수술 상담을 준비한다면",
+  "localAdvice": "아산에서 천안 불당동 서울비디치과로 잇몸 수술 상담을 계획한다면 비수술 치료 뒤 일부 부위의 수술을 권유받았다고 전해 주세요. 기존 기록을 연결할 방법과 수술 상담·회복 확인·장기 관리의 방문 범위를 따로 문의하세요.",
+  "related": [
+    {
+      "title": "잇몸 수술의 목적을 이해하는 가이드",
+      "href": "/guide/inside-out/gum-surgery"
+    },
+    {
+      "title": "치주염 치료를 결정할 때 남는 걱정",
+      "href": "/guide/regret/periodontitis"
+    },
+    {
+      "title": "잇몸뼈 재생수술의 기대와 한계",
+      "href": "/concerns/periodontal-regeneration-surgery-bone-expectations"
+    },
+    {
+      "title": "잇몸 치료 이후 유지관리 방문",
+      "href": "/concerns/periodontal-maintenance-every-three-months"
+    }
+  ],
+  "sources": [
+    {
+      "title": "유럽치주학회 EFP — 단계별 치주염 지침, 접근판막·절제 수술 권고",
+      "href": "https://onlinelibrary.wiley.com/doi/10.1111/jcpe.13290"
+    },
+    {
+      "title": "SDCEP — 비수술 치료 뒤 남은 부위와 단계별 관리",
+      "href": "https://periodontalcare.sdcep.org.uk/guidance/planning-treatment/stepwise-approach/"
+    },
+    {
+      "title": "SDCEP — 증상·출혈·치주낭을 함께 보는 재평가",
+      "href": "https://www.periodontalcare.sdcep.org.uk/guidance/treatment-components/assessing-treatment-response/"
+    },
+    {
+      "title": "Leeds Teaching Hospitals NHS — 접근판막 수술과 회복·위험",
+      "href": "https://www.leedsth.nhs.uk/patients/resources/periodontal-surgery/"
+    },
+    {
+      "title": "미국치주학회 — 치주낭 수술과 재생술의 목적",
+      "href": "https://www.perio.org/for-patients/periodontal-treatments-and-procedures/surgical-procedures/"
+    },
+    {
+      "title": "미국 국립치의학연구소 — 치주질환 검사·위험요인과 지속 관리",
+      "href": "https://www.nidcr.nih.gov/health-info/gum-disease"
+    }
+  ],
+  "updated": "2026-12-15",
+  "publishedAt": "2026-12-15T09:00:00+09:00"
+},
+{
+  "slug": "adult-narrow-upper-jaw-sarpe-decision",
+  "title": "성인인데 위턱이 좁아 확장수술을 권해요. 장치만으로는 안 될까요?",
+  "region": "홍성",
+  "areaPath": "/area/hongseong",
+  "topic": "치아교정",
+  "concern": "수술을 더해야 한다는 설명이 부담스러워요",
+  "description": "홍성에서 성인 위턱 확장수술을 권유받았을 때, 치아 배열과 골격 폭의 차이·비수술 선택의 한계·수술 이후의 교정과 통원 계획을 확인하는 고민 노트입니다.",
+  "situation": "홍성에서 성인 교정을 알아보다 위턱을 넓히는 수술이 먼저라는 말을 들었습니다. 아이들은 장치만 쓰던데, 이제 와 수술까지 해야 하는지 겁이 나고 여러 번 오갈 일정도 막막합니다.",
+  "answer": "좁아 보이는 치열이 치아 위치 문제인지 위턱 골격 폭의 문제인지 먼저 구분해야 합니다. 일부 성인도 확장 치료를 검토할 수 있지만 방법은 성장기와 다릅니다. 수술을 포함한 계획과 다른 선택이 각각 무엇을 바꾸며 무엇을 남기는지 같은 검사 자료로 설명받으세요.",
+  "checks": [
+    "골격 폭과 치아 기울기 중 확인된 문제를 구분합니다.",
+    "제안된 장치·수술의 정확한 이름과 목적을 확인합니다.",
+    "확장 뒤 교정과 추가 턱수술 계획이 있는지 묻습니다.",
+    "수술 전후 점검 간격과 이동 가능성을 함께 검토합니다."
+  ],
+  "choices": [
+    {
+      "condition": "골격 폭을 넓히는 수술을 권유받았다면",
+      "option": "교정과 구강악안면외과가 공유하는 목표·순서를 설명받습니다.",
+      "limit": "수술 하나로 전체 교정이 끝나는지 별도 확인이 필요합니다."
+    },
+    {
+      "condition": "수술 없는 방법도 제시받았다면",
+      "option": "본인에게 가능한 변화와 남을 맞물림 문제를 비교합니다.",
+      "limit": "나이 또는 장치 이름만으로 가능·불가능을 결정하지 않습니다."
+    }
+  ],
+  "unknown": "사진만으로 확장 방법·수술 필요성·성공률을 정할 수 없습니다. 얼굴 변화, 치료 기간과 회복 일정도 개인별 평가 사항입니다.",
+  "prepare": [
+    "기존 영상과 교정 상담 계획서",
+    "현재 맞물림 불편과 가장 바라는 변화",
+    "복용약·이전 수술 및 마취 이력",
+    "휴가와 정기 방문이 가능한 기간"
+  ],
+  "localHeading": "홍성에서 성인 확장 상담을 준비한다면",
+  "localAdvice": "서울비디치과의 실제 진료 장소는 천안 불당동입니다. 홍성에서 치아교정 상담을 위해 방문하기 전 기존 수술 권유 내용과 상담 목적을 알려 가능한 평가 범위와 자료를 문의하세요. 확장수술의 시행기관과 협진 경로는 별도로 확인해야 합니다.",
+  "related": [
+    {
+      "title": "치아교정 가이드",
+      "href": "/guide/orthodontics"
+    },
+    {
+      "title": "교정만 할지 턱수술도 함께 할지 고민될 때",
+      "href": "/concerns/jaw-asymmetry-braces-or-jaw-surgery"
+    },
+    {
+      "title": "수술 전 교정 뒤 물림이 더 나빠 보여 걱정될 때",
+      "href": "/concerns/presurgical-orthodontics-bite-worse-worry"
+    }
+  ],
+  "sources": [
+    {
+      "title": "미국교정학회 — 구개 확장장치와 성인 적용",
+      "href": "https://aaoinfo.org/whats-trending/palatal-expander/"
+    },
+    {
+      "title": "Queen Victoria Hospital NHS — 수술을 동반한 구개 확장",
+      "href": "https://www.qvh.nhs.uk/wp-content/uploads/2025/08/Surgically-assisted-Palatal-Expansion-0139.pdf"
+    },
+    {
+      "title": "Cambridge University Hospitals NHS — 턱교정 수술의 선택과 동의",
+      "href": "https://www.cuh.nhs.uk/patient-information/patient-information-and-consent-to-jaw-or-chin-corrective-surgery-orthognathic-surgery/"
+    }
+  ],
+  "updated": "2026-12-15",
+  "publishedAt": "2026-12-15T09:00:00+09:00"
+},
+{
+  "slug": "systemic-sclerosis-small-mouth-dental-planning",
+  "title": "경피증으로 입이 작아져 치과 치료가 걱정돼요. 억지로라도 벌리는 연습을 해야 하나요?",
+  "region": "예산",
+  "areaPath": "/area/yesan",
+  "topic": "구강 관리",
+  "concern": "몸 상태에 맞게 치료받을 방법이 필요해요",
+  "description": "예산에서 경피증으로 입 벌림과 양치가 어려워진 분이 강제 개구 대신 기능 평가·개별 재활 지도·진료 조정과 류마티스 협의를 준비하는 고민 노트입니다.",
+  "situation": "예산에서 경피증 치료를 받는 동안 입 주변이 당기고 칫솔을 넣기 어려워졌습니다. 치아도 불편하지만 치과에서 더 크게 벌리라고 할까 겁나고, 집에서 세게 늘려야 하나 고민됩니다.",
+  "answer": "경피증의 입 주변 조직 변화와 손 기능·건조·삼킴 상태를 함께 평가해 진료 방법을 조정할 수 있습니다. 입이 덜 벌어진다고 필요한 치과 진료를 모두 미루거나 통증을 참고 강제로 늘리지 마세요. 재활이 필요하면 현재 기능에 맞는 방법과 중단 기준을 지도받습니다.",
+  "checks": [
+    "입 벌림이 언제부터 어떻게 달라졌는지 알립니다.",
+    "칫솔을 넣는 문제와 손으로 잡는 어려움을 나눕니다.",
+    "입마름·역류·삼킴·호흡 불편을 함께 설명합니다.",
+    "현재 약과 류마티스 담당 진료 정보를 준비합니다."
+  ],
+  "choices": [
+    {
+      "condition": "입 주변 당김으로 검사와 관리가 어렵다면",
+      "option": "가능한 개구 범위와 도구·자세·진료 분할을 평가받습니다.",
+      "limit": "한 번에 오래 버티는 것으로 해결하려 하지 않습니다."
+    },
+    {
+      "condition": "개구 운동이나 재활을 고려한다면",
+      "option": "담당팀과 재활 전문가에게 목적·범위·점검 기준을 묻습니다.",
+      "limit": "온라인 동작이나 힘으로 벌리는 연습을 임의로 적용하지 않습니다."
+    }
+  ],
+  "unknown": "입이 작아졌다는 느낌만으로 원인과 진행 정도를 판단할 수 없습니다. 운동의 효과, 필요한 진료 환경과 치료 기간은 기능·전신 상태에 따라 달라집니다.",
+  "prepare": [
+    "경피증 진료 정보와 최신 복용약 목록",
+    "어금니 청소·칫솔 잡기 등 어려운 동작 메모",
+    "기존 개구 운동이나 재활 안내가 있다면 사본",
+    "누운 자세·삼킴·입마름의 변화"
+  ],
+  "localHeading": "예산에서 구강 관리 상담을 준비한다면",
+  "localAdvice": "예산에서 구강 관리 상담을 위해 천안 불당동 서울비디치과를 방문하려면 경피증과 현재 개구 제한을 예약 때 알려 주세요. 가능한 진료 범위와 의과·재활 협의 또는 의뢰가 필요한 부분을 먼저 확인하고 이동 부담도 함께 상의합니다.",
+  "related": [
+    {
+      "title": "충치 치료 전 고민 가이드",
+      "href": "/guide/regret/cavity"
+    },
+    {
+      "title": "입과 눈의 건조를 함께 상담할 때",
+      "href": "/concerns/dry-mouth-dry-eyes-sjogrens-evaluation"
+    },
+    {
+      "title": "새로 생긴 턱 잠김과 개구 제한이 있을 때",
+      "href": "/concerns/jaw-locked-cannot-open-force-exercise"
+    }
+  ],
+  "sources": [
+    {
+      "title": "미국 NIAMS — 경피증의 치료·재활과 치과 관리",
+      "href": "https://www.niams.nih.gov/health-topics/scleroderma/diagnosis-treatment-and-steps-to-take"
+    },
+    {
+      "title": "영국류마티스학회 2024 지침 — 전신경화증의 기능과 재활",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11534099/"
+    },
+    {
+      "title": "온타리오 치과위생사 규제기관 CDHO — 경피증의 구강 관리",
+      "href": "https://cdho.org/factsheets/scleroderma/"
+    }
+  ],
+  "updated": "2026-12-15",
+  "publishedAt": "2026-12-15T09:00:00+09:00"
 }
 ]
 
