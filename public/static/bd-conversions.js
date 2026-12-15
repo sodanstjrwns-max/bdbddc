@@ -13,6 +13,8 @@
  *  - consultation_cta_view once per page instead of once per button position
  *  - passive events stop 25 minutes after load, so a tab left open does not start
  *    a new session that has no page view
+ *
+ * 2026-12-16: Kakao pixel conversions (signUp = saved reservation, participation = phone / KakaoTalk / Naver booking click).
  */
 (function () {
   'use strict';
@@ -70,6 +72,7 @@
     if (live && typeof window.fbq === 'function' && /^(phone_call_click|kakao_click)$/.test(name)) {
       try { window.fbq('track', 'Contact', { content_name: name === 'phone_call_click' ? 'phone_call' : 'kakao_talk' }); } catch (_) {}
     }
+    if (KAKAO_INTENT[name]) kakaoTag('participation', KAKAO_INTENT[name]);
   }
   function action(a) {
     var u;
@@ -106,6 +109,18 @@
     if (!live) return;
     try { window.wcs_add = window.wcs_add || {}; window.wcs_add.wa = NAVER_KEY; if (window.wcs) fn(window.wcs); } catch (_) {}
   }
+  // Kakao keyword-ad conversions (pixel sbddc, loaded in the page head). Only an event and a fixed tag are
+  // sent. Events raised before the pixel is ready wait in bdKakaoQueue; the head snippet flushes it.
+  function kakaoTag(method, tag) {
+    if (debug) (window.bdEventLog = window.bdEventLog || []).push(['kakao_' + method, { tag: tag }]);
+    if (!live) return;
+    try {
+      var send = function (px) { px[method](tag); };
+      if (window.bdKakao) send(window.bdKakao);
+      else (window.bdKakaoQueue = window.bdKakaoQueue || []).push(send);
+    } catch (_) { /* Measurement must never block the visitor. */ }
+  }
+  var KAKAO_INTENT = { phone_call_click: 'phone_call', kakao_click: 'kakao_talk', naver_booking_click: 'naver_booking' };
   function loadNaver() {
     if (!live || document.querySelector('script[src*="wcs.naver.net/wcslog.js"]')) return;
     var s = document.createElement('script');
@@ -123,6 +138,7 @@
     emit('generate_lead', { method: 'reservation_form', lead_stage: 'request_saved' }, after);
     if (live && typeof window.fbq === 'function') { try { window.fbq('track', 'Lead', { content_name: 'consultation_request' }); } catch (_) {} }
     naverTag(function (wcs) { wcs.trans({ type: 'lead' }); });
+    kakaoTag('signUp', 'reservation_saved');
     if (debug) (window.bdEventLog = window.bdEventLog || []).push(['naver_lead', {}]);
     return true;
   }

@@ -71,7 +71,7 @@ if(window.bdLive){gtag('config', 'G-3NQP355YQM', Object.assign({ send_page_view:
 gtag('config', 'G-LM9VKJSB9F', P);}})();
 </script>
 <!--BD-BLOCK consultation bd-conversions.js-->
-<script src="/static/bd-conversions.js?v=20261127a" defer></script>
+<script src="/static/bd-conversions.js?v=20261216a" defer></script>
 <!--BD-BLOCK clarity wb39d7gn5x-->
 <!-- Microsoft Clarity -->
 <script type="text/javascript">
@@ -95,6 +95,15 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1682240250046617&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
+<!--BD-BLOCK kakao-pixel 7858388668442131526-->
+<!-- Kakao Pixel: 키워드광고 전환추적. 여기서는 방문만 보내고 전환은 bd-conversions.js 가 보낸다. -->
+<script>
+if(location.hostname==='bdbddc.com'&&!/^\/(admin|auth|report)(\/|$)/.test(location.pathname))(function(d){
+var s=d.createElement('script');s.src='https://t1.kakaocdn.net/kas/static/kp.js';s.async=true;s.charset='UTF-8';
+s.onload=function(){try{var p=window.kakaoPixel('7858388668442131526');p.pageView();window.bdKakao=p;
+(window.bdKakaoQueue||[]).splice(0).forEach(function(f){try{f(p);}catch(_){}});}catch(_){}};
+d.head.appendChild(s);})(document);
+</script>
 <!--BD-BLOCK smart-cta bd-smart-cta.js-->
 <!-- 스마트 CTA — 가이드·칼럼·블로그(콘텐츠성) 페이지에서만 자체 동작.
      본문 하단 CTA + 모바일 하단 바 + /api/geo 지역 배너. 상세는 파일 상단 주석. -->

@@ -57,10 +57,10 @@ gtag('set','user_properties',{visitor_area:a});
 if(window.bdLive){gtag('config', 'G-3NQP355YQM', Object.assign({ send_page_view: false },P));
 gtag('config', 'G-LM9VKJSB9F', P);}})();
 </script>
-<script src="/static/bd-conversions.js?v=20261127a" defer></script>
+<script src="/static/bd-conversions.js?v=20261216a" defer></script>
 <!-- Microsoft Clarity -->
 <script type="text/javascript">
-if(!/^\/admin(\/|$)/.test(location.pathname))(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","wb39d7gn5x");
+if(!/^\\/admin(\\/|$)/.test(location.pathname))(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","wb39d7gn5x");
 </script>
 <!-- 스마트 CTA — 콘텐츠성(가이드·칼럼·블로그) 페이지에서만 자체 동작 -->
 <script src="/static/bd-smart-cta.js?v=20261110c" defer></script>
@@ -81,6 +81,14 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1682240250046617&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
+<!-- Kakao Pixel: 키워드광고 전환추적. 여기서는 방문만 보내고 전환은 bd-conversions.js 가 보낸다. -->
+<script>
+if(location.hostname==='bdbddc.com'&&!/^\\/(admin|auth|report)(\\/|$)/.test(location.pathname))(function(d){
+var s=d.createElement('script');s.src='https://t1.kakaocdn.net/kas/static/kp.js';s.async=true;s.charset='UTF-8';
+s.onload=function(){try{var p=window.kakaoPixel('7858388668442131526');p.pageView();window.bdKakao=p;
+(window.bdKakaoQueue||[]).splice(0).forEach(function(f){try{f(p);}catch(_){}});}catch(_){}};
+d.head.appendChild(s);})(document);
+</script>
 <!-- PF Web Engine 1st-party 비콘 (중앙 대시보드 방문 집계) -->
 <script defer src="https://pf-dashboard-2nt.pages.dev/beacon.js"></script>`
 
