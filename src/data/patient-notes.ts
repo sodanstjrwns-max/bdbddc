@@ -21054,6 +21054,282 @@ export const patientNotes: PatientNote[] = [
   ],
   "updated": "2026-12-15",
   "publishedAt": "2026-12-15T09:00:00+09:00"
+},
+{
+  "slug": "orofacial-granulomatosis-lip-swelling-bowel-assessment",
+  "title": "입술이 계속 붓고 조직검사에서 육아종이라는데, 왜 장 검사도 하나요?",
+  "region": "당진",
+  "areaPath": "/area/dangjin",
+  "topic": "구강안면 육아종증",
+  "concern": "입술 때문에 갔는데 장 질환 이야기까지 나와 겁이 나요",
+  "description": "당진에서 반복되는 입술 부종과 구강안면 육아종증 설명을 들었을 때, 조직검사 뜻·장 질환 평가 이유·식이와 약물 선택·진료 연결을 정리하는 고민 노트입니다.",
+  "situation": "당진에서 입술이 두껍게 붓고 잘 가라앉지 않아 검사를 받았습니다. 육아종이라는 낯선 말도 무서운데, 배가 크게 아프지 않아도 장 질환을 확인해야 할 수 있다고 합니다. 어디까지 검사하고 무엇부터 치료할지 막막합니다.",
+  "answer": "육아종은 조직에서 보이는 염증세포의 모임을 가리키는 말이며, 그 말만으로 암이나 크론병이 확정되는 것은 아닙니다. 입술·입안 소견과 병력, 검사 결과를 함께 보고 다른 질환과 관련이 있는지 평가합니다. 장 검사는 모두에게 같은 방식으로 정해지는 것이 아니라 의심 근거에 맞춰 설명받아야 합니다.",
+  "checks": [
+    "조직검사에서 확인된 내용과 아직 확인 중인 원인을 나누어 듣습니다.",
+    "복통·설사 등 다른 증상과 과거 검사, 사용한 약·제품을 전달합니다.",
+    "구강 진료와 다른 진료과가 각각 무엇을 확인하고 결과를 공유하는지 정합니다."
+  ],
+  "choices": [
+    {
+      "condition": "입술·입안의 염증을 중심으로 관리하면서 경과를 볼 수 있다면",
+      "option": "불편을 줄이는 치료와 정기 확인, 새 전신 증상을 알릴 계획을 세웁니다.",
+      "limit": "현재 장 증상이 없다고 앞으로의 평가가 영원히 필요 없다는 뜻은 아닙니다."
+    },
+    {
+      "condition": "크론병 등 다른 질환이 의심되는 소견이 있다면",
+      "option": "담당자의 의뢰에 따라 관련 진료과에서 필요한 검사를 받습니다.",
+      "limit": "의뢰 자체를 확진으로 받아들이거나 검사 종류를 스스로 정하지 않습니다."
+    }
+  ],
+  "unknown": "입술 부종에는 여러 원인이 있습니다. 사진이나 조직검사 용어 하나만으로 구강안면 육아종증을 확정할 수 없으며, 갑작스러운 입술·혀·목 부종과 숨쉬기 또는 삼키기 어려움은 정기 상담을 기다릴 상황이 아닙니다.",
+  "prepare": [
+    "증상이 시작되고 반복된 시점과 기존 조직검사 결과지",
+    "복통·설사 등 몸의 변화, 복용약과 사용한 구강·입술 제품",
+    "검사와 추적 진료에 맞출 수 있는 일정, 식사에서 힘든 점"
+  ],
+  "localHeading": "당진에서 입술 부종의 진료 연결을 준비한다면",
+  "localAdvice": "당진에서 천안 불당동 서울비디치과에 문의할 때 지속되는 입술 부종과 받은 검사 내용을 먼저 알려 주세요. 평가 가능한 범위와 구강내과·관련 진료과 의뢰 필요성을 확인하며, 특정 검사나 전문치료를 당일 제공한다고 가정하지 않습니다.",
+  "related": [
+    {
+      "title": "구강내과 상담에서 확인할 내용",
+      "href": "/guide/inside-out/oral-medicine"
+    },
+    {
+      "title": "조직검사를 권유받았을 때의 불안",
+      "href": "/concerns/oral-biopsy-recommended-cancer-fear"
+    },
+    {
+      "title": "입술 안쪽에서 터졌다 다시 생기는 작은 물집이라면",
+      "href": "/concerns/recurrent-blister-inside-lower-lip"
+    }
+  ],
+  "sources": [
+    {
+      "title": "영국·아일랜드 구강내과학회 — 구강안면 육아종증의 검사와 관리",
+      "href": "https://bisom.org.uk/wp-content/uploads/2020/02/OFG-PIL-October-2019.pdf"
+    },
+    {
+      "title": "영국 일차진료피부과학회 — 육아종성 입술 부종의 감별과 검사",
+      "href": "https://www.pcds.org.uk/clinical-guidance/orofacial-granulomatosis"
+    },
+    {
+      "title": "Leeds NHS — 구강안면 육아종증의 식이 관리 설명",
+      "href": "https://www.leedsth.nhs.uk/patients/resources/cinnamon-and-benzoate-free-diet/"
+    },
+    {
+      "title": "NHS — 갑작스러운 입술·혀·목 부종의 응급 신호",
+      "href": "https://www.nhs.uk/conditions/angioedema/"
+    }
+  ],
+  "updated": "2026-12-16",
+  "publishedAt": "2026-12-16T09:00:00+09:00"
+},
+{
+  "slug": "severe-tmj-disease-total-joint-replacement-decision",
+  "title": "턱관절을 인공관절로 바꾸자는데, 다른 치료는 더 못 하나요?",
+  "region": "서산",
+  "areaPath": "/area/seosan",
+  "topic": "턱관절 인공관절 치환",
+  "concern": "오래 치료했지만 관절까지 바꾸는 수술은 되돌릴 수 없을까 두려워요",
+  "description": "서산에서 심한 턱관절 손상으로 인공관절 치환을 제안받았을 때, 수술 대상과 남은 대안·통증과 기능 목표·회복 및 전문 진료 연결을 정리하는 고민 노트입니다.",
+  "situation": "서산에서 턱이 잘 벌어지지 않고 식사도 힘들어 여러 치료를 받아 왔습니다. 이번에는 턱관절을 인공관절로 바꾸자는 말을 듣고, 큰 수술까지 해야 하는지와 통증이 그대로 남으면 어쩔지 걱정됩니다.",
+  "answer": "인공관절 치환은 심하게 손상된 턱관절에서 전문적인 평가 후 검토하는 수술입니다. 오래 아팠다는 사실만으로 정하지 않으며, 관절의 구조적 문제와 기능 제한, 이전 치료 반응과 가능한 대안을 함께 살펴야 합니다. 기능 개선과 통증 완화가 목표이지만 모든 통증의 소실이나 평생 교체 없는 사용을 보장하지는 않습니다.",
+  "checks": [
+    "정확한 진단과 관절을 교체해야 한다고 판단한 근거를 확인합니다.",
+    "이미 받은 치료와 실제 반응, 남아 있는 대안을 정리합니다.",
+    "수술의 이익·위험뿐 아니라 재활과 장기 추적, 추가 수술 가능성을 설명받습니다."
+  ],
+  "choices": [
+    {
+      "condition": "관절 구조를 보존하는 다른 방법을 검토할 여지가 있다면",
+      "option": "그 방법의 목표와 한계, 다시 평가할 시점을 전문팀과 비교합니다.",
+      "limit": "덜 큰 치료가 모든 상태에 적합하거나 같은 결과를 낸다고 가정하지 않습니다."
+    },
+    {
+      "condition": "심한 관절 손상과 기능 장애로 치환을 검토한다면",
+      "option": "해당 수술 경험이 있는 전문 진료팀에서 검사·대안·동의·회복 계획을 확인합니다.",
+      "limit": "통증 기간이나 영상 한 장만으로 수술을 결정하지 않습니다."
+    }
+  ],
+  "unknown": "이 글은 턱관절 소리나 가벼운 근육 통증에 인공관절을 권하는 안내가 아닙니다. 교체 범위와 재료, 결과·위험은 개인 상태와 수술 계획에 따라 달라지며 서울비디치과의 해당 수술 제공을 뜻하지 않습니다.",
+  "prepare": [
+    "이전 영상과 판독, 진단명, 장치·약·시술·수술의 내용과 반응",
+    "현재 먹기와 말하기, 입 벌림에서 가장 힘든 장면",
+    "복용약·알레르기·기저질환, 보호자 도움과 통원 가능한 일정"
+  ],
+  "localHeading": "서산에서 턱관절 수술 상담을 준비한다면",
+  "localAdvice": "서산에서 천안 불당동 서울비디치과에 문의할 때 인공관절 수술을 제안받았다고 먼저 알려 주세요. 기존 자료를 검토할 범위와 관련 전문 진료기관 의뢰 필요성을 확인하고, 실제 수술과 추적 진료는 해당 전문팀의 계획에 따라 준비합니다.",
+  "related": [
+    {
+      "title": "턱관절 진료에서 확인할 내용",
+      "href": "/guide/inside-out/tmj"
+    },
+    {
+      "title": "구강내과 상담을 이해하는 가이드",
+      "href": "/guide/inside-out/oral-medicine"
+    },
+    {
+      "title": "턱관절을 씻어내는 처치를 제안받았을 때",
+      "href": "/concerns/tmj-arthrocentesis-joint-washout-decision"
+    },
+    {
+      "title": "턱관절 MRI가 필요한 이유를 묻고 싶다면",
+      "href": "/concerns/tmj-mri-before-treatment-claustrophobia-worry"
+    }
+  ],
+  "sources": [
+    {
+      "title": "영국 구강악안면외과학회 — 턱관절 인공관절 수술 안내, 2025",
+      "href": "https://www.baoms.org.uk/_userfiles/pages/files/patients/procedures/tmjr_leaflet_2025_2025_09_15_final.pdf"
+    },
+    {
+      "title": "미국 구강악안면외과학회 — 턱관절 치환·재건의 선택과 회복",
+      "href": "https://myoms.org/what-we-do/tmj-and-facial-pain/joint-replacement-options-for-tmj/"
+    }
+  ],
+  "updated": "2026-12-16",
+  "publishedAt": "2026-12-16T09:00:00+09:00"
+},
+{
+  "slug": "infant-tongue-tie-breastfeeding-frenotomy-decision",
+  "title": "아기가 젖을 잘 못 물고 수유가 아파요. 혀 밑의 띠를 자르면 나아질까요?",
+  "region": "천안",
+  "areaPath": "/area/cheonan",
+  "topic": "영아 수유와 혀짧은띠",
+  "concern": "아기의 수유를 돕고 싶지만 불필요한 수술은 두려워요",
+  "description": "천안에서 영아의 젖 물기와 수유 통증 때문에 설소대 절개를 고민할 때, 수유 관찰·체중 확인·비수술 지원·시술 이후 평가를 함께 준비하는 노트입니다.",
+  "situation": "천안에서 출산 후 수유할 때마다 아프고 아기도 젖을 오래 물지 못합니다. 혀 밑의 띠가 짧아 자르면 편해진다는 말을 들었지만, 아직 작은 아기에게 수술을 시켜도 되는지 망설여집니다.",
+  "answer": "혀 밑의 띠 모양만으로 절개를 결정하지 않습니다. 실제 젖 물기와 먹는 과정, 체중 변화와 수유하는 보호자의 통증을 함께 평가하고 필요한 수유 지원을 먼저 연결합니다. 기능 제한이 확인되고 어려움이 계속된다면 절개의 이득과 한계를 상담할 수 있지만, 모든 수유 문제를 해결하는 방법은 아닙니다.",
+  "checks": [
+    "사진의 모양과 실제 수유 기능 평가를 구분합니다.",
+    "아기 체중 변화와 수유 관찰 결과를 확인합니다.",
+    "받아 본 수유 지원과 남은 어려움을 정리합니다.",
+    "시술 여부와 별개로 다음 수유·체중 확인을 예약합니다."
+  ],
+  "choices": [
+    {
+      "condition": "수유 문제의 원인이 아직 분명하지 않다면",
+      "option": "소아 진료와 수유 지원을 연결해 실제 먹는 과정을 평가합니다.",
+      "limit": "아기가 충분히 먹는지 확인하는 일을 수술 상담 뒤로 미루지 않습니다."
+    },
+    {
+      "condition": "기능 제한과 지속되는 어려움으로 절개를 검토한다면",
+      "option": "기대할 변화와 위험, 다른 선택 및 이후 수유 평가를 설명받습니다.",
+      "limit": "통증 감소와 장기 수유 성공을 같은 결과로 보장할 수 없습니다."
+    }
+  ],
+  "unknown": "사진·혀끝 모양·수유 중 소리 하나로 원인을 확정할 수 없습니다. 이 글은 영아의 개별 수유량이나 시술 시기·마취 방법을 정하지 않으며, 소아 진료를 대신하지 않습니다.",
+  "prepare": [
+    "최근 체중 측정 날짜와 결과",
+    "젖 물기와 수유 통증이 어려운 상황",
+    "이미 받은 수유 상담과 시도한 방법",
+    "출생·건강 기록과 기존 시술 권유 내용"
+  ],
+  "localHeading": "천안에서 수유 평가와 구강 상담을 연결한다면",
+  "localAdvice": "서울비디치과는 천안 불당동에 있습니다. 영아 수유나 설소대 상담을 문의할 때 아기 연령과 기존 소아 진료 결과를 먼저 알려 평가 가능한 범위와 의뢰 경로를 확인하세요. 이 글이 해당 시술의 제공이나 당일 시행을 약속하는 것은 아닙니다.",
+  "related": [
+    {
+      "title": "소아치과 진료를 준비하는 가이드",
+      "href": "/guide/inside-out/pediatric"
+    },
+    {
+      "title": "말하는 아이의 혀짧은띠와 발음 고민",
+      "href": "/concerns/child-tongue-tie-speech-surgery-decision"
+    },
+    {
+      "title": "신생아에게 일찍 난 치아와 수유 불편",
+      "href": "/concerns/newborn-natal-neonatal-tooth-feeding-removal"
+    }
+  ],
+  "sources": [
+    {
+      "title": "미국소아과학회 — 영아 혀짧은띠와 수유 판단",
+      "href": "https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/tongue-tie-in-babies-how-ankyloglossia-affects-breastfeeding.aspx"
+    },
+    {
+      "title": "NHS — 혀짧은띠의 증상과 치료",
+      "href": "https://www.nhs.uk/conditions/tongue-tie/"
+    },
+    {
+      "title": "미국소아치과학회 — 소대 관리 정책",
+      "href": "https://www.aapd.org/globalassets/media/policies_guidelines/p_mgmt_frenulum.pdf"
+    }
+  ],
+  "updated": "2026-12-16",
+  "publishedAt": "2026-12-16T09:00:00+09:00"
+},
+{
+  "slug": "gummy-smile-gum-contouring-cause-assessment",
+  "title": "웃을 때 잇몸이 많이 보여요. 레이저로 잇몸만 줄이면 괜찮아질까요?",
+  "region": "아산",
+  "areaPath": "/area/asan",
+  "topic": "웃을 때 잇몸 노출과 잇몸 성형",
+  "concern": "웃는 모습은 바꾸고 싶지만 치아가 길어질까 걱정돼요",
+  "description": "아산에서 웃을 때 잇몸이 많이 보여 잇몸 성형을 고민할 때, 잇몸·치아 위치·입술·턱의 원인과 제거 범위, 회복과 대안을 비교하는 노트입니다.",
+  "situation": "아산에서 사진을 찍을 때마다 웃는 입을 가리게 됩니다. 잇몸을 레이저로 조금 줄이면 된다는 설명을 들었지만, 건강한 조직을 없앴다가 치아가 너무 길어 보이거나 시리면 어쩌나 고민됩니다.",
+  "answer": "잇몸이 많이 보이는 모습에는 잇몸 자체뿐 아니라 치아 위치, 윗입술의 움직임과 턱의 관계가 영향을 줄 수 있습니다. 원인을 나누어 평가한 뒤 잇몸을 줄이는 방법이 바꿀 부분과 남길 부분을 확인하세요. 외형이 신경 쓰인다는 이유만으로 모두 치료가 필요한 것은 아니며 장비 이름만으로 적합성을 정하지 않습니다.",
+  "checks": [
+    "평소와 웃을 때 어느 부분이 신경 쓰이는지 정리합니다.",
+    "잇몸 건강과 치아·입술·턱의 관계를 함께 평가합니다.",
+    "잇몸만 다루는지 뼈도 조정하는지 확인합니다.",
+    "바라지 않는 변화와 회복·후속 점검 계획을 말합니다."
+  ],
+  "choices": [
+    {
+      "condition": "잇몸이 치아를 많이 덮는 것이 주된 원인이라면",
+      "option": "치관연장술 등의 적용 가능성과 노출할 치아 범위를 검토합니다.",
+      "limit": "남길 지지 조직과 예상되는 잇몸선 변화까지 확인해야 합니다."
+    },
+    {
+      "condition": "치아 위치·입술·턱 요인이 함께 있다면",
+      "option": "그 요인에 맞는 평가와 각 선택의 목표를 비교합니다.",
+      "limit": "잇몸 절제만으로 모든 원인을 해결한다고 기대하지 않습니다."
+    }
+  ],
+  "unknown": "셀카 한 장으로 제거할 잇몸 양이나 수술 필요성을 결정할 수 없습니다. 최종 대칭과 회복 속도는 개인마다 다르며 이 글은 특정 시술이나 장비의 결과를 보장하지 않습니다.",
+  "prepare": [
+    "평소 웃을 때 신경 쓰이는 부분과 바라는 변화",
+    "복용약과 잇몸 붓기·출혈 경험",
+    "기존 교정·보철 치료 기록",
+    "행사 일정과 재방문 가능한 날짜"
+  ],
+  "localHeading": "아산에서 잇몸 성형 상담을 준비한다면",
+  "localAdvice": "서울비디치과의 실제 진료 장소는 천안 불당동입니다. 아산에서 방문하기 전 고민 부위와 기존 상담 내용을 알려 필요한 평가 범위를 문의하세요. 잇몸·교정·턱 관련 진료의 역할을 나누어 확인하고, 상담 당일 시술 여부나 회복 완료일을 미리 확정하지 않는 편이 좋습니다.",
+  "related": [
+    {
+      "title": "잇몸 치료와 평가 가이드",
+      "href": "/guide/scaling"
+    },
+    {
+      "title": "크라운 전에 치관연장술을 권유받았다면",
+      "href": "/concerns/crown-lengthening-gum-surgery-before-crown"
+    },
+    {
+      "title": "혈압약을 먹고 잇몸이 두꺼워졌다면",
+      "href": "/concerns/blood-pressure-medicine-gum-overgrowth"
+    }
+  ],
+  "sources": [
+    {
+      "title": "호주·뉴질랜드치주학회 — 웃을 때 잇몸 노출의 원인과 선택",
+      "href": "https://www.perioinfo.org/treatments/gummy-smile/"
+    },
+    {
+      "title": "호주·뉴질랜드치주학회 — 치관연장술의 평가와 과정",
+      "href": "https://www.perioinfo.org/treatments/crown-lengthening-surgeries/"
+    },
+    {
+      "title": "미국치주학회 — 치관연장술",
+      "href": "https://www.perio.org/for-patients/periodontal-treatments-and-procedures/surgical-procedures/"
+    },
+    {
+      "title": "Cambridge University Hospitals NHS — 치관연장술과 위험",
+      "href": "https://www.cuh.nhs.uk/patient-information/crown-lengthening-surgery/"
+    }
+  ],
+  "updated": "2026-12-16",
+  "publishedAt": "2026-12-16T09:00:00+09:00"
 }
 ]
 
