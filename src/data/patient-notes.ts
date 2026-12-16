@@ -21330,6 +21330,294 @@ export const patientNotes: PatientNote[] = [
   ],
   "updated": "2026-12-16",
   "publishedAt": "2026-12-16T09:00:00+09:00"
+},
+{
+  "slug": "diabetes-periodontal-treatment-timing-coordination",
+  "title": "혈당이 잘 안 잡히는데 잇몸 치료도 미뤄야 하나요? 어디부터 치료할지 막막해요.",
+  "region": "홍성",
+  "areaPath": "/area/hongseong",
+  "topic": "당뇨와 치주치료",
+  "concern": "혈당이 좋아질 때까지 잇몸도 그냥 두어야 할까 봐 걱정돼요",
+  "description": "홍성에서 당뇨를 관리하며 잇몸 치료 시기를 고민할 때, 필요한 치주치료와 보류할 처치를 구분하고 의과·치과의 협의 내용을 정리하는 고민 노트입니다.",
+  "situation": "홍성에서 당뇨 진료를 받고 있는데 최근 혈당이 뜻대로 내려가지 않습니다. 잇몸에서도 피가 나고 씹기가 불편해졌지만, 혈당부터 안정시키라는 말을 듣고 치과 예약을 미루고 있습니다. 어느 쪽을 먼저 치료해야 하는지, 기다리는 동안 치아가 더 나빠지는 것은 아닌지 막막합니다.",
+  "answer": "당뇨가 있다는 이유만으로 필요한 잇몸 평가와 치료를 모두 중단하는 것은 아닙니다. 치주염이 확인되면 구강위생 지도와 필요한 비수술 치주치료를 제공하는 것이 권고됩니다. 다만 전신상태와 예정된 처치에 따라 비응급 치료를 늦추거나 의과팀과 협의할 수 있으므로, 지금 가능한 치료와 보류할 치료를 나누어 설명받는 것이 출발점입니다.",
+  "checks": [
+    "최근 혈당 검사 결과와 검사 날짜, 복용약, 몸 상태의 변화를 준비합니다.",
+    "잇몸 진단과 제안받은 처치의 이름을 확인하고, 연기를 권한 범위와 이유를 묻습니다.",
+    "의과와 치과 중 누가 어떤 정보를 확인하고 언제 치료 계획을 다시 정할지 정리합니다."
+  ],
+  "choices": [
+    {
+      "condition": "현재 상태에서 비수술 치주치료를 진행할 수 있다면",
+      "option": "혈당 관리와 함께 구강위생 지도 및 필요한 잇몸 치료를 계획하고 반응을 확인합니다.",
+      "limit": "잇몸 치료를 받는다는 이유로 당뇨약이나 의과 진료를 대신할 수는 없습니다."
+    },
+    {
+      "condition": "전신상태 때문에 예정한 비응급 처치를 미뤄야 한다면",
+      "option": "협의에 필요한 정보와 재평가 시점을 정하고, 그동안 가능한 관리와 증상 연락 기준을 확인합니다.",
+      "limit": "치료 연기가 잇몸 증상을 알리지 말고 계속 참으라는 뜻이 되지 않도록 해야 합니다."
+    }
+  ],
+  "unknown": "한 번의 혈당 수치나 온라인 기준만으로 모든 치과치료의 가능 여부를 판단할 수 없습니다. 잇몸 출혈만으로 치주염의 정도를 확정할 수도 없으며, 증상과 검사 결과, 전신상태 및 실제 처치 계획을 함께 보아야 합니다.",
+  "prepare": [
+    "최근 검사 결과지와 약 목록, 담당 의과 의료기관 연락 정보",
+    "잇몸에서 피가 나거나 씹기 어려웠던 시점과 제안받은 치료 내용",
+    "진료 중 가장 걱정되는 점과 홍성에서 이동 가능한 일정"
+  ],
+  "localHeading": "홍성에서 당뇨와 치주치료의 순서를 정한다면",
+  "localAdvice": "홍성에서 천안 불당동 서울비디치과로 이동을 준비한다면 당뇨와 치주치료 상담임을 먼저 알려 주세요. 준비할 자료와 의과 협의 필요성을 확인하고, 첫 방문의 평가 범위와 다음 일정을 나누어 계획할 수 있도록 문의합니다.",
+  "related": [
+    {
+      "title": "잇몸 검사와 스케일링에서 확인할 내용",
+      "href": "/guide/scaling"
+    },
+    {
+      "title": "치주염 치료를 미루며 고민하고 있다면",
+      "href": "/guide/regret/periodontitis"
+    },
+    {
+      "title": "혈당 때문에 임플란트 수술을 미루라는 말을 들었다면",
+      "href": "/concerns/implant-delayed-because-of-high-blood-sugar"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SDCEP·NHS Scotland — 당뇨가 있는 환자의 치주치료 권고",
+      "href": "https://periodontalcare.sdcep.org.uk/guidance/managing-disease/systemic-conditions/systemic-disease/"
+    },
+    {
+      "title": "SDCEP — 당뇨와 치주질환 상담에서 확인할 정보",
+      "href": "https://periodontalcare.sdcep.org.uk/supporting-tools/diabetes/"
+    },
+    {
+      "title": "미국치과의사협회 — 당뇨 환자의 치과치료 고려사항",
+      "href": "https://www.ada.org/resources/ada-library/oral-health-topics/diabetes"
+    },
+    {
+      "title": "미국당뇨병협회 — 당뇨와 잇몸 질환",
+      "href": "https://diabetes.org/about-diabetes/complications/oral-gum-disease"
+    },
+    {
+      "title": "NHS — 치성 농양의 긴급·응급 증상",
+      "href": "https://www.nhs.uk/conditions/dental-abscess/"
+    }
+  ],
+  "updated": "2026-12-17",
+  "publishedAt": "2026-12-17T09:00:00+09:00"
+},
+{
+  "slug": "zygomatic-implants-severe-upper-jaw-bone-loss-choice",
+  "title": "위턱뼈가 부족해 광대뼈 임플란트를 권해요. 큰 뼈이식과 어떻게 비교해야 할까요?",
+  "region": "예산",
+  "areaPath": "/area/yesan",
+  "topic": "광대뼈 임플란트",
+  "concern": "큰 뼈이식도 무섭고 광대뼈에 심는다는 말도 낯설어요",
+  "description": "예산에서 심한 위턱뼈 부족으로 광대뼈 임플란트를 제안받았을 때, 큰 뼈이식과 비교할 질문, 전문 평가와 보철·유지관리 계획을 정리하는 고민 노트입니다.",
+  "situation": "예산에서 오래 사용한 위 틀니가 불편해 상담했더니 위턱뼈가 많이 부족하다고 합니다. 큰 뼈이식 대신 광대뼈에 임플란트를 고정하는 방법을 들었지만, 얼굴 깊숙한 곳을 수술한다는 생각에 겁이 납니다. 치료 기회를 놓칠까 서두르기보다 선택지를 제대로 이해하고 싶습니다.",
+  "answer": "광대뼈 임플란트는 심한 위턱뼈 부족으로 기존 치료와 뼈이식 접근이 적합하지 않은 일부 환자에게 검토하는 복잡한 치료입니다. 이식을 피하고 싶다는 이유만으로 선택하는 것은 아닙니다. 뼈와 상악동 상태, 수술·보철 팀의 평가, 완성할 치아와 장기 관리 계획을 함께 비교해야 합니다.",
+  "checks": [
+    "기존 영상에서 일반적인 임플란트가 어려운 이유와 전문 평가가 필요한 범위를 확인합니다.",
+    "광대뼈 임플란트와 뼈이식 접근에서 예상하는 단계·위험·보철 결과를 같은 항목으로 비교합니다.",
+    "치료 중 계획이 달라질 때와 장기적인 보철 수리·관리의 담당 기관을 확인합니다."
+  ],
+  "choices": [
+    {
+      "condition": "광대뼈 임플란트를 검토할 조건에 해당한다면",
+      "option": "관련 수술과 보철 경험이 있는 전문팀에서 영상과 기능, 관리 가능성을 함께 평가받습니다.",
+      "limit": "뼈이식을 줄인다는 이점만으로 수술 부담이나 합병증이 없어지는 것은 아닙니다."
+    },
+    {
+      "condition": "뼈이식 접근이나 다른 보철 방안도 검토할 수 있다면",
+      "option": "각 계획이 해결하려는 불편과 치료 과정, 이후 관리 조건을 설명받고 우선순위를 정합니다.",
+      "limit": "다른 사람의 기간이나 비용을 자신의 계획에 그대로 적용하지 않습니다."
+    }
+  ],
+  "unknown": "상담 문구나 사진만으로 광대뼈 임플란트의 적합성을 판단할 수 없습니다. 이 글은 서울비디치과가 해당 고난도 수술을 제공한다는 안내가 아니며, 평가 가능한 범위와 전문기관 의뢰 필요성을 따로 확인해야 합니다.",
+  "prepare": [
+    "기존 CT와 진료기록, 이전 임플란트·뼈이식 치료에 관한 자료",
+    "현재 틀니와 씹기·말하기·청소에서 가장 불편한 점",
+    "복용약과 건강 상태, 비염·축농증 등 코 주변 증상 및 치료 이력"
+  ],
+  "localHeading": "예산에서 광대뼈 임플란트의 선택지를 상담한다면",
+  "localAdvice": "예산에서 천안 불당동 서울비디치과로 문의할 때 위턱뼈 부족과 광대뼈 임플란트 권유 사실을 먼저 알려 주세요. 자료를 통한 상담 범위와 전문팀 평가·의뢰가 필요한지를 확인하고 이동 계획을 세웁니다. 실제 수술 기관과 수술 후 관리 기관이 어디인지 별도로 확인해야 합니다.",
+  "related": [
+    {
+      "title": "임플란트 계획에서 확인할 기본 사항",
+      "href": "/guide/implant"
+    },
+    {
+      "title": "틀니 선택과 관리의 기준",
+      "href": "/guide/denture"
+    },
+    {
+      "title": "위 어금니 임플란트 전에 상악동 거상술을 권유받았다면",
+      "href": "/concerns/sinus-lift-before-upper-molar-implant"
+    }
+  ],
+  "sources": [
+    {
+      "title": "2026 국제 임플란트 진료지침 합의문 — 심한 무치악 위턱의 환자 선택과 전문 수술 환경",
+      "href": "https://onlinelibrary.wiley.com/doi/full/10.1111/clr.70081"
+    },
+    {
+      "title": "국제임플란트학회 ITI — 광대뼈 임플란트의 적응증·평가·치료 결과 합의문",
+      "href": "https://link.springer.com/article/10.1186/s40729-023-00489-9"
+    },
+    {
+      "title": "미국보철학회 ACP — 광대뼈 임플란트에 관한 입장문",
+      "href": "https://www.prosthodontics.org/about-acp/position-statement-zygomatic-implants/"
+    }
+  ],
+  "updated": "2026-12-17",
+  "publishedAt": "2026-12-17T09:00:00+09:00"
+},
+{
+  "slug": "tongue-venous-malformation-sclerotherapy-or-observation",
+  "title": "혀의 푸른 혈관 덩어리, 지켜볼지 주사 치료를 받을지 망설여져요",
+  "region": "당진",
+  "areaPath": "/area/dangjin",
+  "topic": "혀 정맥기형",
+  "concern": "크게 아프지 않은 혀의 혈관 병변을 치료했다가 더 불편해질까 두려워요",
+  "description": "당진에서 혀 정맥기형을 진단받고 관찰과 경화요법 사이에서 고민할 때, 병변의 범위와 실제 불편, 치료 목표와 여러 번 방문할 가능성을 정리하는 노트입니다.",
+  "situation": "당진에서 혀의 푸른 덩어리를 확인하러 갔다가 정맥기형이라는 말을 들었습니다. 지켜보아도 된다는 설명과 주사로 줄일 수 있다는 설명 사이에서, 치료를 미루는 것이 방치인지 손대지 않는 편이 나은지 혼란스럽습니다.",
+  "answer": "정맥기형은 크기만으로 치료를 정하지 않습니다. 진단과 깊이·범위를 확인하고 식사·말하기·출혈 등의 실제 불편을 함께 살펴 관찰과 치료를 비교합니다. 경화요법은 병변을 줄이고 증상을 조절하려는 방법이며 여러 차례 필요할 수 있습니다. 혀의 기능을 지키면서 어느 불편을 얼마나 줄이고 싶은지부터 상담하세요.",
+  "checks": [
+    "정맥기형으로 확인된 상태인지, 아직 추정 단계인지 묻습니다.",
+    "색과 크기 외에 식사·발음·출혈로 불편했던 일을 적습니다.",
+    "관찰을 선택할 때 다시 평가할 변화와 연락처를 확인합니다.",
+    "치료 목표와 마취·회복·추가 시술 가능성을 함께 비교합니다."
+  ],
+  "choices": [
+    {
+      "condition": "진단과 범위를 확인했고 생활 불편이 작다면",
+      "option": "담당팀과 경과를 보며 변화가 생길 때 재평가하는 계획을 세울 수 있습니다.",
+      "limit": "관찰을 결정했다고 이후의 크기나 기능 변화까지 무시하지는 않습니다."
+    },
+    {
+      "condition": "지속되는 통증·출혈이나 기능 불편 때문에 치료를 검토한다면",
+      "option": "경화요법과 필요한 다른 치료의 기대 효과·위험을 병변 위치에 맞춰 설명받습니다.",
+      "limit": "한 번의 주사로 완전히 없어진다는 약속이나 다른 사람의 결과만으로 선택하지 않습니다."
+    }
+  ],
+  "unknown": "사진의 푸른색만으로 정맥기형을 확진하거나 혈류·깊이를 판단할 수 없습니다. 이 글은 주사 약물과 횟수를 정하지 않으며, 영상검사와 전문 평가 뒤 개인별 방법을 결정합니다.",
+  "prepare": [
+    "처음 알아차린 때와 이전 사진",
+    "먹거나 말할 때 겪은 구체적인 어려움",
+    "출혈·통증·붓기의 변화 기록",
+    "이미 받은 영상과 치료 설명, 복용 중인 약 목록"
+  ],
+  "localHeading": "당진에서 혀의 혈관 병변 진료를 연결한다면",
+  "localAdvice": "당진에서 혀 정맥기형 상담을 위해 이동한다면 기존 진단서와 영상 전달 방법부터 확인하세요. 서울비디치과의 진료 장소는 천안 불당동입니다. 구강 상태 평가와 필요한 전문기관 의뢰 범위를 먼저 문의하고, 경화요법이나 혈관기형 시술이 이곳에서 가능하다고 미리 가정하지 마세요.",
+  "related": [
+    {
+      "title": "입안의 불편을 평가하는 구강내과 가이드",
+      "href": "/guide/inside-out/oral-medicine"
+    },
+    {
+      "title": "입안 조직검사를 권유받았을 때의 걱정",
+      "href": "/concerns/oral-biopsy-recommended-cancer-fear"
+    },
+    {
+      "title": "반복되는 입술 물집과 다른 입안 병변의 구분",
+      "href": "/concerns/recurrent-blister-inside-lower-lip"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Leeds NHS — 정맥기형의 진단과 치료 선택",
+      "href": "https://www.leedsth.nhs.uk/patients/resources/venous-malformations-and-their-treatment/"
+    },
+    {
+      "title": "UCLH NHS — 저유량 혈관기형 경화요법",
+      "href": "https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/sclerotherapy-low-flow-vascular-malformations"
+    },
+    {
+      "title": "SingHealth 공공병원팀 — 정맥기형의 범위 평가와 치료",
+      "href": "https://www.sgh.com.sg/symptoms-treatments/venous-malformations"
+    },
+    {
+      "title": "GOSH NHS — 정맥기형의 발생과 치료 안내",
+      "href": "https://www.gosh.nhs.uk/conditions-and-treatments/conditions-we-treat/venous-malformations/"
+    },
+    {
+      "title": "NHS — 심한 호흡곤란의 응급 기준",
+      "href": "https://www.nhs.uk/symptoms/shortness-of-breath/"
+    }
+  ],
+  "updated": "2026-12-17",
+  "publishedAt": "2026-12-17T09:00:00+09:00"
+},
+{
+  "slug": "ranula-under-tongue-sublingual-gland-removal",
+  "title": "혀밑 물혹이 되풀이되는데, 침샘까지 제거해야 하나요?",
+  "region": "서산",
+  "areaPath": "/area/seosan",
+  "topic": "재발하는 하마종",
+  "concern": "물만 빼면 될 것 같은데 침샘 수술을 권유받아 두려워요",
+  "description": "서산에서 재발하는 혀밑 물혹인 하마종 때문에 침샘 제거를 고민할 때, 배액과 조대술·설하선 수술의 차이, 혀 감각과 침 분비의 걱정, 방문 준비를 정리하는 노트입니다.",
+  "situation": "서산에서 혀밑 물혹의 내용물을 빼고 잠시 편해졌다가 다시 부풀었습니다. 하마종이라는 설명과 함께 침샘 제거를 권유받으니, 작은 물혹 때문에 멀쩡한 기관까지 없애는 것은 아닌지 겁이 납니다.",
+  "answer": "하마종 치료는 현재 부풀어 있는 주머니뿐 아니라 침이 새거나 고이는 원인과 범위를 함께 살핍니다. 내용물을 빼는 처치, 배출 통로를 유지하는 방법, 관련 설하선을 제거하는 수술은 목적과 부담이 다릅니다. 재발했다고 곧바로 한 방법으로 정하지 말고, 이전 처치와 현재 범위를 바탕으로 다음 선택을 설명받으세요.",
+  "checks": [
+    "지난 처치가 흡인·배액인지 조대술인지 기록으로 확인합니다.",
+    "혀밑에만 있는지 목 쪽 범위까지 평가했는지 묻습니다.",
+    "설하선 수술의 목적과 혀 감각·침샘관 위험을 함께 듣습니다.",
+    "회복 확인과 예상 밖 변화가 생길 때의 연락 계획을 정합니다."
+  ],
+  "choices": [
+    {
+      "condition": "작은 구강 내 병변이고 불편이 적어 관찰을 검토한다면",
+      "option": "진단과 범위를 확인한 담당팀과 관찰 조건 및 다시 볼 변화를 정합니다.",
+      "limit": "목 쪽 범위나 삼킴·말하기 불편까지 같은 기준으로 가볍게 보지 않습니다."
+    },
+    {
+      "condition": "반복되는 재발로 더 지속적인 치료를 논의한다면",
+      "option": "배출 통로를 만드는 방법과 원인 설하선을 다루는 수술의 이득·위험을 비교합니다.",
+      "limit": "모든 재발에 같은 수술을 적용하거나 재발이 절대 없다고 보장할 수는 없습니다."
+    }
+  ],
+  "unknown": "혀밑의 물집 모양만으로 하마종을 확정할 수 없고, 겉으로 보이는 크기만으로 내부 범위를 알 수 없습니다. 이 글로 수술 필요 여부나 시기·절개 범위를 정하지 않습니다.",
+  "prepare": [
+    "부풀었다 줄어든 날짜와 당시 사진",
+    "이전 처치 이름·기록과 영상 자료",
+    "씹기·말하기·삼키기에 불편했던 상황",
+    "구강 건조감과 복용 약, 마취 관련 이전 경험"
+  ],
+  "localHeading": "서산에서 하마종 재발 진료를 준비한다면",
+  "localAdvice": "서산에서 재발하는 하마종 상담을 위해 이동한다면 이전 병원에 처치 기록과 영상 전달 방법을 먼저 문의하세요. 서울비디치과는 천안 불당동에 있으며, 확인할 수 있는 구강 평가 범위와 구강악안면외과 등 전문기관 의뢰 경로를 상담할 수 있습니다. 설하선 제거 수술의 시행 여부는 별도로 확인해야 합니다.",
+  "related": [
+    {
+      "title": "입안 덩이와 침샘 불편을 상담하는 구강내과 가이드",
+      "href": "/guide/inside-out/oral-medicine"
+    },
+    {
+      "title": "입술 안쪽 물집이 되풀이되는 경우",
+      "href": "/concerns/recurrent-blister-inside-lower-lip"
+    },
+    {
+      "title": "침샘 돌 치료와 침샘 제거의 차이",
+      "href": "/concerns/salivary-stone-sialendoscopy-or-gland-removal"
+    }
+  ],
+  "sources": [
+    {
+      "title": "MedlinePlus·미국 국립의학도서관 — 구강 점액낭종과 하마종",
+      "href": "https://medlineplus.gov/ency/article/001639.htm"
+    },
+    {
+      "title": "영국 구강악안면외과학회 — 설하선 제거 수술",
+      "href": "https://www.baoms.org.uk/patients/procedures/37/removal_of_sublingual_salivary_gland"
+    },
+    {
+      "title": "Cambridge NHS — 설하선 수술과 합병증 안내",
+      "href": "https://www.cuh.nhs.uk/patient-information/removal-of-sublingual-salivary-gland/"
+    },
+    {
+      "title": "필라델피아 아동병원 — 하마종의 유형과 치료 방법",
+      "href": "https://www.chop.edu/conditions-diseases/ranula"
+    }
+  ],
+  "updated": "2026-12-17",
+  "publishedAt": "2026-12-17T09:00:00+09:00"
 }
 ]
 
