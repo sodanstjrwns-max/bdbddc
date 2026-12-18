@@ -21906,6 +21906,298 @@ export const patientNotes: PatientNote[] = [
   ],
   "updated": "2026-12-18",
   "publishedAt": "2026-12-18T09:00:00+09:00"
+},
+{
+  "slug": "front-implant-gum-recession-metal-showing",
+  "title": "앞니 임플란트 잇몸이 내려가 금속이 보여요. 잇몸 이식만으로 가릴 수 있나요?",
+  "region": "당진",
+  "areaPath": "/area/dangjin",
+  "topic": "앞니 임플란트·잇몸 심미 재건",
+  "concern": "웃을 때 금속이 보여요",
+  "description": "당진에서 앞니 임플란트의 잇몸 퇴축과 금속 노출로 고민할 때, 염증·임플란트 위치·보철 모양을 구분하고 이식과 보철 변경의 범위를 상담하는 노트입니다.",
+  "situation": "당진에서 앞니 임플란트를 사용하고 있는데 잇몸선이 옆 치아보다 높아지며 회색 부분이 보입니다. 씹는 데는 큰 문제가 없어도 웃을 때마다 신경 쓰여, 잇몸만 덧대면 예전 모습으로 돌아갈지 궁금합니다.",
+  "answer": "잇몸을 보강하는 치료가 도움이 되는 경우가 있지만, 금속이 보이는 원인과 임플란트의 위치·주변 조직·보철 모양을 먼저 평가해야 합니다. 건강한 주변 조직과 적절한 위치가 확인되면 이식을 검토할 수 있고, 조건에 따라 보철 변경을 함께 하거나 다른 방법을 비교합니다. 사진만으로 완전한 가림을 약속하거나 제거가 필요하다고 정할 수는 없습니다.",
+  "checks": [
+    "처음부터 회색이 비쳤는지, 시간이 지나며 잇몸선이 달라졌는지 비교합니다.",
+    "출혈·부기·나쁜 맛·흔들림이 함께 있는지 진료에서 알립니다.",
+    "보이는 부분이 보철 연결부인지 임플란트 표면인지, 잇몸 두께와 위치 문제인지 확인합니다."
+  ],
+  "choices": [
+    {
+      "condition": "주변이 건강하고 임플란트 위치가 적절하다면",
+      "option": "원하는 모양과 회복 부담을 비교하며 연조직 이식의 적용 가능성을 상담합니다.",
+      "limit": "옆 자연치와 같은 잇몸선·색·두께가 완전히 재현된다는 보장은 없습니다."
+    },
+    {
+      "condition": "보철 윤곽이나 임플란트 위치가 치료에 영향을 준다면",
+      "option": "이식과 보철 교체를 함께 할 이유, 임플란트를 유지하기 어려운 조건을 나눠 설명받습니다.",
+      "limit": "금속이 보인다는 사실 하나로 재식립을 결정하지 않습니다."
+    },
+    {
+      "condition": "출혈이나 부기 등 염증이 의심된다면",
+      "option": "색을 가리는 계획에 앞서 임플란트 주변 조직과 뼈 상태를 평가받습니다.",
+      "limit": "겉모양이 나아지는 것과 염증이 해결되는 것은 같은 판정이 아닙니다."
+    }
+  ],
+  "unknown": "변화의 원인, 이식 재료와 범위, 기존 크라운 재사용 가능성, 추가 비용과 방문 횟수는 실제 검사 후 확인할 사항입니다. 다른 사람의 전후사진을 본인의 예상 결과로 받아들이지 마세요.",
+  "prepare": [
+    "임플란트 제품·시술 기록과 보유 중인 이전 사진·영상",
+    "평소 웃을 때 가장 신경 쓰이는 부분과 개선을 바라는 우선순위",
+    "수술과 임시 치아에 대한 걱정, 업무·이동 일정"
+  ],
+  "localHeading": "당진에서 앞니 임플란트의 모양 상담을 준비한다면",
+  "localAdvice": "서울비디치과의 실제 진료 장소는 천안 불당동입니다. 당진에서 출발하기 전 기존 임플란트의 잇몸선과 금속 노출을 평가받고 싶다고 알리고 자료 준비와 첫 방문 범위를 확인하세요. 복잡한 심미 재건의 제공 가능 여부와 필요한 전문 의뢰는 개별 확인하며, 첫날 이식까지 끝난다고 가정하지 않습니다.",
+  "related": [
+    {
+      "title": "임플란트 치료 전후 고민 가이드",
+      "href": "/guide/regret/implant"
+    },
+    {
+      "title": "입천장에서 조직을 떼는 잇몸 이식이 두렵다면",
+      "href": "/concerns/gum-graft-palate-donor-site-fear"
+    },
+    {
+      "title": "임플란트 주변 뼈 감소와 수술을 설명받았다면",
+      "href": "/concerns/peri-implantitis-surgery-or-implant-removal-decision"
+    }
+  ],
+  "sources": [
+    {
+      "title": "국제임플란트학회 ITI — 2023 연조직 증대 합의문, 건강한 임플란트의 위치별 치료 선택",
+      "href": "https://academy.iti.org/academy/consensus-database/consensus-statement/-/consensus/do-soft-tissue-augmentation-techniques-provide-stable-and-favorable-peri-implant-conditions-in-the-medium-and-long-term-/2001"
+    },
+    {
+      "title": "ITI — 심미 부위 연조직 결손의 평가와 치료 한계",
+      "href": "https://academy.iti.org/academy/consensus-database/consensus-statement/-/consensus/soft-tissue-augmentation-procedures-for-mucosal-defects-in-the-esthetic-zone/1309"
+    },
+    {
+      "title": "유럽치주학회 EFP — 임플란트 주위질환의 징후와 평가",
+      "href": "https://www.efp.org/for-patients/dental-implants/peri-implant-diseases/"
+    },
+    {
+      "title": "Cambridge NHS — 임플란트의 심미 문제와 장기 관리",
+      "href": "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/"
+    }
+  ],
+  "updated": "2026-12-19",
+  "publishedAt": "2026-12-19T09:00:00+09:00"
+},
+{
+  "slug": "radioiodine-dry-mouth-salivary-gland-dental-care",
+  "title": "갑상선 방사성요오드 치료 뒤 입이 마르고 귀밑이 부어요. 신 사탕을 계속 먹어도 될까요?",
+  "region": "서산",
+  "areaPath": "/area/seosan",
+  "topic": "방사성요오드 치료 후 침샘·구강 관리",
+  "concern": "입마름을 줄이려다 치아가 상할까 걱정돼요",
+  "description": "서산에서 갑상선 방사성요오드 치료 뒤 입마름과 침샘 부기로 고민할 때, 신 사탕 사용의 불확실성과 치아 보호, 치료팀과 치과의 협력 사항을 정리합니다.",
+  "situation": "서산에 살며 갑상선암으로 방사성요오드 치료를 받은 뒤 입이 끈적하고 귀밑이 붓는 느낌이 있습니다. 침이 나오게 하려고 신 사탕을 자주 먹고 있는데 치아까지 시려져, 계속 먹는 것이 맞는지 혼란스럽습니다.",
+  "answer": "방사성요오드 치료 뒤 침샘의 통증·부기나 입마름이 생길 수 있지만 모든 증상을 같은 원인으로 단정하지 않습니다. 신 사탕이 침샘 손상을 예방하는 효과와 구체적인 사용 방법은 근거가 일관되지 않으므로, 기존 치료팀의 안내를 확인하고 임의로 양을 늘리지 마세요. 증상 평가와 함께 충치·산에 의한 치아 손상을 예방할 치과 계획을 세우는 것이 필요합니다.",
+  "checks": [
+    "방사성요오드를 받은 날짜와 현재 받은 생활·방사선 안전 안내를 확인합니다.",
+    "귀밑이 한쪽 또는 양쪽으로 붓는지, 식사와 관계있는지, 열·통증이 있는지 적습니다.",
+    "사탕·음료·구강 보습제품의 종류와 사용 횟수, 시림이 생긴 시점을 전달합니다."
+  ],
+  "choices": [
+    {
+      "condition": "입마름과 가벼운 불편이 지속된다면",
+      "option": "암 치료팀에 증상 경과를 알리고 치과에서 침·치아·점막 상태와 예방 계획을 확인합니다.",
+      "limit": "물을 마셔 잠시 편해졌다는 이유로 원인 평가와 치과 점검을 생략하지 않습니다."
+    },
+    {
+      "condition": "신 사탕이나 레몬을 자주 사용하고 있다면",
+      "option": "받았던 지시의 목적·시점·양을 다시 확인하고 현재 시림·부기와 함께 상담합니다.",
+      "limit": "당이 없다는 표시만으로 산에 의한 치아 손상 가능성까지 없다고 생각하지 않습니다."
+    },
+    {
+      "condition": "부기가 심해지거나 열·고름이 동반된다면",
+      "option": "다음 정기 암 검진만 기다리지 말고 치료팀이나 가까운 의료기관에 신속히 알립니다.",
+      "limit": "입·목 부기로 숨쉬기·삼키기·말하기가 어려우면 119 또는 가까운 응급실의 도움이 우선입니다."
+    }
+  ],
+  "unknown": "침샘 기능의 회복 정도, 약물이나 전문 처치의 필요성, 치과 방문 가능 시점은 개별 확인 사항입니다. 갑상선 약이나 향후 암 치료 계획을 이 글에 따라 바꾸지 않으며, 방사선 안전 지침은 치료기관의 개인별 안내를 따릅니다.",
+  "prepare": [
+    "방사성요오드 치료 기록·복용약 목록·받은 안내문",
+    "증상이 시작된 시점과 먹기·말하기·잠자기에서 어려운 부분",
+    "현재 사용하는 사탕·음료·치약·가글·보습제품의 제품 정보"
+  ],
+  "localHeading": "서산에서 암 치료와 치과 관리를 연결하려면",
+  "localAdvice": "서산에서 천안 불당동 서울비디치과로 방문을 계획한다면 방사성요오드 치료 날짜와 현재 지침을 예약 전에 알려 주세요. 첫 방문의 구강 평가 범위와 기존 치료팀과 확인할 내용을 문의할 수 있습니다. 침샘 전문 시술의 제공을 뜻하는 안내는 아니며, 응급 증상이 있으면 장거리 이동보다 가까운 진료를 우선합니다.",
+  "related": [
+    {
+      "title": "구강내과 진료에서 확인할 내용",
+      "href": "/guide/inside-out/oral-medicine"
+    },
+    {
+      "title": "성인에게도 불소 관리가 필요한 경우",
+      "href": "/concerns/adult-repeat-cavities-fluoride-treatment"
+    },
+    {
+      "title": "식사 때 침샘 주변이 반복해서 붓는다면",
+      "href": "/concerns/swelling-under-jaw-during-meals"
+    }
+  ],
+  "sources": [
+    {
+      "title": "미국갑상선학회 ATA — 2025 분화갑상선암 지침, 권고 39–40",
+      "href": "https://thyca.org/wp-content/uploads/DTCGuidelines.pdf#page=50"
+    },
+    {
+      "title": "미국치과의사협회 ADA — 방사성요오드와 구강건조 평가·관리",
+      "href": "https://www.ada.org/resources/ada-library/oral-health-topics/xerostomia"
+    },
+    {
+      "title": "미국치과의사협회 ADA — 산성 사탕·음료와 치아 부식",
+      "href": "https://www.ada.org/resources/ada-library/oral-health-topics/dental-erosion"
+    },
+    {
+      "title": "미국 국립치과두개안면연구소 NIDCR — 침의 역할과 구강건조 관리",
+      "href": "https://www.nidcr.nih.gov/health-info/dry-mouth"
+    },
+    {
+      "title": "영국 NHS — 침샘 부기에 동반되는 감염 신호",
+      "href": "https://www.nhs.uk/conditions/salivary-gland-stones/"
+    },
+    {
+      "title": "영국 NHS — 입·목 부기에서 응급 평가가 필요한 증상",
+      "href": "https://www.nhs.uk/symptoms/toothache/"
+    }
+  ],
+  "updated": "2026-12-19",
+  "publishedAt": "2026-12-19T09:00:00+09:00"
+},
+{
+  "slug": "jaw-fibrous-dysplasia-observation-or-surgery",
+  "title": "턱뼈가 자라 얼굴이 비대칭인데 섬유성 이형성증이래요. 뼈를 깎아야 할까요?",
+  "region": "천안",
+  "areaPath": "/area/cheonan",
+  "topic": "턱뼈 섬유성 이형성증의 관찰과 수술",
+  "concern": "지켜보는 동안 더 변할까 봐 두려워요",
+  "description": "천안에서 턱뼈 섬유성 이형성증 진단을 받고 관찰과 수술 사이에서 고민할 때, 기능 변화·외모의 부담·병변 범위와 전문팀에 확인할 질문을 정리합니다.",
+  "situation": "천안에서 찍은 턱뼈 영상에 섬유성 이형성증이 보인다는 설명을 들었습니다. 예전 사진보다 한쪽 얼굴이 커 보이는데, 지켜보자니 더 변할까 걱정되고 뼈를 깎자니 다시 자랄 수 있다는 말이 막막합니다.",
+  "answer": "섬유성 이형성증은 얼굴 모양 하나만 보고 수술을 결정하지 않습니다. 진단과 뼈의 변화, 씹는 기능 등 영향을 전문팀이 평가하고, 계획된 관찰과 수술의 목표·범위·한계를 비교합니다. 외모 때문에 힘든 마음도 상담에서 함께 다룰 문제입니다.",
+  "checks": [
+    "어떤 검사로 진단했고 어느 뼈까지 영향을 받았는지 확인합니다.",
+    "이전 자료와 비교한 변화, 치아 맞물림과 생활의 불편을 구분해 묻습니다.",
+    "관찰할 항목과 재평가 시점, 수술을 다시 논의할 조건을 정합니다."
+  ],
+  "choices": [
+    {
+      "condition": "병변과 기능이 안정적으로 평가됐다면",
+      "option": "전문팀과 검사·진찰을 이어 가는 관찰 계획을 세웁니다.",
+      "limit": "관찰은 아무 변화가 생겨도 참고 기다리는 약속이 아닙니다."
+    },
+    {
+      "condition": "변형이나 기능 문제가 치료 논의의 중심이라면",
+      "option": "윤곽을 줄이는 수술과 더 넓게 제거·재건하는 수술의 차이를 설명받습니다.",
+      "limit": "수술 범위가 커진다고 결과와 재성장 여부를 일률적으로 보장할 수 없습니다."
+    },
+    {
+      "condition": "여러 부위의 병변이나 호르몬 문제가 함께 의심된다면",
+      "option": "구강악안면외과·두개안면 전문팀과 필요한 진료과의 협진을 확인합니다.",
+      "limit": "턱의 진단명만으로 다른 뼈나 내분비 질환까지 있다고 단정하지 않습니다."
+    }
+  ],
+  "unknown": "사진이나 비대칭의 크기만으로 병변의 활동성, 수술 방법, 이후 얼굴 모습을 예측할 수 없습니다. 새로운 심한 통증이나 빠른 변화, 시력·청력의 변화는 예정된 방문일까지 기다리지 말고 담당팀에 알려 평가받으세요.",
+  "prepare": [
+    "진단 설명서와 이전 영상·조직검사 결과가 있다면 그 자료",
+    "얼굴 모양뿐 아니라 씹기·맞물림·감각에서 달라진 점",
+    "본인이 가장 바라는 변화와 감당하기 어려운 치료 부담"
+  ],
+  "localHeading": "천안에서 전문팀 진료를 준비한다면",
+  "localAdvice": "서울비디치과는 천안 불당동에 있습니다. 방문 전에 섬유성 이형성증 의심 또는 진단 사실을 알리고 가능한 치과 평가 범위와 전문기관 의뢰 필요성을 문의하세요. 이 안내만으로 해당 병변의 수술·재건을 이곳에서 제공한다고 판단하지 마세요.",
+  "related": [
+    {
+      "title": "구강 증상 평가와 진료 연결",
+      "href": "/guide/inside-out/oral-medicine"
+    },
+    {
+      "title": "턱뼈 물혹 진단을 듣고 수술이 걱정될 때",
+      "href": "/concerns/jaw-cyst-found-on-xray-without-pain"
+    }
+  ],
+  "sources": [
+    {
+      "title": "미국 NIDCR · 섬유성 이형성증과 맥큔-올브라이트 증후군, 원인·진단·치료",
+      "href": "https://www.nidcr.nih.gov/health-info/fibrous-dysplasia-mccune-albright-syndrome"
+    },
+    {
+      "title": "FD/MAS 국제 컨소시엄 · 2019 진료 합의문, 두개안면·턱뼈 관리",
+      "href": "https://link.springer.com/article/10.1186/s13023-019-1102-9"
+    },
+    {
+      "title": "미국 NIAMS · 섬유성 이형성증의 검사와 치료",
+      "href": "https://www.niams.nih.gov/health-topics/fibrous-dysplasia/diagnosis-treatment-and-steps-to-take"
+    }
+  ],
+  "updated": "2026-12-19",
+  "publishedAt": "2026-12-19T09:00:00+09:00"
+},
+{
+  "slug": "persistent-lingual-nerve-injury-repair-decision",
+  "title": "사랑니를 뺀 뒤 혀 감각이 돌아오지 않아 신경 수술을 권해요. 더 기다려도 될까요?",
+  "region": "아산",
+  "areaPath": "/area/asan",
+  "topic": "지속된 설신경 손상과 신경 수복 결정",
+  "concern": "한 번 더 수술했다가 후회할까 두려워요",
+  "description": "아산에서 사랑니 발치 뒤 지속된 혀 감각 이상으로 전문평가를 받을 때, 감각·통증·생활 기능별 목표와 관찰·신경 수복수술의 한계를 구분해 질문합니다.",
+  "situation": "아산에서 사랑니를 뺀 뒤 혀 한쪽의 둔한 감각이 계속되고, 전문진료에서 설신경 수복수술을 논의하자는 말을 들었습니다. 다시 수술하기는 두렵지만 더 기다리다가 기회를 놓칠까 걱정됩니다.",
+  "answer": "지속된 혀 감각 이상에서는 전문팀이 감각검사와 경과, 통증·생활 영향을 함께 평가해 수복 여부를 논의합니다. 수술로 기대하는 감각 개선과 통증 조절, 미각의 변화는 같은 목표가 아닙니다. 관찰과 수술 모두 개인의 근거와 다음 평가 계획을 설명받아야 합니다.",
+  "checks": [
+    "지금까지 감각검사에서 확인한 변화와 담당팀의 판단을 묻습니다.",
+    "가장 힘든 감각 저하·통증·혀 씹힘·말하기 문제를 구별해 말합니다.",
+    "지금 전문평가가 필요한 이유와 관찰·수술 각각의 목표와 한계를 확인합니다."
+  ],
+  "choices": [
+    {
+      "condition": "회복 변화가 확인돼 관찰을 제안받았다면",
+      "option": "같은 항목을 비교할 재평가 일정과 판단을 바꿀 조건을 정합니다.",
+      "limit": "관찰한다는 말만으로 전문평가를 끝없이 미루지 않습니다."
+    },
+    {
+      "condition": "감각 저하나 불쾌한 통증이 지속돼 수복을 논의한다면",
+      "option": "제안한 수술 방법과 개선을 기대하는 문제, 남을 수 있는 불편을 확인합니다.",
+      "limit": "신경을 연결한다는 설명이 정상 감각과 미각의 완전 회복을 약속하지는 않습니다."
+    },
+    {
+      "condition": "수술의 부담이나 결과의 불확실성이 크게 느껴진다면",
+      "option": "수술 전 추가 상담과 비수술 관리의 범위, 이후 재평가 경로를 함께 논의합니다.",
+      "limit": "혼자 날짜를 정해 기다리거나 인터넷 사례로 수술 적합성을 판단하지 않습니다."
+    }
+  ],
+  "unknown": "증상 설명이나 발치 후 지난 기간만으로 신경의 상태와 수술 결과를 확정할 수 없습니다. 전문평가를 받지 않았다면 기다릴 기간부터 정하기보다 진료 연결을 먼저 상의하세요.",
+  "prepare": [
+    "발치일과 이후 진료·약물·증상 변화가 정리된 기록",
+    "이전 감각검사 결과와 의뢰서 등 전달 가능한 진료 자료",
+    "수술로 가장 개선되길 바라는 문제와 통원·회복의 현실적인 부담"
+  ],
+  "localHeading": "아산에서 설신경 전문평가를 준비한다면",
+  "localAdvice": "서울비디치과는 천안 불당동에 있습니다. 아산에서 이동하기 전에 지속된 혀 감각 이상과 전문평가 여부를 알리고, 가능한 평가 범위와 신경 손상 진료 경험이 있는 전문기관 의뢰 필요성을 문의하세요. 이 글은 이곳의 미세신경 수복수술 제공을 확인한 안내가 아닙니다.",
+  "related": [
+    {
+      "title": "구강 증상과 감각 이상 평가의 시작",
+      "href": "/guide/inside-out/oral-medicine"
+    },
+    {
+      "title": "발치 뒤 초기 감각 이상으로 연락이 필요할 때",
+      "href": "/concerns/numb-lip-after-lower-wisdom-tooth-removal"
+    }
+  ],
+  "sources": [
+    {
+      "title": "셰필드대학교·셰필드 삼차신경 손상 의뢰 서비스 · 환자 안내",
+      "href": "https://sheffield.ac.uk/dentalschool/research/integrated-bioscience/trigeminal-nerve-repair/you-patient"
+    },
+    {
+      "title": "셰필드 NHS 전문팀 · 설신경 손상 임상 관리 경로",
+      "href": "https://sheffield.ac.uk/media/4905/download"
+    },
+    {
+      "title": "Atkins·Kyriakidou · 설신경 수복의 임상 결과, BJOMS 2021 전향적 증례군 연구",
+      "href": "https://doi.org/10.1016/j.bjoms.2020.07.005"
+    }
+  ],
+  "updated": "2026-12-19",
+  "publishedAt": "2026-12-19T09:00:00+09:00"
 }
 ]
 
