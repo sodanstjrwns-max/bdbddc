@@ -155,10 +155,12 @@ export function registerJourneyPilot(app: Hono<any>, isAdmin: JourneyAdminCheck)
     c.header('Cache-Control', NO_STORE)
     c.header('X-Robots-Tag', 'noindex')
     const cfg = journeyConfig(c.env)
-    if (!cfg) return c.json({ on: false })
+    // 익명 횟수 집계(A02, src/lib/journey-count.ts)가 켜져 있을 때만 count:true 를 덧붙인다.
+    const count = (c.env as any)?.BD_JOURNEY_COUNT_ON === '1' && !!(c.env as JourneyEnv)?.BD_JOURNEY_DB
+    if (!cfg) return c.json(count ? { on: false, count: true } : { on: false })
     let consent = false
     try { consent = await verifyReceipt(cfg.secret, getCookie(c, JOURNEY_COOKIE), Date.now()) } catch { consent = false }
-    return c.json({ on: true, version: JOURNEY_CONSENT_VERSION, consent })
+    return c.json(count ? { on: true, version: JOURNEY_CONSENT_VERSION, consent, count: true } : { on: true, version: JOURNEY_CONSENT_VERSION, consent })
   })
 
   // 동의: 사용자가 동의 띠의 「동의」를 눌렀을 때만 화면이 부른다. 서명 영수증 쿠키 발급.

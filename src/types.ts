@@ -17,6 +17,7 @@ export type Bindings = {
   RESEND_API_KEY?: string
   // 광고 매체 비공개 연결 시범(기본 꺼짐) — src/lib/journey-pilot.ts
   BD_JOURNEY_ON?: string
+  BD_JOURNEY_COUNT_ON?: string
   BD_JOURNEY_SECRET?: string
   BD_JOURNEY_DB?: D1Database
 }

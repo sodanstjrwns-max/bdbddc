@@ -5,6 +5,7 @@
  * · 동의하면 서버가 서명 영수증 쿠키를 발급하고, 그때 주소로 매체를 판별한다(확인할 수 없으면 미확인).
  *   매체 구분·임의 방문번호(crypto.randomUUID)·유입 시각만 같은 탭 sessionStorage 에 30분 둔다.
  * · 검색어·클릭 ID·주소는 저장하지 않는다. GA4·메타·네이버·카카오·Clarity·console 로 아무것도 보내지 않는다.
+ * · 익명 횟수 집계(A02)는 서버가 count:true 일 때만, 매체 이름 하나를 쿠키 없이 보낸다(동의와 무관, 저장 없음).
  * · 예약 화면은 window.bdJourney.attach() 로 값을 받아 예약 신청에 함께 보낸다. 서버는 예약 저장 성공 뒤에만 연결한다.
  */
 (function () {
@@ -45,6 +46,12 @@
   }
   function post(path, body) {
     return fetch(path, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+  }
+  function hit(channel) {
+    try {
+      fetch('/api/journey/hit', { method: 'POST', credentials: 'omit', keepalive: true, cache: 'no-store',
+        headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ channel: channel }) }).catch(function () {});
+    } catch (e) { /* 측정은 화면을 막지 않는다 */ }
   }
   function navType() {
     try { var n = performance.getEntriesByType('navigation')[0]; return n ? n.type : ''; } catch (e) { return ''; }
@@ -116,6 +123,9 @@
     return fetch('/api/journey/config', { credentials: 'same-origin', cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (cfg) {
+        // 익명 횟수 집계(A02, 서버가 count:true 일 때만): 광고 흔적 있는 첫 화면 열림 1회, 새로고침·뒤로가기 제외.
+        // 매체 이름 하나만, 쿠키 없이 보낸다. 저장소·방문번호는 쓰지 않는다. 동의 띠와 무관.
+        if (first && cfg && cfg.count === true && navType() !== 'reload' && navType() !== 'back_forward') hit(first);
         config = cfg && cfg.on === true && cfg.version === VERSION ? cfg : null;
         if (!config) { purge(); return; }                 // 꺼짐: 남은 값도 지운다
         if (!config.consent) { purge(); had = null; }      // 영수증 만료·철회: 이 탭 값도 지운다

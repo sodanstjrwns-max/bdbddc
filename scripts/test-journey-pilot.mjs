@@ -20,6 +20,7 @@ class FakeDate extends RealDate {
 const SECRET = 'journey-test-secret-' + 'x'.repeat(32)
 const ADMIN_SECRET = 'admin-test-secret-' + 'y'.repeat(32)
 const MIGRATION = await readFile('migrations/0014_journey_links.sql', 'utf8')
+const MIGRATION_COUNT = await readFile('migrations/0015_journey_daily_counts.sql', 'utf8')
 const JOURNEY_JS = await readFile('public/static/bd-journey.js', 'utf8')
 const CONVERSIONS_JS = await readFile('public/static/bd-conversions.js', 'utf8')
 const RSV_HTML = await readFile('reservation.html', 'utf8')
@@ -57,7 +58,7 @@ try {
       async get(k) { return m.has(k) ? { text: async () => m.get(k), json: async () => JSON.parse(m.get(k)) } : null } }
   }
   function fakeD1({ fail = false } = {}) {
-    const db = new DatabaseSync(':memory:'); db.exec(MIGRATION)
+    const db = new DatabaseSync(':memory:'); db.exec(MIGRATION); db.exec(MIGRATION_COUNT)
     const calls = []
     return { db, calls, rows: () => db.prepare('SELECT * FROM journey_links ORDER BY saved_at, reservation_id').all().map(r => ({ ...r })),
       prepare(sql) {
@@ -99,14 +100,16 @@ try {
     const location = { href: url.href, pathname: url.pathname, search: url.search, hostname: url.hostname, host: url.host, origin: url.origin, protocol: url.protocol }
     async function pageFetch(p, init = {}) {
       const method = (init.method || 'GET').toUpperCase()
-      const entry = { path: p, method, body: init.body === undefined ? undefined : String(init.body) }
+      const entry = { path: p, method, body: init.body === undefined ? undefined : String(init.body), credentials: init.credentials }
       requests.push(entry)
       if (configHangs && p === '/api/journey/config') return new Promise(() => {})
       inflight++
       try {
         if (journeyNetworkFails && p.startsWith('/api/journey/')) throw new TypeError('Failed to fetch')
         const headers = new Headers(init.headers || {})
-        if (b.jar.size) headers.set('Cookie', [...b.jar].map(([k, v]) => k + '=' + v).join('; '))
+        if (b.jar.size && init.credentials !== 'omit') headers.set('Cookie', [...b.jar].map(([k, v]) => k + '=' + v).join('; '))
+        headers.set('User-Agent', b.ua || 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1')
+        entry.sentCookie = headers.get('Cookie')
         if (method !== 'GET') headers.set('Origin', 'https://bdbddc.com')
         const res = await b.srv.app.request(url.origin + p, { method, headers, body: init.body }, b.srv.env, b.srv.ctx)
         for (const sc of res.headers.getSetCookie()) {
@@ -210,6 +213,8 @@ try {
     const base = await runSaved(baseApp, { on: false }, offBody)
     const mine = await runSaved(app, { on: false }, offBody)
     assert.equal(base.status, 200); assert.deepEqual(mine.r2, base.r2, '꺼짐: R2 예약 저장 본문 바이트 동일'); assert.equal(mine.text, base.text); assert.deepEqual(mine.mail, base.mail)
+    const mineC = await runSaved(app, { on: true, extra: { BD_JOURNEY_COUNT_ON: '1' } }, offBody)
+    assert.deepEqual(mineC.r2, base.r2, '횟수 집계·동의 연결 켜짐: 예약 저장 본문 동일'); assert.equal(mineC.text, base.text); assert.deepEqual(mineC.mail, base.mail)
     // 켜짐 + 동의 + 매체 값이 붙어도 예약 저장 본문 자체는 기존과 동일(매체는 별도 저장소에만)
     const receipt = await J.issueReceipt(SECRET, NOW)
     const withTouch = JSON.stringify({ ...JSON.parse(offBody), bdJourney: { id: crypto.randomUUID(), channel: 'naver', at: NOW - 60000 } })
@@ -473,7 +478,12 @@ try {
   // 12. 정적 점검: 시범 코드가 외부 측정·로그로 아무것도 보내지 않고, 두 공통 머리글에 같은 스크립트가 있다
   {
     const server = await readFile('src/lib/journey-pilot.ts', 'utf8')
-    for (const [label, src] of [['bd-journey.js', JOURNEY_JS], ['journey-pilot.ts', server]]) {
+    const counter = await readFile('src/lib/journey-count.ts', 'utf8')
+    const counterCode = counter.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
+    for (const bad of ['getCookie', 'Cookie', 'cf-connecting-ip', 'x-forwarded-for', 'CF-IPCountry', 'Referer', 'referer', 'c.req.url)', 'fetch(', 'console.', 'journey_links', 'reservation'])
+      assert.ok(!counterCode.includes(bad) || (bad === 'c.req.url)' && /new URL\(c\.req\.url\)\.origin/.test(counterCode)), 'journey-count.ts: ' + bad + ' 없음')
+    assert.equal((counterCode.match(/User-Agent/g) || []).length, 1, 'User-Agent 는 봇 판정 한 곳에서만')
+    for (const [label, src] of [['bd-journey.js', JOURNEY_JS], ['journey-pilot.ts', server], ['journey-count.ts', counter]]) {
       const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
       for (const bad of ['console.', 'gtag', 'dataLayer', 'fbq', 'clarity', 'wcs', 'bdKakao', 'reservationAccepted', 'generate_lead', 'localStorage', 'document.cookie', 'innerHTML', 'sendBeacon'])
         assert.ok(!code.includes(bad), label + ': ' + bad + ' 없음')
@@ -484,6 +494,80 @@ try {
     assert.ok(!(await readFile('reservation.html', 'utf8')).includes('bdJourneyBanner'), '정적 HTML 에 동의 띠 게시 없음(서버가 켜졌을 때만 화면 스크립트가 만든다)')
     const wr = await readFile('wrangler.jsonc', 'utf8'); assert.ok(!/BD_JOURNEY/.test(wr), '운영 설정에 시범 스위치·바인딩 없음(기본 꺼짐)')
     ok('정적 점검: 외부 측정·console·쿠키 직접 접근 없음, form 모드 없음, 두 머리글 일치, 운영 설정 미변경')
+  }
+  // 13. 익명 유입 횟수 집계 후보(A02): 기본 꺼짐, 켜면 날짜×매체 카운터만, 저장·쿠키·결합 없음
+  {
+    const counts = d1 => d1.db.prepare('SELECT kst_day, channel, hits FROM journey_daily_counts ORDER BY kst_day, channel').all().map(r => ({ ...r }))
+    // 기본 꺼짐: 동의 연결이 켜져 있어도 횟수 요청 없음
+    {
+      const srv = server(), b = browser(srv), t = newTab(b)
+      const pg = await openPage(t, LANDING)
+      assert.ok(!pg.requests.some(r => r.path === '/api/journey/hit')); assert.deepEqual(counts(srv.d1), [])
+      const off = await app.request('https://bdbddc.com/api/journey/hit', { method: 'POST', headers: { Origin: 'https://bdbddc.com', 'User-Agent': 'Mozilla/5.0 Safari' }, body: '{"channel":"naver"}' }, srv.env, srv.ctx)
+      assert.equal(off.status, 204); await srv.settle(); assert.deepEqual(counts(srv.d1), [])
+    }
+    // 켜짐(동의 연결은 꺼짐): 동의 띠 없이도 센다. 매체 이름 하나만, 쿠키 없이, 저장소 없음
+    NOW = RealDate.UTC(2026, 11, 21, 14, 58, 0) // 23:58 KST
+    const srv = server({ on: false, extra: { BD_JOURNEY_COUNT_ON: '1' } }), b = browser(srv)
+    b.jar.set('bd_session', 'member-cookie-should-not-be-sent')
+    const before = { console: consoleLog.length, outbound: outbound.length }
+    const t = newTab(b)
+    const pg = await openPage(t, LANDING)
+    const hits = pg.requests.filter(r => r.path === '/api/journey/hit')
+    assert.equal(hits.length, 1); assert.equal(hits[0].body, '{"channel":"naver"}', '본문은 매체 이름 하나')
+    assert.equal(hits[0].credentials, 'omit'); assert.equal(hits[0].sentCookie, null, '쿠키 안 보냄'); assert.equal(hits[0].status, 204)
+    assert.equal(pg.banner(), null, '동의 연결 꺼짐: 띠 없음'); assert.equal(t.storage.size, 0, 'sessionStorage 비어 있음')
+    assert.deepEqual(pg.requests.find(r => r.path === '/api/journey/config').json, { on: false, count: true })
+    // 새로고침·뒤로가기는 세지 않음, 광고 흔적 없는 화면도 세지 않음
+    await openPage(newTab(b), LANDING, { navType: 'reload' }); await openPage(newTab(b), LANDING, { navType: 'back_forward' }); await openPage(newTab(b), '/implant')
+    // 같은 사람의 두 번째 광고 유입(새 탭)은 한 번 더 셈 = 횟수
+    await openPage(newTab(b), '/a?utm_source=naver&utm_medium=cpc')
+    await openPage(newTab(b), '/a?gclid=TEST'); await openPage(newTab(b), '/a?utm_source=else&utm_medium=cpc')
+    NOW += 3 * 60000 // 00:01 KST 다음 날
+    await openPage(newTab(b), '/a?utm_source=naver&utm_medium=cpc')
+    assert.deepEqual(counts(srv.d1), [
+      { kst_day: '2026-12-21', channel: 'google', hits: 1 }, { kst_day: '2026-12-21', channel: 'naver', hits: 2 }, { kst_day: '2026-12-21', channel: 'unknown', hits: 1 },
+      { kst_day: '2026-12-22', channel: 'naver', hits: 1 }])
+    // 서버 거름: 봇·미리보기 UA, 빈 UA, 다른 사이트, 정해진 항목 외·긴 본문·없는 매체
+    const hitReq = (headers, body = '{"channel":"meta"}') => app.request('https://bdbddc.com/api/journey/hit', { method: 'POST', headers: { Origin: 'https://bdbddc.com', 'User-Agent': 'Mozilla/5.0 Safari/604.1', ...headers }, body }, srv.env, srv.ctx)
+    for (const ua of ['Mozilla/5.0 (compatible; Googlebot/2.1)', 'AdsBot-Google (+http://www.google.com/adsbot.html)', 'facebookexternalhit/1.1', 'kakaotalk-scrap/1.0', 'Mozilla/5.0 (compatible; Yeti/1.1; +https://naver.me/spd)', 'Mozilla/5.0 HeadlessChrome/120', 'curl/8.0', ''])
+      assert.equal((await hitReq({ 'User-Agent': ua })).status, 204)
+    assert.equal((await hitReq({ Origin: 'https://evil.example' })).status, 204)
+    for (const body of ['{"channel":"meta","q":"x"}', '{"channel":"tiktok"}', 'x'.repeat(100), '[]', '{"channel":"meta","id":"rsv-1"}'])
+      assert.equal((await hitReq({}, body)).status, 204)
+    await srv.settle()
+    assert.ok(!counts(srv.d1).some(r => r.channel === 'meta'), '거른 요청은 세지 않음(응답은 늘 204)')
+    assert.equal((await hitReq({})).status, 204); await srv.settle(); assert.ok(counts(srv.d1).some(r => r.channel === 'meta' && r.hits === 1), '정상 요청은 셈')
+    // 표에는 날짜·매체·횟수 열만, 예약 연결 표와 결합 없음
+    assert.deepEqual(srv.d1.db.prepare('PRAGMA table_info(journey_daily_counts)').all().map(r => r.name), ['kst_day', 'channel', 'hits'])
+    const r = await openPage(newTab(b), '/reservation', { reservation: true }); const posts = await r.submit()
+    assert.equal(posts[0].status, 200); assert.ok(!('bdJourney' in JSON.parse(posts[0].body))); assert.deepEqual(srv.d1.rows(), [])
+    const dump = JSON.stringify(counts(srv.d1))
+    for (const bad of [posts[0].json.reservation.id, 'TEST', '임플란트', 'NaPm', 'utm', 'Mozilla', 'member-cookie']) assert.ok(!dump.includes(bad), '집계에 없음: ' + bad)
+    // 외부 전송·console·서버 외부 요청 없음
+    const newLogs = consoleLog.slice(before.console)
+    assert.ok(newLogs.every(l => l.startsWith('📧 Reservation notification sent to')), '새 console 기록은 기존 예약 메일 안내뿐: ' + newLogs.join(' | '))
+    assert.ok(!newLogs.join('\n').match(/journey|naver|google|channel|rsv-/), 'console 에 집계·번호 없음')
+    assert.ok(!outbound.slice(before.outbound).some(o => /journey|naver"|channel/.test(o.body)), '서버 외부 요청에 집계 없음')
+    assert.ok(!strip(pg.external).includes('journey') && !strip(pg.ctx.dataLayer).includes('channel'), '외부 측정 도구로 안 보냄')
+    // 동의 연결과 함께 켜도 서로 섞이지 않음(동의 거절해도 횟수는 세고, 예약 연결은 없음)
+    const both = server({ extra: { BD_JOURNEY_COUNT_ON: '1' } }), bb = browser(both), bt = newTab(bb)
+    const bl = await openPage(bt, LANDING); assert.ok(bl.banner()); await bl.press('decline'); assert.equal(bt.storage.size, 0)
+    const br = await openPage(bt, '/reservation', { reservation: true }); await br.submit()
+    assert.deepEqual(both.d1.rows(), []); assert.deepEqual(counts(both.d1), [{ kst_day: '2026-12-22', channel: 'naver', hits: 1 }])
+    // 관리자 조회: 날짜별은 3 미만 보호, 주 묶음은 합친 뒤 보호, 180일 지난 날짜 삭제
+    srv.d1.db.exec("INSERT INTO journey_daily_counts VALUES ('2026-12-23','kakao',1),('2026-12-24','kakao',1),('2026-12-25','kakao',1),('2026-12-26','kakao',5),('2026-05-01','kakao',9)")
+    NOW = RealDate.UTC(2026, 11, 27, 3, 0, 0)
+    assert.equal((await app.request('https://bdbddc.com/api/admin/journey/counts', {}, srv.env, srv.ctx)).status, 401)
+    const day = await (await app.request('https://bdbddc.com/api/admin/journey/counts?days=7', { headers: { Cookie: await adminCookie() } }, srv.env, srv.ctx)).json()
+    assert.equal(day.unit, '유입 횟수(방문자 수 아님)')
+    assert.deepEqual(day.rows.filter(x => x.channel === 'kakao'), [{ period: '2026-12-26', channel: 'kakao', hits: 5 }, { period: '2026-12-25', channel: 'kakao', hits: '3 미만' }, { period: '2026-12-24', channel: 'kakao', hits: '3 미만' }, { period: '2026-12-23', channel: 'kakao', hits: '3 미만' }])
+    assert.ok(day.rows.filter(x => x.channel !== 'kakao').every(x => x.hits === '3 미만'))
+    const week = await (await app.request('https://bdbddc.com/api/admin/journey/counts?days=14&group=week', { headers: { Cookie: await adminCookie() } }, srv.env, srv.ctx)).json()
+    assert.deepEqual(week.rows.find(x => x.channel === 'kakao' && x.period === '2026-12-21'), { period: '2026-12-21', channel: 'kakao', hits: 8 }, '주 묶음(월요일 시작)')
+    assert.deepEqual(week.rows.find(x => x.channel === 'naver'), { period: '2026-12-21', channel: 'naver', hits: 3 })
+    assert.ok(!counts(srv.d1).some(x => x.kst_day === '2026-05-01'), '180일 지난 날짜 삭제')
+    ok('익명 유입 횟수(A02): 기본 꺼짐, 켜면 날짜×매체 카운터만(쿠키·저장소·번호 없음), 새로고침·뒤로가기·봇·다른 사이트 제외, 예약과 결합 없음, 3 미만·주 묶음 보호')
   }
   realConsole.log(`journey pilot: ok (${passed} groups)`)
 } finally {

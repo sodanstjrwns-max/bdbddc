@@ -5,6 +5,7 @@ import { gscLegacyTarget } from './data/gsc-legacy-redirects'
 import videoMetadata from '../data/video-metadata.json'
 import { registerPatientJourney } from './lib/patient-journey'
 import { registerJourneyPilot, scheduleJourneyLink } from './lib/journey-pilot'
+import { registerJourneyCount } from './lib/journey-count'
 import { registerTreatmentInsightLinks, registerTreatmentInsightRoutes } from './lib/treatment-insights'
 import { rewriteInblogCopy } from './lib/review-copy'
 import { registerPatientNotes } from './routes/patient-notes'
@@ -74,10 +75,13 @@ const app = new Hono<{ Bindings: Bindings }>()
 registerFaviconResponse(app)
 registerPatientJourney(app)
 // 광고 매체 비공개 연결 시범(BD-WEB-20261221-01) — 기본 꺼짐. src/lib/journey-pilot.ts
-registerJourneyPilot(app, async (c) => {
+const journeyAdmin = async (c: any) => {
   const token = getCookie(c, ADMIN_SESSION_COOKIE)
   return !!token && await verifySessionToken(token, getSessionSecret(c.env))
-})
+}
+registerJourneyPilot(app, journeyAdmin)
+// 광고 유입 익명 횟수 집계 후보(A02) — 기본 꺼짐, 동의 연결과 별개. src/lib/journey-count.ts
+registerJourneyCount(app, journeyAdmin)
 registerTreatmentInsightLinks(app)
 
 // ★ SEO: 존재하지 않는 콘텐츠는 302 리다이렉트(소프트 404) 대신 진짜 404를 반환
