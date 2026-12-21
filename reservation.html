@@ -1037,6 +1037,8 @@ document.getElementById('rsvForm').addEventListener('submit',async function(e){
   document.getElementById('rsvSubmit').disabled=true;
 
   try{
+    // 광고 매체 비공개 연결 시범(기본 꺼짐): 켜짐·동의 영수증·30분 이내일 때만 값이 붙는다. 실패해도 신청은 그대로.
+    try { if(window.bdJourney){ var jt=await window.bdJourney.attach(); if(jt) data.bdJourney=jt; } } catch (_) {}
     var res=await fetch('/api/reservation',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
@@ -1055,6 +1057,7 @@ document.getElementById('rsvForm').addEventListener('submit',async function(e){
       name: data.name
     })); } catch (_) { /* Saved on server; blocked storage must not look like submission failure. */ }
     if(window.bdConversions) await new Promise(function(resolve) { window.bdConversions.reservationAccepted(result.reservation.id, resolve); });
+    try { if(window.bdJourney) window.bdJourney.done(); } catch (_) {}
     window.location.href = '/reservation/thank-you';
   }catch(err){
     showErr('서버 연결에 실패했습니다. 전화(041-415-2892)로 예약해주세요.','network');

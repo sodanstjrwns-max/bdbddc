@@ -15,4 +15,8 @@ export type Bindings = {
   NOTIFICATION_EMAIL?: string
   TURNSTILE_SECRET_KEY?: string
   RESEND_API_KEY?: string
+  // 광고 매체 비공개 연결 시범(기본 꺼짐) — src/lib/journey-pilot.ts
+  BD_JOURNEY_ON?: string
+  BD_JOURNEY_SECRET?: string
+  BD_JOURNEY_DB?: D1Database
 }

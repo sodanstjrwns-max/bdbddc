@@ -4,6 +4,7 @@ import { publicCaseImageUrl, servePublicCaseImage } from './lib/case-public-imag
 import { gscLegacyTarget } from './data/gsc-legacy-redirects'
 import videoMetadata from '../data/video-metadata.json'
 import { registerPatientJourney } from './lib/patient-journey'
+import { registerJourneyPilot, scheduleJourneyLink } from './lib/journey-pilot'
 import { registerTreatmentInsightLinks, registerTreatmentInsightRoutes } from './lib/treatment-insights'
 import { rewriteInblogCopy } from './lib/review-copy'
 import { registerPatientNotes } from './routes/patient-notes'
@@ -72,6 +73,11 @@ import { ensurePriceItemsMigrated, getAllPriceItems, injectPublishedFees, PRICE_
 const app = new Hono<{ Bindings: Bindings }>()
 registerFaviconResponse(app)
 registerPatientJourney(app)
+// 광고 매체 비공개 연결 시범(BD-WEB-20261221-01) — 기본 꺼짐. src/lib/journey-pilot.ts
+registerJourneyPilot(app, async (c) => {
+  const token = getCookie(c, ADMIN_SESSION_COOKIE)
+  return !!token && await verifySessionToken(token, getSessionSecret(c.env))
+})
 registerTreatmentInsightLinks(app)
 
 // ★ SEO: 존재하지 않는 콘텐츠는 302 리다이렉트(소프트 404) 대신 진짜 404를 반환
@@ -1434,6 +1440,9 @@ app.post('/api/reservation', async (c) => {
       console.error('Reservation persistence failed')
       return c.json({ error: '접수 저장에 실패했습니다. 잠시 후 다시 시도하거나 전화로 문의해주세요.' }, 503)
     }
+
+    // 광고 매체 비공개 연결(기본 꺼짐): 예약 저장 성공 뒤에만, 동의 영수증이 있을 때 한 번. 실패해도 응답·알림 무관.
+    scheduleJourneyLink(c, reservation.id, body)
 
     // === 이메일 알림 (Resend) - 비동기, 실패해도 예약은 정상 처리 ===
     try {
