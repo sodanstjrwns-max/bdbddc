@@ -39,7 +39,7 @@ try {
   // ---------- 묶음: 새 코드 / origin/main 기준 코드 ----------
   await build({ stdin: { contents: "export { default as app } from './src/index.tsx'; export { createSessionToken } from './src/lib/security'; export * as J from './src/lib/journey-pilot'", resolveDir: process.cwd(), loader: 'ts' },
     bundle: true, format: 'esm', platform: 'node', target: 'node22', outfile: join(temp, 'new.mjs'), logLevel: 'error' })
-  const baseSource = execFileSync('git', ['show', 'origin/main:src/index.tsx'], { encoding: 'utf8', maxBuffer: 64 << 20 })
+  const baseSource = execFileSync('git', ['show', '3a877742:src/index.tsx'], { encoding: 'utf8', maxBuffer: 64 << 20 })
   assert.ok(!baseSource.includes('journey-pilot'), '기준 코드는 시범 이전 origin/main')
   await build({ stdin: { contents: baseSource, resolveDir: resolve('src'), sourcefile: 'index.tsx', loader: 'tsx' },
     bundle: true, format: 'esm', platform: 'node', target: 'node22', outfile: join(temp, 'base.mjs'), logLevel: 'error' })
@@ -409,7 +409,7 @@ try {
     assert.ok(!/BD_JOURNEY_ON|BD_JOURNEY_COUNT_ON/.test(wr.replace(/\/\/.*$/gm, '')), '스위치는 설정 파일에 없음(기본 꺼짐)')
     assert.deepEqual(MIGRATION.match(/^\s+(\w+)\s+(TEXT|INTEGER)/gm).map(x => x.trim().split(/\s+/)[0]), ['reservation_id', 'channel', 'touch_at', 'saved_at', 'kst_day'])
     // 처리방침: 항상 보이는 문단, 최종 수정일, 나머지 내용 불변
-    const privacy = await readFile('privacy.html', 'utf8'), basePrivacy = execFileSync('git', ['show', 'origin/main:privacy.html'], { encoding: 'utf8' })
+    const privacy = await readFile('privacy.html', 'utf8'), basePrivacy = execFileSync('git', ['show', '3a877742:privacy.html'], { encoding: 'utf8' })
     const sec = privacy.slice(privacy.indexOf('<div id="journey-record"'), privacy.indexOf('</div>', privacy.indexOf('<div id="journey-record"')))
     assert.ok(sec.length > 100 && !/hidden|data-bd-journey|button/.test(sec), '문단은 항상 보이고 단추 없음')
     for (const w of ['광고 유입 경로 기록', '네이버·구글·메타·카카오·당근', '유입 시각·저장 시각', '병원 내부에서만', '광고 효과 확인', '검색어, 광고 클릭 식별값, 방문 기록', '외부(광고사·분석 도구)에 제공하지 않습니다', '180일', '041-415-2892', '요청해 주세요']) assert.ok(sec.includes(w), '처리방침: ' + w)
