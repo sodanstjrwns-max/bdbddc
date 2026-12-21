@@ -39,13 +39,13 @@ const ok = (label) => { passed++; realConsole.log('  ✓ ' + label) }
 try {
   // ---------- 묶음: 새 코드 / 시범 이전 기준 코드(PRE_PILOT = 시범 시작 때 origin/main) ----------
   const PRE_PILOT = '3a877742'
-  await build({ stdin: { contents: "export { default as app } from './src/index.tsx'; export { createSessionToken } from './src/lib/security'; export * as J from './src/lib/journey-pilot'; export * as M from './src/lib/journey-maintenance'", resolveDir: process.cwd(), loader: 'ts' },
+  await build({ stdin: { contents: "export { default as app } from './src/index.tsx'; export { createSessionToken } from './src/lib/security'; export * as J from './src/lib/journey-pilot'; export * as M from './src/lib/journey-maintenance'; export * as Cl from './src/lib/journey-clinic'", resolveDir: process.cwd(), loader: 'ts' },
     bundle: true, format: 'esm', platform: 'node', target: 'node22', outfile: join(temp, 'new.mjs'), logLevel: 'error' })
   const baseSource = execFileSync('git', ['show', PRE_PILOT + ':src/index.tsx'], { encoding: 'utf8', maxBuffer: 64 << 20 })
   assert.ok(!baseSource.includes('journey-pilot'), '기준 코드는 시범 이전 main')
   await build({ stdin: { contents: baseSource, resolveDir: resolve('src'), sourcefile: 'index.tsx', loader: 'tsx' },
     bundle: true, format: 'esm', platform: 'node', target: 'node22', outfile: join(temp, 'base.mjs'), logLevel: 'error' })
-  const { app, createSessionToken, J, M } = await import(pathToFileURL(join(temp, 'new.mjs')))
+  const { app, createSessionToken, J, M, Cl } = await import(pathToFileURL(join(temp, 'new.mjs')))
   const { default: baseApp } = await import(pathToFileURL(join(temp, 'base.mjs')))
 
   globalThis.Date = FakeDate
@@ -406,7 +406,7 @@ try {
     assert.ok(!/fetch\(/.test(code(pilot)) && !/fetch\(/.test(code(counter)), '서버 코드는 외부 요청 없음')
     assert.ok(!/BD_JOURNEY_SECRET|__Host-bd-journey|visit_id|consent_ref/.test(pilot + JOURNEY_JS + MIGRATION), '영수증·방문번호 흔적 없음')
     assert.ok(!/fbclid/.test(code(JOURNEY_JS)), 'fbclid 는 판별에 안 씀')
-    for (const f of ['scripts/tracking-head.html', 'src/lib/layout.ts']) assert.match(await readFile(f, 'utf8'), /<script src="\/static\/bd-journey\.js\?v=20261221a" defer><\/script>/, f)
+    for (const f of ['scripts/tracking-head.html', 'src/lib/layout.ts']) assert.match(await readFile(f, 'utf8'), /<script src="\/static\/bd-journey\.js\?v=20261221b" defer><\/script>/, f)
     const wr = await readFile('wrangler.jsonc', 'utf8')
     assert.match(wr, /"binding": "BD_JOURNEY_DB",\s*"database_name": "bdbddc-journey",\s*"database_id": "a7dca612-8b83-4a43-bedb-43f4c02a6fb6"/, '전용 D1 바인딩')
     assert.ok(!/BD_JOURNEY_ON|BD_JOURNEY_COUNT_ON/.test(wr.replace(/\/\/.*$/gm, '')), '스위치는 설정 파일에 없음(기본 꺼짐)')
@@ -589,6 +589,124 @@ try {
     assert.ok(!rows.slice(1).join(' ').match(/utm|gclid|n_query|#|rsv-/))
     ok('조회 로그: 새 행은 주소의 쿼리·해시·경로 식별값을 남기지 않음, 과거 행 불변(광고 판별은 로그와 분리)')
   }
+  // 17. 탭 저장값 30분 만료: 페이지를 옮기지 않아도 지우고, 다음 페이지 로드 때도 지움
+  {
+    const srv = server(), b = browser(srv), t = newTab(b)
+    const land = await openPage(t, LANDING); assert.ok(t.storage.has('bd_journey_v1'))
+    assert.equal(land.longTimers.length, 1); assert.ok(Math.abs(land.longTimers[0].ms - 1800050) < 100)
+    NOW += 30 * 60000 + 100; land.longTimers[0].fn()
+    assert.equal(t.storage.has('bd_journey_v1'), false, '탭을 열어 두기만 해도 30분 뒤 삭제')
+    const t2 = newTab(b); await openPage(t2, LANDING); NOW += 31 * 60000
+    const p2 = await openPage(t2, '/implant'); assert.equal(t2.storage.has('bd_journey_v1'), false, '다음 페이지 로드 때 만료값 삭제'); assert.equal(p2.requests.length, 0)
+    ok('탭 저장값 30분 만료: 머무르기만 해도 타이머로 삭제, 다음 로드 때도 삭제(네트워크 없음)')
+  }
+
+  // 18. 유출 경로: 광고 기록 값은 화면·주소·쿠키·기존 로그로 나가지 않고, 기존 측정 스크립트는 저장값을 읽지 않는다
+  {
+    const js = JOURNEY_JS.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
+    for (const bad of ['/api/views', 'textContent', 'innerText', 'setAttribute', 'createElement', 'title', 'history.', 'location.href', 'cookie', 'dataLayer', 'gtag', 'fbq', 'clarity', 'sendBeacon', 'console.']) assert.ok(!js.includes(bad), 'bd-journey.js: ' + bad + ' 없음')
+    const conv = CONVERSIONS_JS.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
+    assert.ok(!/bd_journey|bdJourney|bd_reservation/.test(conv), 'bd-conversions 는 기록·예약 저장값을 읽지 않음')
+    const index = await readFile('src/index.tsx', 'utf8'), views = index.slice(index.indexOf("app.post('/api/views'"), index.indexOf("app.post('/api/views'") + 4000)
+    assert.ok(!/journey|bdJourney/.test(views), 'page_view_logs 경로는 광고 기록과 무관')
+    ok('유출 점검: 기록 값은 DOM·주소·쿠키·page_view_logs·측정 호출로 안 나감, 기존 측정 스크립트는 저장값을 읽지 않음')
+  }
+  // 19. 원내 공통 가상 규격·대응표·번호 수명주기·직원 권한
+  {
+    const OWNER_KEY = 'owner-test-key-' + 'z'.repeat(40)
+    NOW = RealDate.UTC(2026, 11, 21, 3, 0, 0)
+    const C = Cl
+    assert.deepEqual(C.toClinicRecord({ reservation_id: 'rsv-1766278800000-abc123', channel: 'kakao', saved_at: 1766278800123, touch_at: 1, kst_day: 'x' }), { webReservationId: 'rsv-1766278800000-abc123', channel: 'kakao', savedAtMs: 1766278800123 })
+    for (const bad of [{ reservation_id: 'x', channel: 'naver', saved_at: 1 }, { reservation_id: 'rsv-1766278800000-abc123', channel: 'tiktok', saved_at: 1 }, { reservation_id: 'rsv-1766278800000-abc123', channel: 'naver', saved_at: 'x' }]) assert.equal(C.toClinicRecord(bad), null)
+    // 대응표: 정확한 웹 예약번호로만, 전화번호·시간·부분 번호로는 찾지 않음
+    const table = C.buildReceptionTable([{ webReservationId: 'rsv-1766278800000-abc123', channel: 'meta', savedAtMs: NOW }])
+    assert.equal(C.lookupReception(table, 'rsv-1766278800000-abc123').channel, 'meta')
+    for (const q of ['rsv-1766278800000', '01000000000', '2026-12-21 10:00', NOW, null]) assert.equal(C.lookupReception(table, q), null, String(q))
+    const src = (await readFile('src/lib/journey-clinic.ts', 'utf8')).replace(/\/\/.*$/gm, '')
+    assert.ok(!/phone|tel|createdAt|date|time\b/i.test(src.replace(/savedAtMs|saved_at|Date\.now|kstDay|toClinicRecord/g, '')), '대응 코드에 전화번호·시간 대조 없음')
+    // 이 배포 묶음에는 원장 재인증에 의존하는 내보내기 미리보기 경로가 없다(열리는 경로 없음)
+    const admin = await adminCookie()
+    for (const extra of [{}, { BD_JOURNEY_EXPORT_ON: '1', BD_JOURNEY_OWNER_KEY: 'owner-test-key-' + 'z'.repeat(40) }]) {
+      const s2 = server({ extra })
+      const r = await app.request('https://bdbddc.com/api/admin/journey/export-preview', { method: 'POST', headers: { Cookie: admin, 'Content-Type': 'application/json', Origin: 'https://bdbddc.com' }, body: '{}' }, s2.env, s2.ctx)
+      assert.notEqual(r.status, 200, '내보내기 미리보기 경로 없음'); const body = await r.text(); assert.ok(!/bd-clinic-journey|webReservationId/.test(body))
+    }
+    for (const path of ['/api/admin/journey/owner-daily', '/admin/journey-owner']) {
+      const r = await app.request('https://bdbddc.com' + path, { headers: { Cookie: admin } }, server().env, server().ctx)
+      assert.notEqual(r.status, 200, path + ' 없음(원장 전용 보기는 이 묶음에 없음)')
+    }
+    // 번호 수명주기: 상태·메모 변경은 번호·기록 유지, 삭제는 파일·기록 삭제, 재예약은 새 번호
+    const life = server(), b = browser(life), t = newTab(b)
+    await openPage(t, LANDING); const rp = await openPage(t, '/reservation', { reservation: true }); const p1 = await rp.submit(); const rid = p1[0].json.reservation.id
+    const put = await app.request(`https://bdbddc.com/api/admin/reservations/${rid}`, { method: 'PUT', headers: { Cookie: admin, 'Content-Type': 'application/json' }, body: JSON.stringify({ status: 'cancelled', adminMemo: '가상 메모' }) }, life.env, life.ctx)
+    assert.equal(put.status, 200); const after = JSON.parse(life.r2.m.get(`data/reservations/${rid}.json`))
+    assert.equal(after.id, rid); assert.equal(after.status, 'cancelled'); assert.ok(life.d1.rows().some(x => x.reservation_id === rid), '상태(취소 포함)·메모 변경 뒤에도 같은 번호·기록 유지')
+    await openPage(t, LANDING); const rp2 = await openPage(t, '/reservation', { reservation: true }); const p2 = await rp2.submit()
+    assert.notEqual(p2[0].json.reservation.id, rid, '취소 뒤 재예약은 새 번호'); assert.equal(life.d1.rows().length, 2)
+    life.r2.delete = async k2 => life.r2.m.delete(k2)
+    await app.request(`https://bdbddc.com/api/admin/reservations/${rid}`, { method: 'DELETE', headers: { Cookie: admin } }, life.env, life.ctx)
+    assert.ok(!life.r2.m.has(`data/reservations/${rid}.json`)); assert.ok(!life.d1.rows().some(x => x.reservation_id === rid), '삭제는 파일·기록 함께')
+    // 관리자 상세의 「웹 예약번호」: 관리자만(직원은 예약 화면·목록 API 접근 불가)
+    const adminHtml = await readFile('admin/reservations.html', 'utf8')
+    assert.match(adminHtml, /웹 예약번호<\/div><div class="detail-value"[^>]*>' \+ escHtml\(r\.id\)/, '관리자 상세에 웹 예약번호 표시(대조용)')
+    const staff = 'bd_admin_session=' + await createSessionToken(ADMIN_SECRET, 'staff')
+    assert.equal((await app.request('https://bdbddc.com/api/admin/reservations', { headers: { Cookie: staff } }, life.env, life.ctx)).status, 401, '직원은 예약 목록 API 불가')
+    const pageRes = await app.request('https://bdbddc.com/admin/reservations', { headers: { Cookie: staff } }, life.env, life.ctx)
+    assert.equal(pageRes.status, 302); assert.match(pageRes.headers.get('location'), /\/admin\/cases/, '직원은 예약 관리 화면으로 못 들어감')
+    ok('원내 가상 규격·대응표: 정확한 웹 예약번호로만 대조, 내보내기·원장 보기 경로 없음, 번호는 상태·메모 변경에 유지·삭제 시 기록 삭제·재예약 새 번호, 웹 예약번호 줄은 관리자만')
+  }
+  // 20. 매체 호환: 네이버 n_media 자동 변환, gclid, 비유료 utm
+  {
+    const head = await readFile('scripts/tracking-head.html', 'utf8')
+    const naverBlock = head.slice(head.indexOf('<!--BD-BLOCK naver-utm'), head.indexOf('<!--BD-BLOCK gtm')).replace(/^[\s\S]*?<script>/, '').replace(/<\/script>[\s\S]*$/, '')
+    const converted = p => { const loc = { href: 'https://bdbddc.com' + p }; const ctx = vm.createContext({ URL, location: loc, history: { state: null, replaceState: (_s, _t, u) => { loc.href = 'https://bdbddc.com' + u } } }); vm.runInContext(naverBlock, ctx); return new URL(loc.href) }
+    const nv = converted('/implant?n_media=27758&n_query=%EA%B0%80%EC%83%81&n_rank=1&NaPm=ct%3Dtest%7Ctr%3Dsa')
+    assert.equal(nv.searchParams.get('utm_source'), 'naver'); assert.equal(nv.searchParams.get('utm_medium'), 'cpc')
+    const cases = { [nv.pathname + nv.search]: 'naver', '/a?gclid=TEST': 'google', '/a?utm_source=meta&utm_medium=paid_social': 'meta', '/a?utm_source=kakao&utm_medium=keyword': 'kakao', '/a?utm_source=daangn&utm_medium=display': 'daangn',
+      '/a?kclid=KTEST&k_campaign=1&k_keyword=%EA%B0%80%EC%83%81': 'kakao', '/a?utm_source=kakao&utm_medium=keyword&utm_campaign=PREMIUM_LINK&k_media=1&kclid=KTEST': 'kakao', '/a?utm_source=daum&utm_medium=keyword&k_campaign=1': 'kakao',
+      '/a?utm_source=blog': null, '/a?utm_source=kakao&utm_medium=channel': null, '/a?utm_source=naver&utm_medium=place': null, '/a?utm_source=naver_place&utm_medium=referral': null, '/a?utm_source=blog&utm_medium=referral': null, '/a?utm_source=naver&utm_medium=blog': null, '/a?utm_source=instagram&utm_medium=social': null, '/a?utm_source=kakao&utm_medium=message': null, '/a?fbclid=X': null }
+    for (const [p, ch] of Object.entries(cases)) {
+      const tt = newTab(browser(server())); const pg = await openPage(tt, p)
+      if (ch) assert.equal(JSON.parse(tt.storage.get('bd_journey_v1')).channel, ch, p)
+      else { assert.equal(tt.storage.size, 0, p + ': 광고 아님'); assert.equal(pg.requests.length, 0) }
+    }
+    // 비즈프로필(카카오 채널·네이버 플레이스·네이버 예약) 이동은 예약 실적으로 세지 않음: 클릭은 기존 의향 이벤트뿐, 기록·예약 요청 없음
+    {
+      const srv = server(), tb = newTab(browser(srv)); await openPage(tb, LANDING)
+      const r = await openPage(tb, '/reservation', { reservation: true })
+      const storedBefore = tb.storage.get('bd_journey_v1')
+      for (const name of ['naver_booking_click', 'kakao_click', 'phone_call_click']) r.ctx.bdConversions.intent(name, 'content')
+      await r.idle()
+      assert.ok(r.external.some(x => x[0] === 'kakao' && x[1] === 'participation'), '비즈프로필 이동은 기존처럼 클릭(의향)으로만')
+      assert.ok(!r.external.some(x => x[2] === 'generate_lead' || (x[0] === 'kakao' && x[1] === 'signUp')), '예약 전환으로 세지 않음')
+      assert.equal(tb.storage.get('bd_journey_v1'), storedBefore, '광고 기록 값도 그대로')
+      assert.ok(!r.requests.some(x => x.path === '/api/reservation'), '이동만으로 예약 요청 없음'); assert.equal(srv.d1.rows().length, 0, '이동만으로 기록 없음')
+      const jsrc = JOURNEY_JS.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
+      assert.ok(!/click|naver\.me|pf\.kakao|place\.naver/.test(jsrc), 'bd-journey 는 비즈프로필 이동을 다루지 않음')
+    }
+    ok('매체 호환: 네이버 n_media→naver/cpc 자동 변환, gclid=구글, 메타 paid_social·당근 display, 카카오는 추적URL 자동 표식(kclid·k_*)·utm keyword, 비유료 utm·fbclid·비즈프로필 이동은 광고 실적 아님')
+  }
+  // 22. 광고 기록만 일시 중단(예약 유지)과 재개: 스위치 BD_JOURNEY_ON 만 끄고 켠다
+  {
+    NOW = RealDate.UTC(2026, 11, 21, 3, 0, 0)
+    const srv = server({ extra: { CRON_SECRET: 'cron-test-secret-' + 'c'.repeat(32) } }), b = browser(srv)
+    let t = newTab(b); await openPage(t, LANDING); let r = await openPage(t, '/reservation', { reservation: true }); await r.submit()
+    assert.equal(srv.d1.rows().length, 1)
+    delete srv.env.BD_JOURNEY_ON // 일시 중단
+    t = newTab(b); const land = await openPage(t, LANDING); assert.equal(t.storage.size, 0, '중단 중 화면은 저장 안 함'); assert.equal(land.created(), 0)
+    const before = outbound.length
+    r = await openPage(t, '/reservation', { reservation: true }); const p = await r.submit()
+    assert.equal(p[0].status, 200, '예약은 그대로'); assert.ok(outbound.slice(before).some(o => o.url === 'https://api.resend.com/emails'), '알림도 그대로')
+    assert.equal(srv.d1.rows().length, 1, '새 기록 없음, 기존 기록은 보존(지우지 않음)')
+    const forged = await app.request('https://bdbddc.com/api/reservation', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://bdbddc.com' }, body: JSON.stringify({ name: 'LOCAL TEST', phone: '01000000000', message: 'x', privacyConsent: true, sensitiveConsent: true, consentVersion: '2026-09-23', bdJourney: { channel: 'naver', at: NOW } }) }, srv.env, srv.ctx)
+    assert.equal(forged.status, 200); await srv.settle(); assert.equal(srv.d1.rows().length, 1, '중단 중에는 본문에 값이 있어도 남기지 않음')
+    assert.equal((await app.request('https://bdbddc.com/api/cron/journey-purge', { method: 'POST', headers: { 'X-Cron-Secret': srv.env.CRON_SECRET } }, srv.env, srv.ctx)).status, 200, '중단 중에도 만료 정리는 동작')
+    srv.env.BD_JOURNEY_ON = '1' // 재개
+    t = newTab(b); await openPage(t, LANDING); r = await openPage(t, '/reservation', { reservation: true }); await r.submit()
+    assert.equal(srv.d1.rows().length, 2, '재개 뒤 다시 기록')
+    ok('일시 중단: 스위치만 끄면 예약·알림은 그대로, 새 기록 없음·기존 기록 보존·만료 정리 계속, 다시 켜면 재개')
+  }
+
   realConsole.log(`journey pilot: ok (${passed} groups)`)
 } finally {
   globalThis.Date = RealDate

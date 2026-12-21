@@ -474,6 +474,8 @@ tbody tr:last-child td { border-bottom:none; }
     }
 
     html += '<div class="detail-row"><div class="detail-label">마케팅</div><div class="detail-value">' + (r.marketing ? '<span style="color:var(--green)"><i class="fas fa-check"></i> 동의</span>' : '<span style="color:var(--text-muted)">미동의</span>') + '</div></div>';
+    // 웹 예약번호: 접수 담당자가 원내에서 광고 유입 기록(관리자 집계·삭제·거부)과 대조할 때 쓴다. 관리자 화면에는 측정 스크립트가 없다.
+    html += '<div class="detail-row"><div class="detail-label">웹 예약번호</div><div class="detail-value" style="font-family:monospace;font-size:0.82rem">' + escHtml(r.id) + '</div></div>';
     html += '<div class="detail-row"><div class="detail-label">접수일시</div><div class="detail-value" style="color:var(--text-muted);font-size:0.82rem">' + formatDateTime(r.createdAt) + '</div></div>';
 
     if (r.updatedAt) {
