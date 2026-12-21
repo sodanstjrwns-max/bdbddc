@@ -3,8 +3,9 @@
 // ------------------------------------------------------------
 // · 광고 기록만 삭제(번호 하나·기간·전체): 예약(R2 예약 파일·상태)은 건드리지 않는다.
 // · 거부: 그 예약번호의 기록을 지우고 거부 목록(journey_optout, 마이그레이션 0016)에 올려 다시 남기지 않는다.
-// · 180일 만료 정리: Pages 에는 Cron Trigger 가 없어 기존 컬럼 크론 워커(scripts/cron-worker)가
-//   POST /api/cron/journey-purge 를 매일 부른다. 새 예약·관리자 조회가 없어도 정리된다.
+// · 180일 만료 정리: Pages 에는 Cron Trigger 가 없다. 운영은 배포된 컬럼 크론 워커가 매일 부르는
+//   POST /api/cron/publish-column 에 얹어 돌린다(routes/column-auto-api.ts, 워커 재배포 불필요).
+//   POST /api/cron/journey-purge 는 워커 배포를 확인한 뒤 쓸 예비 경로(멱등이라 겹쳐도 무해).
 // · 결과·알림에는 예약번호·개인정보를 넣지 않는다. 이 파일은 console·fetch 를 쓰지 않는다.
 // ============================================================
 import type { Hono } from 'hono'

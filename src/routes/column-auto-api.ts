@@ -6,6 +6,7 @@
  *
  *   POST /api/cron/publish-column          하루 1건 생성→게이트→발행
  *   POST /api/cron/publish-column?dry=1    발행 없이 게이트 판정만 (리허설)
+ *     (dry=1 이 아니면 인증 통과 직후 광고 유입 기록 180일 만료 정리를 waitUntil 로 함께 돌린다)
  *   GET  /api/cron/status                  큐 잔량·썸네일 뱅크 잔량·최근 판정 로그
  *
  * 인증: 헤더 X-Cron-Secret 이 env.CRON_SECRET 과 일치해야 한다.
@@ -16,6 +17,47 @@ import type { Hono } from 'hono'
 // 검증 엔드포인트가 다른 프롬프트를 쓰면 검증의 의미가 없다.
 import { runAutoPublish, genThumb, genFigure, THUMB_STYLE, type AutoEnv } from '../column-auto'
 import { translateColumnToJa, type TranslateEnv } from '../column-translate'
+import { purgeWithRetry } from '../lib/journey-maintenance'
+
+// ★ 광고 유입 기록 180일 만료 정리 — 칼럼 크론 호출에 얹는다 (BD-WEB-20261221-02 배포 묶음, 2026-12-21)
+//   배포된 크론 워커는 버전과 무관하게 매일 09:00·12:00 KST 에 publish-column 을 부른다.
+//   워커를 다시 배포하지 않고도 정리가 돌도록, 인증 통과 직후(dry=1 제외) waitUntil 로 정리를 함께 실행한다.
+//   · 칼럼 응답(본문·상태·시점)에는 영향이 없다: 응답을 기다리게 하지 않고, 어떤 오류도 밖으로 던지지 않는다.
+//   · 정리는 멱등(180일 지난 행만 DELETE)이라 하루 여러 번 불려도 결과가 같다.
+//   · 최종 실패 시 비식별 메일 1통. 새 저장소 없이 같은 실행 인스턴스 안에서만 KST 하루 1통으로 줄인다
+//     (인스턴스가 바뀌면 같은 날 더 갈 수 있다 — 상한은 그날 크론 호출 수).
+const JOURNEY_PURGE_FAIL_TEXT = '광고 유입 기록 180일 만료 정리 실패 3회. 예약번호·개인정보는 포함하지 않습니다. 다음 정기 실행에서 다시 시도합니다.'
+let journeyPurgeMailDayKST = ''
+
+async function journeyPurgeOnCron(env: any): Promise<void> {
+  try {
+    const r = await purgeWithRetry(env, Date.now(), 3)
+    if (r.ok) return
+    const key = env?.RESEND_API_KEY, to = env?.NOTIFICATION_EMAIL
+    if (!key || !to) return
+    const day = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10)
+    if (journeyPurgeMailDayKST === day) return
+    journeyPurgeMailDayKST = day
+    const html = `<div style="font-family:sans-serif;max-width:560px;">
+      <h2 style="color:#c0392b;">⚠️ 광고 유입 기록 만료 정리 실패</h2>
+      <pre style="background:#f7f7f7;padding:12px;border-radius:8px;white-space:pre-wrap;">${JOURNEY_PURGE_FAIL_TEXT}</pre>
+    </div>`
+    await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: '서울비디치과 <noreply@patientview.kr>', to: [to], subject: '[서울비디치과] 광고 유입 기록 만료 정리 실패', html }),
+    })
+  } catch { /* 칼럼 발행에 영향 주지 않는다 */ }
+}
+
+function scheduleJourneyPurge(c: any): void {
+  try {
+    const job = Promise.resolve().then(() => journeyPurgeOnCron(c.env)).catch(() => {})
+    let ctx: any = null
+    try { ctx = c.executionCtx } catch { ctx = null }
+    if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(job)
+  } catch { /* noop */ }
+}
 
 function authed(c: any): boolean {
   const want = c.env?.CRON_SECRET
@@ -50,6 +92,7 @@ export function registerColumnAutoApi(app: Hono<{ Bindings: any }>) {
   app.post('/api/cron/publish-column', async (c) => {
     if (!authed(c)) return c.json({ ok: false, error: 'unauthorized' }, 401)
     const dry = c.req.query('dry') === '1'
+    if (!dry) scheduleJourneyPurge(c)
     // ★ v5.55 nothumb=1 → 썸네일을 떼고 본문만 발행한다(약 70초).
     //   썸네일까지 한 요청에 넣으면 125초가 되어 엣지 응답 상한을 넘겨 524 로 죽는다.
     //   (2026-08-03 실측: 크론 wallTime 125.086초 = 수동 curl 524 시각 125.096초)

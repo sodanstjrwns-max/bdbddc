@@ -574,6 +574,54 @@ try {
     ok('180일 자동 삭제: 새 예약·관리자 조회 없이 크론 워커 정리(컬럼 실패와 무관), 장애 시 재시도 뒤 비식별 실패 알림 1통')
   }
 
+  // 23. 칼럼 크론(publish-column)에 얹은 180일 만료 정리: 워커 재배포 없이 매일 돈다, 칼럼 응답은 그대로
+  {
+    const CRON = 'cron-test-secret-' + 'p'.repeat(32)
+    const todayCol = JSON.stringify([{ slug: 'test-column', status: 'published', createdAt: new Date(NOW).toISOString() }])
+    const mk = (opts = {}) => { const s = server({ ...opts, extra: { CRON_SECRET: CRON, ...(opts.extra || {}) } }); s.r2.m.set('data/columns.json', todayCol); return s }
+    const pub = async (s, q = '', secret = CRON, ctx = s.ctx) => {
+      const res = await app.request('https://bdbddc.com/api/cron/publish-column' + q, { method: 'POST', headers: { 'X-Cron-Secret': secret } }, s.env, ctx)
+      return { status: res.status, ct: res.headers.get('content-type'), text: await res.text() }
+    }
+    // ① 칼럼 크론 1회 → 오래된 기록 정리(새 예약·관리자 조회 없음), 칼럼은 하루 1건 잠금으로 바로 skipped(LLM 안 부름)
+    const srv = mk()
+    await seed(srv, [['naver', NOW - 181 * 86400000, 2], ['kakao', NOW - 10 * 86400000, 1]])
+    srv.d1.db.prepare('INSERT INTO journey_optout VALUES (?, ?)').run('rsv-1750000000000-oldopt', NOW - 200 * 86400000)
+    srv.d1.calls.length = 0
+    const okRes = await pub(srv)
+    assert.equal(okRes.status, 200); assert.equal(JSON.parse(okRes.text).skipped, 'already-published-today')
+    assert.equal(srv.pending.length, 1, '정리는 waitUntil 로만'); await srv.settle()
+    assert.deepEqual(srv.d1.rows().map(r => r.channel), ['kakao'], '180일 지난 기록만 삭제')
+    assert.equal(srv.d1.db.prepare('SELECT COUNT(*) n FROM journey_optout').get().n, 0, '오래된 거부 행도 정리')
+    assert.ok(srv.d1.calls.length > 0 && srv.d1.calls.every(q => q.startsWith('DELETE')), '예약·조회 없이 정리만')
+    // ② dry=1 리허설 → 정리 안 함(발행 경로는 기존대로, 이 시험 환경엔 DB 가 없어 오류 JSON 으로 끝남)
+    const dry = mk(); await seed(dry, [['naver', NOW - 181 * 86400000, 1]]); dry.d1.calls.length = 0
+    const dr = await pub(dry, '?dry=1'); await dry.settle()
+    assert.equal(dr.status, 200); assert.equal(dry.d1.calls.length, 0, 'dry=1 은 정리 안 함'); assert.equal(dry.d1.rows().length, 1)
+    // ③ 인증 실패 → 정리 안 함
+    const bad = mk(); await seed(bad, [['naver', NOW - 181 * 86400000, 1]]); bad.d1.calls.length = 0
+    const br = await pub(bad, '', 'wrong-secret'); await bad.settle()
+    assert.equal(br.status, 401); assert.equal(bad.pending.length, 0); assert.equal(bad.d1.calls.length, 0, '인증 실패는 정리 안 함'); assert.equal(bad.d1.rows().length, 1)
+    // ④ 저장소 장애·바인딩 없음·정리 지연에도 칼럼 응답(상태·본문·형식)은 같다, 응답이 정리를 기다리지 않는다
+    const before = outbound.length
+    const fail = mk({ d1: fakeD1({ fail: true }) })
+    const fr = await pub(fail); await fail.settle()
+    const unb = mk({ extra: { BD_JOURNEY_DB: undefined } }); const ur = await pub(unb); await unb.settle()
+    const hang = mk({ d1: { prepare: () => ({ bind() { return this }, run: () => new Promise(() => {}) }) } })
+    const hr = await pub(hang)
+    for (const r of [fr, ur, hr]) assert.deepEqual(r, okRes, '칼럼 응답 동일')
+    const noCtx = mk({ d1: fakeD1({ fail: true }) })
+    assert.deepEqual(await pub(noCtx, '', CRON, undefined), okRes, 'executionCtx 없어도 예외 없이 같은 응답')
+    await new Promise(r => setImmediate(r))
+    // ⑤ 실패 메일: 1통(같은 날 반복 실패는 같은 인스턴스에서 억제), 비식별 문구
+    const mails = outbound.slice(before).filter(o => o.url === 'https://api.resend.com/emails')
+    assert.equal(mails.length, 1, '실패 메일 하루 1통')
+    const mail = JSON.parse(mails[0].body)
+    assert.equal(mail.subject, '[서울비디치과] 광고 유입 기록 만료 정리 실패'); assert.match(mail.html, /광고 유입 기록 180일 만료 정리 실패 3회/)
+    assert.ok(!/rsv-|칼럼 자동발행|owner@|naver|kakao/.test(mail.html + mail.subject), '예약번호·개인정보·칼럼 문구 없음')
+    ok('칼럼 크론에 얹은 180일 정리: 1회 호출로 정리(dry·인증 실패는 안 함), 저장소 장애·지연·ctx 없음에도 칼럼 응답 동일, 실패 메일 비식별 1통')
+  }
+
   // 21. 조회 로그(page_view_logs): 새 행에는 쿼리·해시·경로 식별값을 남기지 않는다(과거 행은 그대로)
   {
     const sql = (await readFile('migrations/0004_page_views.sql', 'utf8')) + (await readFile('migrations/0006_page_view_logs.sql', 'utf8'))
