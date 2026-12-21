@@ -62,22 +62,40 @@
     for (var k in attrs || {}) e.setAttribute(k, attrs[k]);
     return e;
   }
-  function removeBanner() { if (banner && banner.parentNode) banner.parentNode.removeChild(banner); banner = null; }
+  function removeBanner() { if (banner && banner.parentNode) banner.parentNode.removeChild(banner); banner = null; try { window.removeEventListener('resize', place); } catch (e) { /* 없음 */ } }
+
+  // 화면 아래에 가로로 길게 고정된 탭바·예약 단추 줄이 있으면 그 위로 띄운다(가리지 않게). 모서리의 작은 단추는 대상 아님.
+  function bottomOffset() {
+    var off = 12;
+    try {
+      var h = window.innerHeight || 0, list = document.querySelectorAll('.mobile-bottom-cta,.floating-cta,.bd-scta-bar,[class*="tabbar"],[class*="bottom-cta"],[class*="bottom-bar"]');
+      for (var i = 0; i < list.length; i++) {
+        var st = window.getComputedStyle(list[i]), r = list[i].getBoundingClientRect();
+        if (st.position === 'fixed' && st.display !== 'none' && st.visibility !== 'hidden' && r.height > 0 && r.width >= (window.innerWidth || 0) * 0.6 && r.top > h / 2 && r.top < h) off = Math.max(off, Math.ceil(h - r.top) + 8);
+      }
+    } catch (e) { /* 측정 실패: 기본 위치 */ }
+    return off;
+  }
+  function place() { if (banner) banner.style.bottom = bottomOffset() + 'px'; }
 
   function showBanner() {
     if (banner || !document.body) return;
     banner = el('div', '', { id: 'bdJourneyBanner', role: 'region', 'aria-label': '광고 유입 확인 선택 동의',
-      style: 'position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:560px;margin:0 auto;padding:14px 16px;background:#fff;border:1px solid #e8e0d6;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.12);font-size:13px;line-height:1.6;color:#3f3a36' });
-    banner.appendChild(el('strong', '(선택) 광고 유입 확인에 동의하시겠어요?'));
-    banner.appendChild(el('p', '어떤 광고가 예약에 도움이 됐는지 병원 안에서만 확인하려고 합니다. 이 창에서 광고 매체 구분, 임의 방문번호, 유입·신청 시각만 30분 동안 두었다가, 예약 신청이 저장되면 예약번호와 함께 병원 전용 저장소에 180일 보관 후 삭제합니다. 동의하지 않아도 예약에 아무 불이익이 없으며, 언제든 철회할 수 있습니다.', { style: 'margin:6px 0 10px' }));
-    var yes = el('button', '동의', { type: 'button', 'data-journey': 'accept', style: 'margin-right:8px;padding:6px 14px;border-radius:999px;border:0;background:#6b4226;color:#fff;font-weight:700' });
-    var no = el('button', '동의 안 함', { type: 'button', 'data-journey': 'decline', style: 'padding:6px 14px;border-radius:999px;border:1px solid #cfc6bb;background:#fff;color:#3f3a36' });
-    var close = el('button', '×', { type: 'button', 'data-journey': 'close', 'aria-label': '닫기', style: 'position:absolute;top:6px;right:8px;border:0;background:none;font-size:18px;color:#8a817a' });
+      style: 'position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:560px;margin:0 auto;padding:14px 40px 14px 16px;background:#fff;border:1px solid #e8e0d6;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.14);font-size:13px;line-height:1.6;color:#3f3a36;word-break:keep-all;box-sizing:border-box' });
+    banner.appendChild(el('strong', '(선택) 광고 유입 확인에 동의하시겠어요?', { style: 'display:block;font-size:14px;line-height:1.45;color:#1f1b18' }));
+    var p = el('p', '어떤 광고가 예약에 도움이 됐는지 병원 안에서만 확인하려고 합니다. 이 창에서 광고 매체 구분, 임의 방문번호, 유입 시각만 30분 동안 두었다가, 예약 신청이 저장되면 예약번호, 저장 시각과 함께 병원 전용 저장소에 180일 보관한 뒤 삭제합니다. 동의하지 않아도 예약에 아무 불이익이 없으며, 언제든 철회할 수 있습니다. ', { style: 'margin:6px 0 10px' });
+    p.appendChild(el('a', '자세히·철회', { href: '/privacy#journey-consent', style: 'color:#6b4226;text-decoration:underline;white-space:nowrap' }));
+    banner.appendChild(p);
+    var yes = el('button', '동의', { type: 'button', 'data-journey': 'accept', style: 'margin-right:8px;padding:8px 18px;border-radius:999px;border:0;background:#6b4226;color:#fff;font-weight:700;font-size:13px;cursor:pointer' });
+    var no = el('button', '동의 안 함', { type: 'button', 'data-journey': 'decline', style: 'padding:8px 18px;border-radius:999px;border:1px solid #cfc6bb;background:#fff;color:#3f3a36;font-size:13px;cursor:pointer' });
+    var close = el('button', '×', { type: 'button', 'data-journey': 'close', 'aria-label': '닫기', style: 'position:absolute;top:6px;right:8px;width:32px;height:32px;border:0;background:none;font-size:20px;line-height:1;color:#8a817a;cursor:pointer' });
     yes.addEventListener('click', accept);
     no.addEventListener('click', removeBanner);   // 거절·닫기: 아무것도 저장하지 않는다
     close.addEventListener('click', removeBanner);
     banner.appendChild(yes); banner.appendChild(no); banner.appendChild(close);
     document.body.appendChild(banner);
+    place();
+    try { window.addEventListener('resize', place); } catch (e) { /* 없음 */ }
   }
 
   var pendingConsent = null;
@@ -97,7 +115,14 @@
     var o = read(); purge();
     if (config) config.consent = false;
     if (note && note.parentNode) note.parentNode.removeChild(note); note = null;
-    return post('/api/journey/withdraw', o ? { visitId: o.id } : {}).then(function (r) { return !!(r && r.ok); }).catch(function () { return false; });
+    return post('/api/journey/withdraw', o ? { visitId: o.id } : {}).then(function (r) { return !!(r && r.ok); }).catch(function () { return false; })
+      .then(function (done) {
+        try {
+          var out = document.querySelectorAll ? document.querySelectorAll('[data-bd-journey-withdraw-result]') : [];
+          for (var i = 0; i < out.length; i++) out[i].textContent = done ? '철회되었습니다. 이 브라우저의 동의 표시와 그 동의로 연결된 기록을 지웠습니다.' : '철회를 처리하지 못했습니다. 전화(041-415-2892)로 요청해 주세요.';
+        } catch (e) { /* 안내 자리 없음 */ }
+        return done;
+      });
   }
 
   // 예약 화면에서만: 동의 중임을 알리고 철회 단추를 둔다(환자 입력란 아님).
@@ -118,8 +143,11 @@
       var ws = document.querySelectorAll ? document.querySelectorAll('[data-bd-journey-withdraw]') : [];
       for (var i = 0; i < ws.length; i++) ws[i].addEventListener('click', withdraw);
     } catch (e) { /* 단추 없음 */ }
+    // 처리방침의 시범 안내 문단: 서버가 켜졌다고 알려 준 뒤에만 보인다(기본 hidden).
+    var section = null;
+    try { section = document.querySelector ? document.querySelector('[data-bd-journey-section]') : null; } catch (e) { section = null; }
     var first = signal(location.search), had = read();
-    if (!first && !had) return Promise.resolve(); // 광고 흔적·동의 기록 없음: 서버에도 묻지 않는다
+    if (!first && !had && !section) return Promise.resolve(); // 광고 흔적·동의 기록·안내 문단 없음: 서버에도 묻지 않는다
     return fetch('/api/journey/config', { credentials: 'same-origin', cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (cfg) {
@@ -135,6 +163,7 @@
             if (!keep) write(first);                       // 이미 동의(영수증 유효)한 브라우저의 새 광고 유입
           } else showBanner();
         }
+        if (section) section.removeAttribute('hidden');
         showNote();
       })
       .catch(function () { config = null; });            // 설정 확인 실패: 아무것도 저장하지 않는다

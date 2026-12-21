@@ -80,8 +80,8 @@ try {
   // ---------- 가짜 브라우저 ----------
   function makeEl(tag) {
     const e = { tagName: tag, children: [], attrs: {}, textContent: '', parentNode: null, listeners: {}, value: '', checked: false, disabled: false,
-      classList: { add() {}, remove() {} },
-      setAttribute(k, v) { this.attrs[k] = String(v) }, getAttribute(k) { return k in this.attrs ? this.attrs[k] : null },
+      classList: { add() {}, remove() {} }, style: {},
+      setAttribute(k, v) { this.attrs[k] = String(v) }, removeAttribute(k) { delete this.attrs[k] }, getAttribute(k) { return k in this.attrs ? this.attrs[k] : null },
       appendChild(c) { c.parentNode = this; this.children.push(c); return c },
       insertBefore(c, ref) { c.parentNode = this; const i = this.children.indexOf(ref); this.children.splice(i < 0 ? this.children.length : i, 0, c); return c },
       removeChild(c) { this.children = this.children.filter(x => x !== c); c.parentNode = null; return c },
@@ -93,7 +93,7 @@ try {
   function browser(srv) { return { srv, jar: new Map() } }
   function newTab(b) { return { b, storage: new Map() } }
 
-  async function openPage(tab, path, { navType = 'navigate', reservation = false, journey = true, storageThrows = false, configHangs = false, journeyNetworkFails = false, withdrawButton = false } = {}) {
+  async function openPage(tab, path, { navType = 'navigate', reservation = false, journey = true, storageThrows = false, configHangs = false, journeyNetworkFails = false, withdrawButton = false, privacySection = false } = {}) {
     const { b } = tab, url = new URL('https://bdbddc.com' + path)
     const external = [], requests = []
     let inflight = 0
@@ -126,9 +126,10 @@ try {
     const document = { readyState: 'loading', body, head: makeEl('head'), documentElement: { scrollHeight: 2000 }, visibilityState: 'visible',
       createElement: makeEl, addEventListener() {},
       getElementById: id => registry[id] || walk(body, e => e.attrs.id === id)[0] || null,
-      querySelector: sel => sel === 'input[name="treatment"]:checked' ? { value: 'implant' } : null,
-      querySelectorAll: sel => sel === '[data-bd-journey-withdraw]' ? walk(body, e => 'data-bd-journey-withdraw' in e.attrs) : [] }
+      querySelector: sel => sel === 'input[name="treatment"]:checked' ? { value: 'implant' } : sel === '[data-bd-journey-section]' ? (walk(body, e => 'data-bd-journey-section' in e.attrs)[0] || null) : null,
+      querySelectorAll: sel => sel === '[data-bd-journey-withdraw]' ? walk(body, e => 'data-bd-journey-withdraw' in e.attrs) : sel === '[data-bd-journey-withdraw-result]' ? walk(body, e => 'data-bd-journey-withdraw-result' in e.attrs) : [] }
     if (withdrawButton) { const w = makeEl('button'); w.setAttribute('data-bd-journey-withdraw', ''); body.appendChild(w) }
+    if (privacySection) { const sec = makeEl('div'); sec.setAttribute('data-bd-journey-section', ''); sec.setAttribute('hidden', ''); const w = makeEl('button'); w.setAttribute('data-bd-journey-withdraw', ''); const out = makeEl('p'); out.setAttribute('data-bd-journey-withdraw-result', ''); sec.appendChild(w); sec.appendChild(out); body.appendChild(sec) }
     let submit = null, errors = []
     if (reservation) {
       const form = makeEl('form'); form.attrs.id = 'rsvForm'; registry.rsvForm = form
@@ -251,7 +252,7 @@ try {
     assert.ok(!JSON.stringify(e).includes('임플란트') && !t.storage.get('bd_journey_v1').includes('NaPm') && !t.storage.get('bd_journey_v1').includes('utm'), '검색어·클릭 ID·주소 저장 안 함')
     const cookie = land.requests.find(r => r.path === '/api/journey/consent').setCookie
     assert.match(cookie, /^__Host-bd-journey-consent=v1\.2026-12-21\.\d{10}\.\d{10}\.[0-9a-f]{32}\.[A-Za-z0-9_-]+;/)
-    for (const a of ['Path=/', 'HttpOnly', 'Secure', 'SameSite=Lax', 'Max-Age=86400']) assert.ok(cookie.includes(a), '쿠키 속성 ' + a)
+    for (const a of ['Path=/', 'HttpOnly', 'Secure', 'SameSite=Lax', 'Max-Age=15552000']) assert.ok(cookie.includes(a), '쿠키 속성 ' + a)
     assert.ok(!/Domain=/i.test(cookie))
     NOW += 5 * 60000
     const r = await openPage(t, '/reservation', { reservation: true })
@@ -568,6 +569,68 @@ try {
     assert.deepEqual(week.rows.find(x => x.channel === 'naver'), { period: '2026-12-21', channel: 'naver', hits: 3 })
     assert.ok(!counts(srv.d1).some(x => x.kst_day === '2026-05-01'), '180일 지난 날짜 삭제')
     ok('익명 유입 횟수(A02): 기본 꺼짐, 켜면 날짜×매체 카운터만(쿠키·저장소·번호 없음), 새로고침·뒤로가기·봇·다른 사이트 제외, 예약과 결합 없음, 3 미만·주 묶음 보호')
+  }
+  // 14. 확정안(A03): 동의 효력 24시간·쿠키 180일, 24시간 뒤 재동의, 철회 180일 유지, 예약 삭제 시 연결 삭제, 처리방침 문단 표시 조건
+  {
+    NOW = RealDate.UTC(2026, 11, 21, 1, 0, 0)
+    const srv = server(), b = browser(srv), t = newTab(b)
+    const land = await openPage(t, LANDING); await land.press('accept')
+    const r = await openPage(t, '/reservation', { reservation: true }); const posts = await r.submit()
+    const rid = posts[0].json.reservation.id
+    assert.equal(srv.d1.rows().length, 1)
+    // 24시간 뒤: 쿠키는 남아 있지만 새 연결은 못 만들고, 광고로 다시 오면 동의 띠를 다시 보여 준다
+    NOW += 24 * 3600000 + 1000
+    assert.ok(b.jar.has('__Host-bd-journey-consent'), '쿠키는 180일 유지')
+    const t2 = newTab(b); const l2 = await openPage(t2, LANDING)
+    assert.ok(l2.banner(), '24시간 지나면 띠 다시'); assert.equal(t2.storage.size, 0); assert.equal(l2.requests[0].json.consent, false)
+    const forged = await app.request('https://bdbddc.com/api/reservation', { method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: '__Host-bd-journey-consent=' + b.jar.get('__Host-bd-journey-consent') },
+      body: JSON.stringify({ ...JSON.parse(posts[0].body), bdJourney: { id: crypto.randomUUID(), channel: 'naver', at: NOW } }) }, srv.env, srv.ctx)
+    assert.equal(forged.status, 200); await srv.settle(); assert.equal(srv.d1.rows().length, 1, '24시간 지난 영수증으로 새 연결 없음')
+    // 재동의하면 새 영수증으로 다시 연결 가능
+    const oldReceipt = b.jar.get('__Host-bd-journey-consent')
+    await l2.press('accept'); assert.notEqual(b.jar.get('__Host-bd-journey-consent'), oldReceipt); assert.ok(stored(t2))
+    const r2 = await openPage(t2, '/reservation', { reservation: true }); await r2.submit(); assert.equal(srv.d1.rows().length, 2)
+    // 철회는 영수증 발급 뒤 180일까지: 옛 영수증(25시간 전 발급)으로도 그 동의의 기록을 지운다
+    const wd = (cookie) => app.request('https://bdbddc.com/api/journey/withdraw', { method: 'POST', headers: { Origin: 'https://bdbddc.com', Cookie: '__Host-bd-journey-consent=' + cookie }, body: '{}' }, srv.env, srv.ctx)
+    NOW += 100 * 86400000
+    assert.equal((await (await wd(oldReceipt)).json()).removed, 1, '24시간 지난 옛 영수증으로 철회')
+    assert.equal(srv.d1.rows().length, 1)
+    NOW += 81 * 86400000
+    assert.equal(await J.readReceipt(SECRET, oldReceipt, NOW, true), null, '발급 180일 뒤에는 영수증으로 찾지 않음(기록도 이미 보존기간 만료)')
+    // 처리방침 문단: 꺼져 있으면 숨김 그대로, 켜져 있으면 보이고 철회 결과 안내
+    const offPage = await openPage(newTab(browser(server({ on: false }))), '/privacy', { privacySection: true })
+    assert.ok('hidden' in offPage.document.querySelector('[data-bd-journey-section]').attrs, '꺼짐: 처리방침 문단 숨김')
+    const onB = browser(server()), onT = newTab(onB)
+    const ol = await openPage(onT, LANDING); await ol.press('accept')
+    const pp = await openPage(onT, '/privacy', { privacySection: true })
+    const sec = pp.document.querySelector('[data-bd-journey-section]')
+    assert.ok(!('hidden' in sec.attrs), '켜짐: 처리방침 문단 보임')
+    await walk(sec, e => 'data-bd-journey-withdraw' in e.attrs)[0].click(); await pp.idle()
+    assert.match(walk(sec, e => 'data-bd-journey-withdraw-result' in e.attrs)[0].textContent, /철회되었습니다/); assert.equal(onB.jar.size, 0); assert.equal(stored(onT), null)
+    // 관리자 예약 삭제 → 연결 기록 삭제(스위치 꺼져도), 연결 저장소 실패해도 예약 삭제 성공
+    NOW = RealDate.UTC(2026, 11, 21, 1, 0, 0)
+    const s3 = server(); const rc = await J.issueReceipt(SECRET, NOW), rid3 = 'rsv-1766278800000-del001'
+    await s3.r2.put(`data/reservations/${rid3}.json`, '{}'); s3.r2.delete = async k => s3.r2.m.delete(k)
+    await J.journeyLinkJob(s3.env, rc, rid3, { id: crypto.randomUUID(), channel: 'naver', at: NOW }, NOW)
+    await J.journeyLinkJob(s3.env, rc, 'rsv-1766278800000-keep01', { id: crypto.randomUUID(), channel: 'kakao', at: NOW }, NOW)
+    delete s3.env.BD_JOURNEY_ON
+    const del = await app.request(`https://bdbddc.com/api/admin/reservations/${rid3}`, { method: 'DELETE', headers: { Cookie: await adminCookie() } }, s3.env, s3.ctx)
+    assert.equal(del.status, 200); assert.ok(!s3.r2.m.has(`data/reservations/${rid3}.json`))
+    assert.deepEqual(s3.d1.rows().map(x => x.reservation_id), ['rsv-1766278800000-keep01'], '그 예약번호 연결만 삭제')
+    const s4 = server({ d1: fakeD1({ fail: true }) }); s4.r2.delete = async () => {}
+    const del4 = await app.request(`https://bdbddc.com/api/admin/reservations/${rid3}`, { method: 'DELETE', headers: { Cookie: await adminCookie() } }, s4.env, s4.ctx)
+    assert.equal(del4.status, 200, '연결 저장소 실패해도 예약 삭제 성공')
+    const s5 = server({ extra: { BD_JOURNEY_DB: undefined } }); s5.r2.delete = async () => {}
+    assert.equal((await app.request(`https://bdbddc.com/api/admin/reservations/${rid3}`, { method: 'DELETE', headers: { Cookie: await adminCookie() } }, s5.env, s5.ctx)).status, 200, '바인딩 없어도 그대로')
+    // 처리방침 원본: 숨김 문단·철회 단추, 최종 수정일 불변
+    const privacy = await readFile('privacy.html', 'utf8')
+    assert.match(privacy, /<div id="journey-consent" data-bd-journey-section hidden[ >]/)
+    assert.ok(privacy.includes('data-bd-journey-withdraw ') && privacy.includes('data-bd-journey-withdraw-result'))
+    assert.ok(privacy.includes('최종 수정: 2026년 12월 18일'), '최종 수정일 그대로')
+    for (const w of ['목적', '광고 매체 구분', '임의 방문번호', '유입 시각·저장 시각', '웹 예약번호와의 연결', '180일', '불이익이 없습니다', '철회']) assert.ok(privacy.includes(w), '처리방침: ' + w)
+    assert.ok(!/fbclid/.test(JOURNEY_JS.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')), 'fbclid 는 판별에 안 씀')
+    const fb = newTab(browser(server())); const fp = await openPage(fb, '/a?fbclid=IwAR0test'); assert.equal(fp.requests.length, 0); assert.equal(fp.banner(), null)
+    ok('확정안: 동의 효력 24시간·쿠키 180일, 24시간 뒤 띠 다시·재동의, 옛 영수증 철회, 처리방침 문단은 켜짐에서만 보임, 예약 삭제 시 연결 삭제(실패해도 삭제 성공), fbclid 만으론 광고 아님')
   }
   realConsole.log(`journey pilot: ok (${passed} groups)`)
 } finally {

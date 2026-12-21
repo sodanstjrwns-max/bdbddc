@@ -21,8 +21,10 @@ export const JOURNEY_COOKIE = '__Host-bd-journey-consent'
 export const JOURNEY_CONSENT_VERSION = '2026-12-21'
 export const JOURNEY_CHANNELS = ['naver', 'google', 'meta', 'daangn', 'kakao', 'unknown'] as const
 export const JOURNEY_TOUCH_TTL_MS = 30 * 60 * 1000
+// 동의 효력(새 유입을 연결할 수 있는 기간): 발급 뒤 24시간. 쿠키 수명은 보존기간(180일)과 같게 두어 그동안 철회가 된다.
 export const JOURNEY_RECEIPT_TTL_S = 24 * 60 * 60
 export const JOURNEY_RETENTION_DAYS = 180
+export const JOURNEY_COOKIE_MAX_AGE_S = JOURNEY_RETENTION_DAYS * 86400
 const CLOCK_SKEW_MS = 2 * 60 * 1000
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 const RSV_RE = /^rsv-\d{10,16}-[a-z0-9]{1,12}$/
@@ -66,7 +68,8 @@ export async function issueReceipt(secret: string, nowMs: number): Promise<strin
   const sig = await hmac(secret, receiptMessage(JOURNEY_CONSENT_VERSION, issued, expires, nonce))
   return ['v1', JOURNEY_CONSENT_VERSION, issued, expires, nonce, sig].join('.')
 }
-/** 서명이 맞으면 영수증의 nonce(철회 때 연결 기록을 찾는 열쇠)를, 아니면 null. allowExpired 는 철회 전용. */
+/** 서명이 맞으면 영수증의 nonce(철회 때 연결 기록을 찾는 열쇠)를, 아니면 null.
+ *  allowExpired 는 철회 전용: 동의 효력(24시간)이 지나도 발급 뒤 180일까지는 nonce 를 돌려준다. */
 export async function readReceipt(secret: string, value: string | undefined, nowMs: number, allowExpired = false): Promise<string | null> {
   if (typeof value !== 'string' || value.length > 200) return null
   const p = value.split('.')
@@ -75,6 +78,7 @@ export async function readReceipt(secret: string, value: string | undefined, now
   const issued = Number(p[2]), expires = Number(p[3]), now = Math.floor(nowMs / 1000)
   if (expires - issued !== JOURNEY_RECEIPT_TTL_S || issued > now + CLOCK_SKEW_MS / 1000) return null
   if (!allowExpired && now >= expires) return null
+  if (allowExpired && now >= issued + JOURNEY_COOKIE_MAX_AGE_S) return null
   const expected = await hmac(secret, receiptMessage(p[1], issued, expires, p[4]))
   if (expected.length !== p[5].length) return null
   let diff = 0
@@ -139,6 +143,18 @@ export function scheduleJourneyLink(c: any, reservationId: string, body: any) {
   } catch { /* 측정은 접수된 예약을 바꾸지 않는다 */ }
 }
 
+/** 관리자가 예약을 지우면 그 예약번호의 연결 기록도 지운다. 스위치가 꺼져 있어도 바인딩이 있으면 지운다. 절대 throw 하지 않는다. */
+export async function deleteJourneyLinkForReservation(env: any, reservationId: string): Promise<number> {
+  try {
+    const db = (env as JourneyEnv)?.BD_JOURNEY_DB
+    if (!db || typeof (db as any).prepare !== 'function' || typeof reservationId !== 'string' || !reservationId) return 0
+    const r: any = await db.prepare('DELETE FROM journey_links WHERE reservation_id = ?').bind(reservationId).run()
+    return Number(r?.meta?.changes || 0)
+  } catch {
+    return 0
+  }
+}
+
 function sameOrigin(c: any): boolean {
   const origin = c.req.header('Origin')
   try { return !!origin && origin === new URL(c.req.url).origin } catch { return false }
@@ -173,7 +189,7 @@ export function registerJourneyPilot(app: Hono<any>, isAdmin: JourneyAdminCheck)
     try { body = await c.req.json() } catch { body = null }
     if (!body || body.version !== JOURNEY_CONSENT_VERSION) return c.json({ error: 'version' }, 409)
     const receipt = await issueReceipt(cfg.secret, Date.now())
-    setCookie(c, JOURNEY_COOKIE, receipt, receiptCookieOptions(JOURNEY_RECEIPT_TTL_S))
+    setCookie(c, JOURNEY_COOKIE, receipt, receiptCookieOptions(JOURNEY_COOKIE_MAX_AGE_S))
     return c.json({ ok: true })
   })
 

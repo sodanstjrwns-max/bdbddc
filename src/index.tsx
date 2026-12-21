@@ -4,7 +4,7 @@ import { publicCaseImageUrl, servePublicCaseImage } from './lib/case-public-imag
 import { gscLegacyTarget } from './data/gsc-legacy-redirects'
 import videoMetadata from '../data/video-metadata.json'
 import { registerPatientJourney } from './lib/patient-journey'
-import { registerJourneyPilot, scheduleJourneyLink } from './lib/journey-pilot'
+import { registerJourneyPilot, scheduleJourneyLink, deleteJourneyLinkForReservation } from './lib/journey-pilot'
 import { registerJourneyCount } from './lib/journey-count'
 import { registerTreatmentInsightLinks, registerTreatmentInsightRoutes } from './lib/treatment-insights'
 import { rewriteInblogCopy } from './lib/review-copy'
@@ -1666,6 +1666,9 @@ app.delete('/api/admin/reservations/:id', async (c) => {
         })
       }
     } catch (_) { /* ignore */ }
+
+    // 광고 매체 비공개 연결 기록도 함께 삭제(바인딩이 있을 때만, 실패해도 예약 삭제는 그대로)
+    await deleteJourneyLinkForReservation(c.env, id)
 
     return c.json({ success: true })
   } catch (e: any) {

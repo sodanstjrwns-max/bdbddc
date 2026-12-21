@@ -460,6 +460,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><strong>Firefox:</strong> 설정 → 개인 정보 및 보안 → 쿠키 및 사이트 데이터</li>
           <li><strong>Edge:</strong> 설정 → 쿠키 및 사이트 권한 → 쿠키 및 사이트 데이터</li>
         </ul>
+
+        <!-- 광고 유입 경로 연결(선택 동의) — BD-WEB-20261221-01. 기능이 꺼져 있으면 보이지 않는다(bd-journey.js 가 서버 스위치 확인 뒤 hidden 해제). -->
+        <div id="journey-consent" data-bd-journey-section hidden style="word-break: keep-all;">
+          <p style="margin-top: 16px;"><strong>광고 유입 경로 연결(선택 동의):</strong></p>
+          <p>광고를 보고 홈페이지에 오신 분이 첫 화면의 안내 띠에서 동의하신 경우에만, 어떤 광고가 예약에 도움이 됐는지 병원 안에서 확인하기 위해 아래 정보를 처리합니다. 이 정보는 위 표의 외부 분석·광고 도구로 보내지 않습니다.</p>
+          <ul>
+            <li><strong>목적:</strong> 광고 매체별 예약 신청 성과 확인(병원 내부 확인용)</li>
+            <li><strong>항목:</strong> 광고 매체 구분(네이버·구글·메타·당근·카카오·미확인), 임의 방문번호, 유입 시각·저장 시각, 웹 예약번호와의 연결, 동의 표시 쿠키(동의 효력 24시간, 철회를 위해 180일 보관)</li>
+            <li><strong>보유 기간:</strong> 저장 후 180일이 지나면 파기합니다. 병원이 예약 기록을 삭제하면 연결 기록도 함께 삭제합니다.</li>
+            <li>동의하지 않거나 안내 띠를 닫아도 예약 신청에 아무 불이익이 없습니다.</li>
+            <li><strong>철회:</strong> 동의하신 브라우저에서 아래 단추를 누르면 동의 표시 쿠키와 그 동의로 연결된 기록이 삭제됩니다. 다른 기기에서 동의하셨거나 쿠키를 지우셨다면 전화(<span style="white-space: nowrap;">041-415-2892</span>)로 요청해 주세요.</li>
+          </ul>
+          <p><button type="button" data-bd-journey-withdraw style="padding: 8px 16px; border-radius: 999px; border: 1px solid #cfc6bb; background: #fff; cursor: pointer;">광고 유입 경로 연결 동의 철회</button></p>
+          <p data-bd-journey-withdraw-result aria-live="polite"></p>
+        </div>
       </section>
       
       <section class="policy-section">
