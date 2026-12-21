@@ -149,12 +149,18 @@ export function registerColumnAutoApi(app: Hono<{ Bindings: any }>) {
     if (!key || !to) return c.json({ ok: false, error: 'RESEND_API_KEY/NOTIFICATION_EMAIL 미설정' })
     let subject = '[서울비디치과] 원장 칼럼 자동발행 실패'
     let text = ''
+    let kind = ''
     try {
       const b: any = await c.req.json()
       if (b?.subject) subject = String(b.subject).slice(0, 200)
       text = String(b?.text || '').slice(0, 4000)
+      kind = b?.kind === 'journey' ? 'journey' : ''
     } catch { /* body 없이도 동작 */ }
-    const html = `<div style="font-family:sans-serif;max-width:560px;">
+    // kind=journey: 광고 유입 기록 만료 정리 실패(BD-WEB-20261221-02). 본문은 크론 워커가 만든 비식별 문장뿐.
+    const html = kind === 'journey' ? `<div style="font-family:sans-serif;max-width:560px;">
+      <h2 style="color:#c0392b;">⚠️ 광고 유입 기록 만료 정리 실패</h2>
+      <pre style="background:#f7f7f7;padding:12px;border-radius:8px;white-space:pre-wrap;">${text.replace(/</g, '&lt;')}</pre>
+    </div>` : `<div style="font-family:sans-serif;max-width:560px;">
       <h2 style="color:#c0392b;">⚠️ 원장 칼럼 자동발행 실패</h2>
       <p>오늘 자동발행이 끝내 실패했습니다. 아래 상태를 확인해 주세요.</p>
       <pre style="background:#f7f7f7;padding:12px;border-radius:8px;white-space:pre-wrap;">${text.replace(/</g, '&lt;')}</pre>

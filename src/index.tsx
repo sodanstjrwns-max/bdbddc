@@ -5,6 +5,8 @@ import { gscLegacyTarget } from './data/gsc-legacy-redirects'
 import videoMetadata from '../data/video-metadata.json'
 import { registerPatientJourney } from './lib/patient-journey'
 import { registerJourneyPilot, scheduleJourneyLink, deleteJourneyLinkForReservation } from './lib/journey-pilot'
+import { registerJourneyMaintenance } from './lib/journey-maintenance'
+import { sanitizeLoggedUrl } from './lib/log-url'
 import { registerJourneyCount } from './lib/journey-count'
 import { registerTreatmentInsightLinks, registerTreatmentInsightRoutes } from './lib/treatment-insights'
 import { rewriteInblogCopy } from './lib/review-copy'
@@ -80,6 +82,8 @@ const journeyAdmin = async (c: any) => {
   return !!token && await verifySessionToken(token, getSessionSecret(c.env))
 }
 registerJourneyPilot(app, journeyAdmin)
+// 02 유지관리: 광고 기록만 삭제·거부·정기 만료 정리(크론). src/lib/journey-maintenance.ts
+registerJourneyMaintenance(app, journeyAdmin)
 // 광고 유입 익명 횟수 집계 후보(A02) — 기본 꺼짐(미승인), 예약 연결과 별개. src/lib/journey-count.ts
 registerJourneyCount(app, journeyAdmin)
 registerTreatmentInsightLinks(app)
@@ -1668,7 +1672,7 @@ app.delete('/api/admin/reservations/:id', async (c) => {
     } catch (_) { /* ignore */ }
 
     // 광고 유입 경로 기록도 함께 삭제(바인딩이 있을 때만, 실패해도 예약 삭제는 그대로)
-    await deleteJourneyLinkForReservation(c.env, id)
+    await deleteJourneyLinkForReservation(c.env, id, true)
 
     return c.json({ success: true })
   } catch (e: any) {
@@ -8228,7 +8232,7 @@ app.post('/api/views', async (c) => {
       ua.slice(0, 200),
       finalIsBot ? 1 : 0,
       finalBotName,
-      referer.slice(0, 200) || null,
+      sanitizeLoggedUrl(referer), // 쿼리·해시·경로 식별값 제거(2026-12-21, 새 행부터). 과거 행은 그대로.
       country || null
     ).run()
 

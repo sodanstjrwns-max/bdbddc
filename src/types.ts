@@ -19,4 +19,5 @@ export type Bindings = {
   BD_JOURNEY_ON?: string
   BD_JOURNEY_COUNT_ON?: string
   BD_JOURNEY_DB?: D1Database
+  CRON_SECRET?: string
 }

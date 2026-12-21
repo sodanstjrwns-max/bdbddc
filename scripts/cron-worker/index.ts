@@ -165,9 +165,49 @@ async function trigger(env: Env): Promise<string> {
   return `${thumbOk ? 'ok' : 'published-nothumb'}(${slug},fig${figs},ja${jaOk ? 'ok' : 'fail'})`
 }
 
+/**
+ * 광고 유입 기록 180일 만료 정리 (BD-WEB-20261221-02). 새 예약·관리자 조회가 없어도 매일 돈다.
+ * 본 사이트 POST /api/cron/journey-purge 가 저장소에서 지난 행을 지운다(그 안에서 3회 시도).
+ * 실패하면 간격을 두고 다시 부르고, 끝내 실패하면 예약번호·개인정보 없이 「정리 실패 n회」만 메일로 알린다.
+ * 컬럼 발행과 독립: 여기서 무슨 일이 생겨도 throw 하지 않는다.
+ */
+export async function journeyPurge(env: Env, opts: { rounds?: number, waitMs?: number } = {}): Promise<string> {
+  const rounds = opts.rounds ?? 3, waitMs = opts.waitMs ?? 20000
+  let last = ''
+  for (let i = 1; i <= rounds; i++) {
+    try {
+      const r = await post(env, '/api/cron/journey-purge')
+      if (r.status === 200) {
+        let state = 'done'
+        try { state = String(JSON.parse(r.body).state || 'done') } catch { /* 형식 무시 */ }
+        return `journey-purge ${state}`
+      }
+      last = `상태 ${r.status}`
+    } catch {
+      last = '연결 실패'
+    }
+    if (i < rounds && waitMs > 0) await new Promise(res => setTimeout(res, waitMs))
+  }
+  // 비식별 알림: 횟수와 상태 코드만.
+  try {
+    const base = (env.TARGET_URL || 'https://bdbddc.com').replace(/\/+$/, '')
+    await fetch(`${base}/api/cron/notify`, {
+      method: 'POST',
+      headers: { 'X-Cron-Secret': env.CRON_SECRET || '', 'Content-Type': 'application/json', 'User-Agent': UA },
+      body: JSON.stringify({ kind: 'journey', subject: '[서울비디치과] 광고 유입 기록 만료 정리 실패',
+        text: `광고 유입 기록 180일 만료 정리 실패 ${rounds}회 (${last}). 예약번호·개인정보는 포함하지 않습니다. 다음 정기 실행에서 다시 시도합니다.` }),
+    })
+  } catch { /* 알림 실패도 조용히 */ }
+  return `journey-purge failed x${rounds}`
+}
+
 export default {
   async scheduled(_event: ScheduledEvent, env: Env, _ctx: ExecutionContext) {
-    await trigger(env)          // waitUntil 아님 — 끝까지 기다린다
+    try {
+      await trigger(env)          // waitUntil 아님 — 끝까지 기다린다
+    } finally {
+      await journeyPurge(env)     // 컬럼 발행 성공·실패와 무관하게 매번 실행(멱등)
+    }
   },
   // 수동 점검용. 시크릿을 헤더로 다시 요구한다(공개 URL 이므로).
   // 호출자는 3~4분 연결을 유지해야 한다 (curl -m 300).

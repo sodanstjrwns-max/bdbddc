@@ -19,6 +19,7 @@ class FakeDate extends RealDate {
 }
 const ADMIN_SECRET = 'admin-test-secret-' + 'y'.repeat(32)
 const MIGRATION = await readFile('migrations/0014_journey_links.sql', 'utf8')
+const MIGRATION_OPTOUT = await readFile('migrations/0016_journey_optout.sql', 'utf8')
 const MIGRATION_COUNT = await readFile('migrations/0015_journey_daily_counts.sql', 'utf8')
 const JOURNEY_JS = await readFile('public/static/bd-journey.js', 'utf8')
 const CONVERSIONS_JS = await readFile('public/static/bd-conversions.js', 'utf8')
@@ -36,14 +37,15 @@ let passed = 0
 const ok = (label) => { passed++; realConsole.log('  ✓ ' + label) }
 
 try {
-  // ---------- 묶음: 새 코드 / origin/main 기준 코드 ----------
-  await build({ stdin: { contents: "export { default as app } from './src/index.tsx'; export { createSessionToken } from './src/lib/security'; export * as J from './src/lib/journey-pilot'", resolveDir: process.cwd(), loader: 'ts' },
+  // ---------- 묶음: 새 코드 / 시범 이전 기준 코드(PRE_PILOT = 시범 시작 때 origin/main) ----------
+  const PRE_PILOT = '3a877742'
+  await build({ stdin: { contents: "export { default as app } from './src/index.tsx'; export { createSessionToken } from './src/lib/security'; export * as J from './src/lib/journey-pilot'; export * as M from './src/lib/journey-maintenance'", resolveDir: process.cwd(), loader: 'ts' },
     bundle: true, format: 'esm', platform: 'node', target: 'node22', outfile: join(temp, 'new.mjs'), logLevel: 'error' })
-  const baseSource = execFileSync('git', ['show', '3a877742:src/index.tsx'], { encoding: 'utf8', maxBuffer: 64 << 20 })
-  assert.ok(!baseSource.includes('journey-pilot'), '기준 코드는 시범 이전 origin/main')
+  const baseSource = execFileSync('git', ['show', PRE_PILOT + ':src/index.tsx'], { encoding: 'utf8', maxBuffer: 64 << 20 })
+  assert.ok(!baseSource.includes('journey-pilot'), '기준 코드는 시범 이전 main')
   await build({ stdin: { contents: baseSource, resolveDir: resolve('src'), sourcefile: 'index.tsx', loader: 'tsx' },
     bundle: true, format: 'esm', platform: 'node', target: 'node22', outfile: join(temp, 'base.mjs'), logLevel: 'error' })
-  const { app, createSessionToken, J } = await import(pathToFileURL(join(temp, 'new.mjs')))
+  const { app, createSessionToken, J, M } = await import(pathToFileURL(join(temp, 'new.mjs')))
   const { default: baseApp } = await import(pathToFileURL(join(temp, 'base.mjs')))
 
   globalThis.Date = FakeDate
@@ -57,7 +59,7 @@ try {
       async get(k) { return m.has(k) ? { text: async () => m.get(k), json: async () => JSON.parse(m.get(k)) } : null } }
   }
   function fakeD1({ fail = false } = {}) {
-    const db = new DatabaseSync(':memory:'); db.exec(MIGRATION); db.exec(MIGRATION_COUNT)
+    const db = new DatabaseSync(':memory:'); db.exec(MIGRATION); db.exec(MIGRATION_COUNT); db.exec(MIGRATION_OPTOUT)
     const calls = []
     return { db, calls, rows: () => db.prepare('SELECT * FROM journey_links ORDER BY saved_at, reservation_id').all().map(r => ({ ...r })),
       prepare(sql) {
@@ -123,6 +125,7 @@ try {
     }
     const body = makeEl('body'), registry = {}
     let created = 0
+    const longTimers = [] // 1분 넘는 타이머는 실제로 기다리지 않고 시험에서 직접 실행한다
     const document = { readyState: 'loading', body, head: makeEl('head'), documentElement: { scrollHeight: 2000 }, visibilityState: 'visible',
       createElement: tag => { created++; return makeEl(tag) }, addEventListener() {},
       getElementById: id => registry[id] || walk(body, e => e.attrs.id === id)[0] || null,
@@ -139,7 +142,7 @@ try {
     }
     const sessionStorage = { getItem: k => tab.storage.has(k) ? tab.storage.get(k) : null, setItem: (k, v) => tab.storage.set(k, String(v)), removeItem: k => tab.storage.delete(k) }
     const ctx = { document, location, fetch: pageFetch, crypto: globalThis.crypto, URL, URLSearchParams, Headers, Promise, JSON, Object, Array, Date: FakeDate,
-      setTimeout, clearTimeout, setInterval: () => 0, console: { log: (...a) => consoleLog.push(a.join(' ')), warn: (...a) => consoleLog.push(a.join(' ')), error: (...a) => consoleLog.push(a.join(' ')) },
+      setTimeout: (fn, ms) => ms > 60000 ? (longTimers.push({ fn, ms }), -1) : setTimeout(fn, ms), clearTimeout: id => { if (id !== -1) clearTimeout(id) }, setInterval: () => 0, console: { log: (...a) => consoleLog.push(a.join(' ')), warn: (...a) => consoleLog.push(a.join(' ')), error: (...a) => consoleLog.push(a.join(' ')) },
       performance: { getEntriesByType: () => [{ type: navType }] }, innerHeight: 800, scrollY: 0, dataLayer: [],
       gtag: (...a) => { external.push(['gtag', ...a]); const p = a[2]; if (p && typeof p.event_callback === 'function') setTimeout(p.event_callback, 0) },
       fbq: (...a) => external.push(['fbq', ...a]), clarity: (...a) => external.push(['clarity', ...a]),
@@ -157,7 +160,7 @@ try {
     const idle = async () => { for (let quiet = 0; quiet < 5;) { await new Promise(r => setImmediate(r)); quiet = inflight === 0 ? quiet + 1 : 0 } await b.srv.settle() }
     await idle()
     const page = { ctx, document, location, external, requests, errors, idle,
-      domSize: () => walk(body, () => true).length, created: () => created,
+      domSize: () => walk(body, () => true).length, created: () => created, longTimers,
       async submit() { assert.ok(submit, '제출 처리기'); await submit({ preventDefault() {} }); await idle(); return requests.filter(r => r.path === '/api/reservation') },
       reservationBody() { const r = requests.filter(x => x.path === '/api/reservation'); return r.length ? JSON.parse(r[r.length - 1].body) : null } }
     return page
@@ -181,7 +184,7 @@ try {
   const rsvPost = (srv, body, headers = {}) => app.request('https://bdbddc.com/api/reservation', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://bdbddc.com', ...headers }, body: JSON.stringify(body) }, srv.env, srv.ctx)
   const BASE_BODY = { treatment: 'implant', date: '', time: '', name: 'LOCAL TEST', phone: '01000000000', message: 'synthetic', privacyConsent: true, sensitiveConsent: true, consentVersion: '2026-09-23', marketing: false }
 
-  // 1. 스위치 꺼짐: 저장 없음, 예약 요청·저장 본문·응답·메일이 origin/main 과 바이트 동일
+  // 1. 스위치 꺼짐: 저장 없음, 예약 요청·저장 본문·응답·메일이 시범 이전 main 과 바이트 동일
   {
     const srv = server({ on: false }), b = browser(srv), t = newTab(b)
     const land = await openPage(t, LANDING)
@@ -219,7 +222,7 @@ try {
       const x = await app.request('https://bdbddc.com' + p, { method: 'POST', headers: { Origin: 'https://bdbddc.com' }, body: '{}' }, srv.env, srv.ctx)
       assert.notEqual(x.status, 200, p + ' 없음'); assert.equal(x.headers.getSetCookie().filter(c => c.includes('journey')).length, 0)
     }
-    ok('스위치 꺼짐: 저장 없음, 예약 요청·R2 저장 본문·응답·메일이 origin/main 과 바이트 동일, 켜져도 예약 본문 불변, 동의·철회 API 없음')
+    ok('스위치 꺼짐: 저장 없음, 예약 요청·R2 저장 본문·응답·메일이 시범 이전 main 과 바이트 동일, 켜져도 예약 본문 불변, 동의·철회 API 없음')
   }
 
   // 2. 켜짐: 광고 첫 화면에서 매체·유입 시각 두 값만, 화면 변화 없음, 예약 저장 뒤 한 번 연결
@@ -409,13 +412,13 @@ try {
     assert.ok(!/BD_JOURNEY_ON|BD_JOURNEY_COUNT_ON/.test(wr.replace(/\/\/.*$/gm, '')), '스위치는 설정 파일에 없음(기본 꺼짐)')
     assert.deepEqual(MIGRATION.match(/^\s+(\w+)\s+(TEXT|INTEGER)/gm).map(x => x.trim().split(/\s+/)[0]), ['reservation_id', 'channel', 'touch_at', 'saved_at', 'kst_day'])
     // 처리방침: 항상 보이는 문단, 최종 수정일, 나머지 내용 불변
-    const privacy = await readFile('privacy.html', 'utf8'), basePrivacy = execFileSync('git', ['show', '3a877742:privacy.html'], { encoding: 'utf8' })
+    const privacy = await readFile('privacy.html', 'utf8'), basePrivacy = execFileSync('git', ['show', PRE_PILOT + ':privacy.html'], { encoding: 'utf8' })
     const sec = privacy.slice(privacy.indexOf('<div id="journey-record"'), privacy.indexOf('</div>', privacy.indexOf('<div id="journey-record"')))
     assert.ok(sec.length > 100 && !/hidden|data-bd-journey|button/.test(sec), '문단은 항상 보이고 단추 없음')
     for (const w of ['광고 유입 경로 기록', '네이버·구글·메타·카카오·당근', '유입 시각·저장 시각', '병원 내부에서만', '광고 효과 확인', '검색어, 광고 클릭 식별값, 방문 기록', '외부(광고사·분석 도구)에 제공하지 않습니다', '180일', '041-415-2892', '요청해 주세요']) assert.ok(sec.includes(w), '처리방침: ' + w)
     assert.ok(privacy.includes('최종 수정: 2026년 12월 21일'))
     const strip8 = h => h.replace(/\n\s*<!-- 광고 유입 경로 기록[\s\S]*?<div id="journey-record"[\s\S]*?<\/div>\n/, '\n').replace('최종 수정: 2026년 12월 21일', '최종 수정: 2026년 12월 18일')
-    assert.equal(strip8(privacy), basePrivacy, '처리방침의 다른 내용(제8조 표 포함)은 origin/main 과 동일')
+    assert.equal(strip8(privacy), basePrivacy, '처리방침의 다른 내용(제8조 표 포함)은 시범 이전 main 과 동일')
     ok('정적 점검: 외부 측정·console·쿠키·방문번호·화면 요소·동의/철회 흔적 없음, 두 머리글 일치, 전용 D1 바인딩, 처리방침 새 문단만 추가')
   }
 
@@ -492,6 +495,99 @@ try {
     assert.deepEqual(week.rows.find(x => x.channel === 'naver'), { period: '2026-12-21', channel: 'naver', hits: 3 })
     assert.ok(!counts(srv.d1).some(x => x.kst_day === '2026-05-01'), '180일 지난 날짜 삭제')
     ok('익명 유입 횟수(A02): 기본 꺼짐, 켜면 날짜×매체 카운터만(쿠키·저장소·번호 없음), 새로고침·뒤로가기·봇·다른 사이트 제외, 예약과 결합 없음, 3 미만·주 묶음 보호')
+  }
+  // ================= BD-WEB-20261221-02 공통 =================
+  const seed = async (srv, list) => { for (const [ch, at, n] of list) for (let i = 0; i < n; i++) await J.journeyLinkJob(srv.env, `rsv-${at + i}-${ch.slice(0, 4)}${i}`, { channel: ch, at: at - 1000 }, at) }
+  // 15. 광고 기록만 삭제·거부: 예약 파일·상태는 그대로
+  {
+    NOW = RealDate.UTC(2026, 11, 21, 3, 0, 0)
+    const admin = await adminCookie(), srv = server(), rid = 'rsv-1766278800000-keep77'
+    const rsvJson = JSON.stringify({ id: rid, status: 'confirmed', name: 'LOCAL TEST' }, null, 2)
+    await srv.r2.put(`data/reservations/${rid}.json`, rsvJson)
+    const call = (method, path, body, origin = 'https://bdbddc.com') => app.request('https://bdbddc.com' + path, { method, headers: { Cookie: admin, Origin: origin, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }, srv.env, srv.ctx)
+    await J.journeyLinkJob(srv.env, rid, { channel: 'naver', at: NOW }, NOW); await seed(srv, [['kakao', NOW, 2]])
+    assert.equal((await call('DELETE', `/api/admin/journey/links/${rid}`, null, 'https://evil.example')).status, 403, '다른 사이트 요청 거절')
+    assert.equal((await (await call('DELETE', `/api/admin/journey/links/${rid}`)).json()).removed, 1)
+    assert.equal(srv.r2.m.get(`data/reservations/${rid}.json`), rsvJson, '예약 파일 바이트 그대로(취소되지 않음)')
+    // 거부: 기록 삭제 + 이후 같은 번호로 다시 남기지 않음
+    await J.journeyLinkJob(srv.env, rid, { channel: 'naver', at: NOW }, NOW); assert.ok(srv.d1.rows().some(r => r.reservation_id === rid), '거부 전에는 다시 연결 가능')
+    const oo = await (await call('POST', `/api/admin/journey/optout/${rid}`)).json(); assert.deepEqual(oo, { ok: true, removed: 1, optedOut: true })
+    await J.journeyLinkJob(srv.env, rid, { channel: 'google', at: NOW }, NOW + 1000)
+    assert.ok(!srv.d1.rows().some(r => r.reservation_id === rid), '거부 뒤 같은 번호 재연결 없음')
+    assert.equal(srv.r2.m.get(`data/reservations/${rid}.json`), rsvJson, '거부해도 예약 그대로')
+    assert.deepEqual(srv.d1.db.prepare('SELECT * FROM journey_optout').all().map(r => Object.keys(r)), [['reservation_id', 'requested_at']], '거부 목록은 번호·시각뿐')
+    // 기간·전체 삭제
+    assert.equal((await call('POST', '/api/admin/journey/purge', { scope: 'all' })).status, 400, '전체 삭제는 확인 문구 필요')
+    assert.equal((await (await call('POST', '/api/admin/journey/purge', { scope: 'range', from: '2026-12-21', to: '2026-12-21' })).json()).removed, 2)
+    await seed(srv, [['meta', NOW, 3]])
+    assert.equal((await (await call('POST', '/api/admin/journey/purge', { scope: 'all', confirm: '광고 기록 전체 삭제' })).json()).removed, 3)
+    assert.equal(srv.r2.m.get(`data/reservations/${rid}.json`), rsvJson)
+    // 0016 미적용이면 안전 쪽: 연결 저장 안 함
+    const noOpt = new DatabaseSync(':memory:'); noOpt.exec(MIGRATION)
+    const d1NoOpt = { prepare: sql => { let a = []; return { bind(...x) { a = x; return this }, async run() { const r = noOpt.prepare(sql).run(...a); return { meta: { changes: Number(r.changes) } } }, async all() { return { results: noOpt.prepare(sql).all(...a) } } } } }
+    await J.journeyLinkJob({ BD_JOURNEY_ON: '1', BD_JOURNEY_DB: d1NoOpt }, 'rsv-1766278800000-nopt01', { channel: 'naver', at: NOW }, NOW)
+    assert.equal(noOpt.prepare('SELECT COUNT(*) n FROM journey_links').get().n, 0, '거부 표가 없으면 저장하지 않음')
+    // 관리자 예약 삭제는 거부 행도 정리
+    srv.r2.delete = async k => srv.r2.m.delete(k)
+    assert.equal((await call('DELETE', `/api/admin/reservations/${rid}`)).status, 200)
+    assert.equal(srv.d1.db.prepare('SELECT COUNT(*) n FROM journey_optout').get().n, 0)
+    ok('광고 기록만 삭제(번호 하나·기간·전체)와 거부(삭제+재연결 차단)는 예약 파일을 바꾸지 않음, 거부 표 없으면 저장 안 함, 예약 삭제 시 거부 행도 정리')
+  }
+
+  // 16. 180일 자동 삭제: 새 예약·관리자 조회 없이 기존 크론 워커가 정리, 실패 시 재시도·비식별 알림
+  {
+    await build({ entryPoints: ['scripts/cron-worker/index.ts'], bundle: true, format: 'esm', platform: 'node', target: 'node22', outfile: join(temp, 'cron.mjs'), logLevel: 'error' })
+    const cron = await import(pathToFileURL(join(temp, 'cron.mjs')))
+    const CRON = 'cron-test-secret-' + 'c'.repeat(32)
+    const wire = (srv, other = async () => new Response('fail', { status: 500 })) => async (url, init = {}) => {
+      const u = new URL(String(url))
+      if (u.pathname === '/api/cron/journey-purge' || u.pathname === '/api/cron/notify') return app.request(u.href, { method: init.method, headers: init.headers, body: init.body }, srv.env, srv.ctx)
+      if (u.hostname === 'api.resend.com') { outbound.push({ url: String(url), body: String(init.body || '') }); return new Response('{}', { status: 200 }) }
+      return other(u, init)
+    }
+    const srv = server({ extra: { CRON_SECRET: CRON } })
+    await seed(srv, [['naver', NOW - 181 * 86400000, 2], ['kakao', NOW - 10 * 86400000, 1]])
+    srv.d1.db.prepare('INSERT INTO journey_optout VALUES (?, ?)').run('rsv-1750000000000-oldopt', NOW - 200 * 86400000)
+    srv.d1.calls.length = 0
+    const env = { TARGET_URL: 'https://bdbddc.com', CRON_SECRET: CRON }
+    const saved = globalThis.fetch; globalThis.fetch = wire(srv)
+    try {
+      assert.equal(await cron.journeyPurge(env, { waitMs: 0 }), 'journey-purge done')
+      assert.deepEqual(srv.d1.rows().map(r => r.channel), ['kakao'], '180일 지난 기록만 삭제')
+      assert.equal(srv.d1.db.prepare('SELECT COUNT(*) n FROM journey_optout').get().n, 0, '오래된 거부 행도 정리')
+      assert.ok(srv.d1.calls.every(s => s.startsWith('DELETE')), '예약·조회 없이 정리만')
+      assert.equal((await app.request('https://bdbddc.com/api/cron/journey-purge', { method: 'POST', headers: { 'X-Cron-Secret': 'wrong' } }, srv.env, srv.ctx)).status, 401)
+      // scheduled: 컬럼 발행이 모두 실패해도 정리는 돈다
+      await seed(srv, [['meta', NOW - 190 * 86400000, 1]])
+      await cron.default.scheduled({}, env, {}); assert.ok(!srv.d1.rows().some(r => r.channel === 'meta'), '컬럼 실패와 무관하게 정리')
+      // 저장소 장애: 3회×3라운드 실패 → 비식별 알림 1통
+      const bad = server({ d1: fakeD1({ fail: true }), extra: { CRON_SECRET: CRON } }); globalThis.fetch = wire(bad)
+      const before = outbound.length
+      assert.equal(await cron.journeyPurge(env, { waitMs: 0 }), 'journey-purge failed x3')
+      const mails = outbound.slice(before); assert.equal(mails.length, 1)
+      const mail = JSON.parse(mails[0].body)
+      assert.match(mail.subject, /광고 유입 기록 만료 정리 실패/); assert.match(mail.html, /정리 실패 3회/); assert.ok(!/rsv-|칼럼 자동발행/.test(mail.html), '예약번호 없음·칼럼 문구 아님')
+      // 바인딩 없음: 정상 종료, 알림 없음
+      const unb = server({ extra: { CRON_SECRET: CRON, BD_JOURNEY_DB: undefined } }); globalThis.fetch = wire(unb)
+      assert.equal(await cron.journeyPurge(env, { waitMs: 0 }), 'journey-purge unbound')
+    } finally { globalThis.fetch = saved }
+    ok('180일 자동 삭제: 새 예약·관리자 조회 없이 크론 워커 정리(컬럼 실패와 무관), 장애 시 재시도 뒤 비식별 실패 알림 1통')
+  }
+
+  // 21. 조회 로그(page_view_logs): 새 행에는 쿼리·해시·경로 식별값을 남기지 않는다(과거 행은 그대로)
+  {
+    const sql = (await readFile('migrations/0004_page_views.sql', 'utf8')) + (await readFile('migrations/0006_page_view_logs.sql', 'utf8'))
+    const db = new DatabaseSync(':memory:'); db.exec(sql)
+    db.prepare("INSERT INTO page_view_logs (page_type, page_id, referer) VALUES ('case','old','https://bdbddc.com/x?utm_source=naver&utm_medium=cpc')").run()
+    const DB = { prepare: q => { let a = []; return { bind(...x) { a = x; return this }, async run() { const r = db.prepare(q).run(...a); return { meta: { changes: Number(r.changes) } } }, async all() { return { results: db.prepare(q).all(...a) } }, async first() { return db.prepare(q).get(...a) ?? null } } } }
+    const view = referer => app.request('https://bdbddc.com/api/views', { method: 'POST', headers: { 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0 Safari/604.1', Referer: referer, 'cf-connecting-ip': '192.0.2.10' }, body: JSON.stringify({ page_type: 'case', page_id: 'p1' }) }, { DB }, { waitUntil() {} })
+    for (const ref of ['https://bdbddc.com/cases/rsv-1766278800000-abc123?utm_source=naver&utm_medium=cpc&n_query=%EA%B0%80%EC%83%81#top', 'https://bdbddc.com/column/implant-care?gclid=TEST#x', 'https://bdbddc.com/u/0123456789/a@b.example'])
+      assert.equal((await view(ref)).status, 200)
+    const rows = db.prepare('SELECT referer FROM page_view_logs ORDER BY id').all().map(r => r.referer)
+    assert.equal(rows[0], 'https://bdbddc.com/x?utm_source=naver&utm_medium=cpc', '과거 행은 수정하지 않음')
+    assert.deepEqual(rows.slice(1), ['https://bdbddc.com/cases/:id', 'https://bdbddc.com/column/implant-care', 'https://bdbddc.com/u/:id/:id'], '새 행: 쿼리·해시 없음, 경로 식별값 제거')
+    assert.ok(!rows.slice(1).join(' ').match(/utm|gclid|n_query|#|rsv-/))
+    ok('조회 로그: 새 행은 주소의 쿼리·해시·경로 식별값을 남기지 않음, 과거 행 불변(광고 판별은 로그와 분리)')
   }
   realConsole.log(`journey pilot: ok (${passed} groups)`)
 } finally {

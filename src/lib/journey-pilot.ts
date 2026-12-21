@@ -18,13 +18,14 @@ export const JOURNEY_CHANNELS = ['naver', 'google', 'meta', 'daangn', 'kakao', '
 export const JOURNEY_TOUCH_TTL_MS = 30 * 60 * 1000
 export const JOURNEY_RETENTION_DAYS = 180
 const CLOCK_SKEW_MS = 2 * 60 * 1000
-const RSV_RE = /^rsv-\d{10,16}-[a-z0-9]{1,12}$/
-const NO_STORE = 'private, no-store'
+export const RSV_RE = /^rsv-\d{10,16}-[a-z0-9]{1,12}$/
+export const NO_STORE = 'private, no-store'
 
-type JourneyEnv = {
+export type JourneyEnv = {
   BD_JOURNEY_ON?: string
   BD_JOURNEY_COUNT_ON?: string
   BD_JOURNEY_DB?: D1Database
+  CRON_SECRET?: string  // 정기 만료 정리(크론 워커) 인증 — src/lib/journey-maintenance.ts
 }
 
 /** 켜짐 조건을 한곳에서 판단한다. 하나라도 빠지면 null(꺼짐). */
@@ -49,7 +50,9 @@ export function parseTouch(raw: any, nowMs: number): { channel: string, at: numb
   return { channel, at }
 }
 export async function purgeExpired(db: D1Database, nowMs: number) {
-  await db.prepare('DELETE FROM journey_links WHERE saved_at < ?').bind(nowMs - JOURNEY_RETENTION_DAYS * 86400000).run()
+  const cutoff = nowMs - JOURNEY_RETENTION_DAYS * 86400000
+  await db.prepare('DELETE FROM journey_links WHERE saved_at < ?').bind(cutoff).run()
+  try { await db.prepare('DELETE FROM journey_optout WHERE requested_at < ?').bind(cutoff).run() } catch { /* 0016 미적용 */ }
 }
 
 /**
@@ -64,9 +67,10 @@ export function journeyLinkJob(env: any, reservationId: string, raw: any, nowMs:
     if (!touch) return null
     return (async () => {
       // 같은 예약번호(기본 키)가 이미 있으면 덮어쓰지 않고 무시한다.
+      // 거부 목록(journey_optout, 0016)에 있는 예약번호는 남기지 않는다. 표가 없으면 오류 → 저장 안 함(안전 쪽 실패).
       await cfg.db.prepare(
-        'INSERT OR IGNORE INTO journey_links (reservation_id, channel, touch_at, saved_at, kst_day) VALUES (?, ?, ?, ?, ?)'
-      ).bind(reservationId, touch.channel, touch.at, nowMs, kstDay(nowMs)).run()
+        'INSERT OR IGNORE INTO journey_links (reservation_id, channel, touch_at, saved_at, kst_day) SELECT ?, ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM journey_optout WHERE reservation_id = ?)'
+      ).bind(reservationId, touch.channel, touch.at, nowMs, kstDay(nowMs), reservationId).run()
       await purgeExpired(cfg.db, nowMs)
     })().catch(() => { /* 조용히 무시: 외부 로그에 번호를 남기지 않는다 */ })
   } catch {
@@ -74,7 +78,7 @@ export function journeyLinkJob(env: any, reservationId: string, raw: any, nowMs:
   }
 }
 
-function sameOrigin(c: any): boolean {
+export function sameOrigin(c: any): boolean {
   const origin = c.req.header('Origin')
   try { return !!origin && origin === new URL(c.req.url).origin } catch { return false }
 }
@@ -93,15 +97,23 @@ export function scheduleJourneyLink(c: any, reservationId: string, body: any) {
 }
 
 /** 관리자가 예약을 지우면 그 예약번호의 연결 기록도 지운다. 스위치가 꺼져 있어도 바인딩이 있으면 지운다. 절대 throw 하지 않는다. */
-export async function deleteJourneyLinkForReservation(env: any, reservationId: string): Promise<number> {
+export async function deleteJourneyLinkForReservation(env: any, reservationId: string, alsoOptout = false): Promise<number> {
   try {
     const db = (env as JourneyEnv)?.BD_JOURNEY_DB
     if (!db || typeof (db as any).prepare !== 'function' || typeof reservationId !== 'string' || !reservationId) return 0
     const r: any = await db.prepare('DELETE FROM journey_links WHERE reservation_id = ?').bind(reservationId).run()
+    if (alsoOptout) { try { await db.prepare('DELETE FROM journey_optout WHERE reservation_id = ?').bind(reservationId).run() } catch { /* 0016 미적용 */ } }
     return Number(r?.meta?.changes || 0)
   } catch {
     return 0
   }
+}
+
+export function safeEqual(a: string, b: string): boolean {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false
+  let d = 0
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i)
+  return d === 0
 }
 
 export type JourneyAdminCheck = (c: any) => Promise<boolean>
@@ -139,3 +151,5 @@ export function registerJourneyPilot(app: Hono<any>, isAdmin: JourneyAdminCheck)
     }
   })
 }
+
+
