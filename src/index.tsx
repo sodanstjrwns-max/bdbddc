@@ -74,13 +74,13 @@ import { ensurePriceItemsMigrated, getAllPriceItems, injectPublishedFees, PRICE_
 const app = new Hono<{ Bindings: Bindings }>()
 registerFaviconResponse(app)
 registerPatientJourney(app)
-// 광고 매체 비공개 연결 시범(BD-WEB-20261221-01) — 기본 꺼짐. src/lib/journey-pilot.ts
+// 광고 유입 경로 기록(BD-WEB-20261221-01, A04 처리방침 기재 방식) — 기본 꺼짐. src/lib/journey-pilot.ts
 const journeyAdmin = async (c: any) => {
   const token = getCookie(c, ADMIN_SESSION_COOKIE)
   return !!token && await verifySessionToken(token, getSessionSecret(c.env))
 }
 registerJourneyPilot(app, journeyAdmin)
-// 광고 유입 익명 횟수 집계 후보(A02) — 기본 꺼짐, 동의 연결과 별개. src/lib/journey-count.ts
+// 광고 유입 익명 횟수 집계 후보(A02) — 기본 꺼짐(미승인), 예약 연결과 별개. src/lib/journey-count.ts
 registerJourneyCount(app, journeyAdmin)
 registerTreatmentInsightLinks(app)
 
@@ -1445,7 +1445,7 @@ app.post('/api/reservation', async (c) => {
       return c.json({ error: '접수 저장에 실패했습니다. 잠시 후 다시 시도하거나 전화로 문의해주세요.' }, 503)
     }
 
-    // 광고 매체 비공개 연결(기본 꺼짐): 예약 저장 성공 뒤에만, 동의 영수증이 있을 때 한 번. 실패해도 응답·알림 무관.
+    // 광고 유입 경로 기록(기본 꺼짐): 예약 저장 성공 뒤에만 한 번. 실패해도 응답·알림 무관.
     scheduleJourneyLink(c, reservation.id, body)
 
     // === 이메일 알림 (Resend) - 비동기, 실패해도 예약은 정상 처리 ===
@@ -1667,7 +1667,7 @@ app.delete('/api/admin/reservations/:id', async (c) => {
       }
     } catch (_) { /* ignore */ }
 
-    // 광고 매체 비공개 연결 기록도 함께 삭제(바인딩이 있을 때만, 실패해도 예약 삭제는 그대로)
+    // 광고 유입 경로 기록도 함께 삭제(바인딩이 있을 때만, 실패해도 예약 삭제는 그대로)
     await deleteJourneyLinkForReservation(c.env, id)
 
     return c.json({ success: true })
