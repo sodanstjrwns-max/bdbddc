@@ -142,26 +142,8 @@ window.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-<!-- Microsoft Clarity -->
-<script>
-if ('requestIdleCallback' in window) {
-  requestIdleCallback(function() {
-    (function(c,l,a,r,i,t,y){
-      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "wb39d7gn5x");
-  });
-} else {
-  setTimeout(function() {
-    (function(c,l,a,r,i,t,y){
-      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "wb39d7gn5x");
-  }, 2000);
-}
-</script>
+<!-- Microsoft Clarity 는 이 완료 화면에서 싣지 않는다(2026-12-21, BD-WEB-20261221-02-A02).
+     접수번호·신청자 이름이 화면에 보이므로 세션 녹화로 넘어가지 않게 한다. 공통 머리글(scripts/tracking-head.html)의 Clarity 도 이 경로는 건너뛴다. -->
 
 <style>
 .ty-page{min-height:100vh;display:flex;flex-direction:column}
@@ -296,7 +278,7 @@ if ('requestIdleCallback' in window) {
     </div>
 
     <!-- Reservation Summary -->
-    <div class="ty-info">
+    <div class="ty-info" data-clarity-mask="true">
       <div class="ty-info-row"><span class="label">접수번호</span><span class="value" id="rcId">—</span></div>
       <div class="ty-info-row"><span class="label">상담항목</span><span class="value" id="rcTx">—</span></div>
       <div class="ty-info-row"><span class="label">희망일시</span><span class="value" id="rcDate">—</span></div>
