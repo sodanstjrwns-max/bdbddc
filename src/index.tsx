@@ -6,6 +6,7 @@ import videoMetadata from '../data/video-metadata.json'
 import { registerPatientJourney } from './lib/patient-journey'
 import { registerJourneyPilot, scheduleJourneyLink, deleteJourneyLinkForReservation } from './lib/journey-pilot'
 import { registerJourneyMaintenance } from './lib/journey-maintenance'
+import { intakeDb, intakeCreate, intakeAdminUpdate, intakeDelete, idemKeyOf, registerBookingChanges } from './lib/intake-store'
 import { sanitizeLoggedUrl } from './lib/log-url'
 import { registerJourneyCount } from './lib/journey-count'
 import { registerTreatmentInsightLinks, registerTreatmentInsightRoutes } from './lib/treatment-insights'
@@ -86,6 +87,8 @@ registerJourneyPilot(app, journeyAdmin)
 registerJourneyMaintenance(app, journeyAdmin)
 // 광고 유입 익명 횟수 집계 후보(A02) — 기본 꺼짐(미승인), 예약 연결과 별개. src/lib/journey-count.ts
 registerJourneyCount(app, journeyAdmin)
+// 예약 변경 이력·원내 변경분 경로(BD-WEB-20261222) — 스위치 BD_INTAKE_ON·BD_INTAKE_FEED_ON 기본 꺼짐, 전용 읽기 토큰만. src/lib/intake-store.ts
+registerBookingChanges(app)
 registerTreatmentInsightLinks(app)
 
 // ★ SEO: 존재하지 않는 콘텐츠는 302 리다이렉트(소프트 404) 대신 진짜 404를 반환
@@ -1420,6 +1423,13 @@ app.post('/api/reservation', async (c) => {
       status: 'pending'
     }
 
+    // 예약 변경 이력(스위치 켜짐일 때만): 의도 먼저 → 조건부 쓰기 → 커밋. 같은 요청번호 재요청은 알림 없이 같은 응답.
+    const intake = intakeDb(c.env)
+    if (intake) {
+      const saved = await intakeCreate(c.env, intake, reservation, idemKeyOf(c), Date.now())
+      if (!saved.ok) return c.json({ error: '접수 저장에 실패했습니다. 잠시 후 다시 시도하거나 전화로 문의해주세요.' }, 503)
+      if (saved.replay) return c.json({ success: true, reservation: { id: saved.body.id, name: saved.body.name, date: saved.body.date, time: saved.body.time, treatment: saved.body.treatment } })
+    } else
     // Success requires the durable individual record; no receipt on a storage failure.
     try {
       const r2 = (c.env as any).R2
@@ -1619,6 +1629,10 @@ app.put('/api/admin/reservations/:id', async (c) => {
     const r2 = (c.env as any).R2
     if (!r2) return c.json({ error: 'R2 스토리지가 설정되지 않았습니다' }, 500)
 
+    // 예약 변경 이력(스위치 켜짐일 때만): 상태값 검증·재예약 연결·조건부 쓰기. src/lib/intake-store.ts
+    const intake = intakeDb(c.env)
+    if (intake) return await intakeAdminUpdate(c, intake)
+
     const id = c.req.param('id')
     const body = await c.req.json()
     const key = `data/reservations/${id}.json`
@@ -1657,6 +1671,11 @@ app.delete('/api/admin/reservations/:id', async (c) => {
     if (!r2) return c.json({ error: 'R2 스토리지가 설정되지 않았습니다' }, 500)
 
     const id = c.req.param('id')
+    // 예약 변경 이력(스위치 켜짐일 때만): 지우고 삭제 표시를 남긴다.
+    const intake = intakeDb(c.env)
+    if (intake) {
+      if (!(await intakeDelete(c.env, intake, id, idemKeyOf(c), Date.now(), c.req.query('reason')))) return c.json({ error: '예약 삭제 실패' }, 500)
+    } else
     await r2.delete(`data/reservations/${id}.json`)
 
     // reservations.json 목록에서도 제거 (best-effort)
