@@ -18,6 +18,7 @@ import type { Hono } from 'hono'
 import { runAutoPublish, genThumb, genFigure, THUMB_STYLE, type AutoEnv } from '../column-auto'
 import { translateColumnToJa, type TranslateEnv } from '../column-translate'
 import { purgeWithRetry } from '../lib/journey-maintenance'
+import { intakeMaintenance } from '../lib/intake-store'
 
 // ★ 광고 유입 기록 180일 만료 정리 — 칼럼 크론 호출에 얹는다 (BD-WEB-20261221-02 배포 묶음, 2026-12-21)
 //   배포된 크론 워커는 버전과 무관하게 매일 09:00·12:00 KST 에 publish-column 을 부른다.
@@ -27,32 +28,46 @@ import { purgeWithRetry } from '../lib/journey-maintenance'
 //   · 최종 실패 시 비식별 메일 1통. 새 저장소 없이 같은 실행 인스턴스 안에서만 KST 하루 1통으로 줄인다
 //     (인스턴스가 바뀌면 같은 날 더 갈 수 있다 — 상한은 그날 크론 호출 수).
 const JOURNEY_PURGE_FAIL_TEXT = '광고 유입 기록 180일 만료 정리 실패 3회. 예약번호·개인정보는 포함하지 않습니다. 다음 정기 실행에서 다시 시도합니다.'
-let journeyPurgeMailDayKST = ''
+// 예약 변경 이력(BD_INTAKE_ON 켜짐일 때만) — 같은 흐름에서 버려진 요청 마무리·재조정·180일 정리
+const INTAKE_FAIL_TEXT = '예약 변경 이력 정리(버려진 요청 마무리·180일 만료) 실패 3회. 예약번호·개인정보는 포함하지 않습니다. 다음 정기 실행에서 다시 시도합니다.'
+const maintenanceMailDayKST: Record<string, string> = {}
+
+async function sendMaintenanceFailMail(env: any, kind: string, subject: string, heading: string, text: string): Promise<void> {
+  const key = env?.RESEND_API_KEY, to = env?.NOTIFICATION_EMAIL
+  if (!key || !to) return
+  const day = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10)
+  if (maintenanceMailDayKST[kind] === day) return
+  maintenanceMailDayKST[kind] = day
+  const html = `<div style="font-family:sans-serif;max-width:560px;">
+      <h2 style="color:#c0392b;">⚠️ ${heading}</h2>
+      <pre style="background:#f7f7f7;padding:12px;border-radius:8px;white-space:pre-wrap;">${text}</pre>
+    </div>`
+  await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ from: '서울비디치과 <noreply@patientview.kr>', to: [to], subject, html }),
+  })
+}
 
 async function journeyPurgeOnCron(env: any): Promise<void> {
   try {
     const r = await purgeWithRetry(env, Date.now(), 3)
     if (r.ok) return
-    const key = env?.RESEND_API_KEY, to = env?.NOTIFICATION_EMAIL
-    if (!key || !to) return
-    const day = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10)
-    if (journeyPurgeMailDayKST === day) return
-    journeyPurgeMailDayKST = day
-    const html = `<div style="font-family:sans-serif;max-width:560px;">
-      <h2 style="color:#c0392b;">⚠️ 광고 유입 기록 만료 정리 실패</h2>
-      <pre style="background:#f7f7f7;padding:12px;border-radius:8px;white-space:pre-wrap;">${JOURNEY_PURGE_FAIL_TEXT}</pre>
-    </div>`
-    await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: '서울비디치과 <noreply@patientview.kr>', to: [to], subject: '[서울비디치과] 광고 유입 기록 만료 정리 실패', html }),
-    })
+    await sendMaintenanceFailMail(env, 'journey', '[서울비디치과] 광고 유입 기록 만료 정리 실패', '광고 유입 기록 만료 정리 실패', JOURNEY_PURGE_FAIL_TEXT)
+  } catch { /* 칼럼 발행에 영향 주지 않는다 */ }
+}
+
+async function intakeOnCron(env: any): Promise<void> {
+  try {
+    const r = await intakeMaintenance(env, Date.now())
+    if (r.ok) return
+    await sendMaintenanceFailMail(env, 'intake', '[서울비디치과] 예약 변경 이력 정리 실패', '예약 변경 이력 정리 실패', INTAKE_FAIL_TEXT)
   } catch { /* 칼럼 발행에 영향 주지 않는다 */ }
 }
 
 function scheduleJourneyPurge(c: any): void {
   try {
-    const job = Promise.resolve().then(() => journeyPurgeOnCron(c.env)).catch(() => {})
+    const job = Promise.resolve().then(() => journeyPurgeOnCron(c.env)).then(() => intakeOnCron(c.env)).catch(() => {})
     let ctx: any = null
     try { ctx = c.executionCtx } catch { ctx = null }
     if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(job)
