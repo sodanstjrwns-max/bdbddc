@@ -104,7 +104,7 @@ function rewriteMarkupCopy(html: string): string {
 // React Flight T records declare UTF-8 byte lengths. Replacing HTML inside them
 // without updating the length corrupts hydration, even when SSR looks correct.
 export function rewriteReviewFlight(stream: string): string {
-  const encoder = new TextEncoder(), decoder = new TextDecoder('utf-8', { fatal: true })
+  const encoder = new TextEncoder(), decoder = new TextDecoder('utf-8', { fatal: true } as unknown as TextDecoderConstructorOptions) // 런타임은 fatal 지원, 타입 정의에만 없음
   const bytes = encoder.encode(stream)
   const result: string[] = []
   let offset = 0
