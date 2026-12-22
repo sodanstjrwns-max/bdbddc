@@ -341,6 +341,7 @@ tbody tr:last-child td { border-bottom:none; }
       <!-- Filled dynamically -->
     </div>
     <div class="modal-footer">
+      <button class="btn-ghost" onclick="withdrawReservation()" title="환자가 신청을 철회해 지우는 경우">철회로 삭제</button>
       <button class="btn-ghost" onclick="closeModal()">닫기</button>
       <button class="btn-primary" id="btnSave" onclick="saveReservation()"><i class="fas fa-save"></i> 저장</button>
     </div>
@@ -445,7 +446,8 @@ tbody tr:last-child td { border-bottom:none; }
       html += '<td>' + phoneDisplay + '</td>';
       html += '<td>' + escHtml(r.treatment) + '</td>';
       html += '<td>' + escHtml(dateTime) + '</td>';
-      html += '<td style="color:var(--text-muted);font-size:0.8rem">' + created + '</td>';
+      // 웹 예약번호·판: 원내 목록과 대조할 때 쓰는 번호(추가 개인정보 없음). 판은 변경 이력이 켜진 뒤 들어온 신청에만 있다.
+      html += '<td style="color:var(--text-muted);font-size:0.8rem">' + created + '<div style="font-family:monospace;font-size:0.7rem;opacity:.85;margin-top:2px">' + escHtml(r.id) + (r.rev ? ' · 판 ' + escHtml(String(r.rev)) : '') + '</div></td>';
       html += '<td><div class="actions">';
       html += '<button class="btn-sm" onclick="event.stopPropagation();openDetail(\'' + r.id + '\')"><i class="fas fa-eye"></i></button>';
       html += '<button class="btn-sm danger" onclick="event.stopPropagation();deleteReservation(\'' + r.id + '\',\'' + escHtml(r.name) + '\')"><i class="fas fa-trash"></i></button>';
@@ -476,6 +478,7 @@ tbody tr:last-child td { border-bottom:none; }
     html += '<div class="detail-row"><div class="detail-label">마케팅</div><div class="detail-value">' + (r.marketing ? '<span style="color:var(--green)"><i class="fas fa-check"></i> 동의</span>' : '<span style="color:var(--text-muted)">미동의</span>') + '</div></div>';
     // 웹 예약번호: 접수 담당자가 원내에서 광고 유입 기록(관리자 집계·삭제·거부)과 대조할 때 쓴다. 관리자 화면에는 측정 스크립트가 없다.
     html += '<div class="detail-row"><div class="detail-label">웹 예약번호</div><div class="detail-value" style="font-family:monospace;font-size:0.82rem">' + escHtml(r.id) + '</div></div>';
+    if (r.rev) html += '<div class="detail-row"><div class="detail-label">판</div><div class="detail-value" style="font-family:monospace;font-size:0.82rem">' + escHtml(String(r.rev)) + '</div></div>';
     html += '<div class="detail-row"><div class="detail-label">접수일시</div><div class="detail-value" style="color:var(--text-muted);font-size:0.82rem">' + formatDateTime(r.createdAt) + '</div></div>';
 
     if (r.updatedAt) {
@@ -501,26 +504,42 @@ tbody tr:last-child td { border-bottom:none; }
     document.getElementById('detailModal').classList.add('show');
   };
 
+  // ===== 같은 요청(재시도·중복 클릭)은 같은 요청번호(Idempotency-Key) =====
+  //   같은 예약·같은 내용을 다시 보내면 앞 번호를 다시 쓰고, 응답을 받으면(서버 오류 제외) 비운다. 보내는 동안 다시 누르면 무시.
+  var adminIdem = {}, adminBusy = {};
+  function adminKey(k) {
+    if (!adminIdem[k]) { try { adminIdem[k] = crypto.randomUUID().replace(/-/g, ''); } catch (_) { var s = ''; for (var i = 0; i < 32; i++) s += Math.floor(Math.random() * 16).toString(16); adminIdem[k] = s; } }
+    return adminIdem[k];
+  }
+  function adminDone(k, res) { if (res && res.status < 500) delete adminIdem[k]; delete adminBusy[k]; }
+
   // ===== Save =====
   window.saveReservation = async function() {
     if (!currentEditId) return;
     var status = document.getElementById('modalStatus').value;
     var memo = document.getElementById('modalMemo').value;
+    var editId = currentEditId;
+    var k = 'put:' + editId + ':' + JSON.stringify([status, memo]);
+    if (adminBusy[k]) return;
+    adminBusy[k] = true;
+    var res = null;
 
     try {
-      var res = await fetch('/api/admin/reservations/' + currentEditId, {
+      res = await fetch('/api/admin/reservations/' + editId, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Idempotency-Key': adminKey(k) },
         body: JSON.stringify({ status: status, adminMemo: memo })
       });
       if (!res.ok) throw new Error('Update failed');
+      var saved = null; try { saved = (await res.clone().json()).reservation; } catch (_) {}
 
       // Update local
-      var idx = allReservations.findIndex(function(x) { return x.id === currentEditId; });
+      var idx = allReservations.findIndex(function(x) { return x.id === editId; });
       if (idx >= 0) {
         allReservations[idx].status = status;
         allReservations[idx].adminMemo = memo;
         allReservations[idx].updatedAt = new Date().toISOString();
+        if (saved && saved.rev) allReservations[idx].rev = saved.rev;
       }
 
       closeModal();
@@ -529,24 +548,39 @@ tbody tr:last-child td { border-bottom:none; }
       showToast('저장 완료', 'success');
     } catch (err) {
       showToast('저장 실패: ' + err.message, 'error');
+    } finally {
+      adminDone(k, res);
     }
   };
 
   // ===== Delete =====
-  window.deleteReservation = async function(id, name) {
-    if (!confirm(name + ' 님의 예약을 삭제하시겠습니까?\n\n삭제된 데이터는 복구할 수 없습니다.')) return;
+  window.deleteReservation = async function(id, name, reason) {
+    var k = 'del:' + id + ':' + (reason || '');
+    if (adminBusy[k]) return;
+    if (!confirm(name + ' 님의 예약을 ' + (reason === 'withdrawn' ? '철회로 ' : '') + '삭제하시겠습니까?\n\n삭제된 데이터는 복구할 수 없습니다.')) return;
+    adminBusy[k] = true;
+    var res = null;
 
     try {
-      var res = await fetch('/api/admin/reservations/' + id, { method: 'DELETE' });
+      res = await fetch('/api/admin/reservations/' + id + (reason === 'withdrawn' ? '?reason=withdrawn' : ''), { method: 'DELETE', headers: { 'Idempotency-Key': adminKey(k) } });
       if (!res.ok) throw new Error('Delete failed');
 
       allReservations = allReservations.filter(function(x) { return x.id !== id; });
       updateStats();
       renderTable();
       showToast('삭제 완료', 'success');
+      if (currentEditId === id) closeModal();
     } catch (err) {
       showToast('삭제 실패: ' + err.message, 'error');
+    } finally {
+      adminDone(k, res);
     }
+  };
+  // 환자가 신청을 철회해 지우는 경우(원내 변경분에는 「철회」로 전달, 신청 내용은 전달하지 않음)
+  window.withdrawReservation = function() {
+    if (!currentEditId) return;
+    var r = allReservations.find(function(x) { return x.id === currentEditId; });
+    return window.deleteReservation(currentEditId, r ? r.name : '', 'withdrawn');
   };
 
   // ===== Modal =====

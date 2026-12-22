@@ -28,8 +28,8 @@ import { intakeMaintenance } from '../lib/intake-store'
 //   · 최종 실패 시 비식별 메일 1통. 새 저장소 없이 같은 실행 인스턴스 안에서만 KST 하루 1통으로 줄인다
 //     (인스턴스가 바뀌면 같은 날 더 갈 수 있다 — 상한은 그날 크론 호출 수).
 const JOURNEY_PURGE_FAIL_TEXT = '광고 유입 기록 180일 만료 정리 실패 3회. 예약번호·개인정보는 포함하지 않습니다. 다음 정기 실행에서 다시 시도합니다.'
-// 예약 변경 이력(BD_INTAKE_ON 켜짐일 때만) — 같은 흐름에서 버려진 요청 마무리·재조정·180일 정리
-const INTAKE_FAIL_TEXT = '예약 변경 이력 정리(버려진 요청 마무리·180일 만료) 실패 3회. 예약번호·개인정보는 포함하지 않습니다. 다음 정기 실행에서 다시 시도합니다.'
+// 예약 변경 이력(BD_INTAKE_ON 켜짐일 때만) — 같은 흐름에서 버려진 요청 마무리·누락 반영(보정). 보관 기간 삭제는 BD_INTAKE_RETENTION_DAYS 줄 때만(개발안)
+const INTAKE_FAIL_TEXT = '예약 변경 이력 보정(버려진 요청 마무리·누락 반영) 실패 3회. 예약번호·개인정보는 포함하지 않습니다. 다음 정기 실행에서 다시 시도합니다.'
 const maintenanceMailDayKST: Record<string, string> = {}
 
 async function sendMaintenanceFailMail(env: any, kind: string, subject: string, heading: string, text: string): Promise<void> {

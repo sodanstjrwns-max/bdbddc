@@ -6,7 +6,7 @@ import videoMetadata from '../data/video-metadata.json'
 import { registerPatientJourney } from './lib/patient-journey'
 import { registerJourneyPilot, scheduleJourneyLink, deleteJourneyLinkForReservation } from './lib/journey-pilot'
 import { registerJourneyMaintenance } from './lib/journey-maintenance'
-import { intakeDb, intakeCreate, intakeAdminUpdate, intakeDelete, idemKeyOf, registerIntakeFeed } from './lib/intake-store'
+import { intakeDb, intakeCreate, intakeAdminUpdate, intakeDelete, idemKeyOf, registerBookingChanges } from './lib/intake-store'
 import { sanitizeLoggedUrl } from './lib/log-url'
 import { registerJourneyCount } from './lib/journey-count'
 import { registerTreatmentInsightLinks, registerTreatmentInsightRoutes } from './lib/treatment-insights'
@@ -87,8 +87,8 @@ registerJourneyPilot(app, journeyAdmin)
 registerJourneyMaintenance(app, journeyAdmin)
 // 광고 유입 익명 횟수 집계 후보(A02) — 기본 꺼짐(미승인), 예약 연결과 별개. src/lib/journey-count.ts
 registerJourneyCount(app, journeyAdmin)
-// 예약 변경 이력·원내 피드(BD-WEB-20261222) — 스위치 BD_INTAKE_ON·BD_INTAKE_FEED_ON 기본 꺼짐. src/lib/intake-store.ts
-registerIntakeFeed(app)
+// 예약 변경 이력·원내 변경분 경로(BD-WEB-20261222) — 스위치 BD_INTAKE_ON·BD_INTAKE_FEED_ON 기본 꺼짐, 전용 읽기 토큰만. src/lib/intake-store.ts
+registerBookingChanges(app)
 registerTreatmentInsightLinks(app)
 
 // ★ SEO: 존재하지 않는 콘텐츠는 302 리다이렉트(소프트 404) 대신 진짜 404를 반환
@@ -1674,7 +1674,7 @@ app.delete('/api/admin/reservations/:id', async (c) => {
     // 예약 변경 이력(스위치 켜짐일 때만): 지우고 삭제 표시를 남긴다.
     const intake = intakeDb(c.env)
     if (intake) {
-      if (!(await intakeDelete(c.env, intake, id, idemKeyOf(c), Date.now()))) return c.json({ error: '예약 삭제 실패' }, 500)
+      if (!(await intakeDelete(c.env, intake, id, idemKeyOf(c), Date.now(), c.req.query('reason')))) return c.json({ error: '예약 삭제 실패' }, 500)
     } else
     await r2.delete(`data/reservations/${id}.json`)
 
