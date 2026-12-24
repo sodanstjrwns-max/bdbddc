@@ -23321,6 +23321,286 @@ export const patientNotes: PatientNote[] = [
   ],
   "updated": "2026-12-23",
   "publishedAt": "2026-12-23T09:00:00+09:00"
+},
+{
+  "slug": "oral-epithelial-dysplasia-excision-or-surveillance",
+  "title": "입안 조직검사에서 이형성증이래요. 암은 아니라는데 잘라내야 할까요?",
+  "region": "천안",
+  "areaPath": "/area/cheonan",
+  "topic": "구강 상피이형성증의 절제와 관찰 선택",
+  "concern": "암이 아니라니 안심하다가도, 수술을 미루면 늦을까 봐 두려워요",
+  "description": "천안에서 구강 상피이형성증 진단 후 절제와 관찰을 고민할 때, 병리 등급과 병변 범위, 수술의 목적·한계, 결과 설명과 추적 계획을 확인하는 노트입니다.",
+  "situation": "천안에서 입안의 하얀 부위를 조직검사한 뒤 상피이형성증이라는 결과를 받았습니다. 암은 아니라는데 제거 수술 이야기가 나와 당황스럽습니다. 혀나 볼을 잘라 말하고 먹는 데 불편해질까 걱정되고, 지켜보기로 했다가 치료할 때를 놓칠까 봐 결정하기 어렵습니다.",
+  "answer": "상피이형성증은 조직의 세포 변화에 대한 진단으로, 그 자체가 암이라는 뜻은 아닙니다. 병리 등급과 현재 병변, 개인 상황에 맞춰 절제 또는 적극적인 관찰을 논의합니다. 경도라는 이유만으로 관찰을 확정하거나 제거하면 앞으로의 위험이 사라진다고 단정하지 않습니다.",
+  "checks": [
+    "병리 결과의 정확한 진단과 등급, 검사한 위치·범위를 확인합니다.",
+    "관찰 또는 절제를 권하는 이유가 현재 병변과 어떤 관련이 있는지 묻습니다.",
+    "수술 뒤 확인할 결과와 추적 일정, 예약 전에 연락할 변화를 정리합니다."
+  ],
+  "choices": [
+    {
+      "condition": "전문 진료팀이 관찰이 적절하다고 평가했다면",
+      "option": "다음 진찰 날짜와 재검사를 고려할 변화, 담당 연락처를 정합니다.",
+      "limit": "아프지 않을 때 집에서만 지켜보며 추적을 중단하는 계획은 아닙니다."
+    },
+    {
+      "condition": "등급과 임상 소견을 고려해 절제를 권했다면",
+      "option": "제거 범위와 방법, 회복 부담 및 이후 조직검사·추적을 설명받습니다.",
+      "limit": "제거가 이후의 재발이나 암 발생 가능성을 없애는 보장은 아닙니다."
+    },
+    {
+      "condition": "진단 설명이나 치료 범위를 이해하기 어렵다면",
+      "option": "병리 보고서와 병변 기록을 갖고 구강내과·구강악안면외과의 평가를 요청합니다.",
+      "limit": "다른 의견을 듣는 동안 예정된 진료를 임의로 끊지 않고 일정부터 상의합니다."
+    }
+  ],
+  "unknown": "병리 보고서와 입안 상태를 확인하지 않고 개인의 암 발생 확률이나 안전하게 미룰 수 있는 기간을 계산할 수 없습니다. 사진의 색, 통증의 유무만으로 이형성 등급을 판단하지 않습니다.",
+  "prepare": [
+    "조직검사 날짜·부위가 적힌 병리 보고서와 의뢰서",
+    "이전 병변 사진이나 진료 기록, 현재 약과 전신질환 목록",
+    "말하기·식사·회복에서 걱정되는 점과 추적 방문이 어려운 사정"
+  ],
+  "localHeading": "천안에서 이형성증 결과와 다음 계획을 정리한다면",
+  "localAdvice": "서울비디치과는 천안 불당동에 있습니다. 방문 전에 조직검사에서 이형성증이 확인됐다고 알리고 자료 검토·상담 범위와 전문기관 의뢰 필요성을 문의하세요. 이 글은 이형성증 절제 수술이나 병리 재판독을 이곳에서 제공한다는 안내가 아닙니다.",
+  "related": [
+    {
+      "title": "입안 불편과 구강내과 진료를 준비하는 가이드",
+      "href": "/guide/inside-out/oral-medicine"
+    },
+    {
+      "title": "백반증 검사 뒤 추적 관찰을 설명받았다면",
+      "href": "/concerns/oral-leukoplakia-biopsy-follow-up-worry"
+    }
+  ],
+  "sources": [
+    {
+      "title": "영국·아일랜드구강내과학회(BISOM) · Oral Epithelial Dysplasia, 2019, NHS 공개본",
+      "href": "https://www.somersetft.nhs.uk/oral-and-maxillofacial-surgery/wp-content/uploads/sites/221/2025/08/BISOM-Oral-Epithelial-Dysplasia.pdf"
+    },
+    {
+      "title": "미국 국립암연구소(NCI) · 구강 상피이형성증의 정의",
+      "href": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/oral-epithelial-dysplasia"
+    },
+    {
+      "title": "캐나다암협회 · 구강의 전암성 상태, 진단과 치료, 2025 검토",
+      "href": "https://cancer.ca/en/cancer-information/cancer-types/oral/what-is-oral-cancer/precancerous-conditions"
+    }
+  ],
+  "updated": "2026-12-24",
+  "publishedAt": "2026-12-24T10:03:52+09:00"
+},
+{
+  "slug": "adult-missing-molar-orthodontic-space-closure",
+  "title": "빠진 어금니 자리를 교정으로 닫자는데, 임플란트를 안 해도 될까요?",
+  "region": "아산",
+  "areaPath": "/area/asan",
+  "topic": "성인 어금니 결손 공간의 교정 폐쇄 선택",
+  "concern": "내 치아로 메우면 좋겠지만, 오래 교정하고도 빈틈이 남을까 걱정돼요",
+  "description": "아산에서 빠진 어금니 자리를 교정으로 닫는 계획을 제안받았을 때, 남은 치아·뼈·물림 조건과 보철을 위한 공간 정돈, 치료 부담·중간 재평가를 비교하는 노트입니다.",
+  "situation": "아산에서 어금니 결손 치료를 알아보고 있습니다. 임플란트를 생각했는데 뒤쪽 치아를 앞으로 옮겨 빈자리를 닫는 교정도 가능하다는 설명을 들었습니다. 수술을 피할 수 있다니 반갑지만 다른 치아까지 움직여야 한다는 점과 긴 과정이 망설여집니다.",
+  "answer": "어금니 결손 공간을 교정으로 닫는 방법은 일부 상황에서 검토할 수 있지만 누구에게나 임플란트를 대신하는 계획은 아닙니다. 필요한 이동과 남은 치아·치주조직, 공간과 맞물림을 평가하고, 공간을 닫는 계획과 보철을 위해 치아 위치를 정돈하는 계획을 비교해야 합니다.",
+  "checks": [
+    "어느 치아를 어느 방향으로 움직이며 최종적으로 어떤 물림을 만들려는지 확인합니다.",
+    "빠진 자리의 뼈·잇몸과 이동할 치아의 상태, 반대편 치아와의 접촉을 평가받습니다.",
+    "완전히 닫기 어려울 때의 재평가와 이후 보철 가능성을 시작 전에 질문합니다."
+  ],
+  "choices": [
+    {
+      "condition": "전체 물림과 남은 치아 조건에서 공간 폐쇄를 검토할 수 있다면",
+      "option": "필요한 이동 범위와 장치, 점검 및 완료 후 유지 계획을 비교합니다.",
+      "limit": "수술을 피한다는 장점만으로 치료가 더 짧고 간단하다고 단정하지 않습니다."
+    },
+    {
+      "condition": "큰 공간 이동보다 보철을 위한 정돈이 적절하다면",
+      "option": "기울어진 치아를 바로 세우는 등 준비 교정과 최종 보철을 하나의 계획으로 듣습니다.",
+      "limit": "교정을 먼저 한다는 말이 최종 보철 선택까지 이미 확정됐다는 뜻은 아닙니다."
+    },
+    {
+      "condition": "잇몸이나 다른 치아에 먼저 다룰 문제가 있다면",
+      "option": "현재 질환의 관리와 결손 부위의 최종 복원을 단계별로 상의합니다.",
+      "limit": "교정 가능성을 알아보는 동안 통증이나 염증을 그대로 두라는 뜻은 아닙니다."
+    }
+  ],
+  "unknown": "직접 평가하기 전에는 공간이 모두 닫힐지, 사랑니를 활용할 수 있을지, 얼마나 걸릴지 정할 수 없습니다. 소수 증례에서 가능했다는 결과를 개인의 성공률이나 치료 기간으로 바꾸지 않습니다.",
+  "prepare": [
+    "발치 시기와 이유, 이전 영상 및 잇몸 치료 기록",
+    "현재 보철물과 치료 중인 치아, 복용 약 정보",
+    "수술·장치 노출·방문·비용 중 가장 부담되는 항목과 원하는 목표"
+  ],
+  "localHeading": "아산에서 어금니 결손과 교정을 함께 상담한다면",
+  "localAdvice": "서울비디치과의 실제 진료 장소는 천안 불당동입니다. 아산에서 이동하기 전 성인 어금니 결손의 교정 공간 폐쇄를 상담하려는 목적과 기존 자료를 알리고, 평가 가능한 범위 및 교정·보철 협진 필요성을 문의하세요. 특정 방식의 시행이나 완전 폐쇄를 약속하는 안내는 아닙니다.",
+  "related": [
+    {
+      "title": "치아교정의 목표와 과정 살펴보기",
+      "href": "/guide/orthodontics"
+    },
+    {
+      "title": "임플란트 계획과 관리 비교하기",
+      "href": "/guide/implant"
+    },
+    {
+      "title": "빈자리로 옆 치아가 기울어진 경우",
+      "href": "/concerns/teeth-shifted-after-missing-molar-space"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ratanasereeprasert 등 · Molar space closure: To do or not to do?, APOS Trends in Orthodontics, 2022 증례 3례",
+      "href": "https://apospublications.com/molar-space-closure-to-do-or-not-to-do/"
+    },
+    {
+      "title": "영국교정학회(BOS) · 성인 교정 안내, 목표·선택·위험 설명",
+      "href": "https://archive.bos.org.uk/Portals/0/Public/docs/General%20Guidance/BOSSpecialistLeaflet.pdf"
+    },
+    {
+      "title": "영국치주학회(BSP) · 임플란트와 치아 상실 후 선택지·장기관리",
+      "href": "https://www.bsperio.org.uk/patients/patient-faqs-dental-implants"
+    }
+  ],
+  "updated": "2026-12-24",
+  "publishedAt": "2026-12-24T10:03:52+09:00"
+},
+{
+  "slug": "ameloblastoma-jaw-resection-reconstruction-decision",
+  "title": "턱뼈 혹이 양성인데 턱뼈까지 잘라야 하나요? 법랑모세포종 수술이 두려워요.",
+  "region": "홍성",
+  "areaPath": "/area/hongseong",
+  "topic": "법랑모세포종 절제 범위와 재건 결정",
+  "concern": "암은 아니라는데 수술 범위가 커서 설명을 받아들이기 어려워요",
+  "description": "홍성에서 법랑모세포종 진단 뒤 턱뼈 절제와 재건을 권유받았다면, 양성의 의미와 조직·영상 결과, 작은 수술의 가능 조건, 치아·감각·식사 회복과 장기 추적을 나누어 질문하세요.",
+  "situation": "홍성에서 턱의 부기를 검사한 뒤 법랑모세포종이라는 설명을 들었습니다. 양성이라 안도했는데 턱뼈 일부와 치아를 함께 제거하고 재건할 수 있다고 합니다. 지금도 먹고 말할 수 있는데 큰 수술을 받아야 하는지 혼란스럽습니다.",
+  "answer": "법랑모세포종은 대개 양성이지만 주변 턱뼈를 손상시킬 수 있습니다. 조직 유형과 영상 범위에 따라 절제 방법을 비교하고, 남길 뼈·치아·신경과 재건·재활 계획을 구강악안면외과 전문팀에 함께 설명받으세요.",
+  "checks": [
+    "조직의 진단·유형과 영상에서 본 범위를 구분합니다.",
+    "제거할 뼈, 남길 치아·신경을 그림으로 확인합니다.",
+    "덜 넓은 수술의 가능 조건과 재발·재건 부담을 비교합니다."
+  ],
+  "choices": [
+    {
+      "condition": "뼈를 더 보존하는 수술이 실제 후보라면",
+      "option": "내 종양의 유형과 범위에서 그 방법을 고려하는 이유, 추적과 추가 수술 가능성을 설명받습니다.",
+      "limit": "작게 제거한다는 말만으로 기능 보존이나 재발 위험을 확정할 수 없습니다."
+    },
+    {
+      "condition": "턱뼈 일부를 포함한 절제를 권유받았다면",
+      "option": "제거 범위를 정한 근거와 턱의 연결성, 재건·치아 회복 계획을 함께 검토합니다.",
+      "limit": "큰 수술을 권했다는 사실만으로 암이나 과잉치료를 판단하지 않습니다."
+    },
+    {
+      "condition": "설명이 이해되지 않아 두 번째 의견을 원한다면",
+      "option": "조직 결과와 영상, 제안받은 수술 계획을 준비해 전문 진료기관에 상담합니다.",
+      "limit": "의견을 듣는 동안에도 기존 담당팀과 평가 일정 및 새 변화의 연락 기준을 유지합니다."
+    }
+  ],
+  "unknown": "양성이라는 단어나 영상 한 장으로 절제 범위·재발 가능성·회복 기간을 정할 수 없습니다. 재건도 원래 기능과 모습으로의 완전한 회복을 보장하지 않습니다.",
+  "prepare": [
+    "조직검사 결과지와 검사 날짜, 기존 CT·엑스레이 등 영상 및 판독 자료",
+    "제안받은 절제·재건 계획과 전신질환·복용약 정보",
+    "식사·말하기·직장 업무·돌봄에서 우선 해결해야 할 문제"
+  ],
+  "localHeading": "홍성에서 종양 수술의 다음 설명을 준비한다면",
+  "localAdvice": "서울비디치과는 천안 불당동에 있습니다. 홍성에서 방문 전 자료 확인과 일반 치과 평가의 범위를 문의하세요. 종양 절제·재건은 구강악안면외과 전문기관에서 평가할 사안이며, 당원에서 해당 수술을 제공한다는 뜻은 아닙니다.",
+  "related": [
+    {
+      "title": "구강내과 상담과 전문 진료 연결을 이해하기",
+      "href": "/guide/inside-out/oral-medicine"
+    },
+    {
+      "title": "입안 조직검사를 권유받아 불안할 때",
+      "href": "/concerns/oral-biopsy-recommended-cancer-fear"
+    },
+    {
+      "title": "엑스레이에서 턱뼈 물혹을 처음 발견했을 때",
+      "href": "/concerns/jaw-cyst-found-on-xray-without-pain"
+    }
+  ],
+  "sources": [
+    {
+      "title": "미국 국립암연구소 NCI · Ameloblastoma 정의",
+      "href": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/ameloblastoma"
+    },
+    {
+      "title": "영국 구강악안면외과학회 BAOMS · 2024 안내서, 68쪽 법랑모세포종",
+      "href": "https://www.baoms.org.uk/_userfiles/pages/files/professionals/careers_in_omfs/dental_students_book.pdf"
+    },
+    {
+      "title": "Mayo Clinic · 법랑모세포종의 진단, 절제·재건과 추적 진료",
+      "href": "https://www.mayoclinic.org/diseases-conditions/ameloblastoma/diagnosis-treatment/drc-20449426"
+    },
+    {
+      "title": "Mayo Clinic · 법랑모세포종의 유형과 경과",
+      "href": "https://www.mayoclinic.org/diseases-conditions/ameloblastoma/symptoms-causes/syc-20351278"
+    }
+  ],
+  "updated": "2026-12-24",
+  "publishedAt": "2026-12-24T10:03:52+09:00"
+},
+{
+  "slug": "hereditary-angioedema-dental-extraction-prevention-plan",
+  "title": "유전성 혈관부종이 있는데 이를 빼야 해요. 붓기를 막는 약을 미리 써야 하나요?",
+  "region": "예산",
+  "areaPath": "/area/yesan",
+  "topic": "유전성 혈관부종 환자의 발치 전 예방 계획",
+  "concern": "치아를 치료하다 입이나 목이 부을까 봐 예약하기도 두려워요",
+  "description": "예산에서 유전성 혈관부종 진단 후 발치를 준비할 때, 담당 전문팀과 단기예방의 필요성·발작 치료약·진료 장소·귀가 후 응급계획을 연결할 질문을 정리합니다.",
+  "situation": "예산에서 유전성 혈관부종으로 진료를 받고 있으며 치과에서 발치가 필요하다는 설명을 들었습니다. 전에 심하게 부었던 기억 때문에 치아 치료도 미루고 있습니다. 평소 약으로 안정적이어도 예방약을 더 써야 하는지, 치과에서 대처할 수 있을지 걱정됩니다.",
+  "answer": "발치가 HAE 발작을 유발할 수 있어 질환 담당팀과 치과의 사전 계획이 필요합니다. 단기예방은 조절 상태와 처치 위험에 맞춰 정하며, 예방 후에도 발작 치료와 응급 대응을 준비합니다. 약을 임의로 바꾸지 않습니다.",
+  "checks": [
+    "진단 유형·담당 전문팀·현재 치료를 미리 알립니다.",
+    "발치·마취 계획과 예방 필요성, 시행 장소를 확인합니다.",
+    "발작 치료약 접근과 귀가 후 응급계획을 점검합니다."
+  ],
+  "choices": [
+    {
+      "condition": "발치를 앞두고 예방 계획이 아직 없다면",
+      "option": "치과의 처치 계획을 질환 담당팀에 전달해 단기예방과 진료 환경을 함께 정합니다.",
+      "limit": "일반적인 발치 안내만 받거나 당일 접수에서 병명을 처음 말하는 것으로 준비가 끝나지는 않습니다."
+    },
+    {
+      "condition": "장기예방 치료로 잘 조절되는 상태라면",
+      "option": "현재 치료 반응과 예정 처치의 위험을 보고 추가 단기예방이 필요한지 개별적으로 상담합니다.",
+      "limit": "최근 발작이 없다는 이유로 자동 생략하거나 모든 경우에 무조건 추가하지 않습니다."
+    },
+    {
+      "condition": "시술 전 예방을 받기로 했다면",
+      "option": "누가 언제 시행하고 발작이 생기면 어떻게 치료할지, 진료 일정 변경 시 누구에게 연락할지 확인합니다.",
+      "limit": "예방은 발작 가능성을 완전히 없애는 보장이 아니며 개인별 발작 치료 계획을 대체하지 않습니다."
+    }
+  ],
+  "unknown": "개인의 예방약·용량·시점은 담당팀이 정합니다. 해외 지침의 약물·급여·접근 조건은 국내와 다를 수 있습니다.",
+  "prepare": [
+    "진단명·담당팀 연락처와 응급 안내문·환자 카드",
+    "현재 약 목록, 최근 발작과 치과 처치 후 부종 이력",
+    "발치·마취 계획과 이동·동행·귀가 후 도움받을 조건"
+  ],
+  "localHeading": "예산에서 발치 전 협진을 준비한다면",
+  "localAdvice": "서울비디치과는 천안 불당동에 있습니다. 예산에서 방문 전 HAE 진단을 알려 진료 범위를 확인하세요. 이 안내는 당원의 HAE 예방약·전문 응급처치 제공을 뜻하지 않으며, 약물·관찰·기도 대응을 갖춘 전문기관 진료가 필요할 수 있습니다.",
+  "related": [
+    {
+      "title": "치과 응급 상황의 진료 연결을 이해하기",
+      "href": "/guide/inside-out/emergency"
+    },
+    {
+      "title": "진정치료를 고민할 때 비교할 점",
+      "href": "/guide/compare/sedation-vs-normal"
+    },
+    {
+      "title": "치과 국소마취 뒤 두근거림이 있었던 경우",
+      "href": "/concerns/heart-racing-after-dental-local-anesthetic"
+    }
+  ],
+  "sources": [
+    {
+      "title": "세계알레르기기구 WAO · 2025 HAE 지침(2026 발행), 급성 발작과 단기예방",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13184495/"
+    },
+    {
+      "title": "NHS · 혈관부종의 응급 증상과 진료 안내, 2026년 8월 검토",
+      "href": "https://www.nhs.uk/conditions/angioedema/"
+    }
+  ],
+  "updated": "2026-12-24",
+  "publishedAt": "2026-12-24T10:03:52+09:00"
 }
 ]
 
