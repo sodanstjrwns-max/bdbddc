@@ -23865,6 +23865,292 @@ export const patientNotes: PatientNote[] = [
   ],
   "updated": "2026-12-25",
   "publishedAt": "2026-12-25T09:00:00+09:00"
+},
+{
+  "slug": "sjogrens-dry-mouth-pilocarpine-treatment-choice",
+  "title": "쇼그렌으로 입이 마른데, 침이 나오게 하는 약을 먹어야 하나요?",
+  "region": "홍성",
+  "areaPath": "/area/hongseong",
+  "topic": "쇼그렌 구강건조의 필로카르핀 시험치료 선택",
+  "concern": "보습제를 써도 식사가 힘들지만 약을 하나 더 먹는 것도 걱정돼요",
+  "description": "홍성에서 쇼그렌병 진단 뒤 입마름이 계속돼 필로카르핀을 제안받았을 때, 대체침과 분비촉진약의 차이, 기대하는 변화·주의할 병력·재평가와 충치 예방을 정리합니다.",
+  "situation": "홍성에서 쇼그렌병 진단을 받고 입을 적시는 젤과 물을 쓰고 있지만, 식사와 대화 중 마름이 계속됩니다. 침이 나오도록 돕는 필로카르핀을 한번 써 보자는데 다른 약도 여러 개라 망설여집니다. 땀이 많이 난다는 이야기를 듣고, 잠깐 편해지려고 더 힘든 부작용을 감수하는 것은 아닌지 걱정됩니다.",
+  "answer": "대체침은 입안을 적셔 불편을 덜어 주는 접근이고, 필로카르핀은 침 분비를 자극하는 처방약입니다. 쇼그렌병에서 건조가 많이 불편하고 침샘 기능이 일부 남아 있다면 시험치료를 고려할 수 있지만 모두에게 적합하지는 않습니다. 시작 전 병력·약력을 확인하고 도움이 된 변화와 부작용을 함께 평가할 계획을 설명받으세요.",
+  "checks": [
+    "먹기·말하기·수면 중 가장 바꾸고 싶은 불편을 하나나 둘 골라 설명합니다.",
+    "천식과 심장·눈 질환 등 진단 및 처방약·일반약 목록을 알립니다.",
+    "시험치료 뒤 언제 효과와 불편을 비교하고, 어느 증상이면 먼저 연락할지 확인합니다."
+  ],
+  "choices": [
+    {
+      "condition": "대체침만으로 일상 불편이 충분히 줄지 않았다면",
+      "option": "남아 있는 침샘 기능과 전신 상태를 고려해 분비촉진약이 적합한지 상담합니다.",
+      "limit": "입마름이 심하다는 이유만으로 모든 분에게 같은 약을 권하지 않습니다."
+    },
+    {
+      "condition": "약을 써 볼 수 있다고 평가받았다면",
+      "option": "처방 방법과 평가 시점, 먼저 연락할 증상을 적어 두고 반응을 전달합니다.",
+      "limit": "효과가 약해 보인다고 스스로 양이나 횟수를 늘리지 않습니다."
+    },
+    {
+      "condition": "부작용이나 다른 질환 때문에 약이 맞지 않는다면",
+      "option": "대체침·생활 중 불편 조절과 치아 보호 방법을 다시 조합해 상담합니다.",
+      "limit": "그 약을 쓰지 못한다는 것이 구강 관리를 모두 포기해야 한다는 뜻은 아닙니다."
+    }
+  ],
+  "unknown": "개인이 얼마나 편해질지와 어떤 약이 적절한지는 이 글에서 정할 수 없습니다. 분비촉진약은 쇼그렌병 자체를 없애는 치료와 다르며, 입마름이 좋아져도 기존 충치와 예방 계획은 별도로 확인해야 합니다.",
+  "prepare": [
+    "쇼그렌 진단과 침샘 관련 검사 결과가 있다면 사본",
+    "현재 쓰는 보습 제품·처방약·일반약·보충제 목록",
+    "식사·대화·밤중 건조에서 어려운 장면과 가장 걱정되는 부작용"
+  ],
+  "localHeading": "홍성에서 처방 진료와 치과 관리를 이어 간다면",
+  "localAdvice": "서울비디치과는 천안 불당동에 있습니다. 홍성에서 방문하기 전에 쇼그렌병 진단과 현재 처방을 알리고, 충치·점막 평가와 전문기관 협의가 필요한 범위를 문의하세요. 특정 분비촉진약의 처방이나 침샘 검사를 이곳에서 바로 받을 수 있다고 정해 둔 안내는 아닙니다.",
+  "related": [
+    {
+      "title": "구강내과 진료와 상담 범위 살펴보기",
+      "href": "/guide/inside-out/oral-medicine"
+    },
+    {
+      "title": "입과 눈의 건조로 아직 원인 평가 중이라면",
+      "href": "/concerns/dry-mouth-dry-eyes-sjogrens-evaluation"
+    },
+    {
+      "title": "충치 치료와 예방을 함께 상담하는 가이드",
+      "href": "/guide/regret/cavity"
+    }
+  ],
+  "sources": [
+    {
+      "title": "영국류마티스학회 BSR, Price 등 · 쇼그렌병 지침, 2024 공개·2025 권호, 7·9a·9b절",
+      "href": "https://academic.oup.com/rheumatology/article/64/2/409/7645909"
+    },
+    {
+      "title": "ASHP·MedlinePlus · 필로카르핀의 목적, 주의사항과 이상반응",
+      "href": "https://medlineplus.gov/druginfo/meds/a608039.html"
+    },
+    {
+      "title": "ADVANZ Pharma · Salagen 공식 제품설명 4.3·4.4절, 2026년 10월 개정",
+      "href": "https://www.medicines.org.uk/emc/product/1370/smpc"
+    },
+    {
+      "title": "Sjögren’s Foundation · 입마름 치료와 구강 건강 보호",
+      "href": "https://sjogrens.org/understanding-sjogrens/how-sjogrens-disease-affects-the-body/oral-health-dry-mouth-and-sjogrens"
+    }
+  ],
+  "updated": "2026-12-26",
+  "publishedAt": "2026-12-26T09:00:00+09:00"
+},
+{
+  "slug": "mandibular-osteomyelitis-antibiotics-surgery-plan",
+  "title": "턱뼈 골수염이라는데, 항생제를 오래 먹고 수술까지 해야 하나요?",
+  "region": "예산",
+  "areaPath": "/area/yesan",
+  "topic": "감염성 하악골 골수염의 검사와 치료 계획",
+  "concern": "아프던 턱이 조금 나아졌는데 뼈 수술과 긴 약물치료까지 필요하대요",
+  "description": "예산에서 감염성 하악골 골수염을 진단받고 항생제와 수술을 제안받았을 때, 검체 검사·약 선택·수술 목적·재평가 기준과 통원 준비를 정리합니다.",
+  "situation": "예산에서 턱이 아프고 붓는 문제로 진료받다가 아래턱뼈 골수염이라는 말을 들었습니다. 항생제를 먹은 뒤 통증은 덜한데 뼈 부위의 검사를 하고 수술도 검토하자고 합니다. 치아 하나 치료할 줄 알았던 일이 길어져 겁이 나고, 약만 조금 더 먹으며 기다릴 수는 없는지 궁금합니다.",
+  "answer": "감염성 하악골 골수염에서는 감염과 손상 범위, 검체 결과를 바탕으로 항생제와 필요한 수술을 함께 계획할 수 있습니다. 통증이 줄었다는 사실만으로 치료를 끝내거나 모든 골수염에 수술이 필요하다고 정할 수는 없습니다. 내 경우 수술로 해결하려는 문제와 약물치료를 다시 판단할 기준을 따로 설명받으세요.",
+  "checks": [
+    "감염성 골수염으로 판단한 근거와 아직 결과를 기다리는 검사를 확인합니다.",
+    "수술을 제안했다면 검체 채취·고름 배출·손상 부위 제거 중 어떤 목적이 있는지 묻습니다.",
+    "항생제 재평가 일정과 증상 악화 때 연락할 곳을 함께 정리합니다."
+  ],
+  "choices": [
+    {
+      "condition": "영상과 진찰 뒤 추가 검사를 제안받았다면",
+      "option": "어느 부위에서 무엇을 채취하며 결과가 치료에 어떻게 반영되는지 질문합니다.",
+      "limit": "영상만 보고 약 종류나 수술 범위를 스스로 정할 수 없습니다."
+    },
+    {
+      "condition": "수술과 항생제를 함께 제안받았다면",
+      "option": "각 치료가 맡는 역할, 예상 범위와 이후 확인 계획을 나누어 설명받습니다.",
+      "limit": "수술이라는 말이 모두 같은 크기의 턱뼈 절제를 뜻하지는 않습니다."
+    },
+    {
+      "condition": "통증이 줄었지만 치료가 남아 있다면",
+      "option": "호전된 점을 알리고 현재 계획을 이어 갈 이유와 재평가 시점을 확인합니다.",
+      "limit": "남은 약을 임의로 줄이거나 다른 곳의 처방을 겹쳐 먹지 않습니다."
+    }
+  ],
+  "unknown": "이 글은 감염성 하악골 골수염을 진단받은 상황의 상담 준비입니다. 약물관련 턱뼈 괴사나 비세균성 염증성 질환의 치료를 같은 방식으로 정하지 않습니다. 개인의 수술 필요성, 치료 기간과 회복 범위는 실제 검사와 진료가 필요합니다.",
+  "prepare": [
+    "진단 설명, 영상과 판독 결과, 이미 시행한 검체 검사 자료",
+    "복용한 항생제의 이름·기간과 알레르기 또는 불편했던 반응",
+    "통증·부기 변화, 식사 가능 여부와 예산에서의 이동·돌봄 여건"
+  ],
+  "localHeading": "예산에서 전문기관 치료와 치과 진료를 이어 간다면",
+  "localAdvice": "서울비디치과의 진료 장소는 천안 불당동입니다. 예산에서 방문하기 전 골수염 진단과 전문기관의 치료 계획을 알리고 치아 평가나 진료 의뢰가 필요한 범위를 문의하세요. 골수염 수술·입원·주사치료를 이곳에서 모두 받을 수 있다고 보장하는 안내는 아닙니다.",
+  "related": [
+    {
+      "title": "구강 증상 평가와 진료 연결 살펴보기",
+      "href": "/guide/inside-out/oral-medicine"
+    },
+    {
+      "title": "항생제로 치통이 줄어도 치아 치료가 필요한 이유",
+      "href": "/concerns/toothache-returns-after-antibiotics"
+    },
+    {
+      "title": "약물관련 턱뼈 괴사를 진단받은 상황이라면",
+      "href": "/concerns/medication-related-jaw-osteonecrosis-exposed-bone-treatment"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Oxford University Hospitals NHS · 급성 하악골 골수염, 2025년 5월 검토",
+      "href": "https://ouh.quris.com/hospital-guidelines/adult-antimicrobial-guide/empiric-treatment/ent-and-orofacial/mandibular-osteomyelitis-acute/"
+    },
+    {
+      "title": "NHS · 골수염 검사와 치료, 2023년 8월 검토",
+      "href": "https://www.nhs.uk/conditions/osteomyelitis/"
+    },
+    {
+      "title": "NHS · 치성 농양의 응급 증상, 2026년 3월 검토",
+      "href": "https://www.nhs.uk/conditions/dental-abscess/"
+    },
+    {
+      "title": "미국치과의사협회 ADA · 약물관련 턱뼈 괴사의 정의와 평가",
+      "href": "https://www.ada.org/resources/ada-library/oral-health-topics/osteoporosis-medications"
+    },
+    {
+      "title": "미국류마티스학회 ACR · 감염과 다른 만성 비세균성 골수염",
+      "href": "https://rheumatology.org/patients/chronic-recurrent-multifocal-osteomyelitis-crmo"
+    }
+  ],
+  "updated": "2026-12-26",
+  "publishedAt": "2026-12-26T09:00:00+09:00"
+},
+{
+  "slug": "periodontal-maintenance-powered-or-manual-toothbrush",
+  "title": "잇몸치료까지 받았는데, 비싼 전동칫솔을 꼭 사야 할까요",
+  "region": "당진",
+  "areaPath": "/area/dangjin",
+  "topic": "치주치료 후 칫솔 선택",
+  "concern": "치료한 잇몸이 다시 나빠질까 봐 관리용품 가격까지 부담스러울 때",
+  "description": "치주치료 후 전동칫솔 구매를 고민할 때 손동작, 닦기 어려운 부위, 교체 비용과 치아 사이 관리를 함께 확인하는 고민 해결 노트입니다.",
+  "situation": "당진에서 잇몸치료에 시간과 비용을 들인 뒤 전동칫솔을 권유받으면, 사지 않는 것이 치료를 포기하는 일처럼 느껴질 수 있습니다. 이미 집에 있는 칫솔로도 관리할 수 있는지, 비싼 기기를 사야 안심해도 되는지 판단하기 어려운 상황입니다.",
+  "answer": "전동칫솔의 이점을 인정하면서도, 내게 필요한 기능과 감당할 수 있는 관리 계획을 따로 확인할 수 있습니다. 치료 후 남은 관리 문제를 먼저 짚고 현재 칫솔 사용을 점검한 뒤, 손동작의 어려움과 선호에 맞게 선택하세요. 기기 구매가 치아 사이 관리나 정기적인 치주 유지관리를 대신하지는 않습니다.",
+  "checks": [
+    "치료 후 어느 부위에 관리가 더 필요한지, 현재 칫솔로 닿기 어려운 곳이 어디인지 확인합니다.",
+    "손이나 손목의 불편, 진동·소음에 대한 부담처럼 실제 사용을 어렵게 하는 조건을 이야기합니다.",
+    "본체 가격뿐 아니라 교체 헤드와 계속 사용할 수 있는 환경까지 비교합니다."
+  ],
+  "choices": [
+    {
+      "condition": "현재 칫솔 사용에서 무엇이 어려운지 아직 모를 때",
+      "option": "사용 중인 칫솔을 가져가 닦는 동작과 놓치는 부위를 먼저 확인하고 구매를 결정합니다.",
+      "limit": "제품 이름만 비교해서는 내 입에서 필요한 개선점을 알 수 없습니다."
+    },
+    {
+      "condition": "손동작이 어렵거나 전동 방식이 더 편하게 느껴질 때",
+      "option": "기기를 선택할 이유와 사용법을 설명받고, 유지할 수 있는 가격대와 기능을 함께 정합니다.",
+      "limit": "비싼 모델이나 많은 모드가 개인의 치료 결과를 보장하지는 않습니다."
+    }
+  ],
+  "unknown": "치주치료의 반응과 남아 있는 염증, 각 부위의 청결 상태를 확인하기 전에는 어느 제품이 본인에게 최선인지 정할 수 없습니다.",
+  "prepare": [
+    "현재 쓰는 칫솔과 치아 사이 관리용품을 가져옵니다.",
+    "구매 후보가 있다면 모델명과 교체 헤드 정보를 적어 옵니다.",
+    "집에서 가장 불편한 동작과 관리에 쓸 수 있는 예산을 정리합니다."
+  ],
+  "localHeading": "당진에서 유지관리 상담을 준비한다면",
+  "localAdvice": "당진에서 천안 불당동으로 이동할 계획이라면 칫솔 상담과 치주 상태 확인을 같은 방문에 받을 수 있는지 예약 때 문의하세요. 서울비디치과의 실제 진료 장소는 천안 불당동입니다. 특정 제품을 먼저 사기보다 현재 도구와 질문을 준비하면 이동 전후에 무엇을 결정할지 정리하기 쉽습니다.",
+  "related": [
+    {
+      "title": "전동칫솔과 일반칫솔의 차이 살펴보기",
+      "href": "/guide/compare/electric-vs-manual-toothbrush"
+    },
+    {
+      "title": "잇몸치료 후 왜 유지관리가 필요한가요",
+      "href": "/concerns/periodontal-maintenance-every-three-months"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SDCEP — Oral hygiene aids, 2024년 2판",
+      "href": "https://www.periodontalcare.sdcep.org.uk/guidance/treatment-components/managing-risk-factors/oral-hygiene/oral-hygiene-aids"
+    },
+    {
+      "title": "미국치과의사협회 — Toothbrushes",
+      "href": "https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes"
+    },
+    {
+      "title": "유럽치주학회 — 2026년 치은염 지침 공식 발표",
+      "href": "https://www.efp.org/press-media/new-efp-guideline-on-gingivitis-puts-supported-self-care-first/"
+    },
+    {
+      "title": "SDCEP — Supportive periodontal care",
+      "href": "https://periodontalcare.sdcep.org.uk/guidance/long-term-care/periodontitis/supportive-periodontal-care/"
+    }
+  ],
+  "updated": "2026-12-26",
+  "publishedAt": "2026-12-26T09:00:00+09:00"
+},
+{
+  "slug": "bruxism-night-guard-custom-or-shop-bought",
+  "title": "이를 간다는데, 마트에서 산 장치와 맞춤 장치 중 무엇을 골라야 할까요",
+  "region": "서산",
+  "areaPath": "/area/seosan",
+  "topic": "이갈이 장치의 첫 선택",
+  "concern": "치아를 보호하고 싶지만 맞춤 장치 비용과 시판 제품의 차이가 막막할 때",
+  "description": "이갈이 장치를 처음 고를 때 시판 제품과 맞춤 장치의 가격만 비교하기보다 진찰 목적, 적합도, 조정과 재평가 범위를 확인하는 고민 해결 노트입니다.",
+  "situation": "서산에서 치아가 닳았다는 말을 듣고 밤에 끼우는 장치를 알아보니 가격 차이가 커서 당황스럽습니다. 저렴한 제품으로 시작해도 되는지, 맞춤 장치의 비용을 들이면 이갈이나 턱 통증까지 해결되는지 궁금한 상황입니다.",
+  "answer": "먼저 장치의 목적이 치아 보호인지, 턱 통증 관리인지 확인하고 구강 상태를 평가받으세요. 시판 제품이라는 이유로 모두 같거나, 맞춤 제작이라는 이유로 무조건 잘 맞는다고 단정할 수 없습니다. 초기 적합도 확인과 필요한 조정, 불편할 때의 대응까지 포함해 선택해야 합니다.",
+  "checks": [
+    "현재 치아 손상과 통증이 이갈이와 관련된 것인지, 다른 원인도 살펴야 하는지 확인합니다.",
+    "장치를 만드는 비용에 진찰, 장착 확인, 조정과 재평가가 어떻게 포함되는지 묻습니다.",
+    "이미 산 제품이 있다면 포장과 설명서를 가져가 사용 목적과 상태를 함께 보여 줍니다."
+  ],
+  "choices": [
+    {
+      "condition": "닳은 치아나 아침 통증 때문에 처음 장치를 고민할 때",
+      "option": "치과 진찰에서 보호할 부위와 증상, 장치가 필요한 이유를 먼저 확인합니다.",
+      "limit": "인터넷 사진이나 착용 후기만으로 개인에게 맞는 종류를 정할 수는 없습니다."
+    },
+    {
+      "condition": "시판 제품과 맞춤 제작의 비용 차이가 부담될 때",
+      "option": "초기 가격과 함께 적합도 확인·조정·이후 방문의 범위를 설명받고 선택을 의논합니다.",
+      "limit": "맞춤 장치도 불편이 생길 수 있고, 이갈이를 없애거나 통증을 치료한다고 보장할 수 없습니다."
+    }
+  ],
+  "unknown": "어떤 치아가 닳았는지, 씹는 관계와 턱 상태가 어떤지, 다른 치료가 예정돼 있는지 확인하기 전에는 적절한 장치 형태와 사용 계획을 정할 수 없습니다.",
+  "prepare": [
+    "치아가 시리거나 턱이 아픈 시간과 변화, 가족에게 들은 수면 중 증상을 정리합니다.",
+    "구매한 장치 또는 관심 있는 제품의 정보와 설명서를 준비합니다.",
+    "앞으로 계획한 충전·크라운 등 치과 치료와 방문 가능한 일정을 알립니다."
+  ],
+  "localHeading": "서산에서 장치 상담을 위해 이동한다면",
+  "localAdvice": "서산에서 천안 불당동으로 방문할 계획이라면 첫 진찰, 장치 제작 여부 결정, 장착과 조정이 어떤 순서로 진행되는지 먼저 문의하세요. 서울비디치과의 실제 진료 장소는 천안 불당동입니다. 한 번의 방문이나 당일 제작이 가능하다고 가정하지 말고 일정과 재방문 부담을 상담에 포함하세요.",
+  "related": [
+    {
+      "title": "턱관절 장애의 평가와 치료 이해하기",
+      "href": "/guide/inside-out/tmj"
+    },
+    {
+      "title": "아침 턱·관자놀이 통증과 치료 선택",
+      "href": "/concerns/morning-jaw-temple-pain-botox-first"
+    },
+    {
+      "title": "이갈이와 심한 코골이가 함께 있을 때",
+      "href": "/concerns/teeth-grinding-with-loud-snoring"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Leeds Teaching Hospitals — Clenching and grinding your teeth, 2026",
+      "href": "https://www.leedsth.nhs.uk/patients/resources/clenching-and-grinding-your-teeth-bruxism/"
+    },
+    {
+      "title": "미국 국립치과두개안면연구소 — TMD",
+      "href": "https://www.nidcr.nih.gov/health-info/tmd"
+    },
+    {
+      "title": "NHS — Teeth grinding, 2026",
+      "href": "https://www.nhs.uk/symptoms/teeth-grinding/"
+    }
+  ],
+  "updated": "2026-12-26",
+  "publishedAt": "2026-12-26T09:00:00+09:00"
 }
 ]
 
