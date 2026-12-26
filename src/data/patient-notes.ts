@@ -24151,6 +24151,284 @@ export const patientNotes: PatientNote[] = [
   ],
   "updated": "2026-12-26",
   "publishedAt": "2026-12-26T09:00:00+09:00"
+},
+{
+  "slug": "guided-implant-surgery-template-treatment-choice",
+  "title": "임플란트 가이드를 추가하면 덜 아프고 더 안전한가요?",
+  "region": "천안",
+  "areaPath": "/area/cheonan",
+  "topic": "임플란트 수술 가이드의 추가 선택과 기대 조정",
+  "concern": "수술이 무서워 가이드를 고르고 싶은데 추가 비용만 늘어나는 것은 아닌지 걱정돼요",
+  "description": "천안에서 임플란트 수술 가이드를 제안받았을 때, 계획 위치의 정확도와 통증·합병증·수명을 구분하고 가이드의 적합성, 수술 중 변경과 추가 비용을 상담하는 기준을 정리합니다.",
+  "situation": "천안에서 임플란트를 상담하며 입에 끼우는 가이드를 추가할 수 있다는 설명을 들었습니다. 덜 아프고 안전하다면 비용을 더 내고 싶지만, 꼭 필요한 선택인지 판단하기 어렵습니다. 선택하지 않았다가 나중에 문제가 생기면 아낀 자신을 탓하게 될까 봐 마음이 무겁습니다.",
+  "answer": "정적인 수술 가이드는 미리 계획한 위치와 방향으로 임플란트를 심도록 돕는 도구입니다. 위치를 재현하는 정확도의 이점과 개인의 통증·합병증·사용 수명은 구분해야 합니다. 어떤 계획을 옮기려는 가이드인지, 내 입에서 잘 맞고 사용할 수 있는지, 사용이 어려워지면 무엇을 바꿀지 설명받는 것이 선택의 출발점입니다.",
+  "checks": [
+    "가이드로 옮길 임플란트 위치와 최종 치아의 목표를 같은 그림에서 확인합니다.",
+    "가이드 사용 여부와 절개·뼈이식 필요성이 각각 어떻게 결정되는지 묻습니다.",
+    "추가 비용의 포함 범위와 가이드가 맞지 않을 때의 대안을 확인합니다."
+  ],
+  "choices": [
+    {
+      "condition": "가이드를 권하는 이유가 구체적으로 설명된다면",
+      "option": "본인의 수술·보철 계획에서 기대하는 도움과 남는 한계를 듣고 선택을 검토합니다.",
+      "limit": "정확도가 높다는 설명을 통증이나 실패 위험이 없다는 보증으로 받아들이지 않습니다."
+    },
+    {
+      "condition": "덜 아프다는 설명만 들었다면",
+      "option": "예상 절개 범위와 추가 처치, 회복 중 불편을 별도로 설명해 달라고 요청합니다.",
+      "limit": "가이드를 쓴다는 이름만으로 무절개나 빠른 회복을 확정할 수 없습니다."
+    },
+    {
+      "condition": "비용이나 입 벌리기 때문에 망설인다면",
+      "option": "가이드 없는 계획의 가능성과 차이, 도구 사용에 필요한 조건을 함께 상담합니다.",
+      "limit": "환자분이 비용만 보고 수술 방식을 혼자 정하거나 맞지 않는 도구 사용을 고집하지 않습니다."
+    }
+  ],
+  "unknown": "이 글은 특정 장비·가이드 상품의 추천이나 이 병원의 도입 여부를 안내하는 글이 아닙니다. 개인에게 필요한 방식, 수술 범위와 비용은 진찰과 치료 계획에서 확인해야 하며, 가이드가 모든 임플란트의 필수 추가품인 것은 아닙니다.",
+  "prepare": [
+    "이전에 받은 영상·견적과 제안받은 수술 방식의 정확한 이름",
+    "입을 오래 벌리기 어려웠던 경험과 수술에서 가장 두려운 점",
+    "일과 돌봄 일정 중 조정이 어려운 날짜 및 추가 비용에 대한 질문"
+  ],
+  "localHeading": "천안에서 수술 방식과 회복 일정을 함께 상담한다면",
+  "localAdvice": "서울비디치과의 진료 장소는 천안 불당동입니다. 천안 안에서 이동하더라도 업무와 돌봄 때문에 반복 방문이 부담될 수 있습니다. 예약할 때 임플란트 계획과 가이드 선택을 상담하고 싶다고 알리고, 첫날 확인할 자료와 추가 평가 범위를 문의하세요. 가이드 제작이나 당일 수술 가능 여부는 개별 확인이 필요합니다.",
+  "related": [
+    {
+      "title": "임플란트의 이익과 부담을 함께 보는 상담 가이드",
+      "href": "/guide/regret/implant"
+    },
+    {
+      "title": "최근 엑스레이가 있는데 CT를 다시 권유받았다면",
+      "href": "/concerns/dental-ct-after-recent-panoramic-xray"
+    },
+    {
+      "title": "발치 당일 식립과 당일 치아 사용을 구분하기",
+      "href": "/concerns/implant-immediate-placement-same-day-crown-expectations"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ITI · Tahmaseb·Wismeijer·Evans, 정적 컴퓨터 보조 임플란트 수술의 정확도 합의문, 2018",
+      "href": "https://network.iti.org/academy/consensus-database/consensus-statement/-/consensus/accuracy-of-static-computer-aided-implant-surgery/1820"
+    },
+    {
+      "title": "ITI · Joda 등, 정적 가이드 수술의 환자 보고 결과·경제성·합병증 합의문, 2018",
+      "href": "https://academy.iti.org/academy/consensus-database/consensus-statement/-/consensus/static-computer-aided-implant-surgery-s-cais-analysing-patient-reported-outcome-measures-proms-economics-and-complications/1817"
+    },
+    {
+      "title": "Sadilina 등 · 컴퓨터 보조 임플란트 수술의 임상 결과 백서, 2025, 1·3.1–3.3절",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12081946/"
+    }
+  ],
+  "updated": "2026-12-27",
+  "publishedAt": "2026-12-27T09:00:00+09:00"
+},
+{
+  "slug": "self-ligating-braces-treatment-time-choice",
+  "title": "자가결찰 교정장치를 고르면 더 빨리 끝낼 수 있나요?",
+  "region": "아산",
+  "areaPath": "/area/asan",
+  "topic": "자가결찰 브래킷의 기간 단축 기대와 장치 선택",
+  "concern": "교정을 오래 하고 싶지는 않지만 비싼 장치를 골라야 한다는 부담도 커요",
+  "description": "아산에서 자가결찰 교정장치를 고민할 때, 철사를 묶는 방식과 전체 치료 기간의 차이, 추가 비용·발치 계획·관리 부담을 같은 조건으로 비교하는 질문을 정리합니다.",
+  "situation": "아산에서 치아교정을 준비하는데 자가결찰 장치를 쓰면 더 빨리 끝날 수 있다는 이야기를 들었습니다. 직장에 다니며 오래 장치를 붙이고 싶지 않아 마음이 가지만 추가 비용이 부담됩니다. 일반 장치를 골랐다가 기간이 길어지면 처음부터 더 좋은 것을 할 걸 후회할까 봐 결정을 못 하고 있습니다.",
+  "answer": "자가결찰은 브래킷에 달린 장치로 철사를 잡아 주는 결찰 방식입니다. 철사를 바꾸는 진료 시간이 줄 수 있는 것과 치아를 움직여 교정을 마치는 전체 기간은 다릅니다. 장치 이름만으로 더 빨리 끝난다고 정하지 말고, 동일한 치료 목표에서 제안하는 차이와 개인별 예상 일정을 설명받으세요.",
+  "checks": [
+    "빠르다는 말이 철사 교체 시간인지 전체 교정 기간인지 구분해 묻습니다.",
+    "두 장치에서 발치·공간 확보와 마무리 목표가 같은지 확인합니다.",
+    "추가 비용에 포함되는 항목과 조절·유지관리 일정을 함께 살펴봅니다."
+  ],
+  "choices": [
+    {
+      "condition": "장치를 아직 정하지 않았다면",
+      "option": "먼저 바꾸려는 치아 배열과 물림의 목표를 이해하고 장치별 계획을 비교합니다.",
+      "limit": "비싼 제품을 고르면 치료 범위나 결과가 자동으로 더 좋아진다고 가정하지 않습니다."
+    },
+    {
+      "condition": "빠른 종료가 가장 중요하다면",
+      "option": "중요한 날짜와 이유를 알리고 본인에게 예상되는 기간의 범위와 재평가 계획을 듣습니다.",
+      "limit": "다른 사람의 완료 기간을 자신의 확정 종료일로 삼지 않습니다."
+    },
+    {
+      "condition": "이미 일반 장치로 교정 중이라면",
+      "option": "진행 상태와 남은 목표를 먼저 확인한 뒤 장치를 바꿀 임상적 이유가 있는지 상담합니다.",
+      "limit": "더 빨라 보인다는 광고만으로 치료 도중 교체를 결정하지 않습니다."
+    }
+  ],
+  "unknown": "자가결찰 장치가 본인에게 적절한지와 비용 차이는 진단·치료 계획에 따라 확인해야 합니다. 이 글은 특정 브랜드 추천이나 서울비디치과의 제품별 제공·가격 안내가 아닙니다. 장치만으로 비발치, 무통증, 종료 시점이나 결과를 보장하지 않습니다.",
+  "prepare": [
+    "받은 치료계획서와 견적, 자가결찰이라고 설명받은 장치 이름",
+    "바꾸고 싶은 치아 모양과 물림의 불편, 피하고 싶은 치료",
+    "아산에서 이동 가능한 요일과 업무·학업에서 조정하기 어려운 일정"
+  ],
+  "localHeading": "아산에서 정기 조절과 유지관리를 계획한다면",
+  "localAdvice": "실제 진료 장소는 천안 불당동 서울비디치과입니다. 아산에서 오가는 시간까지 고려해 첫 검사와 계획 설명, 이후 조절 방문의 범위를 문의하세요. 장치별 진료 시간과 내원 간격은 직접 안내받아야 하며, 자가결찰을 택하면 방문이 반드시 줄거나 특정 날짜에 끝난다고 약속하는 안내는 아닙니다.",
+  "related": [
+    {
+      "title": "치아교정의 이익·부담과 상담 기준",
+      "href": "/guide/regret/orthodontics"
+    },
+    {
+      "title": "앞니만 빠르게 교정하는 범위를 고민한다면",
+      "href": "/concerns/limited-front-teeth-orthodontics-bite-tradeoffs"
+    },
+    {
+      "title": "기간을 줄이는 별도 수술을 제안받았다면",
+      "href": "/concerns/orthodontic-acceleration-surgery-piezocision-decision"
+    }
+  ],
+  "sources": [
+    {
+      "title": "British Orthodontic Society · Conventional Fixed Braces, Self ligating brackets 절",
+      "href": "https://bos.org.uk/conventional/"
+    },
+    {
+      "title": "Jenny Doan 등 · ASO NSW·시드니대 발간 교육자료 Fact or Fallacy? Part 2, 2023, 3절",
+      "href": "https://aso.org.au/Common/Uploaded%20files/SmartLibrary/6e2e3a3b-c25f-4dc0-a237-87ed0af14996/2023-1_fact_or_fallacy_part_2.pdf"
+    },
+    {
+      "title": "British Orthodontic Society · Claims about Orthodontics, 2024",
+      "href": "https://bos.org.uk/news/claims-about-orthodontics/"
+    },
+    {
+      "title": "British Orthodontic Society · Consent in Orthodontics, 2025년 5월 개정, 6·9·12절",
+      "href": "https://bos.org.uk/wp-content/uploads/2025/05/CONSENT-IN-ORTHODONTICS-MAY-2025.pdf"
+    },
+    {
+      "title": "American Association of Orthodontists · 교정 용어집, Ligature·Elastics·Self-Ligating Brackets",
+      "href": "https://aaoinfo.org/resources/glossary-of-orthodontic-terms/"
+    }
+  ],
+  "updated": "2026-12-27",
+  "publishedAt": "2026-12-27T09:00:00+09:00"
+},
+{
+  "slug": "child-dental-xray-without-lead-apron-worry",
+  "title": "아이 치과 엑스레이 때 납가운을 안 입힌대요. 그냥 찍어도 괜찮을까요?",
+  "region": "홍성",
+  "areaPath": "/area/hongseong",
+  "topic": "소아 치과 영상검사와 납가운",
+  "concern": "예전과 다른 촬영 준비를 보고 아이를 제대로 지키지 못할까 걱정돼요",
+  "description": "아이가 치과 엑스레이를 찍기 전 납가운과 갑상선 가리개가 없어 불안할 때, 해외 학회 권고의 범위와 검사 필요성·소아별 촬영 조건을 질문하는 방법을 정리합니다.",
+  "situation": "홍성에서 아이 치과 진료를 준비하고 있습니다. 예전에는 무거운 납가운을 입혔는데 이번에는 입히지 않는다는 설명을 들어 당황스럽습니다. 촬영실 앞에서 바로 동의하자니 아이를 충분히 보호하지 못하는 것 같고, 질문하면 예민한 부모로 보일까 망설여집니다.",
+  "answer": "납가운을 입혔는지 하나만으로 촬영의 안전성을 판단하기는 어렵습니다. 미국 ADA와 AAOMR은 소아를 포함한 치과 촬영에서 일률적인 환자 차폐를 권하지 않는 방향을 제시합니다. 다만 해외 권고만으로 국내 치과의 시행 기준을 단정하지 말고, 이번 검사의 필요성·아이에게 맞춘 촬영 조건·해당 치과의 적용 기준을 설명받으세요.",
+  "checks": [
+    "어떤 치아 문제를 확인하려고 어떤 종류의 영상을 찍는지 먼저 확인합니다.",
+    "아이의 몸 크기와 촬영 부위에 맞춰 불필요한 노출을 줄이는 방법을 묻습니다.",
+    "납가운이나 목 가리개의 사용 여부를 정한 기준과 재촬영을 줄일 준비를 설명받습니다."
+  ],
+  "choices": [
+    {
+      "condition": "납가운을 생략한다는 말만 듣고 이유를 이해하지 못했다면",
+      "option": "촬영 전에 설명을 보완받고 아이에게 적용하는 보호 방법을 구체적으로 질문합니다.",
+      "limit": "가운이 없다는 사실만으로 잘못된 촬영이라고 단정하거나 모든 설명을 생략해도 된다고 생각하지 않습니다."
+    },
+    {
+      "condition": "아이가 무섭거나 구역감 때문에 자세를 유지하기 어렵다면",
+      "option": "힘들었던 경험을 알리고 설명·자세 안내와 가능한 방법을 먼저 의논합니다.",
+      "limit": "아이를 혼내며 가만히 있으라고 하는 것으로 촬영 준비를 대신하지 않습니다."
+    }
+  ],
+  "unknown": "아이에게 실제 필요한 촬영 종류와 범위는 진찰을 통해 정합니다. 이 글은 국내 방사선 규정의 해석이나 특정 치과의 장비·운영 기준이 적절하다는 확인서가 아닙니다.",
+  "prepare": [
+    "최근 치과 영상의 촬영 날짜와 종류, 전달 가능한 원본 자료",
+    "아이에게 어려웠던 촬영 자세·입안 센서·낯선 공간에 대한 경험",
+    "납가운과 방사선 때문에 걱정되는 점을 적은 짧은 질문"
+  ],
+  "localHeading": "홍성에서 아이 촬영 상담을 준비한다면",
+  "localAdvice": "홍성에서 천안 불당동으로 방문한다면 예약 때 아이가 영상검사를 두려워하고 보호자가 차폐 기준을 먼저 설명받고 싶다고 알려 주세요. 서울비디치과의 진료 장소는 천안 불당동입니다. 이전 영상의 전달 방법과 첫 진찰·촬영 판단 순서를 확인하면 이동 후 서둘러 결정하는 부담을 덜 수 있습니다.",
+  "related": [
+    {
+      "title": "아이의 협조와 단계별 진료를 이해하는 소아치과 가이드",
+      "href": "/guide/inside-out/pediatric"
+    },
+    {
+      "title": "검진 때마다 엑스레이가 필요한지 고민된다면",
+      "href": "/concerns/routine-dental-xray-interval-individual-risk"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ADA — 치과 방사선 보호 권고 공식 발표, 2024",
+      "href": "https://www.ada.org/about/press-releases/ada-releases-updated-recommendations-to-enhance-radiography-safety-in-dentistry"
+    },
+    {
+      "title": "AAOMR — 소아 환자의 치과 영상검사와 차폐 안내",
+      "href": "https://www.aaomr.org/common/Uploaded%20files/Position%20Papers/AAOMR_2024_Pediatric-Dental-Imaging_Flyer_05.07.pdf"
+    },
+    {
+      "title": "ADA — X-Rays/Radiographs, 검사 선택과 소아별 최적화",
+      "href": "https://www.ada.org/resources/ada-library/oral-health-topics/x-rays-radiographs"
+    }
+  ],
+  "updated": "2026-12-27",
+  "publishedAt": "2026-12-27T09:00:00+09:00"
+},
+{
+  "slug": "oral-lichen-planus-topical-steroid-treatment-worry",
+  "title": "편평태선 때문에 스테로이드 가글을 쓰라는데, 오래 써도 괜찮을까요?",
+  "region": "예산",
+  "areaPath": "/area/yesan",
+  "topic": "구강 편평태선의 국소 스테로이드 치료",
+  "concern": "입안 통증은 줄이고 싶은데 스테로이드라는 약 이름이 무서워요",
+  "description": "구강 편평태선으로 국소 스테로이드를 처방받은 뒤 사용을 망설일 때, 증상 조절 목표와 가글·먹는 약의 구분, 효과·부작용 재평가 질문을 정리합니다.",
+  "situation": "예산에서 구강 편평태선 진단을 받고 입안 통증 때문에 스테로이드 가글을 처방받았습니다. 식사는 편하게 하고 싶지만 약을 오래 쓰면 몸에 문제가 생길까 걱정됩니다. 아픈 날만 몰래 쓰거나 아예 시작하지 않은 채 다음 진료에서 괜찮다고 말하게 될까 고민입니다.",
+  "answer": "구강 편평태선의 국소 스테로이드는 아픈 점막의 증상을 조절하기 위해 처방할 수 있으며 먹는 스테로이드와 사용 방식이 다릅니다. 그렇다고 부작용이 전혀 없거나 기한 없이 사용해도 된다고 단정할 수는 없습니다. 정확한 약·용도·기간과 다시 평가할 시점을 확인하고, 실제 사용한 정도와 불편을 숨기지 않고 알려 주세요.",
+  "checks": [
+    "처방된 약이 가글해 뱉는 것인지, 바르는 것인지, 삼켜 복용하는 것인지 구분합니다.",
+    "통증·식사·양치 중 어떤 불편을 줄이는 것이 목표인지 확인합니다.",
+    "언제 효과와 불편을 평가하고 사용 계획을 조정할지 정합니다."
+  ],
+  "choices": [
+    {
+      "condition": "약 이름이 무서워 아직 시작하지 못했다면",
+      "option": "걱정하는 부작용과 실제 미사용 상태를 알리고 기대 효과·사용법을 다시 설명받습니다.",
+      "limit": "처방을 지키는 척하거나 혼자 다른 가글로 바꾸면 현재 치료 반응을 판단하기 어렵습니다."
+    },
+    {
+      "condition": "사용 뒤 좋아졌다 나빠지기를 반복하거나 새 불편이 생겼다면",
+      "option": "어떤 약을 얼마나 사용했고 무엇이 달라졌는지 정리해 재평가를 요청합니다.",
+      "limit": "증상의 변화만으로 중독·내성·약의 실패를 확정하거나 횟수와 농도를 임의로 올리지 않습니다."
+    }
+  ],
+  "unknown": "개인에게 적절한 약의 종류와 사용 기간은 병변 범위, 통증, 다른 질환·약과 치료 반응을 확인해 정합니다. 모든 국소 스테로이드에 같은 안전 기간이나 사용법을 적용할 수 없습니다.",
+  "prepare": [
+    "처방전·약 봉투·용기와 별도로 받은 사용 안내문",
+    "실제로 사용한 횟수와 시작 시점, 좋아지거나 불편했던 점",
+    "먹는 약·흡입제·피부 연고를 포함한 현재 약 목록과 다음 방문 가능한 일정"
+  ],
+  "localHeading": "예산에서 처방 후 재평가를 준비한다면",
+  "localAdvice": "예산에서 천안 불당동으로 방문한다면 약을 받는 날과 반응을 확인하는 날의 목적을 구분해 문의하세요. 서울비디치과의 진료 장소는 천안 불당동입니다. 이전 진단·조직검사 자료와 사용 중인 약을 함께 준비하고, 중간에 불편이 생겼을 때 연락할 곳도 확인해 두면 이동 사이의 불안을 줄이는 데 도움이 됩니다.",
+  "related": [
+    {
+      "title": "증상과 약물 반응을 함께 살피는 구강내과 가이드",
+      "href": "/guide/inside-out/oral-medicine"
+    },
+    {
+      "title": "구강 편평태선 진단과 관찰이 궁금하다면",
+      "href": "/concerns/white-lacy-mouth-patches-oral-lichen-planus"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cambridge University Hospitals — Lichen planus of the mouth, 2025",
+      "href": "https://www.cuh.nhs.uk/patient-information/lichen-planus-of-the-mouth/"
+    },
+    {
+      "title": "University College London Hospitals — Lichen Planus, 2026",
+      "href": "https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/lichen-planus"
+    },
+    {
+      "title": "NHS Specialist Pharmacy Service — 가글용 베타메타손 정제의 복용 혼동 예방",
+      "href": "https://sps.nhs.uk/articles/managing-risks-of-betamethasone-soluble-tablets-used-as-mouthwash/"
+    },
+    {
+      "title": "영국피부과학회·BISOM — 구강 편평태선의 국소·전신 치료 구분",
+      "href": "https://www.skinhealthinfo.org.uk/condition/oral-lichen-planus/"
+    }
+  ],
+  "updated": "2026-12-27",
+  "publishedAt": "2026-12-27T09:00:00+09:00"
 }
 ]
 
