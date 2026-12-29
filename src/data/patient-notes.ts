@@ -24973,6 +24973,302 @@ export const patientNotes: PatientNote[] = [
   ],
   "updated": "2026-12-29",
   "publishedAt": "2026-12-29T09:00:00+09:00"
+},
+{
+  "slug": "three-missing-teeth-two-implants-short-bridge-choice",
+  "title": "어금니 세 개가 없는데 임플란트 두 개로 연결해도 괜찮을까요?",
+  "region": "천안",
+  "areaPath": "/area/cheonan",
+  "topic": "부분 임플란트 브리지의 지지 개수",
+  "concern": "덜 심으면 덜 튼튼한 치료를 받는 것 같아 불안해요.",
+  "description": "천안에서 연속된 어금니 세 자리를 임플란트 두 개의 브리지로 회복할지 고민할 때, 양끝 지지와 바깥 연장 구조의 차이, 개인별 조건과 관리·비용 비교를 설명합니다.",
+  "situation": "천안에서 빠진 어금니 세 자리를 치료하려는데 임플란트는 두 개만 심고 치아 세 개를 연결한다고 합니다. 수술과 비용이 줄어드는 것은 좋지만 가운데 치아가 약해지거나 두 기둥에 무리가 갈까 걱정됩니다.",
+  "answer": "연속된 구치부 결손에서 두 임플란트로 세 치아 길이의 보철을 지지하는 방법은 검토할 수 있는 선택입니다. 다만 어느 위치가 지지하고 어디가 연결되는지, 뼈·공간·보철 재료와 유지관리 조건이 적합한지를 확인해야 합니다. 두 개와 세 개의 숫자만으로 좋은 계획을 정하지 않습니다.",
+  "checks": [
+    "뼈에 심는 몸체와 그 위에 만들어지는 치아의 개수를 그림에서 구분합니다.",
+    "양끝 임플란트 사이에 인공치아가 있는지, 지지 바깥으로 연장되는 구조인지 확인합니다.",
+    "두 가지 계획의 수술 범위, 보철 형태, 닦는 방법과 이후 수리 계획을 같은 조건으로 비교합니다."
+  ],
+  "choices": [
+    {
+      "condition": "두 지지점 사이를 연결할 조건이 적합하다면",
+      "option": "두 임플란트와 세 치아 길이의 브리지를 하나의 선택지로 검토합니다.",
+      "limit": "임플란트와 보철 재료의 기계적 조건을 충족해야 하며 누구나 같은 설계로 할 수는 없습니다."
+    },
+    {
+      "condition": "지지 위치나 공간·구조 조건이 다르다면",
+      "option": "추가 지지점이나 다른 보철 설계를 권하는 이유를 설명받습니다.",
+      "limit": "심는 수가 많다는 사실만으로 더 긴 수명이나 합병증 없는 결과를 약속하지 않습니다."
+    },
+    {
+      "condition": "수술이나 관리의 부담을 감당하기 어렵다면",
+      "option": "회복할 범위와 다른 보철 대안을 포함해 치료 목표를 다시 논의합니다.",
+      "limit": "비용 때문에 개수만 먼저 줄이기보다 가능한 방법과 남는 불편을 함께 확인해야 합니다."
+    }
+  ],
+  "unknown": "치아 세 개가 없다는 정보만으로 임플란트 두 개가 충분한지, 뼈이식을 피할지, 총비용이 얼마나 줄지 확정할 수 없습니다. 완성 후 한 부분에 문제가 생겼을 때 어느 범위를 치료할지도 설계와 실제 상태에 따라 달라집니다.",
+  "prepare": [
+    "빠진 치아의 위치·시기와 현재 식사에서 피하는 음식",
+    "두 개 또는 세 개를 제안받은 치료계획과 영상 사본",
+    "기존 임플란트 문제, 복용약과 흡연 여부, 통원·예산의 제약"
+  ],
+  "localHeading": "천안에서 임플란트 개수가 다른 계획을 비교한다면",
+  "localAdvice": "천안에서 상담을 준비할 때는 총액 옆에 몸체·연결 부품·보철의 범위를 적어 오세요. 서울비디치과의 진료 장소는 천안 불당동입니다. 진단과 수술, 보철 제작·점검을 나누어 방문 일정을 확인하면 생활 계획을 세우기 쉽습니다.",
+  "related": [
+    {
+      "title": "임플란트 치료의 이점과 남는 부담",
+      "href": "/guide/regret/implant"
+    },
+    {
+      "title": "맨 뒤 어금니를 모두 채울지 고민될 때",
+      "href": "/concerns/shortened-dental-arch-missing-back-molars"
+    },
+    {
+      "title": "치아 하나의 브리지와 임플란트를 비교할 때",
+      "href": "/concerns/missing-tooth-bridge-or-implant-healthy-neighbors"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ITI · 구치부 다수 임플란트 보철의 설계와 지지 개수 합의문 (2023)",
+      "href": "https://academy.iti.org/academy/consensus-database/consensus-statement/-/consensus/the-influence-of-the-prosthetic-material-and-prosthetic-design-on-the-clinical-outcomes-of-implant-supported-multiple-unit-restorations-in-the-posterior-area/2103"
+    },
+    {
+      "title": "Sven Mühlemann · ITI Forum, 위턱 구치부 임플란트 보철 설계 (2017)",
+      "href": "https://forum-implantologicum.iti.org/web/forum-implantologicum/article/implantprosthodontic-design-in-the-posterior-edentulous-maxilla-1901"
+    },
+    {
+      "title": "미국 FDA · 임플란트 구조·적합성·위험과 유지관리",
+      "href": "https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know"
+    }
+  ],
+  "updated": "2026-12-30",
+  "publishedAt": "2026-12-30T09:00:00+09:00"
+},
+{
+  "slug": "front-crown-try-in-colour-before-permanent-cement",
+  "title": "앞니 크라운 색이 마음에 안 드는데, 붙이기 전에 말해도 될까요?",
+  "region": "아산",
+  "areaPath": "/area/asan",
+  "topic": "앞니 크라운 영구 접착 전 확인",
+  "concern": "다 만든 치아를 보니 마음에 걸리는데, 까다로운 사람처럼 보일까 말을 못 하겠어요.",
+  "description": "아산에서 앞니 크라운 시적 중 색과 모양이 마음에 걸릴 때, 임시·시적·영구 접착의 단계 확인, 외형과 물림을 나눠 표현하는 방법, 보류·재확인의 범위를 정리합니다.",
+  "situation": "아산에서 앞니 크라운 치료를 받고 최종 치아를 붙이는 날이 됐습니다. 거울로 보니 옆 치아보다 하얗고 길어 보이는데 이미 제작을 마쳤다고 하니 싫다는 말을 하기 어렵습니다. 일단 붙인 뒤 생각해도 되는지 고민됩니다.",
+  "answer": "최종 접착 전에는 외형과 맞음새, 물림을 확인하고 마음에 걸리는 점을 전달하는 것이 중요합니다. 지금 시적 중인지 임시로 붙였는지부터 확인하고, 수정할 부분과 가능한 범위·재확인 일정에 관해 설명받으세요. 접착 이후에도 원하는 색으로 쉽게 바뀔 것이라고 가정하지 않습니다.",
+  "checks": [
+    "현재 놓인 것이 임시 크라운인지 최종 제작물인지, 아직 접착 전인지 확인합니다.",
+    "색·길이·윤곽의 선호와 물릴 때의 불편·통증을 나누어 전달합니다.",
+    "바꿀 부분, 유지할 부분, 다시 확인할 단계와 비용·일정 변화를 함께 설명받습니다."
+  ],
+  "choices": [
+    {
+      "condition": "설명을 듣고 외형과 맞음새에 동의할 수 있다면",
+      "option": "확인한 내용을 정리하고 최종 접착 및 이후 점검 계획을 듣습니다.",
+      "limit": "현재 확인이 앞으로 모든 사용감이나 완벽한 색 일치를 보장하는 것은 아닙니다."
+    },
+    {
+      "condition": "색·모양에 아직 해결되지 않은 걱정이 있다면",
+      "option": "접착 전에 어떤 점이 불편한지 짚고 수정 또는 재확인이 가능한지 상의합니다.",
+      "limit": "요청한 변화가 모두 가능하거나 당일·무상으로 이뤄진다고 약속할 수는 없습니다."
+    },
+    {
+      "condition": "물림이나 치아의 불편까지 함께 있다면",
+      "option": "겉모습의 선호와 별개로 현재 상태를 평가하고 접착 진행 조건을 확인합니다.",
+      "limit": "마음에 드는 색을 골랐다는 이유로 기능과 증상 확인을 생략하지 않습니다."
+    }
+  ],
+  "unknown": "거울이나 사진만으로 크라운의 임상적 적합성을 판단할 수 없습니다. 수정·재제작이 필요한지와 방법, 비용, 기다리는 동안의 보호 계획은 실제 치아와 보철 상태, 기존 설명과 약정을 확인한 뒤 정합니다.",
+  "prepare": [
+    "처음 원했던 색과 모양, 지금 가장 마음에 걸리는 한두 항목",
+    "임시치아를 쓰는 동안의 불편과 현재 물리는 느낌",
+    "미백 계획이나 최근 이력, 재방문 가능일과 중요한 일정"
+  ],
+  "localHeading": "아산에서 최종 접착을 위해 방문한다면",
+  "localAdvice": "아산에서 천안 불당동 서울비디치과로 오기 전 앞니의 외형을 충분히 확인하고 싶다고 전하세요. 바로 접착하지 않는다면 그동안의 치아 보호와 재방문 계획도 함께 정합니다. 이동에 쓴 시간이 아까워 걱정을 숨길 필요는 없습니다.",
+  "related": [
+    {
+      "title": "크라운 치료에서 확인할 이점과 부담",
+      "href": "/guide/regret/crown"
+    },
+    {
+      "title": "크라운 재료 선택이 아직 고민될 때",
+      "href": "/concerns/dental-crown-material-metal-or-tooth-coloured-choice"
+    },
+    {
+      "title": "미백 후 기존 크라운 색이 달라 보일 때",
+      "href": "/concerns/whitening-existing-crown-filling-color-mismatch"
+    }
+  ],
+  "sources": [
+    {
+      "title": "캐나다치과의사협회 CDA · 최종 크라운 접착 전 맞음새·색·물림 확인",
+      "href": "https://www.cda-adc.ca/for-the-public/understanding-your-oral-health/procedures/crowns"
+    },
+    {
+      "title": "리즈교육병원 NHS · 크라운의 목적·임시 보호·치료 과정 (2025 검토)",
+      "href": "https://www.leedsth.nhs.uk/patients/resources/crowns/"
+    },
+    {
+      "title": "영국 General Dental Council · 단계별 설명과 동의 원칙",
+      "href": "https://standards.gdc-uk.org/pages/principle3/principle3"
+    },
+    {
+      "title": "NHS · 자연치와 크라운의 미백 적용 범위 (2025 검토)",
+      "href": "https://www.nhs.uk/tests-and-treatments/teeth-whitening/"
+    }
+  ],
+  "updated": "2026-12-30",
+  "publishedAt": "2026-12-30T09:00:00+09:00"
+},
+{
+  "slug": "burning-mouth-topical-clonazepam-treatment-worry",
+  "title": "혀가 화끈거려 입안에 쓰는 클로나제팜을 권해요. 의존하거나 졸리면 어떡하죠?",
+  "region": "홍성",
+  "areaPath": "/area/hongseong",
+  "topic": "구강작열감과 국소 클로나제팜",
+  "concern": "입안에 쓰는 약이라는 설명과 약봉투의 주의사항이 달라 시작을 망설여요",
+  "description": "홍성에서 구강작열감증후군으로 국소 클로나제팜을 제안받았을 때, 삼키는 복용과의 차이, 졸림·의존 걱정, 실제 사용 안내와 치료 반응을 확인할 질문을 정리합니다.",
+  "situation": "홍성에서 혀가 타는 듯한 불편을 평가받고 클로나제팜을 입안에 쓰는 방법을 제안받았습니다. 약 이름을 검색하니 뇌전증이나 불안에 쓰며 의존할 수 있다는 설명이 나옵니다. 삼키지 않는다고 들었어도 몸에 영향이 없을지, 설명을 잘못 기억한 것은 아닌지 두렵습니다.",
+  "answer": "구강작열감의 통증을 줄이기 위해 클로나제팜을 국소적으로 쓰는 안내가 있지만, 삼키는 경구 복용과 사용법을 섞으면 안 됩니다. 실제 제품·제형·사용 경로를 처방자와 약사에게 다시 확인하고, 기대하는 이점과 졸림 등 부담, 재평가·종료 계획을 함께 정하세요. 국소 사용이라는 말만으로 부작용이나 의존 우려가 사라진다고 보장할 수 없습니다.",
+  "checks": [
+    "약봉투의 제품·제형과 처방자가 의도한 사용 경로가 일치하는지 확인합니다.",
+    "졸림·어지럼과 운전 부담, 함께 사용하는 약·술·보충제까지 알립니다.",
+    "어떤 변화를 효과로 볼지, 불편이 생기거나 그만두고 싶을 때 연락할 곳을 정합니다."
+  ],
+  "choices": [
+    {
+      "condition": "국소 사용을 설명받았지만 약봉투 안내와 다르게 느껴진다면",
+      "option": "본인이 이해한 순서를 말해 처방자·약사와 대조하고 개인별 안내를 다시 받습니다.",
+      "limit": "인터넷의 삼키는 방법이나 다른 병원의 국소 사용법을 대신 적용하지 않습니다."
+    },
+    {
+      "condition": "사용 뒤 통증과 생활의 변화가 생긴다면",
+      "option": "식사·대화가 편해진 점과 졸림·입마름 등 새 불편을 함께 기록해 평가합니다.",
+      "limit": "조금 편해졌다는 이유로 양이나 횟수를 늘리거나 재진 없이 계속 쓰지 않습니다."
+    },
+    {
+      "condition": "의존이 걱정되거나 중단하고 싶다면",
+      "option": "현재까지 사용한 방식과 기간을 알리고 유지·변경·종료의 선택을 상담합니다.",
+      "limit": "개인 위험은 온라인 설명으로 정할 수 없으며 이미 쓰던 약을 갑자기 끊는 계획도 스스로 만들지 않습니다."
+    }
+  ],
+  "unknown": "이 글로 개인에게 맞는 제형·양·횟수나 국소 사용의 적합성을 정할 수 없습니다. 외국 환자 안내가 국내 해당 제품의 허가 범위를 확인해 주는 것도 아닙니다. 본인 처방의 목적·근거·대안과 허가 범위 관련 설명을 의료진에게 요청하세요.",
+  "prepare": [
+    "실제 약봉투·사용 안내와 이해가 안 되는 문구를 표시한 메모",
+    "처방약·일반약·수면 관련 제품·보충제 및 음주 여부",
+    "사용 전후 식사·대화의 불편과 졸림, 운전·재방문 일정"
+  ],
+  "localHeading": "홍성에서 구강작열감 치료 상담을 이어간다면",
+  "localAdvice": "홍성에서 천안 불당동 서울비디치과로 방문할 계획이라면 현재 진단과 처방을 먼저 알리고 필요한 진료 범위·연결을 확인하세요. 약을 정한 기관과 경과를 확인할 기관이 다르면 사용 안내도 함께 가져오세요. 졸림이 생긴 상태에서 혼자 운전해 재진하지 않도록 이동 도움과 연락 방법을 미리 상의합니다.",
+  "related": [
+    {
+      "title": "구강내과 진료의 기대와 한계",
+      "href": "/guide/inside-out/oral-medicine"
+    },
+    {
+      "title": "혀가 화끈거리지만 상처가 보이지 않을 때의 평가",
+      "href": "/concerns/burning-tongue-with-normal-appearance"
+    },
+    {
+      "title": "약 복용 뒤 입마름과 충치가 걱정될 때",
+      "href": "/concerns/dry-mouth-after-medication-new-cavities"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NIH·NIDCR — 구강작열감증후군의 치료와 개인별 반응(2026년 8월 검토)",
+      "href": "https://www.nidcr.nih.gov/health-info/burning-mouth"
+    },
+    {
+      "title": "NIH·NIDCR — 구강작열감증후군 환자 안내(2023)",
+      "href": "https://www.nidcr.nih.gov/sites/default/files/2023-12/burning-mouth-syndrome.pdf"
+    },
+    {
+      "title": "King’s College Dental Institute — 국소 클로나제팜 안내(2020)",
+      "href": "https://orofacialpain.org.uk/wp-content/uploads/2021/10/Link-8-Topical-Clonazepam-info-sheet.pdf"
+    },
+    {
+      "title": "NHS — 클로나제팜의 일반 경구 복용과 주의사항(2026년 10월 검토)",
+      "href": "https://www.nhs.uk/medicines/clonazepam/"
+    }
+  ],
+  "updated": "2026-12-30",
+  "publishedAt": "2026-12-30T09:00:00+09:00"
+},
+{
+  "slug": "child-hall-crown-without-caries-removal",
+  "title": "아이 충치를 깎지 않고 은색 크라운으로 덮는대요. 안에서 더 썩지 않나요?",
+  "region": "예산",
+  "areaPath": "/area/yesan",
+  "topic": "유치 충치의 Hall 기법",
+  "concern": "썩은 부분을 남겨 둔 채 덮어도 되는지, 치료를 덜 하는 것은 아닌지 걱정돼요",
+  "description": "예산에서 아이 유치에 충치를 제거하지 않고 씌우는 Hall 기법을 제안받았을 때, 적용 조건과 밀봉의 의미, 다른 치료와 비교할 질문 및 이후 확인 계획을 정리합니다.",
+  "situation": "예산에서 아이 어금니 충치를 상담했는데, 썩은 곳을 깎지 않고 은색 크라운으로 덮는다고 합니다. 주사를 안 맞을 수 있다는 말은 반갑지만 안에서 계속 썩다가 더 큰 치료가 필요해질까 두렵습니다. 가족은 충치를 남기는 치료가 어디 있느냐며 다시 알아보라고 합니다.",
+  "answer": "Hall 기법은 선택된 유치 어금니의 충치를 금속관으로 밀봉해 진행을 억제하려는 치료입니다. 아무 충치나 가려 두는 방법은 아니며 치수 상태와 병소의 관계, 관을 적절히 맞추고 밀봉할 조건을 확인해야 합니다. 왜 이 치아에 제안했는지, 다른 방법과 무엇이 다르며 치료 후 어떻게 살필지 설명을 요청하세요.",
+  "checks": [
+    "이번 제안이 실제 Hall 기법인지, 어느 유치에 적용하려는지 확인합니다.",
+    "통증 이력과 진찰·영상에서 확인한 치수 상태를 함께 설명받습니다.",
+    "밀봉과 맞물림을 점검하는 계획, 새 통증·붓기·관의 이상이 생겼을 때 연락할 곳을 정합니다."
+  ],
+  "choices": [
+    {
+      "condition": "검사에서 Hall 방식에 적합한 조건을 확인했다면",
+      "option": "충치를 남기는 목적과 밀봉의 역할, 아이가 겪을 과정 및 대안을 함께 비교합니다.",
+      "limit": "덜 깎는다는 장점 하나가 모든 치아에 같은 방법을 선택할 이유는 아닙니다."
+    },
+    {
+      "condition": "치수 상태가 불확실하거나 통증·감염 평가가 필요하다면",
+      "option": "추가 평가나 임시 처치·다른 치료가 필요한지 먼저 확인합니다.",
+      "limit": "아이가 아프다고 한 적이 있다는 사실 하나만으로 가능·불가능을 보호자가 정하지 않습니다."
+    },
+    {
+      "condition": "씌운 뒤 새 불편이나 크라운의 변화가 생겼다면",
+      "option": "언제부터 무엇이 달라졌는지 진료한 곳에 알려 확인 시점을 안내받습니다.",
+      "limit": "겉으로 은색 관이 남아 있다는 이유로 내부 상태도 괜찮다고 단정하지 않습니다."
+    }
+  ],
+  "unknown": "사진만으로 병소와 치수의 관계나 밀봉 가능성을 확정할 수 없습니다. 어떤 치아에 어떤 방법을 사용할지, 마취·방문 횟수·추가 치료가 필요한지는 검사와 아이 상태에 따라 설명받아야 합니다. 이 글은 특정 방식의 제공이나 당일 완료를 약속하지 않습니다.",
+  "prepare": [
+    "아이의 자발적인 통증·씹기 불편·붓기와 달라진 행동 기록",
+    "가능한 기존 영상·치료 계획과 다른 기관에서 받은 설명",
+    "아이가 무서워하는 과정, 알려진 재료 알레르기와 일정 제약"
+  ],
+  "localHeading": "예산에서 아이의 Hall 기법 상담을 준비한다면",
+  "localAdvice": "예산에서 천안 불당동 서울비디치과로 방문하기 전, 유치 충치를 깎지 않고 씌우는 제안을 받았다고 알려 상담 범위와 준비 자료를 확인하세요. 치아 사이 공간 준비나 재평가 때문에 방문이 나뉠 가능성도 문의할 수 있습니다. 등하원과 보호자 돌봄을 조정하되 필요한 치료 방식은 아이의 검사 결과를 듣고 결정합니다.",
+  "related": [
+    {
+      "title": "소아치과 진료에서 아이와 보호자가 확인할 기준",
+      "href": "/guide/inside-out/pediatric"
+    },
+    {
+      "title": "유치에 은색 크라운을 권유받았을 때",
+      "href": "/concerns/child-baby-molar-stainless-steel-crown-worry"
+    },
+    {
+      "title": "충치를 임시로 막고 나누어 치료하자고 할 때",
+      "href": "/concerns/child-cavity-interim-restoration-staged-treatment"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SDCEP — Hall 기법의 적용 조건과 밀봉",
+      "href": "https://www.childcaries.sdcep.org.uk/guidance/dental-techniques/hall-technique/"
+    },
+    {
+      "title": "SDCEP — 유치 충치의 개별 치료 선택",
+      "href": "https://www.childcaries.sdcep.org.uk/guidance/caries-management-in-primary-teeth/"
+    },
+    {
+      "title": "SDCEP — 유치의 통증·감염과 치수 상태 평가",
+      "href": "https://www.childcaries.sdcep.org.uk/guidance/caries-management-in-primary-teeth/primary-tooth-pain-or-infection/"
+    },
+    {
+      "title": "Wirral NHS — Hall 방식 금속관의 부모 안내(2025년 8월 검토)",
+      "href": "https://www.wchc.nhs.uk/resources/stainless-steel-crowns-using-the-hall-technique/"
+    }
+  ],
+  "updated": "2026-12-30",
+  "publishedAt": "2026-12-30T09:00:00+09:00"
 }
 ]
 
