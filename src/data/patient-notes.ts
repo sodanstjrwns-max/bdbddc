@@ -25555,6 +25555,322 @@ export const patientNotes: PatientNote[] = [
   ],
   "updated": "2026-12-31",
   "publishedAt": "2026-12-31T09:00:00+09:00"
+},
+{
+  "slug": "combined-endo-perio-lesion-treatment-sequence",
+  "title": "잇몸뼈도 줄고 치아 신경도 죽었대요. 어떤 치료부터 해야 하나요?",
+  "region": "홍성",
+  "areaPath": "/area/hongseong",
+  "topic": "신경·잇몸 동반 병변",
+  "concern": "두 치료를 받아도 결국 뽑게 될까 걱정돼요",
+  "description": "홍성에서 신경과 잇몸 문제가 함께 있는 치아를 상담할 때, 보존 가능성 평가와 신경치료·치주치료의 순서, 재평가에서 확인할 내용과 비용·방문 계획을 구분합니다.",
+  "situation": "홍성에서 잇몸이 불편해 검사를 받았는데, 같은 치아의 신경도 죽어 신경치료와 잇몸치료가 모두 필요하다는 설명을 들었습니다. 하나만 해도 부담스러운데 두 치료를 받고 결국 이를 빼게 될까 걱정됩니다. 잇몸 때문에 갔는데 왜 치아 안을 치료하는지, 다른 치과에서는 순서를 다르게 말하면 누구의 설명을 따라야 하는지 막막합니다.",
+  "answer": "치아 내부의 감염과 주변 지지조직의 문제가 함께 있으면 두 부분을 나누어 평가해야 합니다. 먼저 뿌리 손상과 잇몸 지지, 치아를 다시 사용할 조건을 확인하고, 보존을 시도한다면 필요한 신경치료와 치주치료를 연결해 계획합니다. 순서와 간격은 병변의 성격과 치료 반응에 따라 달라져, 모든 경우에 같은 대기 기간을 적용하지 않습니다.",
+  "checks": [
+    "치아 내부 문제와 잇몸 문제를 각각 어떤 검사에서 확인했는지 묻습니다.",
+    "뿌리의 균열·구멍 등 손상 여부와 남은 지지조직이 보존 가능성에 미치는 영향을 확인합니다.",
+    "첫 치료의 목표, 다음 평가에서 비교할 기록과 계획을 바꿀 조건을 정합니다."
+  ],
+  "choices": [
+    {
+      "condition": "치아를 유지할 조건이 있고 치수 괴사와 내부 감염이 확인됐다면",
+      "option": "신경치료를 시작하고 잇몸 상태의 재평가 및 필요한 치주치료를 이어 갈 계획을 설명받습니다.",
+      "limit": "신경치료를 먼저 한다는 말이 잇몸치료가 불필요해지거나 치아 보존이 보장된다는 뜻은 아닙니다."
+    },
+    {
+      "condition": "급한 증상에 대한 처치가 필요하거나 병변 유형에 따라 치료를 함께 계획하는 경우",
+      "option": "같이 진행할 부분과 반응을 본 뒤 결정할 부분을 구분해 일정과 역할을 확인합니다.",
+      "limit": "같은 날 치료하거나 반드시 몇 달을 기다리는 방식이 모든 병변에 맞지는 않습니다."
+    },
+    {
+      "condition": "뿌리 손상이나 지지조직 손실 때문에 유지가 어렵다고 판단되면",
+      "option": "보존 시도의 한계와 발치 등 대안을 비교하고 추가 의견이 필요한지 상담합니다.",
+      "limit": "두 치료를 먼저 다 받아야만 발치 여부를 알 수 있다고 가정하지 않습니다."
+    }
+  ],
+  "unknown": "통증, 잇몸 주머니의 깊이 또는 엑스레이 한 항목만으로 원인과 예후를 확정할 수 없습니다. 이 글은 특정 치아의 치료 순서·보존 가능성·대기 기간을 정하지 않습니다. 검사에서 확인한 것과 아직 불확실한 것을 나누어 설명받으세요.",
+  "prepare": [
+    "이전 신경치료·잇몸치료의 날짜와 보유한 영상·검사 기록",
+    "고름·붓기·씹는 불편의 시작과 변화, 복용약 목록",
+    "홍성에서 가능한 방문 일정, 우선 설명받고 싶은 보존 목표와 비용 부담"
+  ],
+  "localHeading": "홍성에서 두 치료를 이어 가려면 역할과 재평가 날짜부터 정하세요",
+  "localAdvice": "서울비디치과의 실제 진료 장소는 천안 불당동입니다. 홍성에서 오가며 신경치료와 잇몸치료를 이어 가야 한다면, 첫 방문에서 확인할 내용과 이후 처치·평가의 목적을 미리 문의하세요. 다른 진료기관이 함께 관여한다면 영상과 치료 진행 기록을 누가 전달하고 다음 계획을 누가 설명하는지 정해 두면 좋습니다.",
+  "related": [
+    {
+      "title": "신경치료를 선택하기 전 확인할 기준",
+      "href": "/guide/regret/root-canal"
+    },
+    {
+      "title": "잇몸치료 뒤의 걱정을 정리하는 가이드",
+      "href": "/guide/regret/gum"
+    },
+    {
+      "title": "잇몸 뾰루지가 반복되지만 아프지 않다면",
+      "href": "/concerns/gum-pimple-keeps-coming-back-without-pain"
+    },
+    {
+      "title": "잇몸치료로 흔들리는 앞니를 남길 수 있을까요",
+      "href": "/concerns/loose-front-tooth-can-it-be-saved"
+    }
+  ],
+  "sources": [
+    {
+      "title": "유럽치주학회 EFP · 2026 복합 병변의 급성 처치와 비급성 치료 순서",
+      "href": "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.70166"
+    },
+    {
+      "title": "SDCEP · 신경·치주 복합 병변의 진단과 치료 순서",
+      "href": "https://periodontalcare.sdcep.org.uk/guidance/managing-disease/other-periodontal-conditions/combined-endo-perio-lesions/"
+    },
+    {
+      "title": "SDCEP · 신경·치주 병변의 분류와 뿌리 손상 평가",
+      "href": "https://periodontalcare.sdcep.org.uk/guidance/diagnosis/establishing-a-periodontal-diagnosis/other-periodontal-conditions/"
+    },
+    {
+      "title": "AAE · 신경·치주 병변에서 진단과 치료 순서의 판단",
+      "href": "https://www.aae.org/specialty/endodontic-and-periodontic-dilemmas-bridging-the-diagnostic-divide/"
+    },
+    {
+      "title": "NHS · 치성 농양의 긴급 진료와 응급 증상",
+      "href": "https://www.nhs.uk/conditions/dental-abscess/"
+    }
+  ],
+  "updated": "2027-01-01",
+  "publishedAt": "2027-01-01T10:43:58+09:00"
+},
+{
+  "slug": "periodontal-interdental-brush-gap-worry",
+  "title": "잇몸 치료 뒤 치간칫솔을 쓰라는데, 치아 사이가 더 벌어지지 않을까요?",
+  "region": "예산",
+  "areaPath": "/area/yesan",
+  "topic": "치주치료 후 치간칫솔 선택",
+  "concern": "깨끗하게 하려다 잇몸을 밀어내는 것은 아닌지 겁나요",
+  "description": "예산에서 잇몸치료 후 치간칫솔 사용을 망설일 때, 드러난 공간과 도구 자극을 구분하고 부위별 크기·사용법을 확인하는 방법, 좁은 곳의 대안과 재평가 기준을 정리합니다.",
+  "situation": "예산에서 잇몸치료를 마친 뒤 치간칫솔을 매일 쓰라는 안내를 받았습니다. 그런데 처음 보는 굵기의 솔이 치아 사이로 들어가는 모습이 낯설고, 피가 조금 묻으니 잇몸을 밀어내 틈을 넓히는 것 같아 손이 멈춥니다. 칫솔질만 열심히 하면 안 되는지, 사 온 도구가 너무 큰 것인지 판단하기 어렵습니다.",
+  "answer": "치간칫솔은 공간을 새로 만드는 도구가 아니라, 맞는 공간의 치아 사이를 청소하기 위한 도구입니다. 치주치료 뒤 부기가 줄며 공간이 더 드러날 수 있지만 새로운 불편을 모두 그 때문이라고 단정하지는 않습니다. 잇몸 상태와 도구의 크기·삽입 방향을 확인하고, 들어가지 않는 곳에는 억지로 밀어 넣지 않는 것이 중요합니다.",
+  "checks": [
+    "공간 변화가 치료 전후 잇몸 상태와 어떤 관계인지 기록과 진찰로 확인합니다.",
+    "어느 치아 사이에 어떤 크기가 맞는지, 철사가 치아에 문지르지 않는지 직접 보여 달라고 요청합니다.",
+    "통과가 어려운 부위와 출혈·날카로운 통증이 생기는 순간을 구분해 전달합니다."
+  ],
+  "choices": [
+    {
+      "condition": "치주염이 있고 공간에 맞는 치간칫솔을 사용할 수 있다면",
+      "option": "부위별로 적절한 크기와 동작을 배워 일상 관리에 포함합니다.",
+      "limit": "큰 솔을 억지로 통과시키거나 피가 날 때까지 반복하는 것이 목표는 아닙니다."
+    },
+    {
+      "condition": "치아 사이가 좁아 치간칫솔이 무리 없이 들어가지 않는다면",
+      "option": "해당 부위에 치실 등 다른 적절한 방법을 사용할 수 있는지 상담합니다.",
+      "limit": "앞니에서 되는 도구를 모든 어금니에 같은 힘으로 적용하지 않습니다."
+    },
+    {
+      "condition": "특정 부위의 통증·상처·출혈이 반복된다면",
+      "option": "사용 중인 도구를 가져가 크기와 방법, 잇몸 및 치아 상태를 다시 확인받습니다.",
+      "limit": "원인을 확인하기 위해 집에서 같은 곳을 계속 찌르거나 전체 관리를 오래 포기하지 마세요."
+    }
+  ],
+  "unknown": "틈이 넓어 보인다는 느낌만으로 치간칫솔이 원인인지 판단할 수 없습니다. 적절한 크기도 사진이나 제품 포장만으로 개인별 확정할 수 없습니다. 최근 수술 부위가 있거나 별도 지시를 받았다면 일반적인 치간 청소 안내보다 담당 진료팀의 해당 부위 지침을 먼저 확인하세요.",
+  "prepare": [
+    "사용 중인 치간칫솔과 포장에 표시된 규격, 함께 쓰는 치실",
+    "들어가는 곳과 막히는 곳, 피가 나거나 아픈 곳의 간단한 위치 메모",
+    "손 조작·시야·시간 때문에 집에서 반복하기 어려운 동작"
+  ],
+  "localHeading": "예산에서 방문할 때는 새 도구보다 평소 쓰는 것을 가져오세요",
+  "localAdvice": "서울비디치과의 실제 진료 장소는 천안 불당동입니다. 예산에서 잇몸 유지관리를 받으러 온다면 치간칫솔 사용 확인을 함께 원하는지 예약 때 알려 주세요. 지금 쓰는 도구와 어려운 부위를 가져와 본인 입안에서 따라 해 보고, 다음 점검 전에 통증이나 반복 출혈이 생길 때 문의할 방법도 확인하세요.",
+  "related": [
+    {
+      "title": "잇몸치료와 이후 관리에서 확인할 기준",
+      "href": "/guide/regret/gum"
+    },
+    {
+      "title": "잇몸치료 뒤 검은 삼각형 공간을 레진으로 줄일 수 있나요",
+      "href": "/concerns/black-triangles-after-gum-treatment-composite-bonding"
+    },
+    {
+      "title": "치실을 쓸 때만 피가 난다면",
+      "href": "/concerns/gums-bleed-only-when-flossing"
+    },
+    {
+      "title": "잇몸치료 후 정기 유지관리를 권유받았다면",
+      "href": "/concerns/periodontal-maintenance-every-three-months"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SDCEP · 치주염 환자의 치간 청소 도구와 크기 선택",
+      "href": "https://www.periodontalcare.sdcep.org.uk/guidance/treatment-components/managing-risk-factors/oral-hygiene/oral-hygiene-aids/"
+    },
+    {
+      "title": "SDCEP · 직접 시범과 연습을 포함한 구강위생 TIPPS",
+      "href": "https://www.periodontalcare.sdcep.org.uk/supporting-tools/oral-hygiene-tipps/"
+    },
+    {
+      "title": "Kent Community Health NHS · 잇몸치료 뒤 부기 감소와 공간 변화",
+      "href": "https://www.kentcht.nhs.uk/leaflet/professional-mechanical-plaque-removal-pmpr/"
+    },
+    {
+      "title": "NHS · 치아 사이 청소와 일상 구강관리",
+      "href": "https://www.nhs.uk/live-well/healthy-teeth-and-gums/how-to-keep-your-teeth-clean/"
+    },
+    {
+      "title": "Collingwood Health Group NHS · 치간칫솔의 부드러운 사용과 지속 출혈 상담",
+      "href": "https://collingwoodsurgery.nhs.uk/jubilee-park/common-questions/dental-healthwhy-should-i-use-interdental-brushes"
+    }
+  ],
+  "updated": "2027-01-01",
+  "publishedAt": "2027-01-01T10:43:58+09:00"
+},
+{
+  "slug": "child-dens-invaginatus-preventive-sealing",
+  "title": "아이 앞니 속에 또 치아가 들어 있대요. 안 아파도 미리 메워야 하나요?",
+  "region": "당진",
+  "areaPath": "/area/dangjin",
+  "topic": "소아 치내치의 예방 봉쇄와 치수 보존",
+  "concern": "멀쩡한 앞니를 치료했다가 오히려 신경이 다칠까 걱정돼요",
+  "description": "당진에서 아이 앞니의 치내치 진단을 받은 보호자가 안쪽 함입 구조와 치수 상태를 이해하고, 예방 봉쇄·충치 치료·경과 관찰의 목적과 한계를 비교하는 노트입니다.",
+  "situation": "당진에서 아이 앞니 검진을 받다가 치아 안에 또 치아처럼 보이는 구조가 있다는 말을 들었습니다. 아이는 시리지도 않고 잘 먹는데 미리 입구를 메우자니, 건강한 이를 건드리는 것 같아 선뜻 결정하기 어렵습니다.",
+  "answer": "치내치는 치아가 만들어질 때 단단한 조직이 안쪽으로 접혀 들어간 형태 이상입니다. 통증만으로 내부 상태를 판단하지 않고 함입 부위의 깊이·충치·치수 건강과 뿌리 발달을 함께 봅니다. 문제가 없는 부위의 예방 봉쇄와 이미 생긴 충치 또는 치수 질환의 치료는 목적이 다르며, 치내치라는 이름만으로 모두에게 같은 처치를 정하지 않습니다.",
+  "checks": [
+    "영상에서 함입된 공간과 원래 치수 공간을 구분해 설명받습니다.",
+    "봉쇄를 제안한 이유가 감염 예방인지, 이미 발견된 충치 때문인지 확인합니다.",
+    "현재 치수 평가와 뿌리 성장 상태, 이후 다시 확인할 항목을 묻습니다."
+  ],
+  "choices": [
+    {
+      "condition": "충치나 치수 질환의 근거가 없다면",
+      "option": "입구 봉쇄 등 예방적 보호의 필요성과 범위를 평가하고 추적 관찰 계획을 세웁니다.",
+      "limit": "안 아프다는 사실만으로 이 조건에 해당한다고 판단할 수 없으며, 봉쇄 후에도 점검이 필요합니다."
+    },
+    {
+      "condition": "함입 부위에 충치가 있다면",
+      "option": "충치 범위와 치수와의 관계를 확인해 제거·수복 범위를 정합니다.",
+      "limit": "겉의 입구만 덮는 예방 처치와 같지 않으며, 깊은 부위에서는 치수 보호 계획도 달라질 수 있습니다."
+    },
+    {
+      "condition": "치수 질환이나 복잡한 감염이 의심된다면",
+      "option": "치근 발달과 남길 수 있는 건강한 조직을 평가해 필요한 치수·근관 치료 또는 전문 의뢰를 검토합니다.",
+      "limit": "영상 모양만으로 신경 전체를 없애거나 발치를 결정하지 않으며, 보존 가능성은 개별 평가가 필요합니다."
+    }
+  ],
+  "unknown": "집에서 보이는 작은 홈이나 사진만으로 함입의 깊이, 치수와의 연결, 감염 여부를 확정할 수 없습니다. 검사에서 확인된 부분과 아직 판단하기 어려운 부분을 나누어 설명받는 것이 중요합니다.",
+  "prepare": [
+    "이전 방사선 영상과 치아 위치가 적힌 진단·치료 설명",
+    "통증·시림·색 변화·잇몸 변화가 있었던 시점",
+    "아이의 치료 걱정과 보호자가 비교하고 싶은 선택지"
+  ],
+  "localHeading": "당진에서 아이 앞니 보존 상담을 준비한다면",
+  "localAdvice": "서울비디치과의 실제 진료 장소는 천안 불당동입니다. 당진에서 방문하기 전 치내치 평가와 예방 봉쇄 상담임을 알리고 이전 자료 준비 방법을 확인하세요. 복잡한 치수 치료가 필요할 때의 진료 제공 여부와 의뢰 경로도 함께 확인하며, 상담 당일 모든 처치가 끝난다고 전제하지 않습니다.",
+  "related": [
+    {
+      "title": "어린이 치과 진료와 성장 단계",
+      "href": "/guide/inside-out/pediatric"
+    },
+    {
+      "title": "치수 상태와 신경치료를 이해하는 가이드",
+      "href": "/guide/root-canal"
+    },
+    {
+      "title": "작은어금니 바깥으로 나온 치외치 돌기가 걱정된다면",
+      "href": "/concerns/child-premolar-dens-evaginatus-cusp-protection"
+    },
+    {
+      "title": "다친 영구치의 뿌리가 덜 자랐다면",
+      "href": "/concerns/child-injured-immature-permanent-tooth-root-growth"
+    }
+  ],
+  "sources": [
+    {
+      "title": "국제소아치과학회 IAPD — Dental Anomalies: 치내치 정의와 관리 권고 7",
+      "href": "https://iapdworld.org/wp-content/uploads/2022/08/2022_03_dental-anomalies.pdf"
+    },
+    {
+      "title": "미국소아치과학회 AAPD — 미성숙 영구치의 치수 평가와 치료 목표, 2026 개정",
+      "href": "https://www.aapd.org/globalassets/media/policies_guidelines/bp_pulptherapy26.pdf"
+    },
+    {
+      "title": "Jackson·Charalambous·Darcey, British Dental Journal — Dens invaginatus 임상 업데이트, 2026",
+      "href": "https://www.nature.com/articles/s41415-026-9617-7"
+    }
+  ],
+  "updated": "2027-01-01",
+  "publishedAt": "2027-01-01T10:43:58+09:00"
+},
+{
+  "slug": "impacted-second-molar-surgical-uprighting-choice",
+  "title": "아이 둘째 어금니가 누워 있어 수술로 세우자는데, 교정으로 기다리면 안 될까요?",
+  "region": "서산",
+  "areaPath": "/area/seosan",
+  "topic": "매복된 둘째 큰어금니의 교정·수술적 세움 선택",
+  "concern": "아직 어린데 어금니를 움직이는 수술까지 해야 할지 두려워요",
+  "description": "서산에서 아이의 매복된 둘째 큰어금니를 수술로 세우자는 제안을 받았을 때, 교정적 이동과 수술적 세움의 차이·치근 발달·보존 위험·후속 관리 계획을 비교하는 노트입니다.",
+  "situation": "서산에서 아이 교정 검사를 받다가 아래 둘째 큰어금니가 기울어져 나오지 못한다는 설명을 들었습니다. 수술로 세워야 할 수 있다는데, 이를 뽑는 것도 아닌 수술이 낯설고 아직 자랄 시간이 있으니 기다리면 안 될지 고민됩니다.",
+  "answer": "매복된 둘째 큰어금니는 기울기와 깊이, 이동 공간, 치근 발달, 인접 치아와의 관계를 보고 치료를 정합니다. 교정으로 이동시키는 방법, 필요한 노출 수술과 교정을 병행하는 방법, 치아를 수술적으로 세우는 방법은 서로 다릅니다. 수술이 모든 경우에 더 낫거나 교정만으로 언제나 해결된다고 단정할 근거는 부족합니다.",
+  "checks": [
+    "정말 둘째 큰어금니인지, 어느 부분이 나오는 길을 막는지 영상에서 확인합니다.",
+    "교정만으로 접근하기 어려운 이유와 수술적 세움을 제안한 근거를 묻습니다.",
+    "현재 치근 발달과 치수·주변 조직 상태, 처치 뒤 점검 계획을 확인합니다."
+  ],
+  "choices": [
+    {
+      "condition": "교정 장치로 접근하고 이동시킬 조건이 있다면",
+      "option": "교정적 세움의 목표와 필요한 공간, 중간 평가 계획을 논의합니다.",
+      "limit": "가능한 접근과 반응은 치아마다 다르며, 장치를 붙였다는 이유로 성공이나 기간이 보장되지는 않습니다."
+    },
+    {
+      "condition": "노출 또는 수술적 위치 조정이 필요하다고 판단된다면",
+      "option": "노출만 돕는 수술인지 치아 자체를 세우는 수술인지 구분하고 교정과의 순서를 정합니다.",
+      "limit": "치수 변화·치근 손상 등 위해와 이후 관리가 필요하며, 빠르다는 이유만으로 수술을 선택하지 않습니다."
+    },
+    {
+      "condition": "당장 개입하지 않고 재평가하기로 한다면",
+      "option": "기다리는 목적과 다음 평가 시점, 계획을 바꿀 소견을 구체적으로 정합니다.",
+      "limit": "아직 어리다는 이유만으로 자연히 바로 설 것이라 가정하지 않으며 인접 치아 상태도 살펴야 합니다."
+    }
+  ],
+  "unknown": "보호자가 본 파노라마 사진의 기울기만으로 교정 가능성, 적절한 수술 시점, 치아를 남길 가능성을 확정할 수 없습니다. 여러 진료과의 평가나 의뢰가 필요할 수 있습니다.",
+  "prepare": [
+    "교정 진단 자료와 이전 영상의 촬영 시기",
+    "수술로 세우기·노출·교정 견인 중 설명받은 실제 치료명",
+    "아이의 걱정, 학교 일정, 장치 관리와 반복 이동의 어려움"
+  ],
+  "localHeading": "서산에서 둘째 큰어금니 상담을 준비한다면",
+  "localAdvice": "서울비디치과의 실제 진료 장소는 천안 불당동입니다. 서산에서 이동하기 전 매복된 둘째 큰어금니의 교정·수술 선택 상담임을 알리고 기존 자료 준비 방법을 확인하세요. 수술적 세움의 실제 제공 여부와 필요한 전문 의뢰는 별도로 확인하며, 처음 방문한 곳에서 모든 단계가 가능하다고 전제하지 않습니다.",
+  "related": [
+    {
+      "title": "어린이 치과 진료와 성장 단계",
+      "href": "/guide/inside-out/pediatric"
+    },
+    {
+      "title": "아이의 치아가 나오지 않는 다른 원인을 설명받았다면",
+      "href": "/concerns/child-primary-failure-eruption-before-orthodontic-traction"
+    },
+    {
+      "title": "첫 영구치 어금니가 유치에 걸려 나오지 못한다면",
+      "href": "/concerns/child-first-permanent-molar-ectopic-eruption"
+    },
+    {
+      "title": "매복된 위 송곳니의 노출 수술과 교정 견인",
+      "href": "/concerns/impacted-upper-canine-exposure-orthodontic-traction"
+    }
+  ],
+  "sources": [
+    {
+      "title": "미국소아치과학회 AAPD — 성장기 치열 진단·치료 우선순위·보호자 동의, 2026 Reference Manual",
+      "href": "https://www.aapd.org/globalassets/media/policies_guidelines/bp_developdentition26.pdf"
+    },
+    {
+      "title": "미국구강악안면외과학회 AAOMS — Surgical Uprighting 환자 안내",
+      "href": "https://myoms.org/what-we-do/extractions-and-dentoalveolar-surgery/surgical-uprighting/"
+    },
+    {
+      "title": "Han·Christensen, AAOMS 공식 학술지 JOMS — 매복된 둘째 큰어금니 수술 치료의 체계적 고찰, 2022",
+      "href": "https://doi.org/10.1016/j.joms.2021.08.160"
+    }
+  ],
+  "updated": "2027-01-01",
+  "publishedAt": "2027-01-01T10:43:58+09:00"
 }
 ]
 
