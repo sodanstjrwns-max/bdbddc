@@ -25871,6 +25871,298 @@ export const patientNotes: PatientNote[] = [
   ],
   "updated": "2027-01-01",
   "publishedAt": "2027-01-01T10:43:58+09:00"
+},
+{
+  "slug": "recurrent-jaw-dislocation-preventive-treatment-choice",
+  "title": "턱이 여러 번 빠져 응급실에 갔어요. 재발을 막으려면 주사나 수술을 받아야 하나요?",
+  "region": "천안",
+  "areaPath": "/area/cheonan",
+  "topic": "반복되는 턱관절 탈구",
+  "concern": "이번에도 맞추고 돌아오면 또 빠질까 봐 겁나요",
+  "description": "턱 탈구로 응급 처치를 반복한 뒤 예방 치료를 고민할 때, 재발 양상과 비수술·주사·수술의 목적, 근거의 한계와 후속 진료 계획을 나누어 살펴봅니다.",
+  "situation": "천안에서 생활하며 턱이 빠져 입을 다물지 못하는 일을 여러 번 겪었습니다. 응급실에서 다시 맞추면 닫히지만, 다음 하품이나 식사가 무서워졌습니다. 주사나 수술을 알아보고 싶은데 치료 뒤에는 오히려 입이 잘 안 벌어질까 걱정됩니다.",
+  "answer": "반복되는 탈구는 급하게 턱 위치를 되돌리는 처치와 별개로 재발 원인·빈도·생활 영향을 평가해야 합니다. 보존적 관리 뒤 주사 등 최소침습 치료나 수술을 비교할 수 있지만 모두 같은 순서·방법이 맞지는 않습니다. 지금 다시 입이 열린 채 닫히지 않는다면 이 선택 상담보다 즉시 가까운 의료기관의 처치가 우선이며, 직접 맞추려 하지 마세요.",
+  "checks": [
+    "언제 어떤 동작에서 발생했고 저절로 돌아왔는지, 의료진의 처치가 필요했는지 구분합니다.",
+    "이전 진료 내용, 관절·근육과 관련된 병력 및 복용 약을 확인하고 필요한 영상검사를 정합니다.",
+    "예방 치료가 줄이려는 문제와 예상되는 기능 변화, 치료 후 점검·재발 시 대응을 함께 설명받습니다."
+  ],
+  "choices": [
+    {
+      "condition": "급한 탈구가 해소됐고 재발 양상을 먼저 정리해야 한다면",
+      "option": "이전 기록을 모아 입 벌림과 생활 관리, 추적 관찰 계획을 구체화합니다.",
+      "limit": "관리 계획 없이 다시 빠질 때만 응급 처치를 받는 상태가 계속되지 않도록 후속 평가를 정합니다."
+    },
+    {
+      "condition": "비수술적 관리만으로 재발을 충분히 줄이지 못했다면",
+      "option": "전문 진료에서 주사 등 최소침습 방법의 적합성과 한계를 검토합니다.",
+      "limit": "주사라는 이유로 효과가 영구적이거나 위험이 없다고 가정하지 않습니다."
+    },
+    {
+      "condition": "재발이 지속되고 앞선 방법이 적절하지 않거나 효과가 부족하다면",
+      "option": "수술의 구체적인 방식과 대안을 비교하고 기능·회복 부담을 고려합니다.",
+      "limit": "몇 번 빠졌다는 횟수만으로 수술을 확정하거나 한 수술의 성공률을 모든 사람에게 적용할 수 없습니다."
+    }
+  ],
+  "unknown": "이 글로 턱 탈구의 원인이나 수술 적응증을 정할 수 없습니다. 뚝 소리만 나는 문제, 입이 잘 안 벌어지는 문제와도 구별해야 합니다. 약의 변경이나 주사·수술 선택은 현재 진단과 상태를 확인한 뒤 담당 의료진과 결정하세요.",
+  "prepare": [
+    "최근 발생 날짜·계기·지속 시간과 받은 처치의 간단한 기록",
+    "기존 영상과 진료 의뢰 자료, 복용 약 목록 및 관련 전신질환",
+    "식사·말하기·직장 일정에서 가장 어려운 점과 치료 후 도움받을 사람"
+  ],
+  "localHeading": "천안에서 반복되는 턱관절 탈구 상담을 준비한다면",
+  "localAdvice": "서울비디치과의 실제 진료 장소는 천안 불당동입니다. 반복되는 턱관절 탈구의 후속 상담이 목적임을 알려 평가 가능한 범위와 구강악안면외과 등 연계 진료 필요성을 먼저 문의하세요. 이 안내가 특정 주사·수술 시행이나 응급 처치를 보장하지는 않습니다. 입이 다시 닫히지 않을 때는 예정된 상담까지 기다리지 마세요.",
+  "related": [
+    {
+      "title": "턱관절 진료 안내",
+      "href": "/treatments/tmj"
+    },
+    {
+      "title": "치과 상담에서 확인할 기준",
+      "href": "/guide/cheonan-dentist-choice"
+    },
+    {
+      "title": "지금 입이 열린 채 다물어지지 않는 경우",
+      "href": "/concerns/jaw-stuck-open-after-yawning"
+    }
+  ],
+  "sources": [
+    {
+      "title": "유럽턱관절외과학회 ESTMJS · 턱관절 탈구 진단과 재발 치료 합의 권고",
+      "href": "https://www.mdpi.com/2077-0383/10/21/5068"
+    },
+    {
+      "title": "호주 공공보건정보 healthdirect · 턱 탈구의 치료·예방과 즉시 진료",
+      "href": "https://www.healthdirect.gov.au/accidents-and-injuries/jaw-dislocation"
+    },
+    {
+      "title": "The TMJ Association · Daniel Laskin의 반복 턱 탈구 설명",
+      "href": "https://tmj.org/living-with-tmj/diagnosis-and-related-conditions/mandibular-dislocation/"
+    }
+  ],
+  "updated": "2027-01-02",
+  "publishedAt": "2027-01-02T09:00:00+09:00"
+},
+{
+  "slug": "orthodontic-fixed-or-removable-retainer-choice",
+  "title": "교정이 끝나면 철사를 붙일까요, 뺐다 끼는 유지장치를 쓸까요?",
+  "region": "아산",
+  "areaPath": "/area/asan",
+  "topic": "교정 유지장치 방식 선택",
+  "concern": "다시 틀어지는 것도, 계속 관리하는 것도 걱정돼요",
+  "description": "교정 종료를 앞두고 고정식·가철식 유지장치를 고를 때, 유지 범위와 위생·착용 부담, 두 장치의 병용 이유와 점검 주체를 확인하는 상담 노트입니다.",
+  "situation": "아산에서 교정 치료를 마무리하고 있습니다. 앞니 뒤에 철사를 붙이면 덜 번거로울 것 같지만 양치가 어려울까 걱정됩니다. 뺐다 끼는 장치는 깨끗하게 관리할 수 있을 듯해도 바쁜 날 빼먹을 자신이 없어, 마지막 선택에서 다시 망설여집니다.",
+  "answer": "고정식과 가철식 중 누구에게나 더 좋은 한 종류가 정해져 있지는 않습니다. 어떤 치아와 공간을 유지해야 하는지, 맞물림과 위생 상태, 실제 착용 가능성을 함께 살펴 선택합니다. 두 종류를 같이 권했다면 중복이라고 판단하기 전에 각각의 역할과 관리 방법을 설명받으세요.",
+  "checks": [
+    "교정 전 벌어진 공간·회전 등 처음 문제와 유지하려는 치아 범위를 확인합니다.",
+    "고정식 주변을 청소할 수 있는지, 가철식 착용·세척·보관을 생활에 넣을 수 있는지 비교합니다.",
+    "장치 전달 뒤 첫 점검과 장기 점검을 맡을 곳, 파손·분실 시 연락 방법을 정합니다."
+  ],
+  "choices": [
+    {
+      "condition": "스스로 착용을 챙기는 부담이 크고 고정식이 임상적으로 적합하다면",
+      "option": "접착하는 위치와 청소 방법, 정기 확인을 전제로 고정식을 검토합니다.",
+      "limit": "입안에 늘 붙어 있다는 이유로 접착 점검과 다른 유지 계획이 없어지는 것은 아닙니다."
+    },
+    {
+      "condition": "처방된 착용을 지속할 수 있고 탈착 관리가 적합하다면",
+      "option": "가철식의 형태·착용 계획과 보관·재제작 방법을 설명받습니다.",
+      "limit": "빼고 지내기 편하다는 장점을 필요한 착용을 임의로 생략하는 이유로 삼지는 않습니다."
+    },
+    {
+      "condition": "서로 다른 범위나 상황을 보완해야 한다면",
+      "option": "고정식과 가철식을 함께 쓰는 이유를 확인하고 각 장치의 역할을 나누어 배웁니다.",
+      "limit": "둘을 쓰면 무조건 재발하지 않는다는 보장은 아니며 한 장치를 스스로 중단하지 않습니다."
+    }
+  ],
+  "unknown": "사진이나 장치 가격만으로 내 치열에 적합한 방식을 정할 수 없습니다. 정확한 착용 시간, 교체·제거 시점, 점검과 수리 비용은 개인별 설명이 필요합니다. 다른 병원의 일반 안내를 자신에게 처방된 계획 대신 사용하지 마세요.",
+  "prepare": [
+    "교정 종료 예정일과 현재 안내받은 유지장치 종류",
+    "착용을 놓치기 쉬운 근무·수면·여행 일정과 양치할 때 어려운 점",
+    "초기 장치비와 이후 점검·수리·분실 재제작에 관해 궁금한 항목"
+  ],
+  "localHeading": "아산에서 교정 유지장치 방식 선택 상담을 준비한다면",
+  "localAdvice": "아산에서 천안 불당동 서울비디치과를 방문할 계획이라면 교정 유지장치 방식 선택 상담인지, 이미 받은 장치의 점검인지 먼저 알려주세요. 기존 교정 기록과 계획을 준비하고 새 치과가 맡을 평가·수리 범위를 확인하세요. 가까운 곳의 정기 검진과 교정 유지 결정을 어디서 이어갈지도 상의할 수 있습니다.",
+  "related": [
+    {
+      "title": "교정과 유지 과정 가이드",
+      "href": "/guide/orthodontics"
+    },
+    {
+      "title": "유지장치 관리에서 생기는 고민",
+      "href": "/guide/regret/retainer"
+    },
+    {
+      "title": "이미 수년째 착용 중이라면 장기 유지 계획",
+      "href": "/concerns/orthodontic-retainer-how-long-lifelong-burden"
+    },
+    {
+      "title": "고정식 장치가 있는데 틈이 달라진 경우",
+      "href": "/concerns/front-gap-with-fixed-retainer"
+    }
+  ],
+  "sources": [
+    {
+      "title": "영국교정학회 BOS · 교정 종료 후 고정식·가철식 유지장치",
+      "href": "https://bos.org.uk/patients/treatments/faqs/"
+    },
+    {
+      "title": "NHS England · South West Orthodontic MCN 유지장치 질의응답",
+      "href": "https://www.england.nhs.uk/south/wp-content/uploads/sites/6/2019/11/orthondontic-mcn-retainers-questionandanswer-nov2019.pdf"
+    },
+    {
+      "title": "Nottingham University Hospitals NHS · 유지장치 종류와 점검",
+      "href": "https://www.nuh.nhs.uk/orthodontics-retainers"
+    },
+    {
+      "title": "영국교정학회 BOS · Retainers 환자 안내문",
+      "href": "https://bos.org.uk/wp-content/uploads/2022/03/British-Orthodontic-Society-RetainersFebruary2019.pdf"
+    }
+  ],
+  "updated": "2027-01-02",
+  "publishedAt": "2027-01-02T09:00:00+09:00"
+},
+{
+  "slug": "narrow-diameter-implant-or-ridge-augmentation-choice",
+  "title": "잇몸뼈 폭이 좁아 가는 임플란트를 권해요. 뼈이식 없이 해도 괜찮을까요?",
+  "region": "홍성",
+  "areaPath": "/area/hongseong",
+  "topic": "가는 직경 임플란트",
+  "concern": "큰 이식은 피하고 싶지만 가는 것을 골랐다가 부러질까 봐 걱정돼요",
+  "description": "홍성에서 잇몸뼈 폭 부족으로 가는 직경의 임플란트를 권유받았을 때, 길이와 직경의 차이·부위별 적용·씹는 힘과 보철 형태·뼈이식의 대안을 구분해 상담하는 방법입니다.",
+  "situation": "홍성에서 빠진 치아를 대신할 방법을 상담하다 잇몸뼈의 폭이 좁다는 말을 들었습니다. 뼈이식을 하면 수술이 커질까 걱정인데, 가는 임플란트를 쓰면 부담을 줄일 수도 있대요. 그러다 부러지거나 나중에 더 큰 치료를 받게 되면 어쩌나 싶어 선뜻 결정하지 못하겠습니다.",
+  "answer": "가는 직경의 임플란트는 좁은 치아 사이 공간이나 얇은 잇몸뼈에서 검토하는 선택지입니다. 모든 뼈이식을 대신하거나 모든 부위에 같은 방식으로 쓰는 것은 아닙니다. 제안한 직경과 길이, 남은 뼈의 모양, 위에 연결할 치아와 씹는 힘을 함께 평가하고 이식을 하는 계획과 비교해야 합니다.",
+  "checks": [
+    "뼈의 높이보다 폭이 문제인지, 치아 사이 공간도 좁은지 영상에서 구분해 달라고 요청합니다.",
+    "작다는 표현만 듣지 말고 실제 직경·길이와 최종 치아의 위치를 함께 확인합니다.",
+    "이를 꽉 무는 습관이나 예전 보철이 깨진 경험, 관리하기 어려운 부위가 있다면 알립니다."
+  ],
+  "choices": [
+    {
+      "condition": "폭이나 치아 사이 공간이 제한된 경우",
+      "option": "가는 직경으로 적절한 위치와 보철을 만들 수 있는지 평가받습니다.",
+      "limit": "몸체가 들어갈 자리만 있다고 곧바로 적합한 계획이 되는 것은 아닙니다."
+    },
+    {
+      "condition": "가는 몸체에서도 추가 처치가 필요한 경우",
+      "option": "이식을 일부 줄일 수 있는지, 함께 하거나 나누어 해야 하는지 설명받습니다.",
+      "limit": "가는 것을 선택한다는 동의와 뼈이식을 전혀 하지 않는다는 약속은 다릅니다."
+    },
+    {
+      "condition": "강한 힘이나 보철 설계가 걱정되는 경우",
+      "option": "다른 직경과 이식 계획, 필요하면 다른 보철 대안까지 비교합니다.",
+      "limit": "직경 하나만 바꾸면 파절과 관리 위험이 모두 사라진다고 기대하지 않습니다."
+    }
+  ],
+  "unknown": "여기서는 임플란트 몸체의 가로 굵기를 다룹니다. 짧은 길이의 임플란트나 교정용 미니스크류와 같은 치료라고 생각하지 마세요. 실제 제품의 허용 범위와 개인에게 맞는 보철 구성은 진료에서 확인해야 하며, 이 글이 특정 제품 선택을 대신하지 않습니다.",
+  "prepare": [
+    "현재 빠진 치아의 위치와 이전 검사 자료가 있다면 사본",
+    "다른 곳에서 들은 계획의 직경·이식 범위·보철 개수 메모",
+    "수술 뒤 일을 쉬거나 홍성에서 추가 방문할 수 있는 일정"
+  ],
+  "localHeading": "홍성에서 가는 직경 임플란트 계획을 비교한다면",
+  "localAdvice": "서울비디치과의 실제 진료 장소는 천안 불당동입니다. 홍성에서 방문한다면 예약할 때 뼈의 폭 부족으로 두 계획을 비교하고 싶다고 알려 주세요. 기존 자료의 활용 가능성과 첫 상담 범위를 확인하고, 수술 날짜부터 잡기보다 이식 여부와 회복 중 점검 일정을 함께 설명받으세요.",
+  "related": [
+    {
+      "title": "임플란트 계획과 부담을 함께 보는 가이드",
+      "href": "/guide/regret/implant"
+    },
+    {
+      "title": "길이가 짧은 임플란트와 뼈이식의 비교",
+      "href": "/concerns/short-dental-implant-or-bone-graft-choice"
+    },
+    {
+      "title": "뼈이식 재료 선택이 걱정된다면",
+      "href": "/concerns/jaw-bone-graft-donor-material-choice"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ITI · Narrow-Diameter Implants, 2018 합의의 분류·임상 권고",
+      "href": "https://academy.iti.org/academy/consensus-database/consensus-statement/-/consensus/narrow-diameter-implants/1807"
+    },
+    {
+      "title": "Al-Nawas·Schiegnitz · 가는 직경 임플란트의 정의·적응증·한계, 2021 공개 초록",
+      "href": "https://forum-implantologicum.iti.org/feature-article/the-use-of-narrow-diameter-implants-definition-indications-and-limitations-205?languageId=en_US"
+    },
+    {
+      "title": "미국 FDA · Dental Implants: What You Should Know, 환자 권고·위험",
+      "href": "https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know"
+    }
+  ],
+  "updated": "2027-01-02",
+  "publishedAt": "2027-01-02T09:00:00+09:00"
+},
+{
+  "slug": "digital-denture-fewer-visits-clinical-checks",
+  "title": "디지털 틀니는 덜 방문해도 된다는데, 씹는 높이와 모양도 충분히 확인하나요?",
+  "region": "예산",
+  "areaPath": "/area/yesan",
+  "topic": "디지털 전체틀니",
+  "concern": "병원에 덜 오가고 싶지만 서둘러 만들었다가 못 쓰게 될까 봐 걱정돼요",
+  "description": "예산에서 디지털 전체틀니를 고려할 때 스캔·설계·제작의 차이와 위아래 턱 관계, 시적·장착 후 점검을 구분하고 실제 방문 계획을 상담하는 방법을 정리합니다.",
+  "situation": "예산에서 전체틀니를 새로 만들려고 합니다. 디지털 방식이면 병원에 덜 와도 된다는 설명이 반갑지만, 예전에 틀니를 맞추느라 여러 번 고생한 기억이 떠오릅니다. 컴퓨터에서 모양을 정하면 입안의 느낌이나 씹는 높이는 충분히 확인할 수 있는지 걱정됩니다.",
+  "answer": "디지털은 입안 정보를 기록하고 설계·제작하는 데 사용하는 방식이며, 필요한 진료 확인이 사라진다는 뜻은 아닙니다. 어떤 단계에 스캔이나 기존 본을 쓰는지, 위아래 턱 관계와 모양을 어떻게 확인하는지, 완성 뒤 조정을 어떻게 받는지까지 물어보세요. 방문 횟수와 만족도는 디지털이라는 이름만으로 보장되지 않습니다.",
+  "checks": [
+    "디지털이라는 설명이 입안 스캔인지, 컴퓨터 설계인지, 기계 제작까지 포함하는지 구분합니다.",
+    "씹는 높이·치아 배열·발음과 입술 모양을 어느 방문에서 확인하는지 묻습니다.",
+    "최종 장착 후 통증이나 들뜸이 생겼을 때 받을 점검과 비용 범위를 알아봅니다."
+  ],
+  "choices": [
+    {
+      "condition": "방문 부담을 줄이는 것이 우선이라면",
+      "option": "본인에게 가능한 제작 과정과 단계별 방문 이유를 설명받습니다.",
+      "limit": "장착 후 추가 조정까지 정해진 횟수 안에 끝난다고 미리 단정하지 않습니다."
+    },
+    {
+      "condition": "구역질이나 본뜨기가 힘들었다면",
+      "option": "어떤 기록 방식이 가능한지와 별도 본뜨기가 필요한 부분을 상담합니다.",
+      "limit": "디지털 틀니라면 누구나 입안 스캔만으로 완성된다는 뜻은 아닙니다."
+    },
+    {
+      "condition": "기존 틀니의 모양과 느낌을 참고하고 싶다면",
+      "option": "현재 틀니를 가져가 유지할 특징과 바꿀 문제를 따로 설명합니다.",
+      "limit": "저장된 모양이 현재 입안의 맞음새까지 보장하지는 않습니다."
+    }
+  ],
+  "unknown": "이 글은 치아가 없는 위턱 또는 아래턱의 전체틀니 제작을 다룹니다. 부분틀니·임플란트 연결부가 있는 틀니와는 계획이 다를 수 있습니다. 서울비디치과에서 어떤 디지털 제작 방식을 제공하는지, 본인에게 적용할 수 있는지는 예약·진료에서 확인해야 합니다.",
+  "prepare": [
+    "현재 쓰는 위아래 틀니와 이전에 잘 쓰지 못했던 이유",
+    "편안하게 말하거나 식사하기 어려운 장면, 원하는 앞니 모습",
+    "예산에서 동행할 수 있는 날짜와 제작 중 틀니 사용에 대한 질문"
+  ],
+  "localHeading": "예산에서 디지털 전체틀니 상담을 준비한다면",
+  "localAdvice": "서울비디치과는 천안 불당동에 있습니다. 예산에서 이동한다면 방문 횟수를 줄이고 싶은 사정과 기존 틀니의 불편을 예약 때 함께 전하세요. 검사·기록·시적·장착 후 점검의 예상 일정을 본인 상황에 맞게 듣고, 첫 방문에 제작 완료나 특정 방식의 적용을 약속받았다고 생각하지는 마세요.",
+  "related": [
+    {
+      "title": "틀니 선택에서 적응과 관리 부담을 함께 보는 가이드",
+      "href": "/guide/regret/denture"
+    },
+    {
+      "title": "완성 전 틀니 모양을 확인하는 왁스 시적",
+      "href": "/concerns/denture-wax-try-in-appearance-change-before-finish"
+    },
+    {
+      "title": "예전 틀니의 익숙한 특징을 활용하는 복제 기법",
+      "href": "/concerns/copy-denture-familiar-shape-or-new-design"
+    }
+  ],
+  "sources": [
+    {
+      "title": "미국보철학회 ACP · Digital Dentistry: Use of Advanced Digital Technologies, 2018 재확인",
+      "href": "https://www.prosthodontics.org/about-acp/position-statement-digital-dentistry-use-of-advanced-digital-technologies/"
+    },
+    {
+      "title": "ACP · Digital Dentistry Curriculum, 2018, 전체틀니 교육목표 43쪽·장착 점검 48쪽",
+      "href": "https://www.prosthodontics.org/assets/1/7/ACP_Digital_Dentistry_Curriculum.pdf"
+    },
+    {
+      "title": "영국 NHS · Dentures, 2025년 검토, 제작·적응·문제 발생 시 점검",
+      "href": "https://www.nhs.uk/tests-and-treatments/dentures/"
+    }
+  ],
+  "updated": "2027-01-02",
+  "publishedAt": "2027-01-02T09:00:00+09:00"
 }
 ]
 
